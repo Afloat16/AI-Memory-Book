@@ -2,7 +2,15 @@
 
 **Status: executable adapters, public retrieval measurements, and an opt-in
 packing improvement. No official leaderboard score or rank has been obtained.**
-No answer model or judge was called in these local experiments.
+The hosted replay completed both methods on all 1,986 LoCoMo and 500
+LongMemEval cleaned-S questions: 4,972 method-run records over 2,486 distinct
+dataset questions. No answer model or judge was called.
+
+[Draft PR #5](https://github.com/Afloat16/AI-Memory-Book/pull/5) contains the work.
+Evaluated source commit: `767d203a78ca32118cfd14e0f62f48be7f3d9185`;
+GitHub checked out merge commit `ace041eb0e6ad1676306f1c48a764d8038a83a06`.
+The final report-only commit does not modify the evaluated implementation,
+protocol or workflow; its own HEAD was not rerun through CI.
 
 Implementation and reproduction: [external evaluation guide](../../../docs/memory-leaderboards.md),
 [AML adapter](../../../docs/aml.md), [LongMemEval-V2 adapter](../../../docs/longmemeval-v2.md).
@@ -21,14 +29,15 @@ retrieves up to 20 pages internally, so it performs more retrieval work.
 | Questions with all required evidence complete | 700 / 1,305 | 781 / 1,305 | +81 questions |
 | At least partial original evidence units | 1,111 / 2,054 | 1,047 / 2,054 | **−64 units** |
 | Mean context characters | 2,386.17 | 2,349.75 | −36.42 |
-| Mean retrieval time, local single pass | 4.38 ms | 10.32 ms | **about 2.4×** |
-| Retrieval p95, local single pass | 6.12 ms | 14.72 ms | **higher latency** |
+| Mean retrieval time, hosted single pass | 4.21 ms | 9.29 ms | **about 2.2×** |
+| Retrieval p95, hosted single pass | 5.83 ms | 10.55 ms | **higher latency** |
 
 The denominator excludes 375 unanswerable controls and two answerable
 questions without source-unit annotations. Those questions remain in the full
 trace and query count. Five unresolved annotations remain misses rather than
-being dropped. Full source-unit coverage is stricter than answer correctness;
-a partial hit may or may not contain the answer. Neither number is QA accuracy.
+being dropped. Full source-unit coverage requires the entire annotated message or turn.
+A partial hit can contain the answer, and a complete hit does not ensure that
+a reader answers correctly. Neither number is QA accuracy.
 
 Across the eight test conversations, full-unit coverage improves in seven and
 ties in one. At the question level, all-full outcomes improve on 130 questions,
@@ -37,9 +46,13 @@ See [paired conversation analysis](locomo-heldout-paired-analysis.json) for all
 groups, paired wins/losses and an exploratory conversation-cluster interval.
 Eight conversations are a small sample; no broad superiority claim follows.
 
-Sources: [baseline summary](locomo-test-native-v2/summary.json),
-[candidate summary](locomo-test-complete-turn-v2/summary.json), and their
-compressed per-query metrics in the same folders.
+Sources: hosted [baseline summary](hosted-48083513388/locomo-test-native/summary.json),
+[candidate summary](hosted-48083513388/locomo-test-complete_turn/summary.json), and
+their compressed per-query metrics. The hosted replay reproduced the local
+coverage and context-size counts exactly. Original local [baseline](locomo-test-native-v2/summary.json)
+and [candidate](locomo-test-complete-turn-v2/summary.json) records are retained;
+local mean times were 4.38 and 10.32 ms. These are sequential single-pass
+measurements on different hosts, not a repeated controlled latency study.
 
 ## Why this optimization was selected
 
@@ -76,34 +89,75 @@ reason and exact method SHA-256:
 The method stays **opt-in**, including in both external adapters. Reader/judge
 accuracy has not established that this packing tradeoff helps final answers.
 
-## LongMemEval status
+## LongMemEval full hosted result
 
-The corrected local native baseline completed all 100 development questions:
+Both methods completed all 500 cleaned-S questions under the same final
+2,400-character budget and five-page limit. All runs are complete, and original
+question IDs/order and trace SHA-256 match the frozen protocol. Development
+and test records remain separate; they are not combined into an independent
+held-out score.
 
-| Development diagnostic | Result |
-|---|---:|
-| Complete source units | 53 / 176 (30.11%) |
-| Partial source units | 100 / 176 (56.82%) |
-| All-full questions | 16 / 90 eligible |
-| Weak answer-session hits | 134 / 172 (77.91%) |
+| Partition | Questions | Complete units, native → candidate | All-full questions, native → candidate | Partial units, native → candidate |
+|---|---:|---:|---:|---:|
+| Development | 100 | 53 → 53 / 176 | 16 → 18 / 90 eligible | 100 → 97 |
+| Original test, including family overlap | 400 | 214 → 223 / 710 | 71 → 79 / 380 eligible | 407 → 402 |
+| Test without development-family overlap | 389 | **213 → 222 / 699** | **71 → 79 / 374 eligible** | **402 → 397** |
+| Test with development-family overlap | 11 | 1 → 1 / 11 | 0 → 0 / 6 eligible | 5 → 5 |
 
-See [the valid attempt-5 summary](longmemeval-baseline-adaptive-attempt5/summary.json).
-The gap between session hits and retained answer-bearing text is a concrete
-limitation. It does not imply a 69.89% wrong-answer rate: entire annotated
-messages can be much longer than a 2,400-character retrieval budget.
+The last two rows partition the 400-question test row, rather than adding more
+questions. The [pre-score strata](../../longmemeval_family_strata.json) were
+frozen before test execution. Fifteen of the 389 family-clean cases and five of
+the 11 overlapping cases are unanswerable controls; all remain in the traces.
 
-The local candidate run stopped after 49 questions when the shared execution
-volume filled. It has no complete summary and is **not** included as a scored
-comparison. A dedicated hosted workflow is provided to replay both datasets,
-both splits and both arms using the unchanged file-backed SQLite protocol.
-Hosted results must be checked and recorded before a full-500 claim is made.
+On the 389 family-clean test cases, complete-unit recall rises from **30.47% to
+31.76% (+1.29 percentage points)**. Mean retrieval time rises from **6.32 to
+13.79 ms**; p95 rises from **10.47 to 20.12 ms**. Weak session hits decline from
+537 to 529 / 707. The candidate therefore trades some broad/partial coverage and
+latency for a small gain in complete evidence. This is not evidence of improved
+reader accuracy or frontier performance. Entire annotated messages can exceed
+the final retrieval budget, so a missing complete unit is not automatically a
+wrong answer.
 
-The historical LongMemEval split used complete question IDs, which placed
-11 answerable/abstention question families across development and test. The
-[pre-score strata](../../longmemeval_family_strata.json) identify the 389 test
-IDs without development-family overlap and the 11 paired-family diagnostics.
-The full public benchmark remains 500 questions; the original 400-question
-test set is not entirely family-independent.
+At the eligible question level, complete-unit counts improve on 11 cases,
+regress on two and tie on 361. All-full outcomes improve on nine, regress on
+one and tie on 364. The native and candidate context strings are identical on
+364 / 389 questions (93.57%), despite the higher mean latency. This is an
+observed output-equality rate, not an instrumented fallback rate. See the
+[paired analysis](hosted-48083513388/longmemeval-paired-analysis.json).
+
+Sources: hosted [native](hosted-48083513388/longmemeval-test-native/summary.json)
+and [candidate](hosted-48083513388/longmemeval-test-complete_turn/summary.json)
+summaries, including `family_strata`, and compressed per-query metrics.
+
+The valid local [native development baseline](longmemeval-baseline-adaptive-attempt5/summary.json)
+is retained, as is the local candidate attempt interrupted after 49 questions
+by a full shared volume. That interrupted attempt has no complete summary and
+is excluded from scored comparisons. The hosted run completed the unchanged
+file-backed SQLite protocol, and reproduced the local native development
+coverage counts.
+
+## Hosted verification and preserved evidence
+
+[The successful hosted workflow](https://github.com/Afloat16/AI-Memory-Book/actions/runs/48083513388)
+ran all eight predefined dataset/split/method combinations. The downloaded ZIP
+matched GitHub's artifact digest:
+
+`842251b38e6eb1a8f2b83a285f84815060208e8232dd14c2294f844228667ed3`
+
+The independent download audit checked all artifact file hashes, all 42 source
+snapshot hashes against the current checkout, all eight gzip roundtrips, exact
+frozen ID order/uniqueness, completion receipts and recomputed overall metrics.
+A second [independent audit](hosted-48083513388/independent-audit.json) recomputed
+overall, category and family-stratum statistics without calling the harness's
+summary function. Both LoCoMo arms match the original local metrics, contexts
+and result objects on all 1,682 test questions; timing/runtime details differ.
+[The extraction audit](hosted-48083513388/audit.json), source/trace manifests, original
+summaries and sanitized per-query records are preserved in this report. The
+full text-bearing trace artifact is attached to the workflow (artifact
+`16179620923`, retention until 2027-01-07); it carries the upstream data terms.
+The version-pinned workflow can reproduce those traces after artifact expiry.
+No raw datasets, SQLite databases, query text, context text or reference answers
+are included in the committed report records.
 
 ## Data and scoring corrections retained in the audit
 
@@ -142,6 +196,16 @@ checks, user isolation, concurrent/idempotent AML writes, source revision
 races, full-dataset completeness, input leakage guards, downloader integrity,
 reader call-budget/resume behavior and real upstream V2 adapter contracts.
 [Validation records](validation/) retain the original log and its checksum.
+The [full GitHub CI](https://github.com/Afloat16/AI-Memory-Book/actions/runs/48083513400)
+completed all **11 jobs successfully**, including Python 3.10/3.12/3.13/3.14/3.15,
+MCP dependencies, browser behavior, container and three platform installers.
+Python 3.12 discovered 1,787 tests with 156 skips; the MCP environment discovered
+1,787 with 15 skips. Non-skipped tests passed. These totals overlap across
+runtimes and must not be added as distinct tests. [The CI receipt](validation/github-ci.json)
+records jobs, exact counts and original log hashes for the evaluated source
+commit above. The final report-only commit uses `[skip ci]` after verifying
+that every evaluated source/protocol/workflow hash is unchanged.
+
 The V2 contract tests execute the pinned official registry/trajectory/runner
 interfaces while replacing the final model invocation; they are not official
 reader/judge evaluations.
@@ -158,6 +222,8 @@ As verified on 2026-12-08:
 - No public deployment, Eval Key, reader/judge credential or inference budget
   was available. No admission form or leaderboard package was submitted.
 
-The immediate next milestones are a verified hosted full retrieval replay,
-fixed-model QA/judge runs with usage records, and an official submission once
-the relevant admission and deployment requirements are satisfied.
+The remaining milestones are fixed-model QA/judge runs with usage records,
+quality/latency operating-point comparisons on independent development data,
+and an official submission once the relevant admission and deployment
+requirements are satisfied. No later tuning has used these test results; a
+future method-selection cycle must account for these now-observed test sets.

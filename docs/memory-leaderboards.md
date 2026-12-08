@@ -86,9 +86,9 @@ conversations: two development, eight test.
 ### Understand the metrics
 
 - **Full source-unit recall:** all original characters of an annotated dialog
-  or answer-bearing message survive in the actual returned context. This is
-  stricter than answer accuracy and can be impossible for long messages under
-  a small character budget.
+  or answer-bearing message survive in the actual returned context. This
+  requires the whole source unit rather than only an answer-bearing phrase,
+  and can be impossible for long messages under a small character budget.
 - **Partial source-unit recall:** at least some non-whitespace original text
   from a required unit survives. A partial hit need not contain the answer.
 - **All-full questions:** every required source unit is complete. Cases with
