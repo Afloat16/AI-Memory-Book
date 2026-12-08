@@ -1,0 +1,41 @@
+{
+  "frozen_at": "2026-12-08T14:13:09.167909+00:00",
+  "source_path": "src/memory_book/evidence_pack.py",
+  "source_sha256": "eea1d56912064e0ea2e50e230ed87367a21ded2520fd852e91039391636825a4",
+  "source_base_commit": "861b7f35ac2557024d89bc51d5b3017ca35cb9d0",
+  "dataset": "locomo",
+  "split": "test",
+  "test_queries": 1682,
+  "test_conversations": 8,
+  "arms": [
+    {
+      "label": "native-adaptive",
+      "segmentation": "adaptive",
+      "budget_chars": 2400,
+      "limit": 5,
+      "coverage": false,
+      "temporal": "relevance"
+    },
+    {
+      "label": "complete-turn-v1",
+      "segmentation": "adaptive",
+      "budget_chars": 2400,
+      "limit": 5,
+      "candidate_limit": 20,
+      "page_prior": 0.25,
+      "coverage": false,
+      "temporal": "relevance",
+      "recall_function": "memory_book.evidence_pack:recall"
+    }
+  ],
+  "selection_basis": "development full-source-unit coverage (175/309 vs 147/309); partial coverage decreases (175 vs 181). Test outcomes not yet inspected. No further selection on this test split.",
+  "primary_metric": "full_unit_micro_recall",
+  "secondary_metrics": [
+    "partial_unit_micro_recall",
+    "all_full_queries",
+    "mean_context_chars",
+    "retrieval_seconds"
+  ],
+  "official_leaderboard_score": false,
+  "default_change": false
+}

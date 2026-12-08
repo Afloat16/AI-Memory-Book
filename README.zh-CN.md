@@ -248,6 +248,7 @@ python -I -X utf8 -c "import memory_book; from memory_book._text_backend import 
 | 让 AI 按需使用记忆、核对来源 | [使用指南](docs/agent-guide.md) · [工程示例](docs/engineering-workflows.md) |
 | 控制 token 或启用本地语义候选 | [Token 预算](docs/token-budget.md) · [语义检索](docs/semantic-retrieval.md) |
 | 比较更多开源项目的架构与用途 | [开源方案对比](docs/open-source-memory-comparison.md) |
+| 接入记忆榜单、复现公开数据集评测 | [AML、LongMemEval 与 LoCoMo](docs/memory-leaderboards.md) |
 | 参与开发 | [贡献指南](CONTRIBUTING.md) |
 
 运行 `memory-book serve` 可在 [127.0.0.1:8765](http://127.0.0.1:8765) 查看归档。数据保存在本地且未加密；召回的证据会进入所用客户端的模型上下文。[数据位置与维护](docs/deployment.md#data-and-configuration-paths)

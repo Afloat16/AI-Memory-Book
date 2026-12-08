@@ -1,0 +1,304 @@
+name: Frozen public memory retrieval evaluation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/memory_book/**'
+      - 'benchmarks/public_memory*.py'
+      - 'benchmarks/public_memory_protocol*.json'
+      - 'benchmarks/*freeze*.json'
+      - 'benchmarks/longmemeval_family_strata.json'
+      - '.github/workflows/public-memory-evaluation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  public-memory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      MEMORY_BOOK_TEXT_BACKEND: python
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: '3.12'
+
+      - name: Preserve frozen protocol, source snapshot, and provenance
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import platform
+          import shutil
+          import sqlite3
+          import subprocess
+          import sys
+          from memory_book._text_backend import BACKEND_NAME
+
+          assert BACKEND_NAME == "python"
+          root = Path(".artifacts/hosted-public-memory")
+          root.mkdir(parents=True, exist_ok=False)
+          stage = root / "artifact"
+          stage.mkdir()
+          sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          selected = [p for p in Path("src/memory_book").rglob("*")
+                      if p.is_file() and "__pycache__" not in p.parts
+                      and p.suffix in {".py", ".c", ".h", ".html", ".json"}]
+          selected += list(Path("benchmarks").glob("public_memory*.py"))
+          selected += [Path(name) for name in (
+              "benchmarks/__init__.py",
+              "benchmarks/public_memory_protocol.json",
+              "benchmarks/public_memory_protocol_addendum.json",
+              "benchmarks/longmemeval_family_strata.json",
+              "benchmarks/locomo_candidate_freeze.json",
+              "benchmarks/memory_candidate_freeze_v2.json",
+              ".github/workflows/public-memory-evaluation.yml",
+              "pyproject.toml",
+          )]
+          sources = {}
+          for path in sorted(set(selected)):
+              target = stage / "source" / path
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(path, target)
+              sources[path.as_posix()] = sha(path)
+          manifest = json.dumps(sources, sort_keys=True, indent=2) + "\n"
+          (stage / "source-manifest.json").write_text(manifest, encoding="utf-8")
+          (stage / "source-manifest.sha256").write_text(
+              hashlib.sha256(manifest.encode()).hexdigest() + "  source-manifest.json\n")
+          freeze = json.loads(Path("benchmarks/memory_candidate_freeze_v2.json").read_text())
+          current = sha(Path(freeze["source_path"]))
+          receipt = {"source_path": freeze["source_path"],
+                     "frozen_source_sha256": freeze["source_sha256"],
+                     "observed_source_sha256": current,
+                     "source_matches_freeze": current == freeze["source_sha256"],
+                     "git_checkout_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                     "github_sha": os.environ.get("GITHUB_SHA"),
+                     "run_id": os.environ.get("GITHUB_RUN_ID"),
+                     "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+                     "event": os.environ.get("GITHUB_EVENT_NAME"),
+                     "python": sys.version, "platform": platform.platform(),
+                     "sqlite": sqlite3.sqlite_version, "text_backend": BACKEND_NAME,
+                     "storage_mode": "file-backed SQLite; unchanged public_memory harness",
+                     "model_calls": 0, "training": False, "method_selection": False,
+                     "official_leaderboard_score": False}
+          (stage / "source-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          (stage / "BENCHMARK-LICENSE-NOTICE.txt").write_text(
+              "LoCoMo: Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, "
+              "Francesco Barbieri and Yuwei Fang (ACL 2024).\n"
+              "Source: https://github.com/snap-research/locomo\n"
+              "License: Creative Commons Attribution-NonCommercial 4.0 International "
+              "(CC BY-NC 4.0).\n"
+              "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/LICENSE.txt\n"
+              "https://creativecommons.org/licenses/by-nc/4.0/\n"
+              "The traces contain benchmark questions and retrieved source excerpts. "
+              "Retain their attribution and applicable noncommercial license; "
+              "the project's code license does not relicense benchmark text.\n"
+              "LongMemEval retains its upstream data terms and attribution: "
+              "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned\n"
+              "Raw datasets and SQLite archives are deliberately excluded from this artifact.\n",
+              encoding="utf-8")
+          if not receipt["source_matches_freeze"]:
+              raise SystemExit("candidate source differs from the frozen SHA-256")
+          PY
+
+      - name: Download both checksum-pinned public datasets
+        shell: bash
+        run: |
+          python -m benchmarks.public_memory_download --dataset all --output .artifacts/public-memory-inputs | tee .artifacts/hosted-public-memory/download-receipts.jsonl
+
+      - name: Run the eight fixed file-backed evaluations sequentially
+        shell: bash
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          import hashlib
+          import itertools
+          import json
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          root = Path(".artifacts/hosted-public-memory")
+          inputs = Path(".artifacts/public-memory-inputs")
+          stage = root / "artifact"
+          frozen = json.loads(Path("benchmarks/memory_candidate_freeze_v2.json").read_text())
+          source_manifest = json.loads((stage / "source-manifest.json").read_text())
+          protocol = json.loads(Path("benchmarks/public_memory_protocol.json").read_text())
+          arms = {arm["label"]: arm for arm in frozen["arms"]}
+          for label in ("native-adaptive", "complete-turn-v2"):
+              arm = arms[label]
+              for key, value in {"segmentation": "adaptive", "budget_chars": 2400,
+                                 "limit": 5, "coverage": False, "temporal": "relevance"}.items():
+                  if arm.get(key) != value:
+                      raise SystemExit(f"frozen {label} configuration changed: {key}")
+          candidate = arms["complete-turn-v2"]
+          if (candidate["candidate_limit"] != 20 or candidate["page_prior"] != 0.25
+                  or candidate["recall_function"] != "memory_book.evidence_pack:recall"):
+              raise SystemExit("frozen candidate configuration changed")
+
+          def sha(path):
+              h = hashlib.sha256()
+              with path.open("rb") as stream:
+                  while block := stream.read(1024 * 1024):
+                      h.update(block)
+              return h.hexdigest()
+
+          def verify_sources():
+              actual = sha(Path(frozen["source_path"]))
+              if actual != frozen["source_sha256"]:
+                  raise RuntimeError("candidate differs from its frozen source SHA-256")
+              if any(sha(Path(name)) != expected for name, expected in source_manifest.items()):
+                  raise RuntimeError("runtime/protocol differs from the initial source snapshot")
+              return {"frozen_source_sha256": actual, "source_manifest_verified": True}
+
+          def persist():
+              (root / "matrix.json").write_text(json.dumps(matrix, indent=2) + "\n")
+
+          matrix = []
+          for dataset, split, method in itertools.product(
+                  ("locomo", "longmemeval"), ("development", "test"), ("native", "complete_turn")):
+              tag = f"{dataset}-{split}-{method}"
+              output = root / tag
+              data = inputs / ("locomo10.json" if dataset == "locomo" else "longmemeval_s_cleaned.json.gz")
+              command = [sys.executable, "-m", "benchmarks.public_memory", "run",
+                         "--dataset", dataset, "--input", str(data),
+                         "--protocol", "benchmarks/public_memory_protocol.json",
+                         "--split", split, "--output", str(output),
+                         "--segmentation", "adaptive", "--budget-chars", "2400", "--limit", "5",
+                         "--label", "native-adaptive" if method == "native" else "complete-turn-v2"]
+              if split == "test":
+                  command += ["--allow-test"]
+              if method == "complete_turn":
+                  command += ["--recall-function", "memory_book.evidence_pack:recall",
+                              "--recall-options", '{"candidate_limit":20,"page_prior":0.25}']
+              record = {"run": tag, "dataset": dataset, "split": split, "method": method,
+                        "command": command, "status": "running",
+                        "started_at": datetime.now(timezone.utc).isoformat(),
+                        "source_before": verify_sources()}
+              matrix.append(record)
+              persist()
+              print(f"::group::{tag}", flush=True)
+              try:
+                  completed = subprocess.run(command, check=False)
+                  record["exit_code"] = completed.returncode
+                  record["status"] = "failed"
+                  if completed.returncode == 0:
+                      summary = json.loads((output / "summary.json").read_text())
+                      trace = output / "results.jsonl"
+                      with trace.open(encoding="utf-8") as stream:
+                          ids = [json.loads(line)["case_id"] for line in stream]
+                      expected = protocol["datasets"][dataset]["splits"][split]["case_ids"]
+                      if summary.get("complete") is not True or ids != expected:
+                          raise ValueError("run is not complete under the frozen ID denominator")
+                      if sha(trace) != summary["results_sha256"]:
+                          raise ValueError("completed trace hash does not match summary")
+                      record["status"] = "complete"
+                      record["cases"] = len(ids)
+                      record["results_sha256"] = summary["results_sha256"]
+              except Exception as exc:
+                  record["status"] = "failed"
+                  record["error"] = str(exc)
+              finally:
+                  try:
+                      record["source_after"] = verify_sources()
+                  except Exception as exc:
+                      record["source_guard_error"] = str(exc)
+                      record["status"] = "failed"
+                      raise
+                  finally:
+                      record["finished_at"] = datetime.now(timezone.utc).isoformat()
+                      persist()
+                      print("::endgroup::", flush=True)
+          if len(matrix) != 8 or any(record["status"] != "complete" for record in matrix):
+              raise SystemExit("one or more frozen evaluations failed; incomplete artifacts are retained")
+          PY
+
+      - name: Preserve complete or partial traces without raw dataset uploads
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import gzip
+          import hashlib
+          import itertools
+          import json
+          from pathlib import Path
+          import shutil
+
+          root = Path(".artifacts/hosted-public-memory")
+          stage = root / "artifact"
+          stage.mkdir(parents=True, exist_ok=True)
+          manifest = []
+          for name in ("download-receipts.jsonl", "matrix.json"):
+              if (root / name).is_file():
+                  shutil.copyfile(root / name, stage / name)
+          for dataset, split, method in itertools.product(
+                  ("locomo", "longmemeval"), ("development", "test"), ("native", "complete_turn")):
+              tag = f"{dataset}-{split}-{method}"
+              source = root / tag
+              if not source.is_dir():
+                  continue
+              target = stage / "runs" / tag
+              target.mkdir(parents=True, exist_ok=True)
+              for name in ("metadata.json", "summary.json"):
+                  if (source / name).is_file():
+                      shutil.copyfile(source / name, target / name)
+              trace = source / "results.jsonl"
+              if trace.is_file():
+                  compressed = target / "results.jsonl.gz"
+                  original_sha, original_bytes = hashlib.sha256(), 0
+                  with trace.open("rb") as inp, compressed.open("wb") as raw:
+                      with gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as out:
+                          while block := inp.read(1024 * 1024):
+                              original_sha.update(block)
+                              original_bytes += len(block)
+                              out.write(block)
+                  roundtrip = hashlib.sha256()
+                  with gzip.open(compressed, "rb") as inp:
+                      while block := inp.read(1024 * 1024):
+                          roundtrip.update(block)
+                  if roundtrip.hexdigest() != original_sha.hexdigest():
+                      raise RuntimeError("gzip roundtrip changed trace bytes")
+                  manifest.append({"run": tag, "path": str(compressed.relative_to(stage)),
+                                   "original_sha256": original_sha.hexdigest(),
+                                   "original_bytes": original_bytes,
+                                   "gzip_sha256": hashlib.sha256(compressed.read_bytes()).hexdigest(),
+                                   "gzip_bytes": compressed.stat().st_size,
+                                   "has_completion_receipt": (source / "summary.json").is_file()})
+          (stage / "trace-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          (stage / "README.txt").write_text(
+              "Frozen public retrieval diagnostics, not QA accuracy or official leaderboard scores.\n"
+              "Eight predefined runs; no model calls, training, or method selection.\n"
+              "Consult matrix.json and each summary.json before treating a run as complete.\n"
+              "Missing/failed/interrupted runs are not zeros and do not shrink the denominator.\n"
+              "Trace gzip files decompress to exact original JSONL bytes; verify trace-manifest.json.\n"
+              "Protocol, freeze, family strata, runtime code and workflow are in source/.\n"
+              "Raw datasets and rebuildable databases are excluded by the staging allowlist.\n"
+              "LoCoMo trace excerpts carry CC BY-NC 4.0 terms; see BENCHMARK-LICENSE-NOTICE.txt.\n")
+          files = {p.relative_to(stage).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                   for p in sorted(stage.rglob("*")) if p.is_file()}
+          (stage / "artifact-manifest.json").write_text(json.dumps(files, indent=2) + "\n")
+          print(json.dumps({"preserved_trace_files": len(manifest), "staged_files": len(files)}))
+          PY
+
+      - name: Upload frozen evaluation evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: public-memory-evaluation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .artifacts/hosted-public-memory/artifact/
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

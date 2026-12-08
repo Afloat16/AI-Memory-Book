@@ -1,0 +1,44 @@
+{
+  "frozen_at": "2026-12-08T14:16:16.996490+00:00",
+  "source_path": "src/memory_book/evidence_pack.py",
+  "source_sha256": "bed65c5356196e980765f6fc5ed3a69bffd05c089a3134bdce1efdde5f6f6fdf",
+  "source_base_commit": "861b7f35ac2557024d89bc51d5b3017ca35cb9d0",
+  "dataset": "locomo",
+  "split": "test",
+  "test_queries": 1682,
+  "test_conversations": 8,
+  "arms": [
+    {
+      "label": "native-adaptive",
+      "segmentation": "adaptive",
+      "budget_chars": 2400,
+      "limit": 5,
+      "coverage": false,
+      "temporal": "relevance"
+    },
+    {
+      "label": "complete-turn-v2",
+      "segmentation": "adaptive",
+      "budget_chars": 2400,
+      "limit": 5,
+      "candidate_limit": 20,
+      "page_prior": 0.25,
+      "coverage": false,
+      "temporal": "relevance",
+      "recall_function": "memory_book.evidence_pack:recall"
+    }
+  ],
+  "selection_basis": "v2 development full-source-unit coverage remains 175/309 vs 147/309 baseline, complete queries 141/231 vs118/231; partial recall 175 vs181. Freeze after synthetic regression fix, before any test execution.",
+  "primary_metric": "full_unit_micro_recall",
+  "secondary_metrics": [
+    "partial_unit_micro_recall",
+    "all_full_queries",
+    "mean_context_chars",
+    "retrieval_seconds"
+  ],
+  "official_leaderboard_score": false,
+  "default_change": false,
+  "supersedes": "benchmarks/locomo_candidate_freeze.json",
+  "superseding_reason": "Synthetic independent regression found a split top-ranked source turn could be displaced by a short irrelevant complete turn. v2 conservatively retains native recall for split top-ranked turns. No test questions or outcomes were inspected before this correction.",
+  "cross_benchmark_policy": "The same frozen method/config will also be checked on LongMemEval without tuning on its results; report its 389 family-clean test IDs separately from 11 paired-family overlaps."
+}
