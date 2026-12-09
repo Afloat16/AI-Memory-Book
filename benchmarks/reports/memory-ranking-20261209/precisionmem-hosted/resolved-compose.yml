@@ -1,0 +1,28 @@
+name: ai-memory-book
+services:
+  ai-memory-book:
+    build:
+      context: /home/runner/work/AI-Memory-Book/AI-Memory-Book/.pmb-upstream/wrappers/ai-memory-book
+      dockerfile: Dockerfile
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/openapi.json', timeout=2).close()
+      timeout: 3s
+      interval: 2s
+      retries: 30
+    init: true
+    networks:
+      default: null
+    platform: linux/amd64
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "8080"
+        protocol: tcp
+networks:
+  default:
+    name: ai-memory-book_default

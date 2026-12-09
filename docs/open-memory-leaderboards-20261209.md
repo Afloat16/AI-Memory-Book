@@ -10,6 +10,14 @@ below.** An adapter, a local run, an uploaded package, and a published leaderboa
 entry are separate milestones. This document is a route assessment, not a
 submission receipt or a promise of a future position.
 
+Execution update: the official PrecisionMemBench single-turn and session
+suites have now been completed locally and reproduced in a pinned Docker
+container. A reproducible provider has been submitted as
+[official repository PR #22](https://github.com/tenurehq/precisionMemBench/pull/22).
+It is open for maintainer evaluation; a published leaderboard row remains
+pending. The [December 9 results report](../benchmarks/reports/memory-ranking-20261209/README.md)
+records measured scores and the qualified historical comparison.
+
 ## What the existing scores establish
 
 The [December evaluation report](../benchmarks/reports/memory-leaderboards-20261208/README.md)
