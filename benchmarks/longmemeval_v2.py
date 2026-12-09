@@ -79,8 +79,8 @@ def normalize_params(memory_params: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("segmentation must be adaptive, turn, or session")
     if not isinstance(params["image_policy"], str) or params["image_policy"] not in {"reject", "text_only"}:
         raise ValueError("image_policy must be reject or explicitly text_only")
-    if not isinstance(params["packing"], str) or params["packing"] not in {"native", "complete_turn"}:
-        raise ValueError("packing must be native or explicitly complete_turn")
+    if not isinstance(params["packing"], str) or params["packing"] not in {"native", "complete_turn", "complete_turn_fast"}:
+        raise ValueError("packing must be native, complete_turn, or complete_turn_fast")
     return params
 
 
@@ -275,7 +275,10 @@ class MemoryBookBackend:
                            "budget_chars": self.memory_params["budget_chars"],
                            "limit": self.memory_params["limit"], "use_cache": False,
                            "temporal": "relevance"}
-                if self.memory_params["packing"] == "complete_turn":
+                if self.memory_params["packing"] == "complete_turn_fast":
+                    from memory_book.evidence_pack_fast import recall as recall_complete_turn_fast
+                    result = recall_complete_turn_fast(book, query, **options)
+                elif self.memory_params["packing"] == "complete_turn":
                     result = recall_complete_turn(book, query, **options)
                 else:
                     result = book.recall(query, **options)

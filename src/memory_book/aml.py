@@ -133,8 +133,8 @@ class AMLAdapter:
             raise ValueError("budget_chars must be between 256 and 100000")
         if isinstance(page_chars, bool) or not isinstance(page_chars, int) or not 128 <= page_chars <= 100_000:
             raise ValueError("page_chars must be between 128 and 100000")
-        if packing not in ("native", "complete_turn"):
-            raise ValueError("packing must be native or complete_turn")
+        if packing not in ("native", "complete_turn", "complete_turn_fast"):
+            raise ValueError("packing must be native, complete_turn, or complete_turn_fast")
         self.path = Path(db_path).expanduser().resolve()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.ledger_path = self.path.with_name(self.path.name + ".aml-state.sqlite3")
@@ -238,8 +238,11 @@ class AMLAdapter:
                 limit = min(request["top_k"], 50)
                 options = dict(project=project, limit=limit, budget_chars=self.budget_chars,
                                temporal="relevance", use_cache=False)
-                if self.packing == "complete_turn":
-                    from .evidence_pack import recall as recall_complete_turns
+                if self.packing in ("complete_turn", "complete_turn_fast"):
+                    if self.packing == "complete_turn_fast":
+                        from .evidence_pack_fast import recall as recall_complete_turns
+                    else:
+                        from .evidence_pack import recall as recall_complete_turns
                     recalled = recall_complete_turns(book, request["query"],
                                                      candidate_limit=max(20, limit), **options)
                 else:
@@ -420,8 +423,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--allow-unauthenticated-smoke", action="store_true", help="allow local-only unauthenticated integration tests")
     parser.add_argument("--budget-chars", type=int, default=100_000)
     parser.add_argument("--page-chars", type=int, default=900)
-    parser.add_argument("--packing", choices=("native", "complete_turn"), default="native",
-                        help="native recall (default) or experimental complete-turn evidence packing")
+    parser.add_argument("--packing", choices=("native", "complete_turn", "complete_turn_fast"), default="native",
+                        help="native recall (default), frozen complete-turn packing, or its opt-in equivalent execution optimization")
     args = parser.parse_args(argv)
     try:
         server = make_server(args.db, args.host, args.port, api_key=os.environ.get(args.api_key_env),

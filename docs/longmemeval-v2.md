@@ -159,6 +159,14 @@ For the experimental option, create a separate configuration with
 `"packing": "complete_turn"`, pass that file to `--memory-params`, and choose
 new output directories. Do not reuse the native run's snapshots or results.
 
+The separate opt-in value `"packing": "complete_turn_fast"` uses
+`memory_book.evidence_pack_fast.recall` (`complete-turn-v2-equivalent-v3`). It
+keeps the frozen v2 retrieval policy and context, with an optimized execution
+path. It does not add multimodal support or establish a new accuracy result.
+The chosen mode is recorded in memory parameters and query metadata; snapshots
+from a different packing mode must not be reused. Measure its latency in a new
+run under the official protocol before making a frontier claim.
+
 ## Run both domains with the official evaluator
 
 ```bash

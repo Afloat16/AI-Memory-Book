@@ -76,7 +76,7 @@ handles evaluation-data retention; this adapter has no automatic deletion job.
 
 ## Explicit experimental packing
 
-Default `--packing native` calls `MemoryBook.recall`. Both modes use lexical
+Default `--packing native` calls `MemoryBook.recall`. All modes use lexical
 retrieval and `temporal="relevance"`; unknown event dates cannot gain priority
 merely from recent ingestion. Optional multiple-choice `options` are validated
 and ignored. No gold answers or benchmark labels influence retrieval.
@@ -94,6 +94,15 @@ candidate pool is 20 pages or the requested result limit, whichever is larger,
 with the existing 50-page cap. It ranks original turns and packs complete source
 spans. It falls back to native excerpts if the leading candidate has a split turn
 or no complete turn fits. The external AML JSON schema stays the same.
+
+`--packing complete_turn_fast` (or `AMLAdapter(path, packing="complete_turn_fast")`)
+selects the opt-in `memory_book.evidence_pack_fast.recall` implementation. It
+preserves the frozen v2 retrieval policy and public payload, while deferring
+unused lexical work and avoiding repeated trial-context construction. Customized
+runtime hooks and cached requests delegate to the reference implementation.
+The implementation identifier is `complete-turn-v2-equivalent-v3`; retain that
+identifier and the source revision when measuring latency. This option has no
+separate accuracy or official leaderboard claim. Use a new run label for it.
 
 This is an experimental optimization from independent retrieval diagnostics,
 with no verified AML score. Benefits depend on budget and source structure;

@@ -162,6 +162,26 @@ class LongMemEvalV2Tests(unittest.TestCase):
                 self.assertEqual((ref["turn_start"], ref["turn_end"]), (0, len(turn.content)))
                 self.assertIn(turn.content, context)
 
+    def test_fast_packing_preserves_context_and_has_distinct_snapshot_configuration(self):
+        reference = self.backend(packing="complete_turn", budget_chars=800, limit=25,
+                                 segmentation="turn")
+        fast = self.backend(packing="complete_turn_fast", budget_chars=800, limit=25,
+                            segmentation="turn")
+        reference.insert(trajectory())
+        fast.insert(trajectory())
+        query = "Orion retry delay"
+        expected = reference.query(query)
+        actual = fast.query(query)
+        self.assertEqual(actual, expected)
+        expected_meta = reference.post_query_hook(query=query, query_image=None,
+                                                  memory_context=expected)
+        actual_meta = fast.post_query_hook(query=query, query_image=None,
+                                          memory_context=actual)
+        self.assertEqual(actual_meta["packing"], "complete_turn_fast")
+        for field in ("packing_diagnostics", "source_refs", "source_page_ids"):
+            self.assertEqual(actual_meta[field], expected_meta[field])
+        self.assertNotEqual(reference.memory_config, fast.memory_config)
+
     def test_parallel_shared_haystack_queries_use_separate_sqlite_connections(self):
         memory = self.backend()
         memory.insert(trajectory())

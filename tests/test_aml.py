@@ -162,9 +162,11 @@ class AMLAdapterTests(unittest.TestCase):
         self.adapter.add(request(user="Alice", content="Parcel delivery uses FOREIGN-ONLY-SECRET."))
         for budget in (256, 600, 2400):
             packed = AMLAdapter(self.path, packing="complete_turn", budget_chars=budget)
+            fast = AMLAdapter(self.path, packing="complete_turn_fast", budget_chars=budget)
             for top_k in (1, 4, 100):
                 with self.subTest(budget=budget, top_k=top_k):
                     result = packed.search(query(text="parcel delivery", top_k=top_k))
+                    self.assertEqual(fast.search(query(text="parcel delivery", top_k=top_k)), result)
                     self.assertEqual(set(result), {"data"})
                     self.assertLessEqual(len(result["data"]), min(top_k, 50))
                     self.assertLessEqual(sum(len(hit["content"]) for hit in result["data"]), budget)
@@ -178,6 +180,7 @@ class AMLAdapterTests(unittest.TestCase):
                         self.assertIn("Parcel delivery uses the indigo bicycle.", content)
                         self.assertNotIn("Unrelated background", content)
             self.assertEqual(packed.search(query(user="unknown")), {"data": []})
+            self.assertEqual(fast.search(query(user="unknown")), {"data": []})
 
     def test_unknown_packing_mode_does_not_silently_change_retrieval(self):
         with self.assertRaisesRegex(ValueError, "packing"):
