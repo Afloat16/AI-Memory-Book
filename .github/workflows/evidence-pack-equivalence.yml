@@ -1,0 +1,193 @@
+name: Frozen complete-turn payload equivalence and paired timing
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/memory_book/**'
+      - 'benchmarks/evidence_pack_equivalence.py'
+      - 'benchmarks/public_memory*.py'
+      - 'benchmarks/public_memory_protocol*.json'
+      - 'benchmarks/memory_fast_freeze_completion_20261209.json'
+      - 'benchmarks/longmemeval_v2.py'
+      - 'tests/test_evidence_pack*.py'
+      - '.github/workflows/evidence-pack-equivalence.yml'
+
+permissions:
+  contents: read
+
+env:
+  PYTHONPATH: src
+  PYTHONUNBUFFERED: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONHASHSEED: '20261209'
+  MEMORY_BOOK_TEXT_BACKEND: python
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: '3.12'
+      - name: Check the full source freeze and synthetic contracts
+        shell: bash
+        run: |
+          mkdir -p .artifacts/equivalence-contracts
+          cp benchmarks/memory_fast_freeze_completion_20261209.json .artifacts/equivalence-contracts/
+          python - <<'PY' 2>&1 | tee .artifacts/equivalence-contracts/source-check.log
+          from pathlib import Path
+          from benchmarks.evidence_pack_equivalence import read_freeze
+          freeze = read_freeze(Path("benchmarks/memory_fast_freeze_completion_20261209.json"))
+          print({"verified_sources": len(freeze["sources"]), "repeats": freeze["repeats"]})
+          PY
+          python -m unittest discover -s tests -p 'test_evidence_pack*.py' -v 2>&1 | tee .artifacts/equivalence-contracts/packing-tests.log
+          python -m unittest discover -s tests -p 'test_public_memory*.py' -v 2>&1 | tee .artifacts/equivalence-contracts/input-tests.log
+      - name: Preserve contract results
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: evidence-pack-contracts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .artifacts/equivalence-contracts/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+  paired-comparison:
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        segmentation: [adaptive, turn, session]
+        dataset: [locomo, longmemeval]
+    env:
+      DATASET: ${{ matrix.dataset }}
+      SEGMENTATION: ${{ matrix.segmentation }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: '3.12'
+
+      - name: Preserve the immutable source snapshot and job provenance
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          import subprocess
+          from benchmarks.evidence_pack_equivalence import read_freeze
+          from benchmarks.public_memory import file_digest, runtime_manifest
+
+          stage = Path(".artifacts/evidence-pack/artifact")
+          stage.mkdir(parents=True, exist_ok=False)
+          freeze_path = Path("benchmarks/memory_fast_freeze_completion_20261209.json")
+          shutil.copyfile(freeze_path, stage / freeze_path.name)
+          freeze = read_freeze(freeze_path)
+          for name, expected in freeze["sources"].items():
+              target = stage / "source" / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(name, target)
+              if file_digest(target) != expected:
+                  raise RuntimeError("source snapshot copy differs from the freeze")
+          receipt = {
+              "dataset": os.environ["DATASET"], "segmentation": os.environ["SEGMENTATION"],
+              "freeze_sha256": file_digest(freeze_path), "source_files": len(freeze["sources"]),
+              "git_checkout_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "github_sha": os.environ.get("GITHUB_SHA"), "run_id": os.environ.get("GITHUB_RUN_ID"),
+              "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"), "event": os.environ.get("GITHUB_EVENT_NAME"),
+              "runtime": runtime_manifest(), "model_calls": 0,
+              "new_heldout_quality_evaluation": False,
+          }
+          (stage / "source-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+
+      - name: Download this complete checksum-pinned public dataset
+        shell: bash
+        run: |
+          python -m benchmarks.public_memory_download --dataset "$DATASET" --output .artifacts/evidence-pack/inputs 2>&1 | tee .artifacts/evidence-pack/artifact/download-receipts.jsonl
+
+      - name: Compare every payload and run four balanced timing rounds
+        shell: bash
+        run: |
+          if [ "$DATASET" = locomo ]; then
+            input=.artifacts/evidence-pack/inputs/locomo10.json
+          else
+            input=.artifacts/evidence-pack/inputs/longmemeval_s_cleaned.json.gz
+          fi
+          python -m benchmarks.evidence_pack_equivalence --dataset "$DATASET" --input "$input" --output .artifacts/evidence-pack/comparison --segmentation "$SEGMENTATION" --freeze benchmarks/memory_fast_freeze_completion_20261209.json --repeats 4 --seed 20261209 2>&1 | tee .artifacts/evidence-pack/artifact/comparison.log
+
+      - name: Preserve complete or failed evidence using an explicit file allowlist
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          from benchmarks.public_memory import file_digest
+
+          stage = Path(".artifacts/evidence-pack/artifact")
+          stage.mkdir(parents=True, exist_ok=True)
+          run = Path(".artifacts/evidence-pack/comparison")
+          for name in ("metadata.json", "summary.json", "failure.json", "mismatch.json.gz",
+                       "per-query.jsonl", "payloads.jsonl.gz"):
+              if (run / name).is_file():
+                  shutil.copyfile(run / name, stage / name)
+          complete = False
+          if (stage / "summary.json").is_file() and not (stage / "failure.json").exists():
+              summary = json.loads((stage / "summary.json").read_text())
+              expected = 1986 if os.environ["DATASET"] == "locomo" else 500
+              complete = (summary.get("complete") is True and summary.get("cases") == expected
+                          and summary.get("equal_payload_cases") == expected
+                          and summary["per_query_sha256"] == file_digest(stage / "per-query.jsonl")
+                          and summary["payloads_gzip_sha256"] == file_digest(stage / "payloads.jsonl.gz"))
+          (stage / "job-receipt.json").write_text(json.dumps({
+              "complete": complete, "dataset": os.environ["DATASET"],
+              "segmentation": os.environ["SEGMENTATION"],
+              "expected_matrix_items": 6, "new_heldout_quality_evaluation": False,
+              "model_calls": 0,
+          }, indent=2) + "\n")
+          (stage / "README.txt").write_text(
+              "Previously observed public questions: payload equivalence and warmed retrieval timing only.\n"
+              "Six matrix items: LoCoMo 1986 + LongMemEval cleaned-S 500, each in adaptive/turn/session mode.\n"
+              "Every query has one warm-up pair and four timed pairs, exactly two with each arm first.\n"
+              "Only top-level latency_ms is excluded from payload equality. No model or judge is called.\n"
+              "Check job-receipt.json and summary.json; partial runs do not shrink any denominator.\n"
+              "Payloads can contain benchmark questions and source excerpts; no raw datasets or SQLite databases are uploaded.\n")
+          (stage / "BENCHMARK-LICENSE-NOTICE.txt").write_text(
+              "LoCoMo: Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco Barbieri and Yuwei Fang (ACL 2024).\n"
+              "https://github.com/snap-research/locomo\n"
+              "CC BY-NC 4.0: https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/LICENSE.txt\n"
+              "https://creativecommons.org/licenses/by-nc/4.0/\n"
+              "LongMemEval retains its upstream attribution and data terms: https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned\n"
+              "The repository code license does not relicense benchmark text.\n")
+          manifest = {path.relative_to(stage).as_posix(): file_digest(path)
+                      for path in sorted(stage.rglob("*")) if path.is_file()}
+          (stage / "artifact-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          if not complete:
+              raise SystemExit("comparison incomplete or failed; available evidence has been preserved")
+          PY
+
+      - name: Upload the frozen comparison evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: evidence-pack-${{ matrix.dataset }}-${{ matrix.segmentation }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .artifacts/evidence-pack/artifact/
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

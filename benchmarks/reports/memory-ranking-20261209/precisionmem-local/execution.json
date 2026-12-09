@@ -1,0 +1,185 @@
+{
+  "isolated_local_network": "service and official runner in one process namespace",
+  "runtime_text_backend": "python",
+  "suite_runs": [
+    {
+      "suite": "retrieval.external.eval.test.ts",
+      "command": [
+        "node",
+        "node_modules/ava/entrypoints/cli.js",
+        "src/retrieval.external.eval.test.ts",
+        "--timeout",
+        "10m"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 2.344195604324341,
+      "report_sha256": "3b8087b7f1d802d15a665de0f53955dd0f18afd9caefc95f2318c9ee884e8776",
+      "retrieval": {
+        "meanLatencyMs": 10.38,
+        "p50LatencyMs": 9.34,
+        "p95LatencyMs": 21.23,
+        "caseCount": 77,
+        "meanPrecision": 0.3195,
+        "meanRecall": 0.9468,
+        "totalPassed": 23,
+        "totalCases": 77,
+        "passRate": 0.2987,
+        "activeRetrievalPasses": 6,
+        "passTypes": {
+          "activeRetrieval": 6,
+          "structural": 11,
+          "triviallyEmpty": 6
+        },
+        "categories": [
+          {
+            "category": "Alias resolution",
+            "caseCount": 23,
+            "passed": 5,
+            "failed": 18,
+            "meanPrecision": 0.5254,
+            "meanRecall": 0.987
+          },
+          {
+            "category": "Scope disambiguation",
+            "caseCount": 12,
+            "passed": 3,
+            "failed": 9,
+            "meanPrecision": 0.1429,
+            "meanRecall": 1
+          },
+          {
+            "category": "Fuzzy matching and prefix guards",
+            "caseCount": 7,
+            "passed": 2,
+            "failed": 5,
+            "meanPrecision": 0.2167,
+            "meanRecall": 0.6
+          },
+          {
+            "category": "Type routing and open questions",
+            "caseCount": 6,
+            "passed": 1,
+            "failed": 5,
+            "meanPrecision": 0.1667,
+            "meanRecall": 1
+          },
+          {
+            "category": "Design boundary cases",
+            "caseCount": 6,
+            "passed": 3,
+            "failed": 3,
+            "meanPrecision": 0.0476,
+            "meanRecall": 1
+          },
+          {
+            "category": "Budget eviction and capacity",
+            "caseCount": 5,
+            "passed": 3,
+            "failed": 2,
+            "meanPrecision": 0.4167,
+            "meanRecall": 1
+          },
+          {
+            "category": "Persona prelude content",
+            "caseCount": 4,
+            "passed": 3,
+            "failed": 1,
+            "meanPrecision": 0,
+            "meanRecall": null
+          },
+          {
+            "category": "Relation expansion",
+            "caseCount": 4,
+            "passed": 0,
+            "failed": 4,
+            "meanPrecision": 0.4214,
+            "meanRecall": 1
+          },
+          {
+            "category": "Supersession chain exclusion",
+            "caseCount": 3,
+            "passed": 0,
+            "failed": 3,
+            "meanPrecision": 0,
+            "meanRecall": null
+          },
+          {
+            "category": "Ranking stability",
+            "caseCount": 3,
+            "passed": 1,
+            "failed": 2,
+            "meanPrecision": 0.3667,
+            "meanRecall": 1
+          },
+          {
+            "category": "Counter-signal retrieval",
+            "caseCount": 2,
+            "passed": 0,
+            "failed": 2,
+            "meanPrecision": 0.3214,
+            "meanRecall": 1
+          },
+          {
+            "category": "Cross-user isolation",
+            "caseCount": 1,
+            "passed": 1,
+            "failed": 0,
+            "meanPrecision": 0,
+            "meanRecall": null
+          },
+          {
+            "category": "Cold start behavior",
+            "caseCount": 1,
+            "passed": 1,
+            "failed": 0,
+            "meanPrecision": null,
+            "meanRecall": null
+          }
+        ]
+      },
+      "recorded_cases": 77
+    },
+    {
+      "suite": "session-retrieval.external.eval.test.ts",
+      "command": [
+        "node",
+        "node_modules/ava/entrypoints/cli.js",
+        "src/session-retrieval.external.eval.test.ts",
+        "--timeout",
+        "10m"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 2.001859664916992,
+      "report_sha256": "6ed15f4d6f8dd1806bbb1b06dfe78d864e0cfe6324513905cec440aa24770eb6",
+      "retrieval": {
+        "meanLatencyMs": 33.05,
+        "p50LatencyMs": 31.15,
+        "p95LatencyMs": 68.28,
+        "caseCount": 2,
+        "meanPrecision": 0.1968,
+        "meanRecall": 1,
+        "totalPassed": 0,
+        "totalCases": 12,
+        "passRate": 0,
+        "activeRetrievalPasses": 0,
+        "passTypes": {
+          "activeRetrieval": 0,
+          "structural": 0,
+          "triviallyEmpty": 0
+        },
+        "categories": [
+          {
+            "category": "Session-level noise isolation",
+            "caseCount": 12,
+            "passed": 0,
+            "failed": 12,
+            "meanPrecision": 0.1968,
+            "meanRecall": 1
+          }
+        ],
+        "turnCount": 12
+      },
+      "recorded_cases": 12
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+name: PrecisionMemBench official harness reproduction
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'benchmarks/precisionmem_service.py'
+      - 'benchmarks/competitors/precisionmembench/**'
+      - 'benchmarks/reports/memory-ranking-20261209/precisionmem-local/**'
+      - '.github/workflows/precisionmembench.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  precisionmembench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.22.3'
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: tenurehq/precisionMemBench
+          ref: 61a712a1754e7d27b6dee42da32a2c214b003ece
+          path: .pmb-upstream
+          persist-credentials: false
+
+      - name: Validate the frozen wrapper and synthetic completeness gates
+        shell: bash
+        run: |
+          python -m unittest discover -s benchmarks/competitors/precisionmembench/tests -v
+          python benchmarks/competitors/precisionmembench/run_official.py check-bundle
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          original = Path('benchmarks/precisionmem_service.py').read_bytes()
+          submitted = Path('benchmarks/competitors/precisionmembench/ai_memory_book_service.py').read_bytes()
+          assert original == submitted
+          assert hashlib.sha256(original).hexdigest() == '667ad0851a83196578e62fad3de80da071565f6c49834a73b97995cd7f217307'
+          PY
+
+      - name: Register the provider without modifying official scoring
+        shell: bash
+        run: |
+          python benchmarks/competitors/precisionmembench/run_official.py prepare --upstream .pmb-upstream --output .artifacts/precisionmembench
+          cp .github/workflows/precisionmembench.yml .artifacts/precisionmembench/workflow.yml
+          node --version > .artifacts/precisionmembench/node-version.txt
+          npm --version > .artifacts/precisionmembench/npm-version.txt
+          python -VV > .artifacts/precisionmembench/controller-python.txt
+          git rev-parse HEAD > .artifacts/precisionmembench/repository-commit.txt
+
+      - name: Install the pinned upstream runner
+        shell: bash
+        working-directory: .pmb-upstream
+        run: npm ci
+
+      - name: Build and start the pinned CPU container
+        id: container
+        shell: bash
+        run: |
+          docker compose -f .pmb-upstream/wrappers/ai-memory-book/docker-compose.yml up --build --detach --wait --wait-timeout 90
+          docker compose -f .pmb-upstream/wrappers/ai-memory-book/docker-compose.yml config > .artifacts/precisionmembench/resolved-compose.yml
+          pmb_container_id=$(docker compose -f .pmb-upstream/wrappers/ai-memory-book/docker-compose.yml ps --quiet ai-memory-book)
+          pmb_image_id=$(docker inspect --format '{{.Image}}' "$pmb_container_id")
+          docker image inspect "$pmb_image_id" > .artifacts/precisionmembench/image-inspect.json
+          docker version --format '{{json .}}' > .artifacts/precisionmembench/docker-version.json
+          docker compose -f .pmb-upstream/wrappers/ai-memory-book/docker-compose.yml exec -T ai-memory-book python fetch_source.py /opt/ai-memory-book --verify-only > .artifacts/precisionmembench/container-source-verification.json
+          docker compose -f .pmb-upstream/wrappers/ai-memory-book/docker-compose.yml exec -T ai-memory-book python -m pip freeze --all > .artifacts/precisionmembench/container-python-packages.txt
+          docker compose -f .pmb-upstream/wrappers/ai-memory-book/docker-compose.yml exec -T ai-memory-book python -VV > .artifacts/precisionmembench/container-python-version.txt
+
+      - name: Execute both full official suites independently
+        id: evaluation
+        shell: bash
+        run: |
+          python benchmarks/competitors/precisionmembench/run_official.py run --upstream .pmb-upstream --output .artifacts/precisionmembench
+
+      - name: Preserve service logs even after an incomplete evaluation
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          mkdir -p .artifacts/precisionmembench
+          if test -f .pmb-upstream/wrappers/ai-memory-book/docker-compose.yml; then
+            docker compose -f .pmb-upstream/wrappers/ai-memory-book/docker-compose.yml logs --no-color > .artifacts/precisionmembench/service.log 2>&1
+          fi
+
+      - name: Verify all report denominators and HTTP operations
+        if: ${{ always() && steps.container.outcome == 'success' }}
+        shell: bash
+        run: |
+          python benchmarks/competitors/precisionmembench/run_official.py verify --upstream .pmb-upstream --output .artifacts/precisionmembench --service-log .artifacts/precisionmembench/service.log
+
+      - name: Compare scoring with the frozen local run
+        shell: bash
+        run: |
+          python benchmarks/competitors/precisionmembench/run_official.py compare --baseline benchmarks/reports/memory-ranking-20261209/precisionmem-local --output .artifacts/precisionmembench
+
+      - name: Record artifact integrity and CI identity
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          root = Path('.artifacts/precisionmembench')
+          root.mkdir(parents=True, exist_ok=True)
+          identity = {key: os.environ.get(key) for key in ('GITHUB_REPOSITORY', 'GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_EVENT_NAME')}
+          identity['official_leaderboard_accepted'] = False
+          (root / 'ci-identity.json').write_text(json.dumps(identity, indent=2) + '\n')
+          manifest = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                      for p in sorted(root.rglob('*')) if p.is_file() and p.name != 'artifact-manifest.json'}
+          (root / 'artifact-manifest.json').write_text(json.dumps(manifest, indent=2, sort_keys=True) + '\n')
+          PY
+
+      - name: Upload complete or partial reproduction evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: precisionmembench-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .artifacts/precisionmembench/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Stop the temporary provider
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          if test -f .pmb-upstream/wrappers/ai-memory-book/docker-compose.yml; then
+            docker compose -f .pmb-upstream/wrappers/ai-memory-book/docker-compose.yml down --volumes
+          fi

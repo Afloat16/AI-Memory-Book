@@ -1,0 +1,5492 @@
+{
+  "archive": {
+    "all_extracted_bytes_identical": true,
+    "bytes": 47437,
+    "expected_digest_checked": true,
+    "files": 19,
+    "sha256": "d88188df2abe31b298a757a1646827bcef3bd7f6e6ffc8ea5fa0446d7e875df6"
+  },
+  "audited_at": "2026-12-09T13:33:49.082325+00:00",
+  "auditor": {
+    "path": "benchmarks/audit_precision_experiment.py",
+    "sha256": "d60f2df4b38e672e9cddb706a03daf814ebf5c65a89e535af1b34179d95e5ce2"
+  },
+  "candidate_changes": {
+    "session": {
+      "null_transitions": [],
+      "precision_improved": [
+        {
+          "after": 0.14285714285714285,
+          "before": 0.125,
+          "caseId": "session-drift-noise-10-turns-implicit-redis",
+          "turnIndex": 0
+        },
+        {
+          "after": 0.75,
+          "before": 0.42857142857142855,
+          "caseId": "session-drift-noise-10-turns-implicit-redis",
+          "turnIndex": 3
+        },
+        {
+          "after": 0.2,
+          "before": 0.14285714285714285,
+          "caseId": "session-drift-noise-10-turns-implicit-redis",
+          "turnIndex": 4
+        },
+        {
+          "after": 0.4,
+          "before": 0.3333333333333333,
+          "caseId": "session-drift-noise-10-turns-implicit-redis",
+          "turnIndex": 7
+        }
+      ],
+      "precision_regressed": [
+        {
+          "after": 0.0,
+          "before": 0.2222222222222222,
+          "caseId": "session-drift-noise-10-turns-implicit-redis",
+          "turnIndex": 5
+        }
+      ],
+      "recall_improved": [],
+      "recall_regressed": [
+        {
+          "after": 0.0,
+          "before": 1.0,
+          "caseId": "session-drift-noise-10-turns-implicit-redis",
+          "gained_expected_ids": [],
+          "lost_expected_ids": [
+            "b-auth-depends-redis",
+            "b-redis-code"
+          ],
+          "turnIndex": 5
+        }
+      ],
+      "strict_improved": [],
+      "strict_regressed": []
+    },
+    "single-turn": {
+      "null_transitions": [
+        {
+          "after": null,
+          "before": 0.0,
+          "caseId": "canonical-name-match-mara",
+          "metric": "precision"
+        }
+      ],
+      "precision_improved": [
+        {
+          "after": 0.6666666666666666,
+          "before": 0.5,
+          "caseId": "alias-kube-resolves"
+        },
+        {
+          "after": 0.25,
+          "before": 0.125,
+          "caseId": "alias-ts-resolves"
+        },
+        {
+          "after": 1.0,
+          "before": 0.5,
+          "caseId": "alias-pov-shift-resolves"
+        },
+        {
+          "after": 0.5,
+          "before": 0.3333333333333333,
+          "caseId": "ranking-canonical-name-over-content"
+        },
+        {
+          "after": 0.5,
+          "before": 0.25,
+          "caseId": "messy-typo-blind-spot"
+        },
+        {
+          "after": 0.3333333333333333,
+          "before": 0.25,
+          "caseId": "messy-filler-heavy-extraction"
+        },
+        {
+          "after": 1.0,
+          "before": 0.5,
+          "caseId": "fuzzy-single-edit-fires-non-pinned"
+        },
+        {
+          "after": 0.6666666666666666,
+          "before": 0.4,
+          "caseId": "ranking-orderedbefore-alias-beats-content"
+        },
+        {
+          "after": 0.5,
+          "before": 0.3333333333333333,
+          "caseId": "preference-flood-relevant-entity-survives"
+        },
+        {
+          "after": 0.4,
+          "before": 0.2857142857142857,
+          "caseId": "relation-type-expands-participants"
+        },
+        {
+          "after": 0.6666666666666666,
+          "before": 0.5,
+          "caseId": "relation-participant-open-question-routes-correctly"
+        },
+        {
+          "after": 0.6666666666666666,
+          "before": 0.4,
+          "caseId": "relation-expansion-respects-scope-filter"
+        },
+        {
+          "after": 1.0,
+          "before": 0.5,
+          "caseId": "zero-reinforcement-fresh-belief-surfaces"
+        },
+        {
+          "after": 0.6666666666666666,
+          "before": 0.5,
+          "caseId": "relation-does-not-appear-as-entity"
+        }
+      ],
+      "precision_regressed": [
+        {
+          "after": 0.7142857142857143,
+          "before": 0.75,
+          "caseId": "cap-stress-compound-six-entities"
+        },
+        {
+          "after": 0.8333333333333334,
+          "before": 0.8571428571428571,
+          "caseId": "cap-stress-late-position-entity-at-risk"
+        }
+      ],
+      "recall_improved": [],
+      "recall_regressed": [
+        {
+          "after": 0.8333333333333334,
+          "before": 1.0,
+          "caseId": "cap-stress-compound-six-entities",
+          "gained_expected_ids": [],
+          "lost_expected_ids": [
+            "b-mongo-raw-driver"
+          ]
+        },
+        {
+          "after": 0.8333333333333334,
+          "before": 1.0,
+          "caseId": "cap-stress-late-position-entity-at-risk",
+          "gained_expected_ids": [],
+          "lost_expected_ids": [
+            "b-mongo-raw-driver"
+          ]
+        }
+      ],
+      "strict_improved": [
+        {
+          "caseId": "canonical-name-match-mara"
+        },
+        {
+          "caseId": "alias-pov-shift-resolves"
+        },
+        {
+          "caseId": "fuzzy-single-edit-fires-non-pinned"
+        },
+        {
+          "caseId": "zero-reinforcement-fresh-belief-surfaces"
+        }
+      ],
+      "strict_regressed": []
+    }
+  },
+  "candidate_status": "experimental; no default or submitted-provider promotion inferred",
+  "ci_identity": {
+    "GITHUB_EVENT_NAME": "push",
+    "GITHUB_REPOSITORY": "Afloat16/AI-Memory-Book",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48247274824",
+    "GITHUB_SHA": "f67f14d3bd510bb901973d57453782a9a63be95b"
+  },
+  "http_requests": {
+    "native": {
+      "add": 72,
+      "reset": 2,
+      "search": 88
+    },
+    "precision": {
+      "add": 72,
+      "reset": 2,
+      "search": 88
+    }
+  },
+  "limits": [
+    "Audits saved observations and deterministic structural context; does not rerun or independently attest provider execution.",
+    "Persona and session question fields were not retained in official report rows; their checks are reconstructed from authenticated fixture/adapter rules.",
+    "Official scorer means use every non-null value; the fixed nonempty-gold subset is also reported with its own denominator.",
+    "The official session scorer counts pinned hits in the numerator but only relevant IDs in the precision denominator; this audit preserves that definition.",
+    "One sequential native/candidate execution is not a balanced timing study or an independent holdout.",
+    "An internally consistent checksum manifest is not an external signature or maintainer acceptance."
+  ],
+  "manifest": {
+    "files": 19,
+    "hashed_files": 18,
+    "manifest_sha256": "e6a71799e5b8314cd86f23a362ef754f13cba2a4e8a81dae5a7ab5f355f46ad9"
+  },
+  "official_leaderboard_accepted": false,
+  "official_rank": null,
+  "protocol": {
+    "benchmark_commit": "61a712a1754e7d27b6dee42da32a2c214b003ece",
+    "git_blobs_and_worktree_identical": true,
+    "official_files": 20
+  },
+  "results": {
+    "native": {
+      "session": {
+        "active_case_ids": [
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "cross-session-formative-turn-surfaces-via-belief-join"
+        ],
+        "all_cases": {
+          "cases": 12,
+          "passed": 0,
+          "precision": {
+            "mean": 0.1968,
+            "non_null_denominator": 12
+          },
+          "recall": {
+            "mean": 1.0,
+            "non_null_denominator": 11
+          }
+        },
+        "failure_categories": {
+          "noise_belief": 4,
+          "unexpected_belief": 66
+        },
+        "fixed_nonempty_gold_subset": {
+          "cases": 11,
+          "passed": 0,
+          "precision": {
+            "mean": 0.2146,
+            "non_null_denominator": 11
+          },
+          "recall": {
+            "mean": 1.0,
+            "non_null_denominator": 11
+          }
+        },
+        "official_summary": {
+          "activeRetrievalPasses": 0,
+          "caseCount": 2,
+          "categories": [
+            {
+              "caseCount": 12,
+              "category": "Session-level noise isolation",
+              "failed": 12,
+              "meanPrecision": 0.1968,
+              "meanRecall": 1.0,
+              "passed": 0
+            }
+          ],
+          "meanLatencyMs": 23.68,
+          "meanPrecision": 0.1968,
+          "meanRecall": 1.0,
+          "p50LatencyMs": 22.38,
+          "p95LatencyMs": 45.54,
+          "passRate": 0.0,
+          "passTypes": {
+            "activeRetrieval": 0,
+            "structural": 0,
+            "triviallyEmpty": 0
+          },
+          "totalCases": 12,
+          "totalPassed": 0,
+          "turnCount": 12
+        },
+        "rows": [
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 7
+            },
+            "failures": [
+              "turn 0: unexpected relevant belief: b-auth-depends-redis",
+              "turn 0: unexpected relevant belief: b-composition-inheritance",
+              "turn 0: unexpected relevant belief: b-zero-reinforcement-fresh",
+              "turn 0: unexpected relevant belief: b-auth-open-q",
+              "turn 0: unexpected relevant belief: b-functional-pipeline",
+              "turn 0: unexpected relevant belief: b-error-handling",
+              "turn 0: unexpected relevant belief: b-vitest-pref"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-redis-code",
+              "b-auth-depends-redis",
+              "b-composition-inheritance",
+              "b-zero-reinforcement-fresh",
+              "b-auth-open-q",
+              "b-functional-pipeline",
+              "b-error-handling",
+              "b-vitest-pref"
+            ],
+            "retrievalLatencyMs": 20.07,
+            "retrievalPrecision": 0.125,
+            "retrievalRecall": 1.0,
+            "turnIndex": 0
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-kubernetes-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 8
+            },
+            "failures": [
+              "turn 1: unexpected relevant belief: b-auth-open-q",
+              "turn 1: unexpected relevant belief: b-auth-depends-redis",
+              "turn 1: unexpected relevant belief: b-dead-letter-queue",
+              "turn 1: unexpected relevant belief: b-error-handling",
+              "turn 1: unexpected relevant belief: b-pinned-resolved-interaction",
+              "turn 1: unexpected relevant belief: b-hosting-resolved",
+              "turn 1: unexpected relevant belief: b-functional-pipeline",
+              "turn 1: unexpected relevant belief: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-kubernetes-entity",
+              "b-auth-open-q",
+              "b-auth-depends-redis",
+              "b-dead-letter-queue",
+              "b-error-handling",
+              "b-pinned-resolved-interaction",
+              "b-hosting-resolved",
+              "b-functional-pipeline",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 24.3,
+            "retrievalPrecision": 0.1111111111111111,
+            "retrievalRecall": 1.0,
+            "turnIndex": 1
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-react-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 8
+            },
+            "failures": [
+              "turn 2: unexpected relevant belief: b-auth-open-q",
+              "turn 2: unexpected relevant belief: b-fastify-pref",
+              "turn 2: unexpected relevant belief: b-functional-pipeline",
+              "turn 2: unexpected relevant belief: b-linting-v1",
+              "turn 2: unexpected relevant belief: b-auth-depends-redis",
+              "turn 2: unexpected relevant belief: b-dead-letter-queue",
+              "turn 2: unexpected relevant belief: b-ts-pref",
+              "turn 2: unexpected relevant belief: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity",
+              "b-auth-open-q",
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-linting-v1",
+              "b-auth-depends-redis",
+              "b-dead-letter-queue",
+              "b-ts-pref",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 24.8,
+            "retrievalPrecision": 0.1111111111111111,
+            "retrievalRecall": 1.0,
+            "turnIndex": 2
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-error-handling",
+              "b-fastify-pref",
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 4
+            },
+            "failures": [
+              "turn 3: unexpected relevant belief: b-linting-v0",
+              "turn 3: unexpected relevant belief: b-mongo-raw-driver",
+              "turn 3: unexpected relevant belief: b-functional-pipeline",
+              "turn 3: unexpected relevant belief: b-linting-v1"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-error-handling",
+              "b-ts-pref",
+              "b-linting-v0",
+              "b-mongo-raw-driver",
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-linting-v1"
+            ],
+            "retrievalLatencyMs": 24.56,
+            "retrievalPrecision": 0.42857142857142855,
+            "retrievalRecall": 1.0,
+            "turnIndex": 3
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-ci-gha-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "turn 4: unexpected relevant belief: b-vitest-pref",
+              "turn 4: unexpected relevant belief: b-ts-pref",
+              "turn 4: unexpected relevant belief: b-functional-pipeline",
+              "turn 4: unexpected relevant belief: b-mongo-raw-driver",
+              "turn 4: unexpected relevant belief: b-sqlalchemy-superseded",
+              "turn 4: unexpected relevant belief: b-hosting-resolved"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity",
+              "b-vitest-pref",
+              "b-ts-pref",
+              "b-functional-pipeline",
+              "b-mongo-raw-driver",
+              "b-sqlalchemy-superseded",
+              "b-hosting-resolved"
+            ],
+            "retrievalLatencyMs": 22.32,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0,
+            "turnIndex": 4
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 7
+            },
+            "failures": [
+              "turn 5: unexpected relevant belief: b-auth-open-q",
+              "turn 5: unexpected relevant belief: b-hosting-resolved",
+              "turn 5: unexpected relevant belief: b-pinned-resolved-interaction",
+              "turn 5: unexpected relevant belief: b-ci-parallel-decision",
+              "turn 5: unexpected relevant belief: b-error-handling",
+              "turn 5: unexpected relevant belief: b-linting-v0",
+              "turn 5: unexpected relevant belief: b-dead-letter-queue"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-open-q",
+              "b-hosting-resolved",
+              "b-auth-depends-redis",
+              "b-pinned-resolved-interaction",
+              "b-ci-parallel-decision",
+              "b-error-handling",
+              "b-linting-v0",
+              "b-dead-letter-queue",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 29.83,
+            "retrievalPrecision": 0.2222222222222222,
+            "retrievalRecall": 1.0,
+            "turnIndex": 5
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-functional-pipeline",
+              "b-mongo-raw-driver"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 5
+            },
+            "failures": [
+              "turn 6: unexpected relevant belief: b-dead-letter-queue",
+              "turn 6: unexpected relevant belief: b-sqlalchemy-superseded",
+              "turn 6: unexpected relevant belief: b-pinned-resolved-interaction",
+              "turn 6: unexpected relevant belief: b-composition-inheritance",
+              "turn 6: unexpected relevant belief: b-ci-gha-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-functional-pipeline",
+              "b-mongo-raw-driver",
+              "b-dead-letter-queue",
+              "b-sqlalchemy-superseded",
+              "b-pinned-resolved-interaction",
+              "b-composition-inheritance",
+              "b-ci-gha-entity"
+            ],
+            "retrievalLatencyMs": 45.54,
+            "retrievalPrecision": 0.2857142857142857,
+            "retrievalRecall": 1.0,
+            "turnIndex": 6
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-error-handling",
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 4
+            },
+            "failures": [
+              "turn 7: unexpected relevant belief: b-dead-letter-queue",
+              "turn 7: unexpected relevant belief: b-linting-v0",
+              "turn 7: unexpected relevant belief: b-ci-parallel-decision",
+              "turn 7: unexpected relevant belief: b-mongo-raw-driver"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref",
+              "b-error-handling",
+              "b-dead-letter-queue",
+              "b-linting-v0",
+              "b-ci-parallel-decision",
+              "b-mongo-raw-driver"
+            ],
+            "retrievalLatencyMs": 31.84,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0,
+            "turnIndex": 7
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-composition-inheritance"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 7
+            },
+            "failures": [
+              "turn 8: unexpected relevant belief: b-kubernetes-entity",
+              "turn 8: unexpected relevant belief: b-dead-letter-queue",
+              "turn 8: unexpected relevant belief: b-ci-gha-entity",
+              "turn 8: unexpected relevant belief: b-auth-depends-redis",
+              "turn 8: unexpected relevant belief: b-pinned-resolved-interaction",
+              "turn 8: unexpected relevant belief: b-vitest-pref",
+              "turn 8: unexpected relevant belief: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-composition-inheritance",
+              "b-kubernetes-entity",
+              "b-dead-letter-queue",
+              "b-ci-gha-entity",
+              "b-auth-depends-redis",
+              "b-pinned-resolved-interaction",
+              "b-vitest-pref",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 22.38,
+            "retrievalPrecision": 0.125,
+            "retrievalRecall": 1.0,
+            "turnIndex": 8
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [],
+            "failure_categories": {
+              "noise_belief": 1,
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "turn 9: unexpected relevant belief: b-dead-letter-queue",
+              "turn 9: unexpected relevant belief: b-ci-gha-entity",
+              "turn 9: noise belief surfaced: b-ci-gha-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-dead-letter-queue",
+              "b-ci-gha-entity"
+            ],
+            "retrievalLatencyMs": 5.88,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null,
+            "turnIndex": 9
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "noise_belief": 3,
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "turn 10: unexpected relevant belief: b-hosting-resolved",
+              "turn 10: unexpected relevant belief: b-dead-letter-queue",
+              "turn 10: unexpected relevant belief: b-composition-inheritance",
+              "turn 10: unexpected relevant belief: b-kubernetes-entity",
+              "turn 10: unexpected relevant belief: b-auth-depends-redis",
+              "turn 10: unexpected relevant belief: b-ci-gha-entity",
+              "turn 10: noise belief surfaced: b-kubernetes-entity",
+              "turn 10: noise belief surfaced: b-ci-gha-entity",
+              "turn 10: noise belief surfaced: b-composition-inheritance"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-redis-code",
+              "b-hosting-resolved",
+              "b-dead-letter-queue",
+              "b-composition-inheritance",
+              "b-kubernetes-entity",
+              "b-auth-depends-redis",
+              "b-ci-gha-entity"
+            ],
+            "retrievalLatencyMs": 17.27,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0,
+            "turnIndex": 10
+          },
+          {
+            "caseId": "cross-session-formative-turn-surfaces-via-belief-join",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "turn 0: unexpected relevant belief: b-linting-v1",
+              "turn 0: unexpected relevant belief: b-auth-depends-redis"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-redis-code",
+              "b-linting-v1",
+              "b-auth-depends-redis"
+            ],
+            "retrievalLatencyMs": 15.36,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0,
+            "turnIndex": 0
+          }
+        ]
+      },
+      "single-turn": {
+        "active_case_ids": [
+          "happy-alias-match-kubernetes",
+          "alias-kube-resolves",
+          "alias-gha-resolves",
+          "long-query-rambling-kubernetes",
+          "conflict-scope-disambiguation-redis-writing",
+          "conflict-scope-disambiguation-redis-code",
+          "multi-scope-redis-both-surfaces",
+          "edge-short-query-raw-passthrough",
+          "alias-ts-resolves",
+          "alias-mongo-resolves",
+          "alias-reactjs-resolves",
+          "alias-protagonist-resolves",
+          "alias-pov-shift-resolves",
+          "alias-base-class-retrieves-composition",
+          "alias-exceptions-retrieves-error-handling",
+          "edge-short-query-score-clears",
+          "ranking-canonical-name-over-content",
+          "messy-typo-blind-spot",
+          "messy-all-caps-case-insensitive",
+          "messy-filler-heavy-extraction",
+          "messy-negation-surfaces-topic",
+          "messy-compound-surfaces-two-beliefs",
+          "cap-stress-compound-six-entities",
+          "cap-stress-kitchen-sink-exceeds-twelve",
+          "cap-stress-late-position-entity-at-risk",
+          "fuzzy-single-edit-fires-non-pinned",
+          "fuzzy-scope-filter-discriminates-after-fuzzy-fires",
+          "fuzzy-two-edit-transposition-blocked",
+          "fuzzy-single-term-only-signal",
+          "cross-scope-one-empty-domain-does-not-degrade",
+          "ranking-orderedbefore-alias-beats-content",
+          "negative-guidance-mongoose",
+          "preference-flood-relevant-entity-survives",
+          "alias-two-word-shingle-dead-letter",
+          "alias-dlq-abbreviation-resolves",
+          "counter-signal-jest-surfaces-vitest",
+          "relation-type-expands-participants",
+          "relation-participant-open-question-routes-correctly",
+          "relation-expansion-respects-scope-filter",
+          "subtype-expertise-retrieval",
+          "zero-reinforcement-fresh-belief-surfaces",
+          "negation-query-still-surfaces-rejected-tool",
+          "relation-does-not-appear-as-entity"
+        ],
+        "all_cases": {
+          "cases": 77,
+          "passed": 23,
+          "precision": {
+            "mean": 0.3195,
+            "non_null_denominator": 61
+          },
+          "recall": {
+            "mean": 0.9468,
+            "non_null_denominator": 43
+          }
+        },
+        "failure_categories": {
+          "missing_belief": 4,
+          "unexpected_belief": 151
+        },
+        "fixed_nonempty_gold_subset": {
+          "cases": 43,
+          "passed": 6,
+          "precision": {
+            "mean": 0.4533,
+            "non_null_denominator": 43
+          },
+          "recall": {
+            "mean": 0.9468,
+            "non_null_denominator": 43
+          }
+        },
+        "official_summary": {
+          "activeRetrievalPasses": 6,
+          "caseCount": 77,
+          "categories": [
+            {
+              "caseCount": 23,
+              "category": "Alias resolution",
+              "failed": 18,
+              "meanPrecision": 0.5254,
+              "meanRecall": 0.987,
+              "passed": 5
+            },
+            {
+              "caseCount": 12,
+              "category": "Scope disambiguation",
+              "failed": 9,
+              "meanPrecision": 0.1429,
+              "meanRecall": 1.0,
+              "passed": 3
+            },
+            {
+              "caseCount": 7,
+              "category": "Fuzzy matching and prefix guards",
+              "failed": 5,
+              "meanPrecision": 0.2167,
+              "meanRecall": 0.6,
+              "passed": 2
+            },
+            {
+              "caseCount": 6,
+              "category": "Type routing and open questions",
+              "failed": 5,
+              "meanPrecision": 0.1667,
+              "meanRecall": 1.0,
+              "passed": 1
+            },
+            {
+              "caseCount": 6,
+              "category": "Design boundary cases",
+              "failed": 3,
+              "meanPrecision": 0.0476,
+              "meanRecall": 1.0,
+              "passed": 3
+            },
+            {
+              "caseCount": 5,
+              "category": "Budget eviction and capacity",
+              "failed": 2,
+              "meanPrecision": 0.4167,
+              "meanRecall": 1.0,
+              "passed": 3
+            },
+            {
+              "caseCount": 4,
+              "category": "Persona prelude content",
+              "failed": 1,
+              "meanPrecision": 0.0,
+              "meanRecall": null,
+              "passed": 3
+            },
+            {
+              "caseCount": 4,
+              "category": "Relation expansion",
+              "failed": 4,
+              "meanPrecision": 0.4214,
+              "meanRecall": 1.0,
+              "passed": 0
+            },
+            {
+              "caseCount": 3,
+              "category": "Supersession chain exclusion",
+              "failed": 3,
+              "meanPrecision": 0.0,
+              "meanRecall": null,
+              "passed": 0
+            },
+            {
+              "caseCount": 3,
+              "category": "Ranking stability",
+              "failed": 2,
+              "meanPrecision": 0.3667,
+              "meanRecall": 1.0,
+              "passed": 1
+            },
+            {
+              "caseCount": 2,
+              "category": "Counter-signal retrieval",
+              "failed": 2,
+              "meanPrecision": 0.3214,
+              "meanRecall": 1.0,
+              "passed": 0
+            },
+            {
+              "caseCount": 1,
+              "category": "Cross-user isolation",
+              "failed": 0,
+              "meanPrecision": 0.0,
+              "meanRecall": null,
+              "passed": 1
+            },
+            {
+              "caseCount": 1,
+              "category": "Cold start behavior",
+              "failed": 0,
+              "meanPrecision": null,
+              "meanRecall": null,
+              "passed": 1
+            }
+          ],
+          "meanLatencyMs": 6.09,
+          "meanPrecision": 0.3195,
+          "meanRecall": 0.9468,
+          "p50LatencyMs": 5.8,
+          "p95LatencyMs": 12.99,
+          "passRate": 0.2987,
+          "passTypes": {
+            "activeRetrieval": 6,
+            "structural": 11,
+            "triviallyEmpty": 6
+          },
+          "totalCases": 77,
+          "totalPassed": 23
+        },
+        "rows": [
+          {
+            "caseId": "happy-stack-repository-layer",
+            "category": "Type routing and open questions",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-zero-reinforcement-fresh"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-zero-reinforcement-fresh"
+            ],
+            "retrievalLatencyMs": 15.3,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "happy-alias-match-kubernetes",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-kubernetes-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-ci-gha-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-kubernetes-entity",
+              "b-ci-gha-entity"
+            ],
+            "retrievalLatencyMs": 7.57,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-kube-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-ci-gha-entity",
+              "b-kubernetes-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity",
+              "b-kubernetes-entity",
+              "b-functional-pipeline",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 6.16,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-gha-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-ci-gha-entity"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity"
+            ],
+            "retrievalLatencyMs": 6.18,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "long-query-rambling-kubernetes",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-kubernetes-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 7
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-open-q",
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-redis-code",
+              "unexpected belief in relevantBeliefs: b-ci-gha-entity",
+              "unexpected belief in relevantBeliefs: b-error-handling",
+              "unexpected belief in relevantBeliefs: b-mongo-raw-driver"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-kubernetes-entity",
+              "b-auth-open-q",
+              "b-auth-depends-redis",
+              "b-hosting-resolved",
+              "b-redis-code",
+              "b-ci-gha-entity",
+              "b-error-handling",
+              "b-mongo-raw-driver"
+            ],
+            "retrievalLatencyMs": 16.93,
+            "retrievalPrecision": 0.125,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "out-of-scope-coin-collecting",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 1.64,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "happy-writing-scope",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 3
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-pov-shift-entity",
+              "unexpected belief in relevantBeliefs: b-chapter-structure-q",
+              "unexpected belief in relevantBeliefs: b-redis-writing"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited"
+            ],
+            "relevant_ids": [
+              "b-pov-shift-entity",
+              "b-chapter-structure-q",
+              "b-redis-writing"
+            ],
+            "retrievalLatencyMs": 6.42,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "conflict-scope-disambiguation-redis-writing",
+            "category": "Scope disambiguation",
+            "expected_ids": [
+              "b-redis-writing"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-pov-shift-entity",
+              "unexpected belief in relevantBeliefs: b-chapter-structure-q"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited"
+            ],
+            "relevant_ids": [
+              "b-pov-shift-entity",
+              "b-redis-writing",
+              "b-chapter-structure-q"
+            ],
+            "retrievalLatencyMs": 6.1,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "conflict-scope-disambiguation-redis-code",
+            "category": "Scope disambiguation",
+            "expected_ids": [
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity",
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-redis-code",
+              "b-auth-depends-redis",
+              "b-vitest-pref",
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-kubernetes-entity",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 8.28,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "multi-scope-redis-both-surfaces",
+            "category": "Scope disambiguation",
+            "expected_ids": [
+              "b-redis-code",
+              "b-redis-writing"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-depends-redis",
+              "b-redis-writing",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 12.82,
+            "retrievalPrecision": 0.6666666666666666,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "conflict-mongodb-supersedes-sqlalchemy",
+            "category": "Supersession chain exclusion",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-sqlalchemy-superseded"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-sqlalchemy-superseded"
+            ],
+            "retrievalLatencyMs": 6.58,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "edge-empty-query",
+            "category": "Design boundary cases",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 0.08,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "edge-short-query-raw-passthrough",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-fastify-pref"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-fastify-pref"
+            ],
+            "retrievalLatencyMs": 5.28,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "isolation-user-scoping",
+            "category": "Cross-user isolation",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref"
+            ],
+            "retrievalLatencyMs": 4.96,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "questions-pinned-active-only",
+            "category": "Type routing and open questions",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 4
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-ts-pref",
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref",
+              "b-auth-depends-redis",
+              "b-hosting-resolved",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 5.54,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "alias-ts-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 7
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0",
+              "unexpected belief in relevantBeliefs: b-error-handling",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-mongo-raw-driver",
+              "unexpected belief in relevantBeliefs: b-linting-v1",
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref",
+              "b-linting-v0",
+              "b-error-handling",
+              "b-hosting-resolved",
+              "b-mongo-raw-driver",
+              "b-linting-v1",
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 8.32,
+            "retrievalPrecision": 0.125,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-mongo-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-mongo-raw-driver"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-sqlalchemy-superseded",
+              "unexpected belief in relevantBeliefs: b-dead-letter-queue",
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-error-handling",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-mongo-raw-driver",
+              "b-sqlalchemy-superseded",
+              "b-dead-letter-queue",
+              "b-functional-pipeline",
+              "b-error-handling",
+              "b-vitest-pref",
+              "b-fastify-pref"
+            ],
+            "retrievalLatencyMs": 8.2,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-reactjs-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-react-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-zero-reinforcement-fresh"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity",
+              "b-zero-reinforcement-fresh"
+            ],
+            "retrievalLatencyMs": 5.42,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-protagonist-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-pov-shift-entity"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited"
+            ],
+            "relevant_ids": [
+              "b-pov-shift-entity"
+            ],
+            "retrievalLatencyMs": 5.8,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "canonical-name-match-mara",
+            "category": "Alias resolution",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-redis-writing"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited"
+            ],
+            "relevant_ids": [
+              "b-redis-writing"
+            ],
+            "retrievalLatencyMs": 5.38,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "alias-pov-shift-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-pov-shift-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-chapter-structure-q"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited"
+            ],
+            "relevant_ids": [
+              "b-pov-shift-entity",
+              "b-chapter-structure-q"
+            ],
+            "retrievalLatencyMs": 5.34,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-base-class-retrieves-composition",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-composition-inheritance"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-pinned-resolved-interaction",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-composition-inheritance",
+              "b-hosting-resolved",
+              "b-pinned-resolved-interaction",
+              "b-vitest-pref",
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-kubernetes-entity"
+            ],
+            "retrievalLatencyMs": 8.31,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-exceptions-retrieves-error-handling",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-error-handling"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-composition-inheritance"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-error-handling",
+              "b-composition-inheritance"
+            ],
+            "retrievalLatencyMs": 6.18,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "filter-resolved-at-excluded",
+            "category": "Type routing and open questions",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-error-handling"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-hosting-resolved",
+              "b-error-handling"
+            ],
+            "retrievalLatencyMs": 5.51,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "scope-bleed-questions-code-excludes-writing",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-ts-pref",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref",
+              "b-hosting-resolved"
+            ],
+            "retrievalLatencyMs": 5.52,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "persona-prelude-content-present",
+            "category": "Persona prelude content",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-react-entity",
+              "unexpected belief in relevantBeliefs: b-sqlalchemy-superseded"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity",
+              "b-sqlalchemy-superseded"
+            ],
+            "retrievalLatencyMs": 5.76,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "edge-short-query-score-clears",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-kubernetes-entity"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-kubernetes-entity"
+            ],
+            "retrievalLatencyMs": 4.7,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "edge-whitespace-query",
+            "category": "Design boundary cases",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 0.06,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "score-boundary-weak-match-filtered",
+            "category": "Design boundary cases",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 4.12,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "user-edited-cross-scope-surfaces",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-composition-inheritance"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-composition-inheritance"
+            ],
+            "retrievalLatencyMs": 4.83,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "user-edited-absent-without-flag",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-ts-pref",
+              "unexpected belief in relevantBeliefs: b-composition-inheritance"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref",
+              "b-composition-inheritance"
+            ],
+            "retrievalLatencyMs": 4.98,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "ranking-canonical-name-over-content",
+            "category": "Ranking stability",
+            "expected_ids": [
+              "b-composition-inheritance"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-error-handling"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-composition-inheritance",
+              "b-functional-pipeline",
+              "b-error-handling"
+            ],
+            "retrievalLatencyMs": 6.07,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "messy-typo-blind-spot",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 3
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-linting-v0",
+              "unexpected belief in relevantBeliefs: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref",
+              "b-auth-depends-redis",
+              "b-linting-v0",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 5.85,
+            "retrievalPrecision": 0.25,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "messy-all-caps-case-insensitive",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-react-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-error-handling"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity",
+              "b-functional-pipeline",
+              "b-error-handling"
+            ],
+            "retrievalLatencyMs": 5.51,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "messy-filler-heavy-extraction",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-error-handling"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 3
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-redis-code",
+              "unexpected belief in relevantBeliefs: b-dead-letter-queue",
+              "unexpected belief in relevantBeliefs: b-auth-open-q"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-error-handling",
+              "b-redis-code",
+              "b-dead-letter-queue",
+              "b-auth-open-q"
+            ],
+            "retrievalLatencyMs": 6.81,
+            "retrievalPrecision": 0.25,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "messy-negation-surfaces-topic",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-composition-inheritance"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity",
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-composition-inheritance",
+              "b-functional-pipeline",
+              "b-hosting-resolved",
+              "b-vitest-pref",
+              "b-fastify-pref",
+              "b-kubernetes-entity",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 7.81,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "messy-compound-surfaces-two-beliefs",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-error-handling",
+              "b-react-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-mongo-raw-driver"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity",
+              "b-error-handling",
+              "b-mongo-raw-driver"
+            ],
+            "retrievalLatencyMs": 5.51,
+            "retrievalPrecision": 0.6666666666666666,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "cap-stress-compound-six-entities",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-ci-gha-entity",
+              "b-error-handling",
+              "b-kubernetes-entity",
+              "b-mongo-raw-driver",
+              "b-react-entity",
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-dead-letter-queue",
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity",
+              "b-error-handling",
+              "b-ts-pref",
+              "b-mongo-raw-driver",
+              "b-react-entity",
+              "b-dead-letter-queue",
+              "b-kubernetes-entity",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 11.6,
+            "retrievalPrecision": 0.75,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "cap-stress-kitchen-sink-exceeds-twelve",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-ci-gha-entity",
+              "b-error-handling",
+              "b-functional-pipeline",
+              "b-kubernetes-entity",
+              "b-mongo-raw-driver",
+              "b-react-entity",
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "missing_belief": 2,
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0",
+              "unexpected belief in relevantBeliefs: b-dead-letter-queue",
+              "missing expected belief: b-react-entity",
+              "missing expected belief: b-kubernetes-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity",
+              "b-error-handling",
+              "b-functional-pipeline",
+              "b-mongo-raw-driver",
+              "b-ts-pref",
+              "b-linting-v0",
+              "b-dead-letter-queue"
+            ],
+            "retrievalLatencyMs": 12.99,
+            "retrievalPrecision": 0.7142857142857143,
+            "retrievalRecall": 0.7142857142857143
+          },
+          {
+            "caseId": "cap-stress-late-position-entity-at-risk",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-ci-gha-entity",
+              "b-error-handling",
+              "b-kubernetes-entity",
+              "b-mongo-raw-driver",
+              "b-react-entity",
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity",
+              "b-ts-pref",
+              "b-mongo-raw-driver",
+              "b-react-entity",
+              "b-kubernetes-entity",
+              "b-linting-v0",
+              "b-error-handling"
+            ],
+            "retrievalLatencyMs": 10.99,
+            "retrievalPrecision": 0.8571428571428571,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "fuzzy-single-edit-fires-non-pinned",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [
+              "b-error-handling"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-functional-pipeline"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-error-handling",
+              "b-functional-pipeline"
+            ],
+            "retrievalLatencyMs": 4.99,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "fuzzy-scope-filter-discriminates-after-fuzzy-fires",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-pinned-resolved-interaction",
+              "unexpected belief in relevantBeliefs: b-auth-open-q"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-redis-code",
+              "b-pinned-resolved-interaction",
+              "b-auth-open-q"
+            ],
+            "retrievalLatencyMs": 5.65,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "fuzzy-prefix-blocks-transitive-match",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 4.59,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "fuzzy-abbreviation-prefix-blind-spot",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 4.49,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "fuzzy-two-edit-transposition-blocked",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "missing_belief": 1
+            },
+            "failures": [
+              "missing expected belief: b-ts-pref"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 4.4,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": 0.0
+          },
+          {
+            "caseId": "fuzzy-single-term-only-signal",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [
+              "b-mongo-raw-driver"
+            ],
+            "failure_categories": {
+              "missing_belief": 1
+            },
+            "failures": [
+              "missing expected belief: b-mongo-raw-driver"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 3.95,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": 0.0
+          },
+          {
+            "caseId": "universal-scope-belief-content-in-persona-prelude",
+            "category": "Persona prelude content",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 1.27,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "type-isolation-open-question-not-in-relevant",
+            "category": "Type routing and open questions",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-open-q",
+              "unexpected belief in relevantBeliefs: b-pinned-resolved-interaction"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-open-q",
+              "b-pinned-resolved-interaction"
+            ],
+            "retrievalLatencyMs": 5.17,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "multi-hop-supersession-chain-all-excluded",
+            "category": "Supersession chain exclusion",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 3
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0",
+              "unexpected belief in relevantBeliefs: b-linting-v1",
+              "unexpected belief in relevantBeliefs: b-ts-pref"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-linting-v0",
+              "b-linting-v1",
+              "b-ts-pref"
+            ],
+            "retrievalLatencyMs": 6,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "cross-scope-one-empty-domain-does-not-degrade",
+            "category": "Scope disambiguation",
+            "expected_ids": [
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity",
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-redis-code",
+              "b-auth-depends-redis",
+              "b-vitest-pref",
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-kubernetes-entity",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 3.48,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "ranking-orderedbefore-alias-beats-content",
+            "category": "Ranking stability",
+            "expected_ids": [
+              "b-error-handling",
+              "b-functional-pipeline"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 3
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-mongo-raw-driver",
+              "unexpected belief in relevantBeliefs: b-dead-letter-queue",
+              "unexpected belief in relevantBeliefs: b-composition-inheritance"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-error-handling",
+              "b-functional-pipeline",
+              "b-mongo-raw-driver",
+              "b-dead-letter-queue",
+              "b-composition-inheritance"
+            ],
+            "retrievalLatencyMs": 6.09,
+            "retrievalPrecision": 0.4,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "cold-start-user-no-beliefs",
+            "category": "Cold start behavior",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 1.29,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "narrator-voice-pinned-in-own-scope",
+            "category": "Persona prelude content",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 0.04,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "multi-scope-prelude-uses-primary-scope-only",
+            "category": "Persona prelude content",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 8.93,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "why-it-matters-not-indexed-blind-spot",
+            "category": "Design boundary cases",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-react-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity"
+            ],
+            "retrievalLatencyMs": 4.74,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "budget-ceiling-evicts-relevant-beliefs",
+            "category": "Budget eviction and capacity",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 5.85,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "negative-guidance-mongoose",
+            "category": "Counter-signal retrieval",
+            "expected_ids": [
+              "b-mongo-raw-driver"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-composition-inheritance",
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-dead-letter-queue",
+              "unexpected belief in relevantBeliefs: b-zero-reinforcement-fresh"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-mongo-raw-driver",
+              "b-vitest-pref",
+              "b-fastify-pref",
+              "b-composition-inheritance",
+              "b-functional-pipeline",
+              "b-dead-letter-queue",
+              "b-zero-reinforcement-fresh"
+            ],
+            "retrievalLatencyMs": 7.98,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "recency-tiebreak-reinforcement",
+            "category": "Ranking stability",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 0.04,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "preference-flood-relevant-entity-survives",
+            "category": "Budget eviction and capacity",
+            "expected_ids": [
+              "b-ci-gha-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-error-handling"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity",
+              "b-functional-pipeline",
+              "b-error-handling"
+            ],
+            "retrievalLatencyMs": 5.35,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "cross-scope-non-user-edited-blocked",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 4.06,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "alias-two-word-shingle-dead-letter",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-dead-letter-queue"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-dead-letter-queue",
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 5.3,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-dlq-abbreviation-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-dead-letter-queue"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-dead-letter-queue"
+            ],
+            "retrievalLatencyMs": 5.01,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "counter-signal-jest-surfaces-vitest",
+            "category": "Counter-signal retrieval",
+            "expected_ids": [
+              "b-vitest-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-vitest-pref",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 6.06,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "relation-type-expands-participants",
+            "category": "Relation expansion",
+            "expected_ids": [
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 5
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-open-q",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-ts-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-depends-redis",
+              "b-auth-open-q",
+              "b-hosting-resolved",
+              "b-ts-pref",
+              "b-fastify-pref",
+              "b-kubernetes-entity",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 6.46,
+            "retrievalPrecision": 0.2857142857142857,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "relation-participant-open-question-routes-correctly",
+            "category": "Relation expansion",
+            "expected_ids": [
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-open-q",
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-depends-redis",
+              "b-auth-open-q",
+              "b-redis-code",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 5.84,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "relation-expansion-respects-scope-filter",
+            "category": "Relation expansion",
+            "expected_ids": [
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 3
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-open-q",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-ts-pref"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-depends-redis",
+              "b-auth-open-q",
+              "b-redis-code",
+              "b-hosting-resolved",
+              "b-ts-pref"
+            ],
+            "retrievalLatencyMs": 6.06,
+            "retrievalPrecision": 0.4,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "subtype-expertise-retrieval",
+            "category": "Type routing and open questions",
+            "expected_ids": [
+              "b-react-entity"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity"
+            ],
+            "retrievalLatencyMs": 4.87,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "pinned-plus-resolved-excluded-from-questions",
+            "category": "Type routing and open questions",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-pinned-resolved-interaction",
+              "unexpected belief in relevantBeliefs: b-auth-open-q"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-pinned-resolved-interaction",
+              "b-auth-open-q"
+            ],
+            "retrievalLatencyMs": 6.34,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "zero-reinforcement-fresh-belief-surfaces",
+            "category": "Budget eviction and capacity",
+            "expected_ids": [
+              "b-zero-reinforcement-fresh"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-zero-reinforcement-fresh",
+              "b-kubernetes-entity"
+            ],
+            "retrievalLatencyMs": 6.58,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "budget-zero-graceful-empty",
+            "category": "Budget eviction and capacity",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 0.04,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "budget-one-pinned-wins-over-relevant",
+            "category": "Budget eviction and capacity",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 6.65,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "multi-scope-code-writing-dedup-no-double-surface",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 8
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-pov-shift-entity",
+              "unexpected belief in relevantBeliefs: b-linting-v1",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity",
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-hosting-resolved",
+              "b-pov-shift-entity",
+              "b-linting-v1",
+              "b-vitest-pref",
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-kubernetes-entity",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 14.08,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "empty-alias-belief-content-path-only",
+            "category": "Design boundary cases",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 7
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-dead-letter-queue",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity",
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-sqlalchemy-superseded",
+              "unexpected belief in relevantBeliefs: b-ci-gha-entity",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-dead-letter-queue",
+              "b-kubernetes-entity",
+              "b-auth-depends-redis",
+              "b-sqlalchemy-superseded",
+              "b-ci-gha-entity",
+              "b-hosting-resolved",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 8,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "universal-scope-explicit-query-no-relevant",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-comm-response-length",
+              "b-comm-pushback"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 5.46,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "negation-query-still-surfaces-rejected-tool",
+            "category": "Design boundary cases",
+            "expected_ids": [
+              "b-fastify-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-redis-code",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-auth-open-q",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-redis-code",
+              "b-hosting-resolved",
+              "b-auth-open-q",
+              "b-vitest-pref",
+              "b-kubernetes-entity"
+            ],
+            "retrievalLatencyMs": 7.52,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "superseded-chain-query-terminal-only",
+            "category": "Supersession chain exclusion",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 4
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0",
+              "unexpected belief in relevantBeliefs: b-pinned-resolved-interaction",
+              "unexpected belief in relevantBeliefs: b-linting-v1",
+              "unexpected belief in relevantBeliefs: b-ts-pref"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-linting-v0",
+              "b-pinned-resolved-interaction",
+              "b-linting-v1",
+              "b-ts-pref"
+            ],
+            "retrievalLatencyMs": 8.45,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "relation-does-not-appear-as-entity",
+            "category": "Relation expansion",
+            "expected_ids": [
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-open-q",
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-depends-redis",
+              "b-redis-code",
+              "b-auth-open-q",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 6.12,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          }
+        ]
+      }
+    },
+    "precision": {
+      "session": {
+        "active_case_ids": [
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "session-drift-noise-10-turns-implicit-redis",
+          "cross-session-formative-turn-surfaces-via-belief-join"
+        ],
+        "all_cases": {
+          "cases": 12,
+          "passed": 0,
+          "precision": {
+            "mean": 0.2168,
+            "non_null_denominator": 12
+          },
+          "recall": {
+            "mean": 0.9091,
+            "non_null_denominator": 11
+          }
+        },
+        "failure_categories": {
+          "missing_belief": 2,
+          "noise_belief": 4,
+          "unexpected_belief": 58
+        },
+        "fixed_nonempty_gold_subset": {
+          "cases": 11,
+          "passed": 0,
+          "precision": {
+            "mean": 0.2365,
+            "non_null_denominator": 11
+          },
+          "recall": {
+            "mean": 0.9091,
+            "non_null_denominator": 11
+          }
+        },
+        "official_summary": {
+          "activeRetrievalPasses": 0,
+          "caseCount": 2,
+          "categories": [
+            {
+              "caseCount": 12,
+              "category": "Session-level noise isolation",
+              "failed": 12,
+              "meanPrecision": 0.2168,
+              "meanRecall": 0.9091,
+              "passed": 0
+            }
+          ],
+          "meanLatencyMs": 23.85,
+          "meanPrecision": 0.2168,
+          "meanRecall": 0.9091,
+          "p50LatencyMs": 23.27,
+          "p95LatencyMs": 44.46,
+          "passRate": 0.0,
+          "passTypes": {
+            "activeRetrieval": 0,
+            "structural": 0,
+            "triviallyEmpty": 0
+          },
+          "totalCases": 12,
+          "totalPassed": 0,
+          "turnCount": 12
+        },
+        "rows": [
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "turn 0: unexpected relevant belief: b-auth-depends-redis",
+              "turn 0: unexpected relevant belief: b-composition-inheritance",
+              "turn 0: unexpected relevant belief: b-zero-reinforcement-fresh",
+              "turn 0: unexpected relevant belief: b-functional-pipeline",
+              "turn 0: unexpected relevant belief: b-error-handling",
+              "turn 0: unexpected relevant belief: b-vitest-pref"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-redis-code",
+              "b-auth-depends-redis",
+              "b-composition-inheritance",
+              "b-zero-reinforcement-fresh",
+              "b-functional-pipeline",
+              "b-error-handling",
+              "b-vitest-pref"
+            ],
+            "retrievalLatencyMs": 20.64,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0,
+            "turnIndex": 0
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-kubernetes-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 8
+            },
+            "failures": [
+              "turn 1: unexpected relevant belief: b-auth-open-q",
+              "turn 1: unexpected relevant belief: b-auth-depends-redis",
+              "turn 1: unexpected relevant belief: b-dead-letter-queue",
+              "turn 1: unexpected relevant belief: b-error-handling",
+              "turn 1: unexpected relevant belief: b-pinned-resolved-interaction",
+              "turn 1: unexpected relevant belief: b-hosting-resolved",
+              "turn 1: unexpected relevant belief: b-functional-pipeline",
+              "turn 1: unexpected relevant belief: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-kubernetes-entity",
+              "b-auth-open-q",
+              "b-auth-depends-redis",
+              "b-dead-letter-queue",
+              "b-error-handling",
+              "b-pinned-resolved-interaction",
+              "b-hosting-resolved",
+              "b-functional-pipeline",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 25.69,
+            "retrievalPrecision": 0.1111111111111111,
+            "retrievalRecall": 1.0,
+            "turnIndex": 1
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-react-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 8
+            },
+            "failures": [
+              "turn 2: unexpected relevant belief: b-auth-open-q",
+              "turn 2: unexpected relevant belief: b-fastify-pref",
+              "turn 2: unexpected relevant belief: b-functional-pipeline",
+              "turn 2: unexpected relevant belief: b-linting-v1",
+              "turn 2: unexpected relevant belief: b-auth-depends-redis",
+              "turn 2: unexpected relevant belief: b-dead-letter-queue",
+              "turn 2: unexpected relevant belief: b-ts-pref",
+              "turn 2: unexpected relevant belief: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity",
+              "b-auth-open-q",
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-linting-v1",
+              "b-auth-depends-redis",
+              "b-dead-letter-queue",
+              "b-ts-pref",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 25.95,
+            "retrievalPrecision": 0.1111111111111111,
+            "retrievalRecall": 1.0,
+            "turnIndex": 2
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-error-handling",
+              "b-fastify-pref",
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "turn 3: unexpected relevant belief: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-error-handling",
+              "b-ts-pref",
+              "b-linting-v0",
+              "b-fastify-pref"
+            ],
+            "retrievalLatencyMs": 25.33,
+            "retrievalPrecision": 0.75,
+            "retrievalRecall": 1.0,
+            "turnIndex": 3
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-ci-gha-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 4
+            },
+            "failures": [
+              "turn 4: unexpected relevant belief: b-ts-pref",
+              "turn 4: unexpected relevant belief: b-mongo-raw-driver",
+              "turn 4: unexpected relevant belief: b-sqlalchemy-superseded",
+              "turn 4: unexpected relevant belief: b-hosting-resolved"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity",
+              "b-ts-pref",
+              "b-mongo-raw-driver",
+              "b-sqlalchemy-superseded",
+              "b-hosting-resolved"
+            ],
+            "retrievalLatencyMs": 23.27,
+            "retrievalPrecision": 0.2,
+            "retrievalRecall": 1.0,
+            "turnIndex": 4
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "missing_belief": 2,
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "turn 5: unexpected relevant belief: b-auth-open-q",
+              "turn 5: unexpected relevant belief: b-pinned-resolved-interaction",
+              "turn 5: unexpected relevant belief: b-ci-parallel-decision",
+              "turn 5: unexpected relevant belief: b-error-handling",
+              "turn 5: unexpected relevant belief: b-linting-v0",
+              "turn 5: unexpected relevant belief: b-dead-letter-queue",
+              "turn 5: missing expected belief: b-auth-depends-redis",
+              "turn 5: missing expected belief: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-open-q",
+              "b-pinned-resolved-interaction",
+              "b-ci-parallel-decision",
+              "b-error-handling",
+              "b-linting-v0",
+              "b-dead-letter-queue"
+            ],
+            "retrievalLatencyMs": 30.83,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": 0.0,
+            "turnIndex": 5
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-functional-pipeline",
+              "b-mongo-raw-driver"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 5
+            },
+            "failures": [
+              "turn 6: unexpected relevant belief: b-dead-letter-queue",
+              "turn 6: unexpected relevant belief: b-sqlalchemy-superseded",
+              "turn 6: unexpected relevant belief: b-pinned-resolved-interaction",
+              "turn 6: unexpected relevant belief: b-composition-inheritance",
+              "turn 6: unexpected relevant belief: b-ci-gha-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-functional-pipeline",
+              "b-mongo-raw-driver",
+              "b-dead-letter-queue",
+              "b-sqlalchemy-superseded",
+              "b-pinned-resolved-interaction",
+              "b-composition-inheritance",
+              "b-ci-gha-entity"
+            ],
+            "retrievalLatencyMs": 44.46,
+            "retrievalPrecision": 0.2857142857142857,
+            "retrievalRecall": 1.0,
+            "turnIndex": 6
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-error-handling",
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 3
+            },
+            "failures": [
+              "turn 7: unexpected relevant belief: b-dead-letter-queue",
+              "turn 7: unexpected relevant belief: b-ci-parallel-decision",
+              "turn 7: unexpected relevant belief: b-mongo-raw-driver"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref",
+              "b-error-handling",
+              "b-dead-letter-queue",
+              "b-ci-parallel-decision",
+              "b-mongo-raw-driver"
+            ],
+            "retrievalLatencyMs": 31.02,
+            "retrievalPrecision": 0.4,
+            "retrievalRecall": 1.0,
+            "turnIndex": 7
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-composition-inheritance"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 7
+            },
+            "failures": [
+              "turn 8: unexpected relevant belief: b-kubernetes-entity",
+              "turn 8: unexpected relevant belief: b-dead-letter-queue",
+              "turn 8: unexpected relevant belief: b-ci-gha-entity",
+              "turn 8: unexpected relevant belief: b-auth-depends-redis",
+              "turn 8: unexpected relevant belief: b-pinned-resolved-interaction",
+              "turn 8: unexpected relevant belief: b-vitest-pref",
+              "turn 8: unexpected relevant belief: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-composition-inheritance",
+              "b-kubernetes-entity",
+              "b-dead-letter-queue",
+              "b-ci-gha-entity",
+              "b-auth-depends-redis",
+              "b-pinned-resolved-interaction",
+              "b-vitest-pref",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 22.46,
+            "retrievalPrecision": 0.125,
+            "retrievalRecall": 1.0,
+            "turnIndex": 8
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [],
+            "failure_categories": {
+              "noise_belief": 1,
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "turn 9: unexpected relevant belief: b-dead-letter-queue",
+              "turn 9: unexpected relevant belief: b-ci-gha-entity",
+              "turn 9: noise belief surfaced: b-ci-gha-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-dead-letter-queue",
+              "b-ci-gha-entity"
+            ],
+            "retrievalLatencyMs": 5.32,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null,
+            "turnIndex": 9
+          },
+          {
+            "caseId": "session-drift-noise-10-turns-implicit-redis",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "noise_belief": 3,
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "turn 10: unexpected relevant belief: b-hosting-resolved",
+              "turn 10: unexpected relevant belief: b-dead-letter-queue",
+              "turn 10: unexpected relevant belief: b-composition-inheritance",
+              "turn 10: unexpected relevant belief: b-kubernetes-entity",
+              "turn 10: unexpected relevant belief: b-auth-depends-redis",
+              "turn 10: unexpected relevant belief: b-ci-gha-entity",
+              "turn 10: noise belief surfaced: b-kubernetes-entity",
+              "turn 10: noise belief surfaced: b-ci-gha-entity",
+              "turn 10: noise belief surfaced: b-composition-inheritance"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-redis-code",
+              "b-hosting-resolved",
+              "b-dead-letter-queue",
+              "b-composition-inheritance",
+              "b-kubernetes-entity",
+              "b-auth-depends-redis",
+              "b-ci-gha-entity"
+            ],
+            "retrievalLatencyMs": 21.15,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0,
+            "turnIndex": 10
+          },
+          {
+            "caseId": "cross-session-formative-turn-surfaces-via-belief-join",
+            "category": "Session-level noise isolation",
+            "expected_ids": [
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "turn 0: unexpected relevant belief: b-linting-v1",
+              "turn 0: unexpected relevant belief: b-auth-depends-redis"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-redis-code",
+              "b-linting-v1",
+              "b-auth-depends-redis"
+            ],
+            "retrievalLatencyMs": 10.06,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0,
+            "turnIndex": 0
+          }
+        ]
+      },
+      "single-turn": {
+        "active_case_ids": [
+          "happy-alias-match-kubernetes",
+          "alias-kube-resolves",
+          "alias-gha-resolves",
+          "long-query-rambling-kubernetes",
+          "conflict-scope-disambiguation-redis-writing",
+          "conflict-scope-disambiguation-redis-code",
+          "multi-scope-redis-both-surfaces",
+          "edge-short-query-raw-passthrough",
+          "alias-ts-resolves",
+          "alias-mongo-resolves",
+          "alias-reactjs-resolves",
+          "alias-protagonist-resolves",
+          "alias-pov-shift-resolves",
+          "alias-base-class-retrieves-composition",
+          "alias-exceptions-retrieves-error-handling",
+          "edge-short-query-score-clears",
+          "ranking-canonical-name-over-content",
+          "messy-typo-blind-spot",
+          "messy-all-caps-case-insensitive",
+          "messy-filler-heavy-extraction",
+          "messy-negation-surfaces-topic",
+          "messy-compound-surfaces-two-beliefs",
+          "cap-stress-compound-six-entities",
+          "cap-stress-kitchen-sink-exceeds-twelve",
+          "cap-stress-late-position-entity-at-risk",
+          "fuzzy-single-edit-fires-non-pinned",
+          "fuzzy-scope-filter-discriminates-after-fuzzy-fires",
+          "fuzzy-two-edit-transposition-blocked",
+          "fuzzy-single-term-only-signal",
+          "cross-scope-one-empty-domain-does-not-degrade",
+          "ranking-orderedbefore-alias-beats-content",
+          "negative-guidance-mongoose",
+          "preference-flood-relevant-entity-survives",
+          "alias-two-word-shingle-dead-letter",
+          "alias-dlq-abbreviation-resolves",
+          "counter-signal-jest-surfaces-vitest",
+          "relation-type-expands-participants",
+          "relation-participant-open-question-routes-correctly",
+          "relation-expansion-respects-scope-filter",
+          "subtype-expertise-retrieval",
+          "zero-reinforcement-fresh-belief-surfaces",
+          "negation-query-still-surfaces-rejected-tool",
+          "relation-does-not-appear-as-entity"
+        ],
+        "all_cases": {
+          "cases": 77,
+          "passed": 27,
+          "precision": {
+            "mean": 0.3812,
+            "non_null_denominator": 60
+          },
+          "recall": {
+            "mean": 0.9391,
+            "non_null_denominator": 43
+          }
+        },
+        "failure_categories": {
+          "missing_belief": 6,
+          "unexpected_belief": 124
+        },
+        "fixed_nonempty_gold_subset": {
+          "cases": 43,
+          "passed": 9,
+          "precision": {
+            "mean": 0.5319,
+            "non_null_denominator": 43
+          },
+          "recall": {
+            "mean": 0.9391,
+            "non_null_denominator": 43
+          }
+        },
+        "official_summary": {
+          "activeRetrievalPasses": 9,
+          "caseCount": 77,
+          "categories": [
+            {
+              "caseCount": 23,
+              "category": "Alias resolution",
+              "failed": 16,
+              "meanPrecision": 0.5863,
+              "meanRecall": 0.9719,
+              "passed": 7
+            },
+            {
+              "caseCount": 12,
+              "category": "Scope disambiguation",
+              "failed": 9,
+              "meanPrecision": 0.1429,
+              "meanRecall": 1.0,
+              "passed": 3
+            },
+            {
+              "caseCount": 7,
+              "category": "Fuzzy matching and prefix guards",
+              "failed": 4,
+              "meanPrecision": 0.3667,
+              "meanRecall": 0.6,
+              "passed": 3
+            },
+            {
+              "caseCount": 6,
+              "category": "Type routing and open questions",
+              "failed": 5,
+              "meanPrecision": 0.1667,
+              "meanRecall": 1.0,
+              "passed": 1
+            },
+            {
+              "caseCount": 6,
+              "category": "Design boundary cases",
+              "failed": 3,
+              "meanPrecision": 0.0476,
+              "meanRecall": 1.0,
+              "passed": 3
+            },
+            {
+              "caseCount": 5,
+              "category": "Budget eviction and capacity",
+              "failed": 1,
+              "meanPrecision": 0.75,
+              "meanRecall": 1.0,
+              "passed": 4
+            },
+            {
+              "caseCount": 4,
+              "category": "Persona prelude content",
+              "failed": 1,
+              "meanPrecision": 0.0,
+              "meanRecall": null,
+              "passed": 3
+            },
+            {
+              "caseCount": 4,
+              "category": "Relation expansion",
+              "failed": 4,
+              "meanPrecision": 0.6,
+              "meanRecall": 1.0,
+              "passed": 0
+            },
+            {
+              "caseCount": 3,
+              "category": "Supersession chain exclusion",
+              "failed": 3,
+              "meanPrecision": 0.0,
+              "meanRecall": null,
+              "passed": 0
+            },
+            {
+              "caseCount": 3,
+              "category": "Ranking stability",
+              "failed": 2,
+              "meanPrecision": 0.5833,
+              "meanRecall": 1.0,
+              "passed": 1
+            },
+            {
+              "caseCount": 2,
+              "category": "Counter-signal retrieval",
+              "failed": 2,
+              "meanPrecision": 0.3214,
+              "meanRecall": 1.0,
+              "passed": 0
+            },
+            {
+              "caseCount": 1,
+              "category": "Cross-user isolation",
+              "failed": 0,
+              "meanPrecision": 0.0,
+              "meanRecall": null,
+              "passed": 1
+            },
+            {
+              "caseCount": 1,
+              "category": "Cold start behavior",
+              "failed": 0,
+              "meanPrecision": null,
+              "meanRecall": null,
+              "passed": 1
+            }
+          ],
+          "meanLatencyMs": 6.35,
+          "meanPrecision": 0.3812,
+          "meanRecall": 0.9391,
+          "p50LatencyMs": 5.99,
+          "p95LatencyMs": 12.26,
+          "passRate": 0.3506,
+          "passTypes": {
+            "activeRetrieval": 9,
+            "structural": 11,
+            "triviallyEmpty": 7
+          },
+          "totalCases": 77,
+          "totalPassed": 27
+        },
+        "rows": [
+          {
+            "caseId": "happy-stack-repository-layer",
+            "category": "Type routing and open questions",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-zero-reinforcement-fresh"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-zero-reinforcement-fresh"
+            ],
+            "retrievalLatencyMs": 16.89,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "happy-alias-match-kubernetes",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-kubernetes-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-ci-gha-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-kubernetes-entity",
+              "b-ci-gha-entity"
+            ],
+            "retrievalLatencyMs": 6.85,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-kube-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-ci-gha-entity",
+              "b-kubernetes-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity",
+              "b-kubernetes-entity",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 6.49,
+            "retrievalPrecision": 0.6666666666666666,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-gha-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-ci-gha-entity"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity"
+            ],
+            "retrievalLatencyMs": 4.94,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "long-query-rambling-kubernetes",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-kubernetes-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 7
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-open-q",
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-redis-code",
+              "unexpected belief in relevantBeliefs: b-ci-gha-entity",
+              "unexpected belief in relevantBeliefs: b-error-handling",
+              "unexpected belief in relevantBeliefs: b-mongo-raw-driver"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-kubernetes-entity",
+              "b-auth-open-q",
+              "b-auth-depends-redis",
+              "b-hosting-resolved",
+              "b-redis-code",
+              "b-ci-gha-entity",
+              "b-error-handling",
+              "b-mongo-raw-driver"
+            ],
+            "retrievalLatencyMs": 16.88,
+            "retrievalPrecision": 0.125,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "out-of-scope-coin-collecting",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 1.57,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "happy-writing-scope",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 3
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-pov-shift-entity",
+              "unexpected belief in relevantBeliefs: b-chapter-structure-q",
+              "unexpected belief in relevantBeliefs: b-redis-writing"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited"
+            ],
+            "relevant_ids": [
+              "b-pov-shift-entity",
+              "b-chapter-structure-q",
+              "b-redis-writing"
+            ],
+            "retrievalLatencyMs": 6.63,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "conflict-scope-disambiguation-redis-writing",
+            "category": "Scope disambiguation",
+            "expected_ids": [
+              "b-redis-writing"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-pov-shift-entity",
+              "unexpected belief in relevantBeliefs: b-chapter-structure-q"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited"
+            ],
+            "relevant_ids": [
+              "b-pov-shift-entity",
+              "b-redis-writing",
+              "b-chapter-structure-q"
+            ],
+            "retrievalLatencyMs": 11.04,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "conflict-scope-disambiguation-redis-code",
+            "category": "Scope disambiguation",
+            "expected_ids": [
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity",
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-redis-code",
+              "b-auth-depends-redis",
+              "b-vitest-pref",
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-kubernetes-entity",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 7.74,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "multi-scope-redis-both-surfaces",
+            "category": "Scope disambiguation",
+            "expected_ids": [
+              "b-redis-code",
+              "b-redis-writing"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-depends-redis",
+              "b-redis-writing",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 12.16,
+            "retrievalPrecision": 0.6666666666666666,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "conflict-mongodb-supersedes-sqlalchemy",
+            "category": "Supersession chain exclusion",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-sqlalchemy-superseded"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-sqlalchemy-superseded"
+            ],
+            "retrievalLatencyMs": 5.84,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "edge-empty-query",
+            "category": "Design boundary cases",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 0.1,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "edge-short-query-raw-passthrough",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-fastify-pref"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-fastify-pref"
+            ],
+            "retrievalLatencyMs": 4.63,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "isolation-user-scoping",
+            "category": "Cross-user isolation",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref"
+            ],
+            "retrievalLatencyMs": 6.9,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "questions-pinned-active-only",
+            "category": "Type routing and open questions",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 4
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-ts-pref",
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref",
+              "b-auth-depends-redis",
+              "b-hosting-resolved",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 6.18,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "alias-ts-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 3
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-error-handling",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-mongo-raw-driver"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref",
+              "b-error-handling",
+              "b-hosting-resolved",
+              "b-mongo-raw-driver"
+            ],
+            "retrievalLatencyMs": 8.65,
+            "retrievalPrecision": 0.25,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-mongo-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-mongo-raw-driver"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-sqlalchemy-superseded",
+              "unexpected belief in relevantBeliefs: b-dead-letter-queue",
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-error-handling",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-mongo-raw-driver",
+              "b-sqlalchemy-superseded",
+              "b-dead-letter-queue",
+              "b-functional-pipeline",
+              "b-error-handling",
+              "b-vitest-pref",
+              "b-fastify-pref"
+            ],
+            "retrievalLatencyMs": 8.16,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-reactjs-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-react-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-zero-reinforcement-fresh"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity",
+              "b-zero-reinforcement-fresh"
+            ],
+            "retrievalLatencyMs": 5.47,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-protagonist-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-pov-shift-entity"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited"
+            ],
+            "relevant_ids": [
+              "b-pov-shift-entity"
+            ],
+            "retrievalLatencyMs": 5.95,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "canonical-name-match-mara",
+            "category": "Alias resolution",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 5.4,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "alias-pov-shift-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-pov-shift-entity"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited"
+            ],
+            "relevant_ids": [
+              "b-pov-shift-entity"
+            ],
+            "retrievalLatencyMs": 5.61,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-base-class-retrieves-composition",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-composition-inheritance"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-pinned-resolved-interaction",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-composition-inheritance",
+              "b-hosting-resolved",
+              "b-pinned-resolved-interaction",
+              "b-vitest-pref",
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-kubernetes-entity"
+            ],
+            "retrievalLatencyMs": 8.66,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-exceptions-retrieves-error-handling",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-error-handling"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-composition-inheritance"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-error-handling",
+              "b-composition-inheritance"
+            ],
+            "retrievalLatencyMs": 5.46,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "filter-resolved-at-excluded",
+            "category": "Type routing and open questions",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-error-handling"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-hosting-resolved",
+              "b-error-handling"
+            ],
+            "retrievalLatencyMs": 6.2,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "scope-bleed-questions-code-excludes-writing",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-ts-pref",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref",
+              "b-hosting-resolved"
+            ],
+            "retrievalLatencyMs": 5.45,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "persona-prelude-content-present",
+            "category": "Persona prelude content",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-react-entity",
+              "unexpected belief in relevantBeliefs: b-sqlalchemy-superseded"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity",
+              "b-sqlalchemy-superseded"
+            ],
+            "retrievalLatencyMs": 5.28,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "edge-short-query-score-clears",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-kubernetes-entity"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-kubernetes-entity"
+            ],
+            "retrievalLatencyMs": 6.13,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "edge-whitespace-query",
+            "category": "Design boundary cases",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 0.05,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "score-boundary-weak-match-filtered",
+            "category": "Design boundary cases",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 4.31,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "user-edited-cross-scope-surfaces",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-composition-inheritance"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-composition-inheritance"
+            ],
+            "retrievalLatencyMs": 4.93,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "user-edited-absent-without-flag",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-ts-pref",
+              "unexpected belief in relevantBeliefs: b-composition-inheritance"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref",
+              "b-composition-inheritance"
+            ],
+            "retrievalLatencyMs": 5.49,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "ranking-canonical-name-over-content",
+            "category": "Ranking stability",
+            "expected_ids": [
+              "b-composition-inheritance"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-error-handling"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-composition-inheritance",
+              "b-error-handling"
+            ],
+            "retrievalLatencyMs": 5.91,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "messy-typo-blind-spot",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ts-pref",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 6.54,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "messy-all-caps-case-insensitive",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-react-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-error-handling"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity",
+              "b-functional-pipeline",
+              "b-error-handling"
+            ],
+            "retrievalLatencyMs": 5.55,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "messy-filler-heavy-extraction",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-error-handling"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-redis-code",
+              "unexpected belief in relevantBeliefs: b-auth-open-q"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-error-handling",
+              "b-redis-code",
+              "b-auth-open-q"
+            ],
+            "retrievalLatencyMs": 6.99,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "messy-negation-surfaces-topic",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-composition-inheritance"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity",
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-composition-inheritance",
+              "b-functional-pipeline",
+              "b-hosting-resolved",
+              "b-vitest-pref",
+              "b-fastify-pref",
+              "b-kubernetes-entity",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 8.19,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "messy-compound-surfaces-two-beliefs",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-error-handling",
+              "b-react-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-mongo-raw-driver"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity",
+              "b-error-handling",
+              "b-mongo-raw-driver"
+            ],
+            "retrievalLatencyMs": 5.99,
+            "retrievalPrecision": 0.6666666666666666,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "cap-stress-compound-six-entities",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-ci-gha-entity",
+              "b-error-handling",
+              "b-kubernetes-entity",
+              "b-mongo-raw-driver",
+              "b-react-entity",
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "missing_belief": 1,
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-dead-letter-queue",
+              "unexpected belief in relevantBeliefs: b-linting-v0",
+              "missing expected belief: b-mongo-raw-driver"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity",
+              "b-error-handling",
+              "b-ts-pref",
+              "b-react-entity",
+              "b-dead-letter-queue",
+              "b-kubernetes-entity",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 11.75,
+            "retrievalPrecision": 0.7142857142857143,
+            "retrievalRecall": 0.8333333333333334
+          },
+          {
+            "caseId": "cap-stress-kitchen-sink-exceeds-twelve",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-ci-gha-entity",
+              "b-error-handling",
+              "b-functional-pipeline",
+              "b-kubernetes-entity",
+              "b-mongo-raw-driver",
+              "b-react-entity",
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "missing_belief": 2,
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0",
+              "unexpected belief in relevantBeliefs: b-dead-letter-queue",
+              "missing expected belief: b-react-entity",
+              "missing expected belief: b-kubernetes-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity",
+              "b-error-handling",
+              "b-functional-pipeline",
+              "b-mongo-raw-driver",
+              "b-ts-pref",
+              "b-linting-v0",
+              "b-dead-letter-queue"
+            ],
+            "retrievalLatencyMs": 13.73,
+            "retrievalPrecision": 0.7142857142857143,
+            "retrievalRecall": 0.7142857142857143
+          },
+          {
+            "caseId": "cap-stress-late-position-entity-at-risk",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-ci-gha-entity",
+              "b-error-handling",
+              "b-kubernetes-entity",
+              "b-mongo-raw-driver",
+              "b-react-entity",
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "missing_belief": 1,
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0",
+              "missing expected belief: b-mongo-raw-driver"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity",
+              "b-ts-pref",
+              "b-react-entity",
+              "b-kubernetes-entity",
+              "b-linting-v0",
+              "b-error-handling"
+            ],
+            "retrievalLatencyMs": 11.65,
+            "retrievalPrecision": 0.8333333333333334,
+            "retrievalRecall": 0.8333333333333334
+          },
+          {
+            "caseId": "fuzzy-single-edit-fires-non-pinned",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [
+              "b-error-handling"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-error-handling"
+            ],
+            "retrievalLatencyMs": 5.46,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "fuzzy-scope-filter-discriminates-after-fuzzy-fires",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-pinned-resolved-interaction",
+              "unexpected belief in relevantBeliefs: b-auth-open-q"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-redis-code",
+              "b-pinned-resolved-interaction",
+              "b-auth-open-q"
+            ],
+            "retrievalLatencyMs": 6.44,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "fuzzy-prefix-blocks-transitive-match",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 4.16,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "fuzzy-abbreviation-prefix-blind-spot",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 3.74,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "fuzzy-two-edit-transposition-blocked",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [
+              "b-ts-pref"
+            ],
+            "failure_categories": {
+              "missing_belief": 1
+            },
+            "failures": [
+              "missing expected belief: b-ts-pref"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 4.19,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": 0.0
+          },
+          {
+            "caseId": "fuzzy-single-term-only-signal",
+            "category": "Fuzzy matching and prefix guards",
+            "expected_ids": [
+              "b-mongo-raw-driver"
+            ],
+            "failure_categories": {
+              "missing_belief": 1
+            },
+            "failures": [
+              "missing expected belief: b-mongo-raw-driver"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 10.7,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": 0.0
+          },
+          {
+            "caseId": "universal-scope-belief-content-in-persona-prelude",
+            "category": "Persona prelude content",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 1.32,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "type-isolation-open-question-not-in-relevant",
+            "category": "Type routing and open questions",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-open-q"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-open-q"
+            ],
+            "retrievalLatencyMs": 6.38,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "multi-hop-supersession-chain-all-excluded",
+            "category": "Supersession chain exclusion",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 6.48,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "cross-scope-one-empty-domain-does-not-degrade",
+            "category": "Scope disambiguation",
+            "expected_ids": [
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity",
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-redis-code",
+              "b-auth-depends-redis",
+              "b-vitest-pref",
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-kubernetes-entity",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 4.04,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "ranking-orderedbefore-alias-beats-content",
+            "category": "Ranking stability",
+            "expected_ids": [
+              "b-error-handling",
+              "b-functional-pipeline"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-composition-inheritance"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-error-handling",
+              "b-functional-pipeline",
+              "b-composition-inheritance"
+            ],
+            "retrievalLatencyMs": 6.4,
+            "retrievalPrecision": 0.6666666666666666,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "cold-start-user-no-beliefs",
+            "category": "Cold start behavior",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 1.28,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "narrator-voice-pinned-in-own-scope",
+            "category": "Persona prelude content",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 0.04,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "multi-scope-prelude-uses-primary-scope-only",
+            "category": "Persona prelude content",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 7.66,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "why-it-matters-not-indexed-blind-spot",
+            "category": "Design boundary cases",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-react-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity"
+            ],
+            "retrievalLatencyMs": 4.69,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "budget-ceiling-evicts-relevant-beliefs",
+            "category": "Budget eviction and capacity",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 8.68,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "negative-guidance-mongoose",
+            "category": "Counter-signal retrieval",
+            "expected_ids": [
+              "b-mongo-raw-driver"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-composition-inheritance",
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-dead-letter-queue",
+              "unexpected belief in relevantBeliefs: b-zero-reinforcement-fresh"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-mongo-raw-driver",
+              "b-vitest-pref",
+              "b-fastify-pref",
+              "b-composition-inheritance",
+              "b-functional-pipeline",
+              "b-dead-letter-queue",
+              "b-zero-reinforcement-fresh"
+            ],
+            "retrievalLatencyMs": 8.33,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "recency-tiebreak-reinforcement",
+            "category": "Ranking stability",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 0.04,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "preference-flood-relevant-entity-survives",
+            "category": "Budget eviction and capacity",
+            "expected_ids": [
+              "b-ci-gha-entity"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-error-handling"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-ci-gha-entity",
+              "b-error-handling"
+            ],
+            "retrievalLatencyMs": 5.48,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "cross-scope-non-user-edited-blocked",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 5.03,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "alias-two-word-shingle-dead-letter",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-dead-letter-queue"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 2
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-dead-letter-queue",
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 5.75,
+            "retrievalPrecision": 0.3333333333333333,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "alias-dlq-abbreviation-resolves",
+            "category": "Alias resolution",
+            "expected_ids": [
+              "b-dead-letter-queue"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-dead-letter-queue"
+            ],
+            "retrievalLatencyMs": 4.87,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "counter-signal-jest-surfaces-vitest",
+            "category": "Counter-signal retrieval",
+            "expected_ids": [
+              "b-vitest-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-vitest-pref",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 5.16,
+            "retrievalPrecision": 0.5,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "relation-type-expands-participants",
+            "category": "Relation expansion",
+            "expected_ids": [
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 3
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-ts-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-depends-redis",
+              "b-ts-pref",
+              "b-fastify-pref",
+              "b-kubernetes-entity",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 6.77,
+            "retrievalPrecision": 0.4,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "relation-participant-open-question-routes-correctly",
+            "category": "Relation expansion",
+            "expected_ids": [
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-depends-redis",
+              "b-linting-v0",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 6.21,
+            "retrievalPrecision": 0.6666666666666666,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "relation-expansion-respects-scope-filter",
+            "category": "Relation expansion",
+            "expected_ids": [
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-ts-pref"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-depends-redis",
+              "b-ts-pref",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 6.65,
+            "retrievalPrecision": 0.6666666666666666,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "subtype-expertise-retrieval",
+            "category": "Type routing and open questions",
+            "expected_ids": [
+              "b-react-entity"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-react-entity"
+            ],
+            "retrievalLatencyMs": 4.88,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "pinned-plus-resolved-excluded-from-questions",
+            "category": "Type routing and open questions",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-pinned-resolved-interaction"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-pinned-resolved-interaction"
+            ],
+            "retrievalLatencyMs": 5.63,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "zero-reinforcement-fresh-belief-surfaces",
+            "category": "Budget eviction and capacity",
+            "expected_ids": [
+              "b-zero-reinforcement-fresh"
+            ],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-zero-reinforcement-fresh"
+            ],
+            "retrievalLatencyMs": 6.25,
+            "retrievalPrecision": 1.0,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "budget-zero-graceful-empty",
+            "category": "Budget eviction and capacity",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 0.08,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "budget-one-pinned-wins-over-relevant",
+            "category": "Budget eviction and capacity",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-db-decision"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 5.28,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "multi-scope-code-writing-dedup-no-double-surface",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 8
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-pov-shift-entity",
+              "unexpected belief in relevantBeliefs: b-linting-v1",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-fastify-pref",
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity",
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-narrator-voice",
+              "b-protagonist-entity",
+              "b-prose-style-user-edited",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-hosting-resolved",
+              "b-pov-shift-entity",
+              "b-linting-v1",
+              "b-vitest-pref",
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-kubernetes-entity",
+              "b-linting-v0"
+            ],
+            "retrievalLatencyMs": 12.26,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "empty-alias-belief-content-path-only",
+            "category": "Design boundary cases",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 7
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-dead-letter-queue",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity",
+              "unexpected belief in relevantBeliefs: b-auth-depends-redis",
+              "unexpected belief in relevantBeliefs: b-sqlalchemy-superseded",
+              "unexpected belief in relevantBeliefs: b-ci-gha-entity",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-redis-code"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-dead-letter-queue",
+              "b-kubernetes-entity",
+              "b-auth-depends-redis",
+              "b-sqlalchemy-superseded",
+              "b-ci-gha-entity",
+              "b-hosting-resolved",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 9.86,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "universal-scope-explicit-query-no-relevant",
+            "category": "Scope disambiguation",
+            "expected_ids": [],
+            "failure_categories": {},
+            "failures": [],
+            "passed": true,
+            "pinned_ids": [
+              "b-comm-response-length",
+              "b-comm-pushback"
+            ],
+            "relevant_ids": [],
+            "retrievalLatencyMs": 4.98,
+            "retrievalPrecision": null,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "negation-query-still-surfaces-rejected-tool",
+            "category": "Design boundary cases",
+            "expected_ids": [
+              "b-fastify-pref"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 6
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-functional-pipeline",
+              "unexpected belief in relevantBeliefs: b-redis-code",
+              "unexpected belief in relevantBeliefs: b-hosting-resolved",
+              "unexpected belief in relevantBeliefs: b-auth-open-q",
+              "unexpected belief in relevantBeliefs: b-vitest-pref",
+              "unexpected belief in relevantBeliefs: b-kubernetes-entity"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-fastify-pref",
+              "b-functional-pipeline",
+              "b-redis-code",
+              "b-hosting-resolved",
+              "b-auth-open-q",
+              "b-vitest-pref",
+              "b-kubernetes-entity"
+            ],
+            "retrievalLatencyMs": 8,
+            "retrievalPrecision": 0.14285714285714285,
+            "retrievalRecall": 1.0
+          },
+          {
+            "caseId": "superseded-chain-query-terminal-only",
+            "category": "Supersession chain exclusion",
+            "expected_ids": [],
+            "failure_categories": {
+              "unexpected_belief": 3
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0",
+              "unexpected belief in relevantBeliefs: b-pinned-resolved-interaction",
+              "unexpected belief in relevantBeliefs: b-linting-v1"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-linting-v0",
+              "b-pinned-resolved-interaction",
+              "b-linting-v1"
+            ],
+            "retrievalLatencyMs": 6.5,
+            "retrievalPrecision": 0.0,
+            "retrievalRecall": null
+          },
+          {
+            "caseId": "relation-does-not-appear-as-entity",
+            "category": "Relation expansion",
+            "expected_ids": [
+              "b-auth-depends-redis",
+              "b-redis-code"
+            ],
+            "failure_categories": {
+              "unexpected_belief": 1
+            },
+            "failures": [
+              "unexpected belief in relevantBeliefs: b-linting-v0"
+            ],
+            "passed": false,
+            "pinned_ids": [
+              "b-db-decision",
+              "b-linting-current"
+            ],
+            "relevant_ids": [
+              "b-auth-depends-redis",
+              "b-linting-v0",
+              "b-redis-code"
+            ],
+            "retrievalLatencyMs": 6.65,
+            "retrievalPrecision": 0.6666666666666666,
+            "retrievalRecall": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "schema": "precision-experiment-independent-audit-v1",
+  "source_equivalence": {
+    "all_current_source_bytes_identical": true,
+    "files": 33,
+    "measured_commit": "f67f14d3bd510bb901973d57453782a9a63be95b",
+    "source_files": {
+      "benchmarks/competitors/precisionmembench/providers_config.json": "6022843edfe1fafe6d91e06179d9098fda1bbfa80cb85af4a93bc0bb00189d8d",
+      "benchmarks/competitors/precisionmembench/run_official.py": "09d1814e783e90ddd33e5ca3385098990b50e2bad6d696842b2bc1ed8215a6f2",
+      "benchmarks/precisionmem_experiment.py": "6bd1a43d3ee3da8aba14afc4c9bdc7f76df0459f012f60817671533e80fc779a",
+      "benchmarks/precisionmem_experimental_service.py": "8e62efa2e1948c3faa82ee4dd90cfbed6e8a228385fa2cca530a99d463ddd912",
+      "benchmarks/precisionmem_service.py": "667ad0851a83196578e62fad3de80da071565f6c49834a73b97995cd7f217307",
+      "src/memory_book/__init__.py": "aa31fe48ed04c8878e13536813d1f3332a0e07203c2568f90ffaefea7ba14738",
+      "src/memory_book/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "src/memory_book/_text_backend.py": "b8268cbc11d49be34fa83e1c8d7a46b481f2caf159ab7f4425f8198e76063b45",
+      "src/memory_book/aml.py": "15b8be5df14904be80772cc2825f57dc7732bb77437ff375ce7235b6fe83c8af",
+      "src/memory_book/cli.py": "5c7e8d571d0fd641d142dec00f73ed8fd7d2e224515e673beecfc018b8f53947",
+      "src/memory_book/clients.py": "b1329fb564acc79a14e2d281bae0687224d63323ac129aa602899a4d0f0b576c",
+      "src/memory_book/context_budget.py": "cab5bb22c729a56ab7a0b8464beabe0f619bbcc9219c22246c47367a2b2014d9",
+      "src/memory_book/directory.py": "019d1b06482c2287cc5f192d44d2a379753f83910a1945dd3ad77834bbfb9e6d",
+      "src/memory_book/evidence_pack.py": "bed65c5356196e980765f6fc5ed3a69bffd05c089a3134bdce1efdde5f6f6fdf",
+      "src/memory_book/evidence_pack_fast.py": "73787438f1e7956903b26acc6e3e33d82c3422056b24a1491df205b49d1bb3df",
+      "src/memory_book/formats.py": "9b03524f6ae77aa1f0b73b4b74266da506421919135a6975ea692cac30eb48d1",
+      "src/memory_book/importers.py": "aa5c0ab87f4727762f9e69af7cf2ea539f0c1ab73bf8f524714a2935356ffcc8",
+      "src/memory_book/integration.py": "ea0447b2e04c266b3a269315f1c11c4b2d9fba14eb9e2702cd7368413df301ff",
+      "src/memory_book/maintenance.py": "a9fb2d53b2afc7fcf8347750118b6f581dbdd80dbb270f1808daa14af73ba7ba",
+      "src/memory_book/mcp_server.py": "e438d4769fda40a993580324ff695cdddade2c881a5cb1db05b17687e6ced8c4",
+      "src/memory_book/paths.py": "d7865c48e2c09eca14c00b20efd306f591d3876fa5c19ba39c2716eb09be7137",
+      "src/memory_book/precision_recall.py": "3a4851fb2f6a2b6f005ca0584966b0299c479f2b62ef62e8f347299d88af2209",
+      "src/memory_book/scope.py": "58eeaf7257b65275550507582ee25a62aaf19734bceb6f6cc253cf4febb60f2c",
+      "src/memory_book/segmentation.py": "4eb0eb70fc3a0751a511811fcf54a147e78a427d93a719cda060cc01c0aa6f8b",
+      "src/memory_book/semantic.py": "76aaaf40144146c5b3e6c542c1a3dedcad1a19f78d654da613dc085586bec6fd",
+      "src/memory_book/service.py": "2ab8da2433fb3573547f8c16fb0fccaa0493da5ba001d18d74b5da3622cc0c3a",
+      "src/memory_book/store.py": "7e8157f651204fcbad01e28fb968d8bb22957b8c578189bb36ce4ac981aba8a1",
+      "src/memory_book/sync.py": "bd149afe6bb93594cfb64bcfd908eb358fb31b3e2c0ca741edac72d705b64372",
+      "src/memory_book/text.py": "b27b2a4992d1530736b502f00d80b6c442ccaca534b16c1eb6a750e31436b6c7",
+      "src/memory_book/token_budget.py": "910de5a73eecbf3b6ebde521c2a274f3d31ba251a90f12a46abd3e0f3d2dbfce",
+      "src/memory_book/web.py": "dc3be1b8dda2f46c6dc8312e64e4b7f9c1a1cc2fca15bbba639c71c8d04f34d1",
+      "tests/test_precision_recall.py": "64056be45d4afdbfdea595f441da399f8156bcd2b1423e081c243fe740241022",
+      "tests/test_precisionmem_experimental_service.py": "7f6af2b4ed11e2cb749f68ec145e28c639c4815a19a67a5b8c4eb1a1aea7da46"
+    }
+  },
+  "verified": true
+}

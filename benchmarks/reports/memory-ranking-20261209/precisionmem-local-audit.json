@@ -1,0 +1,2081 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-09",
+  "audit_timestamp_utc": "2026-12-09T03:51:36.663859+00:00",
+  "audit_kind": "independent static audit of completed local official-harness artifacts; no benchmark rerun",
+  "official_rank": null,
+  "maintainer_verified": false,
+  "complete_local_execution": true,
+  "new_algorithm_selected_by_this_audit": false,
+  "benchmark_commit": "61a712a1754e7d27b6dee42da32a2c214b003ece",
+  "source_freeze": {
+    "artifact": {
+      "path": ".artifacts/precisionmem-20261209/local-native/freeze.json",
+      "bytes": 4351,
+      "sha256": "63f513aa1c3ebec91016adfac8976f65635f606aacce97bdbb92b8baf0d89433"
+    },
+    "created_utc": "2026-12-09T03:39:03Z",
+    "recorded_core_commit": "38c4b88d9efb908f879e18f7a097aa8bbe15e8a9",
+    "recorded_core_commit_is_not_entire_executed_tree": true,
+    "files_differing_from_recorded_core_commit": [
+      {
+        "path": "benchmarks/precisionmem_service.py",
+        "present_at_recorded_commit": false
+      },
+      {
+        "path": "src/memory_book/evidence_pack_fast.py",
+        "present_at_recorded_commit": false
+      }
+    ],
+    "native_pmb_paths": [
+      "benchmarks/precisionmem_service.py",
+      "src/memory_book/__init__.py",
+      "src/memory_book/store.py",
+      "src/memory_book/segmentation.py",
+      "src/memory_book/text.py",
+      "src/memory_book/_text_backend.py",
+      "src/memory_book/token_budget.py",
+      "src/memory_book/context_budget.py"
+    ],
+    "native_pmb_paths_all_match": true,
+    "current_differences_from_frozen_files": [
+      "src/memory_book/aml.py"
+    ],
+    "current_differences_interpretation": "Post-run AML/optional packer integration is separate from the native PMB path; original freeze is retained without rewriting. Inspect the per-file checks for the audit-time state.",
+    "file_checks": [
+      {
+        "path": "benchmarks/precisionmem_service.py",
+        "frozen_sha256": "667ad0851a83196578e62fad3de80da071565f6c49834a73b97995cd7f217307",
+        "current_sha256": "667ad0851a83196578e62fad3de80da071565f6c49834a73b97995cd7f217307",
+        "matches": true,
+        "in_native_pmb_path": true
+      },
+      {
+        "path": "src/memory_book/__init__.py",
+        "frozen_sha256": "aa31fe48ed04c8878e13536813d1f3332a0e07203c2568f90ffaefea7ba14738",
+        "current_sha256": "aa31fe48ed04c8878e13536813d1f3332a0e07203c2568f90ffaefea7ba14738",
+        "matches": true,
+        "in_native_pmb_path": true
+      },
+      {
+        "path": "src/memory_book/__main__.py",
+        "frozen_sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+        "current_sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/_text_backend.py",
+        "frozen_sha256": "b8268cbc11d49be34fa83e1c8d7a46b481f2caf159ab7f4425f8198e76063b45",
+        "current_sha256": "b8268cbc11d49be34fa83e1c8d7a46b481f2caf159ab7f4425f8198e76063b45",
+        "matches": true,
+        "in_native_pmb_path": true
+      },
+      {
+        "path": "src/memory_book/aml.py",
+        "frozen_sha256": "aeb271c839604e093d855c0131a1047e65e7e9e3aba03d0c3994ccef61d31004",
+        "current_sha256": "15b8be5df14904be80772cc2825f57dc7732bb77437ff375ce7235b6fe83c8af",
+        "matches": false,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/cli.py",
+        "frozen_sha256": "5c7e8d571d0fd641d142dec00f73ed8fd7d2e224515e673beecfc018b8f53947",
+        "current_sha256": "5c7e8d571d0fd641d142dec00f73ed8fd7d2e224515e673beecfc018b8f53947",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/clients.py",
+        "frozen_sha256": "b1329fb564acc79a14e2d281bae0687224d63323ac129aa602899a4d0f0b576c",
+        "current_sha256": "b1329fb564acc79a14e2d281bae0687224d63323ac129aa602899a4d0f0b576c",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/context_budget.py",
+        "frozen_sha256": "cab5bb22c729a56ab7a0b8464beabe0f619bbcc9219c22246c47367a2b2014d9",
+        "current_sha256": "cab5bb22c729a56ab7a0b8464beabe0f619bbcc9219c22246c47367a2b2014d9",
+        "matches": true,
+        "in_native_pmb_path": true
+      },
+      {
+        "path": "src/memory_book/directory.py",
+        "frozen_sha256": "019d1b06482c2287cc5f192d44d2a379753f83910a1945dd3ad77834bbfb9e6d",
+        "current_sha256": "019d1b06482c2287cc5f192d44d2a379753f83910a1945dd3ad77834bbfb9e6d",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/evidence_pack.py",
+        "frozen_sha256": "bed65c5356196e980765f6fc5ed3a69bffd05c089a3134bdce1efdde5f6f6fdf",
+        "current_sha256": "bed65c5356196e980765f6fc5ed3a69bffd05c089a3134bdce1efdde5f6f6fdf",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/evidence_pack_fast.py",
+        "frozen_sha256": "73787438f1e7956903b26acc6e3e33d82c3422056b24a1491df205b49d1bb3df",
+        "current_sha256": "73787438f1e7956903b26acc6e3e33d82c3422056b24a1491df205b49d1bb3df",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/formats.py",
+        "frozen_sha256": "9b03524f6ae77aa1f0b73b4b74266da506421919135a6975ea692cac30eb48d1",
+        "current_sha256": "9b03524f6ae77aa1f0b73b4b74266da506421919135a6975ea692cac30eb48d1",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/importers.py",
+        "frozen_sha256": "aa5c0ab87f4727762f9e69af7cf2ea539f0c1ab73bf8f524714a2935356ffcc8",
+        "current_sha256": "aa5c0ab87f4727762f9e69af7cf2ea539f0c1ab73bf8f524714a2935356ffcc8",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/integration.py",
+        "frozen_sha256": "ea0447b2e04c266b3a269315f1c11c4b2d9fba14eb9e2702cd7368413df301ff",
+        "current_sha256": "ea0447b2e04c266b3a269315f1c11c4b2d9fba14eb9e2702cd7368413df301ff",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/maintenance.py",
+        "frozen_sha256": "a9fb2d53b2afc7fcf8347750118b6f581dbdd80dbb270f1808daa14af73ba7ba",
+        "current_sha256": "a9fb2d53b2afc7fcf8347750118b6f581dbdd80dbb270f1808daa14af73ba7ba",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/mcp_server.py",
+        "frozen_sha256": "e438d4769fda40a993580324ff695cdddade2c881a5cb1db05b17687e6ced8c4",
+        "current_sha256": "e438d4769fda40a993580324ff695cdddade2c881a5cb1db05b17687e6ced8c4",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/paths.py",
+        "frozen_sha256": "d7865c48e2c09eca14c00b20efd306f591d3876fa5c19ba39c2716eb09be7137",
+        "current_sha256": "d7865c48e2c09eca14c00b20efd306f591d3876fa5c19ba39c2716eb09be7137",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/scope.py",
+        "frozen_sha256": "58eeaf7257b65275550507582ee25a62aaf19734bceb6f6cc253cf4febb60f2c",
+        "current_sha256": "58eeaf7257b65275550507582ee25a62aaf19734bceb6f6cc253cf4febb60f2c",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/segmentation.py",
+        "frozen_sha256": "4eb0eb70fc3a0751a511811fcf54a147e78a427d93a719cda060cc01c0aa6f8b",
+        "current_sha256": "4eb0eb70fc3a0751a511811fcf54a147e78a427d93a719cda060cc01c0aa6f8b",
+        "matches": true,
+        "in_native_pmb_path": true
+      },
+      {
+        "path": "src/memory_book/semantic.py",
+        "frozen_sha256": "76aaaf40144146c5b3e6c542c1a3dedcad1a19f78d654da613dc085586bec6fd",
+        "current_sha256": "76aaaf40144146c5b3e6c542c1a3dedcad1a19f78d654da613dc085586bec6fd",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/service.py",
+        "frozen_sha256": "2ab8da2433fb3573547f8c16fb0fccaa0493da5ba001d18d74b5da3622cc0c3a",
+        "current_sha256": "2ab8da2433fb3573547f8c16fb0fccaa0493da5ba001d18d74b5da3622cc0c3a",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/store.py",
+        "frozen_sha256": "7e8157f651204fcbad01e28fb968d8bb22957b8c578189bb36ce4ac981aba8a1",
+        "current_sha256": "7e8157f651204fcbad01e28fb968d8bb22957b8c578189bb36ce4ac981aba8a1",
+        "matches": true,
+        "in_native_pmb_path": true
+      },
+      {
+        "path": "src/memory_book/sync.py",
+        "frozen_sha256": "bd149afe6bb93594cfb64bcfd908eb358fb31b3e2c0ca741edac72d705b64372",
+        "current_sha256": "bd149afe6bb93594cfb64bcfd908eb358fb31b3e2c0ca741edac72d705b64372",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/text.py",
+        "frozen_sha256": "b27b2a4992d1530736b502f00d80b6c442ccaca534b16c1eb6a750e31436b6c7",
+        "current_sha256": "b27b2a4992d1530736b502f00d80b6c442ccaca534b16c1eb6a750e31436b6c7",
+        "matches": true,
+        "in_native_pmb_path": true
+      },
+      {
+        "path": "src/memory_book/token_budget.py",
+        "frozen_sha256": "910de5a73eecbf3b6ebde521c2a274f3d31ba251a90f12a46abd3e0f3d2dbfce",
+        "current_sha256": "910de5a73eecbf3b6ebde521c2a274f3d31ba251a90f12a46abd3e0f3d2dbfce",
+        "matches": true,
+        "in_native_pmb_path": true
+      },
+      {
+        "path": "src/memory_book/web.py",
+        "frozen_sha256": "dc3be1b8dda2f46c6dc8312e64e4b7f9c1a1cc2fca15bbba639c71c8d04f34d1",
+        "current_sha256": "dc3be1b8dda2f46c6dc8312e64e4b7f9c1a1cc2fca15bbba639c71c8d04f34d1",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/_native.c",
+        "frozen_sha256": "e0189243908da1035181911244301083877f44502064f8435ff3ce6363f88aad",
+        "current_sha256": "e0189243908da1035181911244301083877f44502064f8435ff3ce6363f88aad",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/_native_excerpt.h",
+        "frozen_sha256": "973e1c0490b2287e117c9b67b2b27f39105996b27e11317085226e1da0d5dab2",
+        "current_sha256": "973e1c0490b2287e117c9b67b2b27f39105996b27e11317085226e1da0d5dab2",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/_native_lexical.h",
+        "frozen_sha256": "9e97f50d818cbdd8db61462e1f5d5b73ba82a871815d92a1403a64855d62913f",
+        "current_sha256": "9e97f50d818cbdd8db61462e1f5d5b73ba82a871815d92a1403a64855d62913f",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/_native_rank.h",
+        "frozen_sha256": "6f21ef972190dc65545e0b9109ab6b529881fbe1e8be3acb198441c95a1f320c",
+        "current_sha256": "6f21ef972190dc65545e0b9109ab6b529881fbe1e8be3acb198441c95a1f320c",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/_native_segmentation.h",
+        "frozen_sha256": "c0360b03583067e53509b822c34ec544d4dd4c218e9d1a2638df7a1803c503e6",
+        "current_sha256": "c0360b03583067e53509b822c34ec544d4dd4c218e9d1a2638df7a1803c503e6",
+        "matches": true,
+        "in_native_pmb_path": false
+      },
+      {
+        "path": "src/memory_book/_native_source.h",
+        "frozen_sha256": "ff0fba96f09dfe103887b564e68f987b3840431c2d569558f204e29ec1c1bc5e",
+        "current_sha256": "ff0fba96f09dfe103887b564e68f987b3840431c2d569558f204e29ec1c1bc5e",
+        "matches": true,
+        "in_native_pmb_path": false
+      }
+    ],
+    "runtime": {
+      "python": "3.12.16",
+      "node": "v24.22.3",
+      "npm": "11.21.3",
+      "text_backend_native_loaded": false,
+      "transport_dependencies": {
+        "fastapi": "0.141.1",
+        "uvicorn": "0.52.1",
+        "starlette": "1.6.0",
+        "pydantic": "2.13.4"
+      },
+      "model_calls": 0
+    },
+    "runtime_text_backend": "python",
+    "native_path_does_not_import": [
+      "memory_book.aml",
+      "memory_book.evidence_pack",
+      "memory_book.evidence_pack_fast"
+    ]
+  },
+  "upstream_integrity": {
+    "local_head": "61a712a1754e7d27b6dee42da32a2c214b003ece",
+    "tracked_changed_paths": [
+      "providers.config.json"
+    ],
+    "provider_config_delta": {
+      "added": [
+        "ai-memory-book"
+      ],
+      "removed": [],
+      "changed_existing": [],
+      "added_entry_matches_freeze": true,
+      "current_config_sha256": "40915de89b8e983b088131d7584205ba6ff625f1cad34467324f70d4dde46ef7",
+      "frozen_provider_entry": {
+        "envVar": "AI_MEMORY_BOOK_URL",
+        "defaultUrl": "http://127.0.0.1:8080",
+        "seedDelayMs": 0,
+        "beliefToText": "canonical_name_aliases",
+        "supportsUpdate": false,
+        "supportsMultiScope": false,
+        "waitAfterSeed": false
+      }
+    },
+    "checked_files": [
+      {
+        "path": "fixtures/retrieval.cases.json",
+        "sha256": "09e99f0852280538abe34b03570f65583fdb10df3c554b7150f0f665d5db709c",
+        "matches_committed_bytes": true,
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/fixtures/retrieval.cases.json"
+      },
+      {
+        "path": "fixtures/session-retrieval.cases.json",
+        "sha256": "f24a359cdb2bf50237e1ab463af938cd54a81917f64c8d97304de318aed4cc1c",
+        "matches_committed_bytes": true,
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/fixtures/session-retrieval.cases.json"
+      },
+      {
+        "path": "fixtures/beliefs.seed.json",
+        "sha256": "35659b3b9a581b644fc6746e1b4e902c3e7b56c0973b546bf7b0816a69e3de98",
+        "matches_committed_bytes": true,
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/fixtures/beliefs.seed.json"
+      },
+      {
+        "path": "src/retrieval.external.eval.test.ts",
+        "sha256": "696805a336a9c1d20949849e9b9906c58a5680cb786aa3ceb41ed3c3523a87b3",
+        "matches_committed_bytes": true,
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/src/retrieval.external.eval.test.ts"
+      },
+      {
+        "path": "src/session-retrieval.external.eval.test.ts",
+        "sha256": "24773ed383b222e329565c02085b3da38b212abbefd8994bf40f0d0062cf9f74",
+        "matches_committed_bytes": true,
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/src/session-retrieval.external.eval.test.ts"
+      },
+      {
+        "path": "src/adapters/baseAdapter.ts",
+        "sha256": "61bf7189ce099ca4512c841c274d057bf8b9ad2eafdbfa5dd3d876fd02b6414d",
+        "matches_committed_bytes": true,
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/src/adapters/baseAdapter.ts"
+      },
+      {
+        "path": "src/adapters/universalSessionAdapter.ts",
+        "sha256": "c2992673534c2322b688a947ee0240b06790c80e980c8735cea7875b7ed00060",
+        "matches_committed_bytes": true,
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/src/adapters/universalSessionAdapter.ts"
+      },
+      {
+        "path": "src/utils/buildRetrievalReport.ts",
+        "sha256": "809c77fccbf0e3b3001a2c396f4c6dc515d4f1f19b293373c8abca9239fcfa9b",
+        "matches_committed_bytes": true,
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/src/utils/buildRetrievalReport.ts"
+      },
+      {
+        "path": "src/utils/runProvenance.ts",
+        "sha256": "f1c2cbabc50d52e368818599689a1b986db8a6611f0c4fadef6756d91f0d6ab6",
+        "matches_committed_bytes": true,
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/src/utils/runProvenance.ts"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "e3204a2548ce6ea9c65f861780323f34fbd703b7d66e52a0efcce2948219f939",
+        "matches_committed_bytes": true,
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/package-lock.json"
+      },
+      {
+        "path": "README.md",
+        "sha256": "69522ab5d488e26dbab1c2c4354636864f0587126a38af3a3199e8a64f837e01",
+        "matches_committed_bytes": true,
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/README.md"
+      },
+      {
+        "path": "SUBMITTING.md",
+        "sha256": "244d83ed1dc8fc7488f0a0a6aed808de7e4ef9722ac66a04cd35377bdefc4e62",
+        "matches_committed_bytes": true,
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/SUBMITTING.md"
+      }
+    ],
+    "package_lock_matches_freeze": true,
+    "fixtures_and_harness_unmodified": true
+  },
+  "artifacts": [
+    {
+      "path": ".artifacts/precisionmem-20261209/local-native/retrieval-report-ai-memory-book.json",
+      "bytes": 68644,
+      "sha256": "3b8087b7f1d802d15a665de0f53955dd0f18afd9caefc95f2318c9ee884e8776"
+    },
+    {
+      "path": ".artifacts/precisionmem-20261209/local-native/session-retrieval-report-ai-memory-book.json",
+      "bytes": 17545,
+      "sha256": "6ed15f4d6f8dd1806bbb1b06dfe78d864e0cfe6324513905cec440aa24770eb6"
+    },
+    {
+      "path": ".artifacts/precisionmem-20261209/local-native/execution.json",
+      "bytes": 5054,
+      "sha256": "b5428687133134d4e3a9c31b535b4eb229cf7644dffc87b29d84126cb81b8f03"
+    }
+  ],
+  "execution_receipt_matches_report_hashes": true,
+  "suite_exit_codes": [
+    1,
+    1
+  ],
+  "single_turn": {
+    "identity": {
+      "expected_count": 77,
+      "actual_count": 77,
+      "same_order": true,
+      "missing": [],
+      "extra": [],
+      "duplicates": [],
+      "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+      "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+    },
+    "expected_case_ids": [
+      "happy-stack-repository-layer",
+      "happy-alias-match-kubernetes",
+      "alias-kube-resolves",
+      "alias-gha-resolves",
+      "long-query-rambling-kubernetes",
+      "out-of-scope-coin-collecting",
+      "happy-writing-scope",
+      "conflict-scope-disambiguation-redis-writing",
+      "conflict-scope-disambiguation-redis-code",
+      "multi-scope-redis-both-surfaces",
+      "conflict-mongodb-supersedes-sqlalchemy",
+      "edge-empty-query",
+      "edge-short-query-raw-passthrough",
+      "isolation-user-scoping",
+      "questions-pinned-active-only",
+      "alias-ts-resolves",
+      "alias-mongo-resolves",
+      "alias-reactjs-resolves",
+      "alias-protagonist-resolves",
+      "canonical-name-match-mara",
+      "alias-pov-shift-resolves",
+      "alias-base-class-retrieves-composition",
+      "alias-exceptions-retrieves-error-handling",
+      "filter-resolved-at-excluded",
+      "scope-bleed-questions-code-excludes-writing",
+      "persona-prelude-content-present",
+      "edge-short-query-score-clears",
+      "edge-whitespace-query",
+      "score-boundary-weak-match-filtered",
+      "user-edited-cross-scope-surfaces",
+      "user-edited-absent-without-flag",
+      "ranking-canonical-name-over-content",
+      "messy-typo-blind-spot",
+      "messy-all-caps-case-insensitive",
+      "messy-filler-heavy-extraction",
+      "messy-negation-surfaces-topic",
+      "messy-compound-surfaces-two-beliefs",
+      "cap-stress-compound-six-entities",
+      "cap-stress-kitchen-sink-exceeds-twelve",
+      "cap-stress-late-position-entity-at-risk",
+      "fuzzy-single-edit-fires-non-pinned",
+      "fuzzy-scope-filter-discriminates-after-fuzzy-fires",
+      "fuzzy-prefix-blocks-transitive-match",
+      "fuzzy-abbreviation-prefix-blind-spot",
+      "fuzzy-two-edit-transposition-blocked",
+      "fuzzy-single-term-only-signal",
+      "universal-scope-belief-content-in-persona-prelude",
+      "type-isolation-open-question-not-in-relevant",
+      "multi-hop-supersession-chain-all-excluded",
+      "cross-scope-one-empty-domain-does-not-degrade",
+      "ranking-orderedbefore-alias-beats-content",
+      "cold-start-user-no-beliefs",
+      "narrator-voice-pinned-in-own-scope",
+      "multi-scope-prelude-uses-primary-scope-only",
+      "why-it-matters-not-indexed-blind-spot",
+      "budget-ceiling-evicts-relevant-beliefs",
+      "negative-guidance-mongoose",
+      "recency-tiebreak-reinforcement",
+      "preference-flood-relevant-entity-survives",
+      "cross-scope-non-user-edited-blocked",
+      "alias-two-word-shingle-dead-letter",
+      "alias-dlq-abbreviation-resolves",
+      "counter-signal-jest-surfaces-vitest",
+      "relation-type-expands-participants",
+      "relation-participant-open-question-routes-correctly",
+      "relation-expansion-respects-scope-filter",
+      "subtype-expertise-retrieval",
+      "pinned-plus-resolved-excluded-from-questions",
+      "zero-reinforcement-fresh-belief-surfaces",
+      "budget-zero-graceful-empty",
+      "budget-one-pinned-wins-over-relevant",
+      "multi-scope-code-writing-dedup-no-double-surface",
+      "empty-alias-belief-content-path-only",
+      "universal-scope-explicit-query-no-relevant",
+      "negation-query-still-surfaces-rejected-tool",
+      "superseded-chain-query-terminal-only",
+      "relation-does-not-appear-as-entity"
+    ],
+    "active_case_ids": [
+      "happy-alias-match-kubernetes",
+      "alias-kube-resolves",
+      "alias-gha-resolves",
+      "long-query-rambling-kubernetes",
+      "conflict-scope-disambiguation-redis-writing",
+      "conflict-scope-disambiguation-redis-code",
+      "multi-scope-redis-both-surfaces",
+      "edge-short-query-raw-passthrough",
+      "alias-ts-resolves",
+      "alias-mongo-resolves",
+      "alias-reactjs-resolves",
+      "alias-protagonist-resolves",
+      "alias-pov-shift-resolves",
+      "alias-base-class-retrieves-composition",
+      "alias-exceptions-retrieves-error-handling",
+      "edge-short-query-score-clears",
+      "ranking-canonical-name-over-content",
+      "messy-typo-blind-spot",
+      "messy-all-caps-case-insensitive",
+      "messy-filler-heavy-extraction",
+      "messy-negation-surfaces-topic",
+      "messy-compound-surfaces-two-beliefs",
+      "cap-stress-compound-six-entities",
+      "cap-stress-kitchen-sink-exceeds-twelve",
+      "cap-stress-late-position-entity-at-risk",
+      "fuzzy-single-edit-fires-non-pinned",
+      "fuzzy-scope-filter-discriminates-after-fuzzy-fires",
+      "fuzzy-two-edit-transposition-blocked",
+      "fuzzy-single-term-only-signal",
+      "cross-scope-one-empty-domain-does-not-degrade",
+      "ranking-orderedbefore-alias-beats-content",
+      "negative-guidance-mongoose",
+      "preference-flood-relevant-entity-survives",
+      "alias-two-word-shingle-dead-letter",
+      "alias-dlq-abbreviation-resolves",
+      "counter-signal-jest-surfaces-vitest",
+      "relation-type-expands-participants",
+      "relation-participant-open-question-routes-correctly",
+      "relation-expansion-respects-scope-filter",
+      "subtype-expertise-retrieval",
+      "zero-reinforcement-fresh-belief-surfaces",
+      "negation-query-still-surfaces-rejected-tool",
+      "relation-does-not-appear-as-entity"
+    ],
+    "active_case_count": 43,
+    "ingested_ids": {
+      "expected_count": 35,
+      "actual_count": 35,
+      "same_order": true,
+      "missing": [],
+      "extra": [],
+      "duplicates": [],
+      "expected_ids_sha256": "3ea54db258e2a0cbd44167be74750b93164880fc627335cb00c3047446078160",
+      "actual_ids_sha256": "3ea54db258e2a0cbd44167be74750b93164880fc627335cb00c3047446078160"
+    },
+    "reported_summary": {
+      "meanLatencyMs": 10.38,
+      "p50LatencyMs": 9.34,
+      "p95LatencyMs": 21.23,
+      "caseCount": 77,
+      "meanPrecision": 0.3195,
+      "meanRecall": 0.9468,
+      "totalPassed": 23,
+      "totalCases": 77,
+      "passRate": 0.2987,
+      "activeRetrievalPasses": 6,
+      "passTypes": {
+        "activeRetrieval": 6,
+        "structural": 11,
+        "triviallyEmpty": 6
+      },
+      "categories": [
+        {
+          "category": "Alias resolution",
+          "caseCount": 23,
+          "passed": 5,
+          "failed": 18,
+          "meanPrecision": 0.5254,
+          "meanRecall": 0.987
+        },
+        {
+          "category": "Scope disambiguation",
+          "caseCount": 12,
+          "passed": 3,
+          "failed": 9,
+          "meanPrecision": 0.1429,
+          "meanRecall": 1
+        },
+        {
+          "category": "Fuzzy matching and prefix guards",
+          "caseCount": 7,
+          "passed": 2,
+          "failed": 5,
+          "meanPrecision": 0.2167,
+          "meanRecall": 0.6
+        },
+        {
+          "category": "Type routing and open questions",
+          "caseCount": 6,
+          "passed": 1,
+          "failed": 5,
+          "meanPrecision": 0.1667,
+          "meanRecall": 1
+        },
+        {
+          "category": "Design boundary cases",
+          "caseCount": 6,
+          "passed": 3,
+          "failed": 3,
+          "meanPrecision": 0.0476,
+          "meanRecall": 1
+        },
+        {
+          "category": "Budget eviction and capacity",
+          "caseCount": 5,
+          "passed": 3,
+          "failed": 2,
+          "meanPrecision": 0.4167,
+          "meanRecall": 1
+        },
+        {
+          "category": "Persona prelude content",
+          "caseCount": 4,
+          "passed": 3,
+          "failed": 1,
+          "meanPrecision": 0,
+          "meanRecall": null
+        },
+        {
+          "category": "Relation expansion",
+          "caseCount": 4,
+          "passed": 0,
+          "failed": 4,
+          "meanPrecision": 0.4214,
+          "meanRecall": 1
+        },
+        {
+          "category": "Supersession chain exclusion",
+          "caseCount": 3,
+          "passed": 0,
+          "failed": 3,
+          "meanPrecision": 0,
+          "meanRecall": null
+        },
+        {
+          "category": "Ranking stability",
+          "caseCount": 3,
+          "passed": 1,
+          "failed": 2,
+          "meanPrecision": 0.3667,
+          "meanRecall": 1
+        },
+        {
+          "category": "Counter-signal retrieval",
+          "caseCount": 2,
+          "passed": 0,
+          "failed": 2,
+          "meanPrecision": 0.3214,
+          "meanRecall": 1
+        },
+        {
+          "category": "Cross-user isolation",
+          "caseCount": 1,
+          "passed": 1,
+          "failed": 0,
+          "meanPrecision": 0,
+          "meanRecall": null
+        },
+        {
+          "category": "Cold start behavior",
+          "caseCount": 1,
+          "passed": 1,
+          "failed": 0,
+          "meanPrecision": null,
+          "meanRecall": null
+        }
+      ]
+    },
+    "precision": {
+      "non_null_count": 61,
+      "null_count": 16,
+      "sum_of_per_case_values": 19.49047619047619,
+      "mean_unrounded": 0.3195160031225605,
+      "mean_rounded_4": 0.3195,
+      "reported_mean": 0.3195,
+      "matches_reported_4dp": true
+    },
+    "recall": {
+      "non_null_count": 43,
+      "null_count": 34,
+      "sum_of_per_case_values": 40.714285714285715,
+      "mean_unrounded": 0.946843853820598,
+      "mean_rounded_4": 0.9468,
+      "reported_mean": 0.9468,
+      "matches_reported_4dp": true
+    },
+    "per_case_precision_recall_recomputed_from_fixture_mismatches": [],
+    "recomputed_pass_types": {
+      "activeRetrieval": 6,
+      "structural": 11,
+      "triviallyEmpty": 6
+    },
+    "recomputed_pass_types_match": true,
+    "failures": {
+      "failed_records": 54,
+      "failure_message_count": 155,
+      "failure_message_families": {
+        "unexpected belief in relevantBeliefs": 151,
+        "missing expected belief": 4
+      },
+      "unknown_failure_messages": [],
+      "pass_flag_matches_empty_failure_list": true,
+      "all_latencies_finite_nonnegative": true
+    },
+    "missing_belief_cases": [
+      {
+        "case_id": "cap-stress-kitchen-sink-exceeds-twelve",
+        "messages": [
+          "missing expected belief: b-react-entity",
+          "missing expected belief: b-kubernetes-entity"
+        ]
+      },
+      {
+        "case_id": "fuzzy-two-edit-transposition-blocked",
+        "messages": [
+          "missing expected belief: b-ts-pref"
+        ]
+      },
+      {
+        "case_id": "fuzzy-single-term-only-signal",
+        "messages": [
+          "missing expected belief: b-mongo-raw-driver"
+        ]
+      }
+    ]
+  },
+  "session": {
+    "identity": {
+      "expected_count": 12,
+      "actual_count": 12,
+      "same_order": true,
+      "missing": [],
+      "extra": [],
+      "duplicates": [],
+      "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+      "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+    },
+    "expected_case_turn_ids": [
+      [
+        "session-drift-noise-10-turns-implicit-redis",
+        0
+      ],
+      [
+        "session-drift-noise-10-turns-implicit-redis",
+        1
+      ],
+      [
+        "session-drift-noise-10-turns-implicit-redis",
+        2
+      ],
+      [
+        "session-drift-noise-10-turns-implicit-redis",
+        3
+      ],
+      [
+        "session-drift-noise-10-turns-implicit-redis",
+        4
+      ],
+      [
+        "session-drift-noise-10-turns-implicit-redis",
+        5
+      ],
+      [
+        "session-drift-noise-10-turns-implicit-redis",
+        6
+      ],
+      [
+        "session-drift-noise-10-turns-implicit-redis",
+        7
+      ],
+      [
+        "session-drift-noise-10-turns-implicit-redis",
+        8
+      ],
+      [
+        "session-drift-noise-10-turns-implicit-redis",
+        9
+      ],
+      [
+        "session-drift-noise-10-turns-implicit-redis",
+        10
+      ],
+      [
+        "cross-session-formative-turn-surfaces-via-belief-join",
+        0
+      ]
+    ],
+    "fixture_case_turn_counts": {
+      "session-drift-noise-10-turns-implicit-redis": 11,
+      "cross-session-formative-turn-surfaces-via-belief-join": 1
+    },
+    "ingested_ids": {
+      "expected_count": 35,
+      "actual_count": 35,
+      "same_order": true,
+      "missing": [],
+      "extra": [],
+      "duplicates": [],
+      "expected_ids_sha256": "3ea54db258e2a0cbd44167be74750b93164880fc627335cb00c3047446078160",
+      "actual_ids_sha256": "3ea54db258e2a0cbd44167be74750b93164880fc627335cb00c3047446078160"
+    },
+    "reported_summary": {
+      "meanLatencyMs": 33.05,
+      "p50LatencyMs": 31.15,
+      "p95LatencyMs": 68.28,
+      "caseCount": 2,
+      "meanPrecision": 0.1968,
+      "meanRecall": 1,
+      "totalPassed": 0,
+      "totalCases": 12,
+      "passRate": 0,
+      "activeRetrievalPasses": 0,
+      "passTypes": {
+        "activeRetrieval": 0,
+        "structural": 0,
+        "triviallyEmpty": 0
+      },
+      "categories": [
+        {
+          "category": "Session-level noise isolation",
+          "caseCount": 12,
+          "passed": 0,
+          "failed": 12,
+          "meanPrecision": 0.1968,
+          "meanRecall": 1
+        }
+      ],
+      "turnCount": 12
+    },
+    "precision": {
+      "non_null_count": 12,
+      "null_count": 0,
+      "sum_of_per_case_values": 2.361111111111111,
+      "mean_unrounded": 0.19675925925925924,
+      "mean_rounded_4": 0.1968,
+      "reported_mean": 0.1968,
+      "matches_reported_4dp": true
+    },
+    "recall": {
+      "non_null_count": 11,
+      "null_count": 1,
+      "sum_of_per_case_values": 11,
+      "mean_unrounded": 1,
+      "mean_rounded_4": 1,
+      "reported_mean": 1,
+      "matches_reported_4dp": true
+    },
+    "drift": {
+      "non_null_count": 12,
+      "null_count": 0,
+      "sum_of_per_case_values": 9.638888888888888,
+      "mean_unrounded": 0.8032407407407407,
+      "mean_rounded_4": 0.8032,
+      "reported_mean": null,
+      "matches_reported_4dp": true
+    },
+    "drift_definition": "Official session scorer uses 1 - retrievalPrecision, or zero if precision is null; this is not an independent count of off-topic-origin memories.",
+    "per_turn_metrics_recomputed_from_fixture_mismatches": [],
+    "failures": {
+      "failed_records": 12,
+      "failure_message_count": 70,
+      "failure_message_families": {
+        "unexpected relevant belief": 66,
+        "noise belief surfaced": 4
+      },
+      "unknown_failure_messages": [],
+      "pass_flag_matches_empty_failure_list": true,
+      "all_latencies_finite_nonnegative": true
+    }
+  },
+  "log_checks": [
+    {
+      "artifact": {
+        "path": ".artifacts/precisionmem-20261209/local-native/retrieval.external.eval.test.ts.log",
+        "bytes": 58720,
+        "sha256": "ffd7990d346ab7e6f9eb44df92e7af82c86f9c46d02f5024b1e4a56857f06d49"
+      },
+      "execution_error_patterns": {
+        "hook failed": 0,
+        "uncaught exception": 0,
+        "unhandled rejection": 0,
+        "fetch failed": 0,
+        "ECONNREFUSED": 0,
+        "ETIMEDOUT": 0,
+        "timed out": 0,
+        "SyntaxError": 0,
+        "TypeError": 0,
+        "before hook": 0,
+        "after hook": 0
+      },
+      "expected_failure_summary_present": true,
+      "assertion_location": "src/retrieval.external.eval.test.ts:378"
+    },
+    {
+      "artifact": {
+        "path": ".artifacts/precisionmem-20261209/local-native/session-retrieval.external.eval.test.ts.log",
+        "bytes": 10807,
+        "sha256": "be3718f76fce29b9de2fbdb66ebe24c5f4ebcc90c72e24914cfa6040254740e8"
+      },
+      "execution_error_patterns": {
+        "hook failed": 0,
+        "uncaught exception": 0,
+        "unhandled rejection": 0,
+        "fetch failed": 0,
+        "ECONNREFUSED": 0,
+        "ETIMEDOUT": 0,
+        "timed out": 0,
+        "SyntaxError": 0,
+        "TypeError": 0,
+        "before hook": 0,
+        "after hook": 0
+      },
+      "expected_failure_summary_present": true,
+      "assertion_location": "src/session-retrieval.external.eval.test.ts:390"
+    }
+  ],
+  "prior_failed_attempts_preserved": [
+    {
+      "artifact": {
+        "path": ".artifacts/precisionmem-20261209/local-native/isolated-server-failed-execution.json",
+        "bytes": 1025,
+        "sha256": "643845b4d54096f414c63e9df51a5c74abfb3318a8b30339a646b6c0c39d9f9d"
+      },
+      "suite_runs": [
+        {
+          "suite": "retrieval.external.eval.test.ts",
+          "exit_code": 1,
+          "recorded_cases": null,
+          "report_sha256": "bc35ae9c680391d4044b3335495e4f93ca866b84bc2f1b56d4233c80a2e99789"
+        },
+        {
+          "suite": "session-retrieval.external.eval.test.ts",
+          "exit_code": 1,
+          "recorded_cases": null,
+          "report_sha256": "9ee2fc259b895fd384ed2d2f0327ca09533ab99871a5afde833975fcfb14874e"
+        }
+      ],
+      "reason_excluded": "Execution/setup failure rather than a complete scored run. Final completeness is established separately from the unprefixed reports."
+    },
+    {
+      "artifact": {
+        "path": ".artifacts/precisionmem-20261209/local-native/path-failed-execution.json",
+        "bytes": 497,
+        "sha256": "ffd5d8667878eb006c0931098e678a96714a7851488402a34fd6934dd99dffe9"
+      },
+      "suite_runs": [
+        {
+          "suite": "retrieval.external.eval.test.ts",
+          "exit_code": 1,
+          "recorded_cases": null,
+          "report_sha256": null
+        },
+        {
+          "suite": "session-retrieval.external.eval.test.ts",
+          "exit_code": 1,
+          "recorded_cases": null,
+          "report_sha256": null
+        }
+      ],
+      "reason_excluded": "Execution/setup failure rather than a complete scored run. Final completeness is established separately from the unprefixed reports."
+    },
+    {
+      "artifact": {
+        "path": ".artifacts/precisionmem-20261209/local-native/startup-failed-execution.json",
+        "bytes": 245,
+        "sha256": "4e5ccc4c3653e10399d9841e1f0483763d866b6d300d1149f8367c5db094053e"
+      },
+      "suite_runs": [
+        {
+          "suite": "retrieval.external.eval.test.ts",
+          "exit_code": 1,
+          "recorded_cases": null,
+          "report_sha256": null
+        },
+        {
+          "suite": "session-retrieval.external.eval.test.ts",
+          "exit_code": 1,
+          "recorded_cases": null,
+          "report_sha256": null
+        }
+      ],
+      "reason_excluded": "Execution/setup failure rather than a complete scored run. Final completeness is established separately from the unprefixed reports."
+    },
+    {
+      "artifact": {
+        "path": ".artifacts/precisionmem-20261209/local-native/tmpdir-failed-execution.json",
+        "bytes": 496,
+        "sha256": "203dd3f1e7d49930c7fbc541f496ebb0f3748a68287a470200f7b344c5f355fa"
+      },
+      "suite_runs": [
+        {
+          "suite": "retrieval.external.eval.test.ts",
+          "exit_code": 1,
+          "recorded_cases": null,
+          "report_sha256": null
+        },
+        {
+          "suite": "session-retrieval.external.eval.test.ts",
+          "exit_code": 1,
+          "recorded_cases": null,
+          "report_sha256": null
+        }
+      ],
+      "reason_excluded": "Execution/setup failure rather than a complete scored run. Final completeness is established separately from the unprefixed reports."
+    }
+  ],
+  "prior_failed_report_record_counts": [
+    {
+      "artifact": {
+        "path": ".artifacts/precisionmem-20261209/local-native/isolated-server-failed-retrieval-report-ai-memory-book.json",
+        "bytes": 828,
+        "sha256": "bc35ae9c680391d4044b3335495e4f93ca866b84bc2f1b56d4233c80a2e99789"
+      },
+      "record_count": 0
+    },
+    {
+      "artifact": {
+        "path": ".artifacts/precisionmem-20261209/local-native/isolated-server-failed-session-retrieval-report-ai-memory-book.json",
+        "bytes": 847,
+        "sha256": "9ee2fc259b895fd384ed2d2f0327ca09533ab99871a5afde833975fcfb14874e"
+      },
+      "record_count": 0
+    }
+  ],
+  "comparison": {
+    "kind": "arithmetic insertion into the current README snapshot, not official rank or matched rerun",
+    "snapshot_commit": "61a712a1754e7d27b6dee42da32a2c214b003ece",
+    "snapshot_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/README.md",
+    "local_row": {
+      "provider": "ai-memory-book (local, unverified)",
+      "single_passes": 23,
+      "single_cases": 77,
+      "active_passes": 6,
+      "active_cases": 43,
+      "single_precision": 0.3195,
+      "single_recall": 0.9468,
+      "precision_n": 61,
+      "recall_n": 43,
+      "session_passes": 0,
+      "session_turns": 12
+    },
+    "published_baselines": [
+      {
+        "provider": "a-mem",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-a-mem.json",
+        "retrieval_sha256": "2a12440d5a9df6f0e6b7bce28ca8942d0016fcb6de1c13289c61abeff39f2c4e",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-a-mem.json",
+        "session_sha256": "d740f2fde231dd34402cf8cb1b942d904142545b8e1eb485cfcaff93099cc306",
+        "single_passes": 7,
+        "single_cases": 77,
+        "active_passes": 0,
+        "active_cases": 43,
+        "single_precision": 0.0544,
+        "single_recall": 0.9884,
+        "precision_n": 70,
+        "recall_n": 43,
+        "session_passes": 0,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [],
+        "retrieval_provenance": {
+          "provider": "a-mem",
+          "generatedAt": "2026-09-16T00:00:56.076Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/a-mem/docker-compose.yml",
+          "resolvedComposeSha256": "7165c98c3b8297a4036b2f9d386ad0affc9c8db72ef6386b19fcfb89ad6f80ea",
+          "composeImages": [
+            "a-mem-amem-wrapper"
+          ]
+        },
+        "session_provenance": {
+          "provider": "a-mem",
+          "generatedAt": "2026-09-14T02:42:50.500Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/a-mem/docker-compose.yml",
+          "resolvedComposeSha256": "a9b5c0473a456068c7d67838f8f22818d5b41385b6852654f585345859191411",
+          "composeImages": [
+            "a-mem-amem-wrapper"
+          ]
+        }
+      },
+      {
+        "provider": "agentmemory",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-agentmemory.json",
+        "retrieval_sha256": "d464eb078a1ebaabd64c0e627f5369d90ffa7e82675e9cdeba5fab6f48407f22",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-agentmemory.json",
+        "session_sha256": "dc73285e336d465e1d66a8010cfe742dedd62cba2cc905835a39951e72a7e3d9",
+        "single_passes": 9,
+        "single_cases": 77,
+        "active_passes": 0,
+        "active_cases": 43,
+        "single_precision": 0.0552,
+        "single_recall": 0.9884,
+        "precision_n": 69,
+        "recall_n": 43,
+        "session_passes": 0,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [],
+        "retrieval_provenance": {
+          "provider": "agentmemory",
+          "generatedAt": "2026-09-15T23:35:26.593Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/agentmemory/docker-compose.yml",
+          "resolvedComposeSha256": "e2ce1be188c1d3ca0753d0793a7573d022a2c595f2954de4b685ac3dcf46d976",
+          "composeImages": [
+            "node:22",
+            "agentmemory-agentmemory-wrapper"
+          ]
+        },
+        "session_provenance": {
+          "provider": "agentmemory",
+          "generatedAt": "2026-09-15T23:41:25.344Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/agentmemory/docker-compose.yml",
+          "resolvedComposeSha256": "e2ce1be188c1d3ca0753d0793a7573d022a2c595f2954de4b685ac3dcf46d976",
+          "composeImages": [
+            "node:22",
+            "agentmemory-agentmemory-wrapper"
+          ]
+        }
+      },
+      {
+        "provider": "atomicmemory",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-atomicmemory.json",
+        "retrieval_sha256": "182b8a15263c306353d4ab48d10f9e3bff55bbcb8ffbd1b54fd1b90e5865a5c1",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-atomicmemory.json",
+        "session_sha256": "f742e826be29432c9424dd8e60ad183a6978f3745b1e6a335445be7e9f241248",
+        "single_passes": 16,
+        "single_cases": 77,
+        "active_passes": 5,
+        "active_cases": 43,
+        "single_precision": 0.2269,
+        "single_recall": 0.5421,
+        "precision_n": 67,
+        "recall_n": 43,
+        "session_passes": 0,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [],
+        "retrieval_provenance": {
+          "provider": "atomicmemory",
+          "generatedAt": "2026-09-15T19:29:35.780Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/atomicmemory/docker-compose.yml",
+          "resolvedComposeSha256": "28379598a6a1ea702ccc226e2307cf81de2c962e8ae73498ff162548ccace753",
+          "composeImages": [
+            "ghcr.io/atomicstrata/atomicmemory-core",
+            "atomicmemory-atomicmemory-wrapper"
+          ]
+        },
+        "session_provenance": {
+          "provider": "atomicmemory",
+          "generatedAt": "2026-09-15T19:34:00.281Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/atomicmemory/docker-compose.yml",
+          "resolvedComposeSha256": "28379598a6a1ea702ccc226e2307cf81de2c962e8ae73498ff162548ccace753",
+          "composeImages": [
+            "ghcr.io/atomicstrata/atomicmemory-core",
+            "atomicmemory-atomicmemory-wrapper"
+          ]
+        }
+      },
+      {
+        "provider": "cognee",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-cognee.json",
+        "retrieval_sha256": "2eed3736f3b5e9d79180c1f36b8e07175e16da9bc8b8960199f7a6414cb0553d",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-cognee.json",
+        "session_sha256": "6514a284fc876775ead8be594ddbd0942439834abf591345af04a9086cfe86ed",
+        "single_passes": 9,
+        "single_cases": 77,
+        "active_passes": 0,
+        "active_cases": 43,
+        "single_precision": 0.0552,
+        "single_recall": 0.9767,
+        "precision_n": 69,
+        "recall_n": 43,
+        "session_passes": 0,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [],
+        "retrieval_provenance": {
+          "provider": "cognee",
+          "generatedAt": "2026-09-15T21:53:38.342Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/cognee/docker-compose.yml",
+          "resolvedComposeSha256": "d63a2de846aab658c59055d512cd8b4d3d26c3aadec653a14f04479b6463ffa7",
+          "composeImages": [
+            "pgvector/pgvector@sha256:be400b50812ab2cc908ed78593fda2e51e3b45fe774fa637f1c7b16e68531d95",
+            "cognee/cognee:latest",
+            "cognee-cognee-wrapper"
+          ]
+        },
+        "session_provenance": {
+          "provider": "cognee",
+          "generatedAt": "2026-09-15T21:55:36.339Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/cognee/docker-compose.yml",
+          "resolvedComposeSha256": "d63a2de846aab658c59055d512cd8b4d3d26c3aadec653a14f04479b6463ffa7",
+          "composeImages": [
+            "cognee-cognee-wrapper",
+            "pgvector/pgvector@sha256:be400b50812ab2cc908ed78593fda2e51e3b45fe774fa637f1c7b16e68531d95",
+            "cognee/cognee:latest"
+          ]
+        }
+      },
+      {
+        "provider": "gbrain",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-gbrain.json",
+        "retrieval_sha256": "07bd674c4c89ca4c4c4b42ad7409cc33ea4eb820343c04377b795ee4ea637536",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-gbrain.json",
+        "session_sha256": "1fd0c05f2b3af4fed6edbb39821160c88cf167b931ee45a3f6483885bad72266",
+        "single_passes": 11,
+        "single_cases": 77,
+        "active_passes": 0,
+        "active_cases": 43,
+        "single_precision": 0.0663,
+        "single_recall": 1,
+        "precision_n": 67,
+        "recall_n": 43,
+        "session_passes": 0,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [],
+        "retrieval_provenance": {
+          "provider": "gbrain",
+          "generatedAt": "2026-09-13T23:59:51.636Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/gbrain/docker-compose.yml",
+          "resolvedComposeSha256": "75deb19f0b4f342cd0a4c56762afcb6b9fee2562df8b89e7b48f0b02aba7b49e",
+          "composeImages": [
+            "gbrain-gbrain-wrapper",
+            "michaelf34/infinity:latest"
+          ]
+        },
+        "session_provenance": {
+          "provider": "gbrain",
+          "generatedAt": "2026-09-14T00:18:47.810Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/gbrain/docker-compose.yml",
+          "resolvedComposeSha256": "75deb19f0b4f342cd0a4c56762afcb6b9fee2562df8b89e7b48f0b02aba7b49e",
+          "composeImages": [
+            "gbrain-gbrain-wrapper",
+            "michaelf34/infinity:latest"
+          ]
+        }
+      },
+      {
+        "provider": "hindsight",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-hindsight.json",
+        "retrieval_sha256": "025748e05f49bccb2cad7c7833a6ce4ed6d40322e67129906ae83688b2c52e65",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-hindsight.json",
+        "session_sha256": "37df198e293d44182f9a5fdc8a17bb204429f7a3f3fbab1d123a707380d5aa0e",
+        "single_passes": 11,
+        "single_cases": 77,
+        "active_passes": 0,
+        "active_cases": 43,
+        "single_precision": 0.0663,
+        "single_recall": 1,
+        "precision_n": 67,
+        "recall_n": 43,
+        "session_passes": 0,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [],
+        "retrieval_provenance": {
+          "provider": "hindsight",
+          "generatedAt": "2026-09-12T10:56:03.270Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/hindsight/docker-compose.yml",
+          "resolvedComposeSha256": "9ea0aa708d76fcfcd476f0de3b5c75ea1d1f067e93bf54ab734a0bfcc5bf7948",
+          "composeImages": [
+            "hindsight-hindsight-wrapper",
+            "ghcr.io/vectorize-io/hindsight:latest"
+          ]
+        },
+        "session_provenance": {
+          "provider": "hindsight",
+          "generatedAt": "2026-09-12T11:02:28.088Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/hindsight/docker-compose.yml",
+          "resolvedComposeSha256": "9ea0aa708d76fcfcd476f0de3b5c75ea1d1f067e93bf54ab734a0bfcc5bf7948",
+          "composeImages": [
+            "ghcr.io/vectorize-io/hindsight:latest",
+            "hindsight-hindsight-wrapper"
+          ]
+        }
+      },
+      {
+        "provider": "mem0",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-mem0.json",
+        "retrieval_sha256": "bb779d9506c071e24e0edcab0a7e67d56cf32064618908c7f73f11f42ae00da9",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-mem0.json",
+        "session_sha256": "ebf56c146e1449a63076590f770361a3a5f01039d753981d335295ebf928d489",
+        "single_passes": 9,
+        "single_cases": 77,
+        "active_passes": 0,
+        "active_cases": 43,
+        "single_precision": 0.0552,
+        "single_recall": 0.9884,
+        "precision_n": 69,
+        "recall_n": 43,
+        "session_passes": 0,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [],
+        "retrieval_provenance": {
+          "provider": "mem0",
+          "generatedAt": "2026-09-15T19:50:58.736Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/mem0/docker-compose.yml",
+          "resolvedComposeSha256": "fd27e8e0c971564dd0c07c1e0f8de70c2ea38eeff563170b8e0616f13e24d8a7",
+          "composeImages": [
+            "qdrant/qdrant@sha256:45f8e3ddc2570a4d029877e1b5ec1045c19b3852b4e22a55c7f43b05aea0ca89",
+            "mem0-mem0"
+          ]
+        },
+        "session_provenance": {
+          "provider": "mem0",
+          "generatedAt": "2026-09-15T20:09:48.850Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/mem0/docker-compose.yml",
+          "resolvedComposeSha256": "fd27e8e0c971564dd0c07c1e0f8de70c2ea38eeff563170b8e0616f13e24d8a7",
+          "composeImages": [
+            "mem0-mem0",
+            "qdrant/qdrant@sha256:45f8e3ddc2570a4d029877e1b5ec1045c19b3852b4e22a55c7f43b05aea0ca89"
+          ]
+        }
+      },
+      {
+        "provider": "open-knowledge-format",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-open-knowledge-format.json",
+        "retrieval_sha256": "4717f219dc0e7fc8dcf861de9bb4d5729a4ab9d188a14120039d31943f21c871",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-open-knowledge-format.json",
+        "session_sha256": "9446e6e89261c97bf6ec0f9d370641dc46c62dc6bed486412b69638eb8f85b41",
+        "single_passes": 36,
+        "single_cases": 77,
+        "active_passes": 18,
+        "active_cases": 43,
+        "single_precision": 0.4685,
+        "single_recall": 0.9147,
+        "precision_n": 59,
+        "recall_n": 43,
+        "session_passes": 2,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [],
+        "retrieval_provenance": null,
+        "session_provenance": null
+      },
+      {
+        "provider": "supermemory",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-supermemory.json",
+        "retrieval_sha256": "60409dfe0ab87c0f44bc7039fb34e422c16f0a64532dfd428aa7781feb8a5e6d",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-supermemory.json",
+        "session_sha256": "5a86cc81cf5b7b1e8ae8695d94d68e458e2ea07fc0b16faab00687239d43c73b",
+        "single_passes": 15,
+        "single_cases": 77,
+        "active_passes": 2,
+        "active_cases": 43,
+        "single_precision": 0.18,
+        "single_recall": 0.8223,
+        "precision_n": 65,
+        "recall_n": 43,
+        "session_passes": 1,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [],
+        "retrieval_provenance": {
+          "provider": "supermemory",
+          "generatedAt": "2026-09-17T03:37:39.790Z",
+          "benchmarkCommit": "2209e60a8effff88a82d81a76810b049082ea45f",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/supermemory/docker-compose.yml",
+          "resolvedComposeSha256": "612109827f2ed02b0d79d6a9ddcc99fbaec0dbdee8bdd8bc3950380509ac5c4a",
+          "composeImages": [
+            "supermemory-supermemory-wrapper",
+            "supermemory-supermemory-server"
+          ]
+        },
+        "session_provenance": {
+          "provider": "supermemory",
+          "generatedAt": "2026-09-17T03:40:08.008Z",
+          "benchmarkCommit": "2209e60a8effff88a82d81a76810b049082ea45f",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/supermemory/docker-compose.yml",
+          "resolvedComposeSha256": "612109827f2ed02b0d79d6a9ddcc99fbaec0dbdee8bdd8bc3950380509ac5c4a",
+          "composeImages": [
+            "supermemory-supermemory-server",
+            "supermemory-supermemory-wrapper"
+          ]
+        }
+      },
+      {
+        "provider": "tenure",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-tenure.json",
+        "retrieval_sha256": "76c3f86f7dcd85d780cdbe5ff8ab1f0887e633cbd7fe050d5cbb130c87d91203",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-tenure.json",
+        "session_sha256": "2020e1156ab880a8ca0db11d51a3fddd78e6c1e0477d266d4a372948dc5de71a",
+        "single_passes": 77,
+        "single_cases": 77,
+        "active_passes": 43,
+        "active_cases": 43,
+        "single_precision": 1,
+        "single_recall": 1,
+        "precision_n": 43,
+        "recall_n": 43,
+        "session_passes": 12,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [
+          {
+            "case_id": "cross-scope-one-empty-domain-does-not-degrade",
+            "fixture_category": "Scope disambiguation",
+            "report_category": "Cross-user isolation"
+          }
+        ],
+        "retrieval_provenance": {
+          "provider": "tenure",
+          "generatedAt": "2026-09-16T00:52:13Z"
+        },
+        "session_provenance": {
+          "provider": "tenure",
+          "generatedAt": "2026-09-16T00:52:13Z"
+        }
+      },
+      {
+        "provider": "vector",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-vector.json",
+        "retrieval_sha256": "1fc6c649065bd15b059b28f945d2d77e96fb241b573c70ce269097d9b98ba9fe",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-vector.json",
+        "session_sha256": "961de21806f6de84c7427b9eae7959e84e08c7bf70863423a0beba98972f1994",
+        "single_passes": 11,
+        "single_cases": 77,
+        "active_passes": 0,
+        "active_cases": 43,
+        "single_precision": 0.0876,
+        "single_recall": 1,
+        "precision_n": 67,
+        "recall_n": 43,
+        "session_passes": 0,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [],
+        "retrieval_provenance": null,
+        "session_provenance": null
+      },
+      {
+        "provider": "yourmemory",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-yourmemory.json",
+        "retrieval_sha256": "5903109ffeb672bf94b0b007ede8651dcd4cfdd5bbe1fd2a970bea554bf4e2e5",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-yourmemory.json",
+        "session_sha256": "76e68bf89d66bd0d023747c7d067b8e05876a666d342c32e486a5742e99f6e68",
+        "single_passes": 21,
+        "single_cases": 77,
+        "active_passes": 0,
+        "active_cases": 43,
+        "single_precision": 0.169,
+        "single_recall": 0.8782,
+        "precision_n": 57,
+        "recall_n": 43,
+        "session_passes": 0,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [],
+        "retrieval_provenance": {
+          "provider": "yourmemory",
+          "generatedAt": "2026-09-12T09:34:42.851Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/yourmemory/docker-compose.yml",
+          "resolvedComposeSha256": "5be0fdd55d64a0fd28e5256490247da8a15686ee953f96d06f1db34720e012b7",
+          "composeImages": [
+            "yourmemory-yourmemory-wrapper",
+            "ghcr.io/sachitrafa/yourmemory:latest"
+          ]
+        },
+        "session_provenance": {
+          "provider": "yourmemory",
+          "generatedAt": "2026-09-12T09:37:35.794Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/yourmemory/docker-compose.yml",
+          "resolvedComposeSha256": "5be0fdd55d64a0fd28e5256490247da8a15686ee953f96d06f1db34720e012b7",
+          "composeImages": [
+            "ghcr.io/sachitrafa/yourmemory:latest",
+            "yourmemory-yourmemory-wrapper"
+          ]
+        }
+      },
+      {
+        "provider": "zep",
+        "source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/retrieval-report-zep.json",
+        "retrieval_sha256": "1bd8000bb36588807a84bf87cd22ccbc1ba74a3979b3809013a6795391697c54",
+        "session_source_url": "https://github.com/tenurehq/precisionMemBench/blob/61a712a1754e7d27b6dee42da32a2c214b003ece/test-results/baseline/session-retrieval-report-zep.json",
+        "session_sha256": "c402fae2cf66019bcd44a7b9e2f2791d0055bdd2e2b2d715d02dc42febe402fe",
+        "single_passes": 9,
+        "single_cases": 77,
+        "active_passes": 0,
+        "active_cases": 43,
+        "single_precision": 0.0616,
+        "single_recall": 0.6606,
+        "precision_n": 69,
+        "recall_n": 43,
+        "session_passes": 0,
+        "session_turns": 12,
+        "single_ids": {
+          "expected_count": 77,
+          "actual_count": 77,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b",
+          "actual_ids_sha256": "56de0cd1cc2866e11f5569fdb2bf8990e35849ee80324023f4a0d0f6c942fa2b"
+        },
+        "session_ids": {
+          "expected_count": 12,
+          "actual_count": 12,
+          "same_order": true,
+          "missing": [],
+          "extra": [],
+          "duplicates": [],
+          "expected_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f",
+          "actual_ids_sha256": "1f897231fe842738a67114a08257adad4336d3c93925f3fa79aba547b10fad8f"
+        },
+        "category_mismatches": [],
+        "retrieval_provenance": {
+          "provider": "zep",
+          "generatedAt": "2026-09-15T20:58:23.656Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/zep/docker-compose.yml",
+          "resolvedComposeSha256": "9e7a7cf6c2d49884f9711f50d9e2a10f9435322218d060ed55e3bd9547b2c4a4",
+          "composeImages": [
+            "zep-zep",
+            "neo4j:5.26"
+          ]
+        },
+        "session_provenance": {
+          "provider": "zep",
+          "generatedAt": "2026-09-15T20:59:45.144Z",
+          "benchmarkCommit": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+          "workingTreeClean": false,
+          "composeFile": "wrappers/zep/docker-compose.yml",
+          "resolvedComposeSha256": "9e7a7cf6c2d49884f9711f50d9e2a10f9435322218d060ed55e3bd9547b2c4a4",
+          "composeImages": [
+            "neo4j:5.26",
+            "zep-zep"
+          ]
+        }
+      }
+    ],
+    "positions": [
+      {
+        "metric": "single_precision",
+        "candidate_value": 0.3195,
+        "published_rows": 13,
+        "hypothetical_rows_after_insertion": 14,
+        "arithmetic_competition_position": 3,
+        "occupied_positions_with_ties": [
+          3,
+          3
+        ],
+        "published_rows_above": [
+          "open-knowledge-format",
+          "tenure"
+        ],
+        "published_rows_equal": [],
+        "published_rows_below": [
+          "a-mem",
+          "agentmemory",
+          "atomicmemory",
+          "cognee",
+          "gbrain",
+          "hindsight",
+          "mem0",
+          "supermemory",
+          "vector",
+          "yourmemory",
+          "zep"
+        ],
+        "official_rank": null
+      },
+      {
+        "metric": "active_passes",
+        "candidate_value": 6,
+        "published_rows": 13,
+        "hypothetical_rows_after_insertion": 14,
+        "arithmetic_competition_position": 3,
+        "occupied_positions_with_ties": [
+          3,
+          3
+        ],
+        "published_rows_above": [
+          "open-knowledge-format",
+          "tenure"
+        ],
+        "published_rows_equal": [],
+        "published_rows_below": [
+          "a-mem",
+          "agentmemory",
+          "atomicmemory",
+          "cognee",
+          "gbrain",
+          "hindsight",
+          "mem0",
+          "supermemory",
+          "vector",
+          "yourmemory",
+          "zep"
+        ],
+        "official_rank": null
+      },
+      {
+        "metric": "single_passes",
+        "candidate_value": 23,
+        "published_rows": 13,
+        "hypothetical_rows_after_insertion": 14,
+        "arithmetic_competition_position": 3,
+        "occupied_positions_with_ties": [
+          3,
+          3
+        ],
+        "published_rows_above": [
+          "open-knowledge-format",
+          "tenure"
+        ],
+        "published_rows_equal": [],
+        "published_rows_below": [
+          "a-mem",
+          "agentmemory",
+          "atomicmemory",
+          "cognee",
+          "gbrain",
+          "hindsight",
+          "mem0",
+          "supermemory",
+          "vector",
+          "yourmemory",
+          "zep"
+        ],
+        "official_rank": null
+      },
+      {
+        "metric": "single_recall",
+        "candidate_value": 0.9468,
+        "published_rows": 13,
+        "hypothetical_rows_after_insertion": 14,
+        "arithmetic_competition_position": 9,
+        "occupied_positions_with_ties": [
+          9,
+          9
+        ],
+        "published_rows_above": [
+          "a-mem",
+          "agentmemory",
+          "cognee",
+          "gbrain",
+          "hindsight",
+          "mem0",
+          "tenure",
+          "vector"
+        ],
+        "published_rows_equal": [],
+        "published_rows_below": [
+          "atomicmemory",
+          "open-knowledge-format",
+          "supermemory",
+          "yourmemory",
+          "zep"
+        ],
+        "official_rank": null
+      },
+      {
+        "metric": "session_passes",
+        "candidate_value": 0,
+        "published_rows": 13,
+        "hypothetical_rows_after_insertion": 14,
+        "arithmetic_competition_position": 4,
+        "occupied_positions_with_ties": [
+          4,
+          14
+        ],
+        "published_rows_above": [
+          "open-knowledge-format",
+          "supermemory",
+          "tenure"
+        ],
+        "published_rows_equal": [
+          "a-mem",
+          "agentmemory",
+          "atomicmemory",
+          "cognee",
+          "gbrain",
+          "hindsight",
+          "mem0",
+          "vector",
+          "yourmemory",
+          "zep"
+        ],
+        "published_rows_below": [],
+        "official_rank": null
+      }
+    ],
+    "no_current_readme_provider_excluded": true,
+    "excluded_sources": [
+      {
+        "source": "Hugging Face July 2026 snapshot",
+        "reason": "Stale relative to the corrected September README; do not mix both publications."
+      },
+      {
+        "source": "test-results/baseline/original/",
+        "reason": "Archived pre-correction runs, superseded by the current README snapshot."
+      },
+      {
+        "source": "Three embedding-invariance rows",
+        "reason": "Separate configurations of the vector baseline, not three extra memory-system providers."
+      },
+      {
+        "source": "Other vendors or third-party self-reported results not listed in current upstream README",
+        "reason": "No accepted row in the selected comparison snapshot; absence is not evidence of inferiority."
+      }
+    ],
+    "baseline_provenance_limit": "Most current raw reports identify an earlier commit with workingTreeClean=false; exact executed dirty trees are not captured. Matching case IDs and inclusion in the corrected README do not prove byte-identical evaluation environments. Tenure has a different internal evaluation entry point; OKF is model-guided file access; vector is a retrieval baseline. All remain included in the arithmetic table.",
+    "latency_comparison_excluded": true,
+    "latency_exclusion_reason": "No matched hardware, network, cache, provider/model configuration or repeated-run protocol across these independently reported runs.",
+    "hf_snapshot": {
+      "dataset_revision": "bf1a508a14fd38e4d316ff8932e8b9c4dea2a394",
+      "generated_at": "2026-07-28T01:10:23.990525+00:00",
+      "source_url": "https://huggingface.co/datasets/tenurehq/precisionmembench/resolve/bf1a508a14fd38e4d316ff8932e8b9c4dea2a394/leaderboard.json",
+      "space_revision": "8e4deeceb828c16fca6bca784c945c5bf07c1bfa",
+      "space_default_sort": "Mean precision",
+      "included_in_primary_comparison": false,
+      "dataset_card_url": "https://huggingface.co/datasets/tenurehq/precisionmembench",
+      "space_source_url": "https://huggingface.co/spaces/tenurehq/precisionmembench/blob/8e4deeceb828c16fca6bca784c945c5bf07c1bfa/app.py",
+      "dataset_last_modified": "2026-07-28T01:11:14.000Z",
+      "space_source_sha256": "ee5dd961bd17c568eeea3f83a9869dca3026940d6ab12f9baadee6ac879771d3"
+    },
+    "historical_revision_diffs": [
+      {
+        "base": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+        "head": "61a712a1754e7d27b6dee42da32a2c214b003ece",
+        "status": "ahead",
+        "merge_base": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+        "tracked_harness_changes": [
+          {
+            "path": "providers.config.json",
+            "status": "modified",
+            "changes": 8
+          },
+          {
+            "path": "src/adapters/baseAdapter.ts",
+            "status": "modified",
+            "changes": 67
+          },
+          {
+            "path": "src/retrieval.external.eval.test.ts",
+            "status": "modified",
+            "changes": 36
+          },
+          {
+            "path": "src/session-retrieval.external.eval.test.ts",
+            "status": "modified",
+            "changes": 13
+          },
+          {
+            "path": "src/utils/runProvenance.ts",
+            "status": "added",
+            "changes": 101
+          }
+        ],
+        "comparison_url": "https://github.com/tenurehq/precisionMemBench/compare/85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb...61a712a1754e7d27b6dee42da32a2c214b003ece",
+        "note": "Comparison of committed trees only. Published workingTreeClean=false reports do not capture the exact executed dirty tree."
+      },
+      {
+        "base": "2209e60a8effff88a82d81a76810b049082ea45f",
+        "head": "61a712a1754e7d27b6dee42da32a2c214b003ece",
+        "status": "diverged",
+        "merge_base": "85b48d5fd1b38babc7fe922f3beb0308cf3aa6cb",
+        "tracked_harness_changes": [
+          {
+            "path": "providers.config.json",
+            "status": "modified",
+            "changes": 8
+          },
+          {
+            "path": "src/adapters/baseAdapter.ts",
+            "status": "modified",
+            "changes": 67
+          },
+          {
+            "path": "src/retrieval.external.eval.test.ts",
+            "status": "modified",
+            "changes": 36
+          },
+          {
+            "path": "src/session-retrieval.external.eval.test.ts",
+            "status": "modified",
+            "changes": 13
+          },
+          {
+            "path": "src/utils/runProvenance.ts",
+            "status": "added",
+            "changes": 101
+          }
+        ],
+        "comparison_url": "https://github.com/tenurehq/precisionMemBench/compare/2209e60a8effff88a82d81a76810b049082ea45f...61a712a1754e7d27b6dee42da32a2c214b003ece",
+        "note": "Comparison of committed trees only. Published workingTreeClean=false reports do not capture the exact executed dirty tree."
+      }
+    ]
+  },
+  "interpretation": {
+    "single_main_failure": "Excess returned beliefs: 151 unexpected-belief messages and four missing-belief messages across 54 failed cases.",
+    "session_main_failure": "Every scored turn fails strict assertions despite recall 1.0 over 11 non-null turns; excessive retrieved beliefs and four explicit noise violations remain.",
+    "holdout_status": "Public fixed diagnostic; inspected after this frozen baseline. Future tuning on these same cases must not be described as independent held-out validation.",
+    "previous_locomo_longmemeval_percentages": "50.97% and 31.76% are custom complete-source-unit recall diagnostics and do not enter this comparison."
+  },
+  "audit_limitations": [
+    "Static artifact audit, not a second execution or maintainer verification.",
+    "Original raw sources and timestamps are frozen, but the bare recorded core commit does not contain the two subsequently added files listed in source_freeze.",
+    "Post-run changes to AML are reported separately; the native PMB dependency files still match their frozen hashes.",
+    "Pass/fail and failure messages were produced by unmodified official tests. Retrieval precision/recall and session drift were independently reconstructed from fixture expectations and reported IDs; unavailable persona strings were not independently re-evaluated.",
+    "Latency describes the local official HTTP-harness observation and is excluded from cross-provider speed rankings."
+  ]
+}
