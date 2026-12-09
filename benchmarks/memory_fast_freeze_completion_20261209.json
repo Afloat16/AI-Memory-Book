@@ -1,0 +1,182 @@
+{
+  "backend": "python",
+  "candidate": {
+    "callable": "memory_book.evidence_pack_fast:recall",
+    "implementation_id": "complete-turn-v2-equivalent-v3",
+    "returned_policy": "complete-turn-v2",
+    "source_path": "src/memory_book/evidence_pack_fast.py",
+    "source_sha256": "73787438f1e7956903b26acc6e3e33d82c3422056b24a1491df205b49d1bb3df"
+  },
+  "change_policy": "Do not modify a frozen source after execution. Any change requires an explicit new freeze and rerunning every matrix cell; keep old receipts and failures.",
+  "dataset_denominators": {
+    "locomo": {
+      "case_ids_sha256": "ce8d0ba1868e3e297146b21807028682f819f0441104a15aea0cf849dc743acd",
+      "cases": 1986,
+      "group_ids_sha256": "cefc44fdac184701610549c2533241df8e4eb8c6a93cddc635243005dc7f6619",
+      "groups": 10,
+      "original_data_bytes": 2805274,
+      "original_data_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4"
+    },
+    "longmemeval": {
+      "case_ids_sha256": "d5dfdd94d850c24eab41f04283ec991f182bda440780996146d6d06131654a1c",
+      "cases": 500,
+      "group_ids_sha256": "d5dfdd94d850c24eab41f04283ec991f182bda440780996146d6d06131654a1c",
+      "groups": 500,
+      "original_data_bytes": 277383467,
+      "original_data_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442"
+    }
+  },
+  "datasets": [
+    "locomo",
+    "longmemeval"
+  ],
+  "default_change": false,
+  "extends": {
+    "path": "benchmarks/memory_fast_freeze_20261209.json",
+    "reason": "Add a separately tested opt-in source module to exhaustive source coverage; preserve all retrieval, comparison and timing parameters.",
+    "sha256": "a33472194164d7401f571facf69d7b0da647aae6192e9a01fbe51e7189f3cba5"
+  },
+  "failure_policy": "Stop a cell on any payload discrepancy, source drift, fast-runtime delegation, missing/duplicate/out-of-order ID, invalid budget or incomplete trace. Keep failure details and counterexample payloads; incomplete runs never reduce denominators.",
+  "frozen_at": "2026-12-09T06:56:16.867630+00:00",
+  "ingestion": {
+    "cache_size": 0,
+    "max_page_chars": 900,
+    "min_page_chars": 400
+  },
+  "local_validation": [
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_evidence_pack*.py' -v",
+      "passed": 43,
+      "seconds": 4.621,
+      "tests": 43
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_public_memory*.py' -v",
+      "passed": 23,
+      "seconds": 0.786,
+      "tests": 23
+    }
+  ],
+  "matrix_totals": {
+    "case_segmentation_pairs": 7458,
+    "cells": 6,
+    "distinct_dataset_cases": 2486,
+    "note": "Repeated calls and segmentation variants are not independent quality samples.",
+    "timed_calls": 59664,
+    "total_recall_calls": 74580,
+    "warmup_calls": 14916
+  },
+  "method_selection": false,
+  "model_calls": 0,
+  "new_heldout_quality_evaluation": false,
+  "official_leaderboard_score": false,
+  "payload_comparison": "Whole canonical JSON payload; only top-level latency_ms removed. Nested latency, all scores, context, citations, spans, ordering, metadata and warnings must remain identical across warmup and every timed call.",
+  "payload_excluded_fields": [
+    "latency_ms"
+  ],
+  "protocol_path": "benchmarks/public_memory_protocol.json",
+  "purpose": "Complete-payload implementation regression and paired warmed retrieval timing on already-observed public questions.",
+  "python_hash_seed": "20261209",
+  "recall_options": {
+    "budget_chars": 2400,
+    "candidate_limit": 20,
+    "coverage": false,
+    "limit": 5,
+    "page_prior": 0.25,
+    "temporal": "relevance",
+    "use_cache": false
+  },
+  "reference": {
+    "callable": "memory_book.evidence_pack:recall",
+    "policy": "complete-turn-v2",
+    "source_path": "src/memory_book/evidence_pack.py",
+    "source_sha256": "bed65c5356196e980765f6fc5ed3a69bffd05c089a3134bdce1efdde5f6f6fdf"
+  },
+  "repeats": 4,
+  "runtime_policy": {
+    "exact_runtime_versions_recorded": true,
+    "python_major_minor": "3.12",
+    "queries_parallelized_within_a_runner": false,
+    "result_cache": false,
+    "storage": "file-backed SQLite",
+    "warm_connection": true
+  },
+  "schema": "complete-turn-equivalence-performance-v1",
+  "seed": 20261209,
+  "segmentation_modes": [
+    "adaptive",
+    "turn",
+    "session"
+  ],
+  "source_base_commit": "f67f14d3bd510bb901973d57453782a9a63be95b",
+  "source_changes": {
+    "added": [
+      "src/memory_book/precision_recall.py"
+    ],
+    "changed": [
+      ".github/workflows/evidence-pack-equivalence.yml"
+    ],
+    "unchanged_original_source_files": 54
+  },
+  "source_coverage": "All src/memory_book Python/C/H files, both adapter integrations, driver, loaders/downloader, original protocols, contract tests, packaging and this workflow. The freeze itself is hashed by runtime metadata and artifact manifests.",
+  "sources": {
+    ".github/workflows/evidence-pack-equivalence.yml": "488a8cc2543dfe7a9ace120eacc2a4aab2a6d933e06364a7ac0bf1409a35b012",
+    "benchmarks/__init__.py": "82c1a9c2c4363d02d1ec7e504ce64a1c90051df12f852ec4978f32be5cf5bce0",
+    "benchmarks/evidence_pack_equivalence.py": "fe13ef642a0de399aced9646a32e37a252d932ad5987269144914623d34988e9",
+    "benchmarks/longmemeval_family_strata.json": "f24d34b6bd6fc25971a9766d01ad172f88391f899e7eae44cf4c2fb93438b750",
+    "benchmarks/longmemeval_v2.py": "afaa56a8a80cdd2ae8739e51f3a07b00d3c2cbaaca04c898ca41ddc19704153c",
+    "benchmarks/memory_candidate_freeze_v2.json": "ba8af7e4446682eb5a4f3f9ee36afb27955f1411ec9a88bd27d172f701a324e0",
+    "benchmarks/public_memory.py": "b438425c2d57fdd6ac9f6b260c1113e58585216601a82087b284157455b7b5ab",
+    "benchmarks/public_memory_download.py": "1bbfbbc636dbd5fda71cfc66afc5aa686c91e530d72047345ab51c0ba314f0df",
+    "benchmarks/public_memory_protocol.json": "41566975af320545164246d6aeda51c26fc83c337048e8e26c55c750c0cf3f06",
+    "benchmarks/public_memory_protocol_addendum.json": "bf0902db357a9d47119b51c552c39fda7ab2a19220859f473f1ba34957cd689d",
+    "benchmarks/public_memory_qa.py": "7c43aca75c1526e1c20cdaa5255b32e0b45bdd03bafdc9864d84af5902d7bf03",
+    "docs/aml.md": "e8edbb2355347a4059da43597c9babc117092e69df20fc57d2c4a9520ee952fa",
+    "docs/longmemeval-v2.md": "0dd8f449277f2c0af3c768048afb425c2115054ae4a9ed90358dee48cd342b4c",
+    "pyproject.toml": "6fc7e3d3a1e1afbfd5230e6a319070fae4e5fa70baa2a808fc9536645d1eaa11",
+    "setup.py": "37dceaec5a013a4ed8edc1f1c11dd2c8ee9ff14d3095157c4706ddfbe39cf2f4",
+    "src/memory_book/__init__.py": "aa31fe48ed04c8878e13536813d1f3332a0e07203c2568f90ffaefea7ba14738",
+    "src/memory_book/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/memory_book/_native.c": "e0189243908da1035181911244301083877f44502064f8435ff3ce6363f88aad",
+    "src/memory_book/_native_excerpt.h": "973e1c0490b2287e117c9b67b2b27f39105996b27e11317085226e1da0d5dab2",
+    "src/memory_book/_native_lexical.h": "9e97f50d818cbdd8db61462e1f5d5b73ba82a871815d92a1403a64855d62913f",
+    "src/memory_book/_native_rank.h": "6f21ef972190dc65545e0b9109ab6b529881fbe1e8be3acb198441c95a1f320c",
+    "src/memory_book/_native_segmentation.h": "c0360b03583067e53509b822c34ec544d4dd4c218e9d1a2638df7a1803c503e6",
+    "src/memory_book/_native_source.h": "ff0fba96f09dfe103887b564e68f987b3840431c2d569558f204e29ec1c1bc5e",
+    "src/memory_book/_text_backend.py": "b8268cbc11d49be34fa83e1c8d7a46b481f2caf159ab7f4425f8198e76063b45",
+    "src/memory_book/aml.py": "15b8be5df14904be80772cc2825f57dc7732bb77437ff375ce7235b6fe83c8af",
+    "src/memory_book/cli.py": "5c7e8d571d0fd641d142dec00f73ed8fd7d2e224515e673beecfc018b8f53947",
+    "src/memory_book/clients.py": "b1329fb564acc79a14e2d281bae0687224d63323ac129aa602899a4d0f0b576c",
+    "src/memory_book/context_budget.py": "cab5bb22c729a56ab7a0b8464beabe0f619bbcc9219c22246c47367a2b2014d9",
+    "src/memory_book/directory.py": "019d1b06482c2287cc5f192d44d2a379753f83910a1945dd3ad77834bbfb9e6d",
+    "src/memory_book/evidence_pack.py": "bed65c5356196e980765f6fc5ed3a69bffd05c089a3134bdce1efdde5f6f6fdf",
+    "src/memory_book/evidence_pack_fast.py": "73787438f1e7956903b26acc6e3e33d82c3422056b24a1491df205b49d1bb3df",
+    "src/memory_book/formats.py": "9b03524f6ae77aa1f0b73b4b74266da506421919135a6975ea692cac30eb48d1",
+    "src/memory_book/importers.py": "aa5c0ab87f4727762f9e69af7cf2ea539f0c1ab73bf8f524714a2935356ffcc8",
+    "src/memory_book/integration.py": "ea0447b2e04c266b3a269315f1c11c4b2d9fba14eb9e2702cd7368413df301ff",
+    "src/memory_book/maintenance.py": "a9fb2d53b2afc7fcf8347750118b6f581dbdd80dbb270f1808daa14af73ba7ba",
+    "src/memory_book/mcp_server.py": "e438d4769fda40a993580324ff695cdddade2c881a5cb1db05b17687e6ced8c4",
+    "src/memory_book/paths.py": "d7865c48e2c09eca14c00b20efd306f591d3876fa5c19ba39c2716eb09be7137",
+    "src/memory_book/precision_recall.py": "3a4851fb2f6a2b6f005ca0584966b0299c479f2b62ef62e8f347299d88af2209",
+    "src/memory_book/scope.py": "58eeaf7257b65275550507582ee25a62aaf19734bceb6f6cc253cf4febb60f2c",
+    "src/memory_book/segmentation.py": "4eb0eb70fc3a0751a511811fcf54a147e78a427d93a719cda060cc01c0aa6f8b",
+    "src/memory_book/semantic.py": "76aaaf40144146c5b3e6c542c1a3dedcad1a19f78d654da613dc085586bec6fd",
+    "src/memory_book/service.py": "2ab8da2433fb3573547f8c16fb0fccaa0493da5ba001d18d74b5da3622cc0c3a",
+    "src/memory_book/store.py": "7e8157f651204fcbad01e28fb968d8bb22957b8c578189bb36ce4ac981aba8a1",
+    "src/memory_book/sync.py": "bd149afe6bb93594cfb64bcfd908eb358fb31b3e2c0ca741edac72d705b64372",
+    "src/memory_book/text.py": "b27b2a4992d1530736b502f00d80b6c442ccaca534b16c1eb6a750e31436b6c7",
+    "src/memory_book/token_budget.py": "910de5a73eecbf3b6ebde521c2a274f3d31ba251a90f12a46abd3e0f3d2dbfce",
+    "src/memory_book/web.py": "dc3be1b8dda2f46c6dc8312e64e4b7f9c1a1cc2fca15bbba639c71c8d04f34d1",
+    "tests/test_aml.py": "3c30a03f09f1c1a64bab4e4bb8fe3f6f93ce60afef38bbfef8f1d364997aec62",
+    "tests/test_evidence_pack.py": "24fec662e6cbdd26135b559dfeb2ad0734a5488e5367f0b17422b3e4f0fc0511",
+    "tests/test_evidence_pack_equivalence.py": "8e39ed483eaa5e642089ac7047c531853a4dc80cafd957055d5c5a521ed86b95",
+    "tests/test_evidence_pack_fast.py": "0984c4830a8095d91c32f0272b76e93cda197fe898be77e7ef494f1832a03cba",
+    "tests/test_evidence_pack_review.py": "5d5f12e2a6ac3d52f9a55e860e382d36478be3d81acb84a133280a4ba09f35fe",
+    "tests/test_longmemeval_v2.py": "241e536961f0f3a8d02bbba84a5865511c49c2d11857b3c11e70c603ecf52ec5",
+    "tests/test_public_memory.py": "35896b129f5e7388779fbbbe56cc94c3fc27042708e6af6cc62a42e9e758ce16",
+    "tests/test_public_memory_download.py": "0f5c15d9d5d35735042109ceebe9d9f9cda61d5d6ede6505dbb913a5ad1aa432",
+    "tests/test_public_memory_qa.py": "5a19b80213c6a66a06df8cee0cb1426de9abb76f918b8944a1979c9d3cb65e68"
+  },
+  "timing_order": "One seeded randomized warmup pair; four shuffled timed pairs with exactly two reference-first and two candidate-first rounds per query.",
+  "warmup_pairs_per_query": 1
+}
