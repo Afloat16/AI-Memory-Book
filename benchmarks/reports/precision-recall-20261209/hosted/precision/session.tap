@@ -1,0 +1,93 @@
+TAP version 13
+
+⏳ Seeding 35 beliefs to ai-memory-book...
+
+  [1/35] 3% — b-comm-response-length (14.91ms)  [2/35] 6% — b-comm-pushback (7.55ms)  [3/35] 9% — b-comm-recommendation (7.73ms)  [4/35] 11% — b-authorship-mode (6.34ms)  [5/35] 14% — b-ts-pref (7.04ms)  [6/35] 17% — b-fastify-pref (16.14ms)  [7/35] 20% — b-mongo-raw-driver (7.4ms)  [8/35] 23% — b-composition-inheritance (7.09ms)  [9/35] 26% — b-error-handling (7.1ms)  [10/35] 29% — b-db-decision (5.68ms)  [11/35] 31% — b-sqlalchemy-superseded (5.01ms)  [12/35] 34% — b-kubernetes-entity (4.96ms)  [13/35] 37% — b-react-entity (5.14ms)  [14/35] 40% — b-auth-open-q (5.19ms)  [15/35] 43% — b-narrator-voice (4.87ms)  [16/35] 46% — b-narrator-superseded (5.38ms)  [17/35] 49% — b-protagonist-entity (5.49ms)  [18/35] 51% — b-redis-writing (5.4ms)  [19/35] 54% — b-redis-code (5.36ms)  [20/35] 57% — b-chapter-structure-q (5.05ms)  [21/35] 60% — b-other-user-leak-check (5.22ms)  [22/35] 63% — b-ci-gha-entity (5.05ms)  [23/35] 66% — b-pov-shift-entity (8.71ms)  [24/35] 69% — b-hosting-resolved (6.04ms)  [25/35] 71% — b-prose-style-user-edited (5.24ms)  [26/35] 74% — b-functional-pipeline (5.21ms)  [27/35] 77% — b-linting-v0 (5.49ms)  [28/35] 80% — b-linting-v1 (5.72ms)  [29/35] 83% — b-linting-current (5.28ms)  [30/35] 86% — b-vitest-pref (5.45ms)  [31/35] 89% — b-dead-letter-queue (5.22ms)  [32/35] 91% — b-react-expertise (5.33ms)  [33/35] 94% — b-auth-depends-redis (5.91ms)  [34/35] 97% — b-pinned-resolved-interaction (5.33ms)  [35/35] 100% — b-zero-reinforcement-fresh (5.3ms)
+
+✅ Seeded 35 beliefs in 0.2s
+
+# before hook
+not ok 1 - [ai-memory-book-session] session-drift-noise-10-turns-implicit-redis
+  ---
+    name: AssertionError
+    assertion: t.is()
+    details:
+      'Difference (- actual, + expected):': |-
+        - 0
+        + 62
+    message: >-
+      turn 0: unexpected relevant belief: b-auth-depends-redis | turn 0: unexpected
+      relevant belief: b-composition-inheritance | turn 0: unexpected relevant
+      belief: b-zero-reinforcement-fresh | turn 0: unexpected relevant belief:
+      b-functional-pipeline | turn 0: unexpected relevant belief: b-error-handling |
+      turn 0: unexpected relevant belief: b-vitest-pref | turn 1: unexpected
+      relevant belief: b-auth-open-q | turn 1: unexpected relevant belief:
+      b-auth-depends-redis | turn 1: unexpected relevant belief: b-dead-letter-queue
+      | turn 1: unexpected relevant belief: b-error-handling | turn 1: unexpected
+      relevant belief: b-pinned-resolved-interaction | turn 1: unexpected relevant
+      belief: b-hosting-resolved | turn 1: unexpected relevant belief:
+      b-functional-pipeline | turn 1: unexpected relevant belief: b-redis-code |
+      turn 2: unexpected relevant belief: b-auth-open-q | turn 2: unexpected
+      relevant belief: b-fastify-pref | turn 2: unexpected relevant belief:
+      b-functional-pipeline | turn 2: unexpected relevant belief: b-linting-v1 |
+      turn 2: unexpected relevant belief: b-auth-depends-redis | turn 2: unexpected
+      relevant belief: b-dead-letter-queue | turn 2: unexpected relevant belief:
+      b-ts-pref | turn 2: unexpected relevant belief: b-redis-code | turn 3:
+      unexpected relevant belief: b-linting-v0 | turn 4: unexpected relevant belief:
+      b-ts-pref | turn 4: unexpected relevant belief: b-mongo-raw-driver | turn 4:
+      unexpected relevant belief: b-sqlalchemy-superseded | turn 4: unexpected
+      relevant belief: b-hosting-resolved | turn 5: unexpected relevant belief:
+      b-auth-open-q | turn 5: unexpected relevant belief:
+      b-pinned-resolved-interaction | turn 5: unexpected relevant belief:
+      b-ci-parallel-decision | turn 5: unexpected relevant belief: b-error-handling
+      | turn 5: unexpected relevant belief: b-linting-v0 | turn 5: unexpected
+      relevant belief: b-dead-letter-queue | turn 5: missing expected belief:
+      b-auth-depends-redis | turn 5: missing expected belief: b-redis-code | turn 6:
+      unexpected relevant belief: b-dead-letter-queue | turn 6: unexpected relevant
+      belief: b-sqlalchemy-superseded | turn 6: unexpected relevant belief:
+      b-pinned-resolved-interaction | turn 6: unexpected relevant belief:
+      b-composition-inheritance | turn 6: unexpected relevant belief:
+      b-ci-gha-entity | turn 7: unexpected relevant belief: b-dead-letter-queue |
+      turn 7: unexpected relevant belief: b-ci-parallel-decision | turn 7:
+      unexpected relevant belief: b-mongo-raw-driver | turn 8: unexpected relevant
+      belief: b-kubernetes-entity | turn 8: unexpected relevant belief:
+      b-dead-letter-queue | turn 8: unexpected relevant belief: b-ci-gha-entity |
+      turn 8: unexpected relevant belief: b-auth-depends-redis | turn 8: unexpected
+      relevant belief: b-pinned-resolved-interaction | turn 8: unexpected relevant
+      belief: b-vitest-pref | turn 8: unexpected relevant belief: b-redis-code |
+      turn 9: unexpected relevant belief: b-dead-letter-queue | turn 9: unexpected
+      relevant belief: b-ci-gha-entity | turn 9: noise belief surfaced:
+      b-ci-gha-entity | turn 10: unexpected relevant belief: b-hosting-resolved |
+      turn 10: unexpected relevant belief: b-dead-letter-queue | turn 10: unexpected
+      relevant belief: b-composition-inheritance | turn 10: unexpected relevant
+      belief: b-kubernetes-entity | turn 10: unexpected relevant belief:
+      b-auth-depends-redis | turn 10: unexpected relevant belief: b-ci-gha-entity |
+      turn 10: noise belief surfaced: b-kubernetes-entity | turn 10: noise belief
+      surfaced: b-ci-gha-entity | turn 10: noise belief surfaced:
+      b-composition-inheritance
+    at: >-
+      ExecutionContext.is
+      (file:///home/runner/work/AI-Memory-Book/AI-Memory-Book/.pmb-precision-upstream/node_modules/ava/lib/assert.js:310:16)
+  ...
+not ok 2 - [ai-memory-book-session] cross-session-formative-turn-surfaces-via-belief-join
+  ---
+    name: AssertionError
+    assertion: t.is()
+    details:
+      'Difference (- actual, + expected):': |-
+        - 0
+        + 2
+    message: >-
+      turn 0: unexpected relevant belief: b-linting-v1 | turn 0: unexpected relevant
+      belief: b-auth-depends-redis
+    at: >-
+      ExecutionContext.is
+      (file:///home/runner/work/AI-Memory-Book/AI-Memory-Book/.pmb-precision-upstream/node_modules/ava/lib/assert.js:310:16)
+  ...
+# after.always hook
+
+1..2
+# tests 2
+# pass 0
+# fail 2
+

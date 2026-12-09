@@ -2,13 +2,29 @@ name: Frozen precision-recall experiment
 
 on:
   workflow_dispatch:
-  push:
+  pull_request:
     paths:
-      - 'src/memory_book/precision_recall.py'
-      - 'tests/test_precision_recall.py'
-      - 'tests/test_precisionmem_experimental_service.py'
+      - 'src/memory_book/**'
+      - 'benchmarks/precisionmem_service.py'
       - 'benchmarks/precisionmem_experimental_service.py'
       - 'benchmarks/precisionmem_experiment.py'
+      - 'benchmarks/audit_precision_experiment.py'
+      - 'tests/test_precision*.py'
+      - 'benchmarks/competitors/precisionmembench/**'
+      - 'pyproject.toml'
+      - '.github/workflows/precision-recall-validation.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/memory_book/**'
+      - 'benchmarks/precisionmem_service.py'
+      - 'benchmarks/precisionmem_experimental_service.py'
+      - 'benchmarks/precisionmem_experiment.py'
+      - 'benchmarks/audit_precision_experiment.py'
+      - 'tests/test_precision*.py'
+      - 'benchmarks/competitors/precisionmembench/**'
+      - 'pyproject.toml'
       - '.github/workflows/precision-recall-validation.yml'
 
 permissions:
@@ -66,6 +82,14 @@ jobs:
                       for p in sorted(root.rglob('*')) if p.is_file() and p.name != 'artifact-manifest.json'}
           (root / 'artifact-manifest.json').write_text(json.dumps(manifest, indent=2, sort_keys=True) + '\n')
           PY
+      - name: Independently audit scores, denominators, and source identity
+        id: score_audit
+        run: |
+          python -m benchmarks.audit_precision_experiment \
+            --upstream .pmb-precision-upstream \
+            --evidence .artifacts/precision-recall-hosted \
+            --source-root . \
+            --output .artifacts/precision-recall-audit.json
       - name: Preserve complete and partial experimental evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -73,5 +97,13 @@ jobs:
           name: precision-recall-${{ github.run_id }}-${{ github.run_attempt }}
           path: .artifacts/precision-recall-hosted/
           include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve the independent audit separately from original evidence
+        if: always() && steps.score_audit.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: precision-recall-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .artifacts/precision-recall-audit.json
           if-no-files-found: error
           retention-days: 30

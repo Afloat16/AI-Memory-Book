@@ -18,6 +18,15 @@ It is open for maintainer evaluation; a published leaderboard row remains
 pending. The [December 9 results report](../benchmarks/reports/memory-ranking-20261209/README.md)
 records measured scores and the qualified historical comparison.
 
+The [later same-day status audit](../benchmarks/reports/precision-recall-20261209/README.md#official-placement-and-version-identity)
+checked the Space's actual CSV as well as the submission PR. At 13:23:51 UTC,
+the pinned and live CSVs matched and contained 13 providers with no
+AI-Memory-Book row; PR #22 remained open without a maintainer result. The
+Space's July data and the README's September-corrected table are separate
+snapshots. The experimental lexical frontier is also separate from the
+native provider submitted in PR #22. Its higher single-turn pass count comes
+with recall regressions and is not a new official rank.
+
 ## What the existing scores establish
 
 The [December evaluation report](../benchmarks/reports/memory-leaderboards-20261208/README.md)

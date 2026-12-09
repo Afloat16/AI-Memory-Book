@@ -2,6 +2,14 @@
 
 ## Current evidence and publication status
 
+**Later same-day update:** the [frozen optional precision comparison and
+independent audit](../precision-recall-20261209/README.md) now preserve the
+candidate's full 77-case and 12-turn results. Single-turn strict passes rise
+from 23 to 27, but required evidence is lost in two compound questions and one
+session turn; native retrieval remains the default and submitted provider.
+The live official board and upstream submission were checked again, with
+versioned source snapshots. There is still no accepted official rank.
+
 The complete **PrecisionMemBench** official suite has been executed locally
 and reproduced in a real pinned Docker container on GitHub Actions against
 AI-Memory-Book's native lexical retrieval API. The provider wrapper was

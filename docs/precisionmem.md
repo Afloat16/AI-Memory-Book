@@ -218,3 +218,31 @@ The hosted workflow also compares per-case scoring evidence with the frozen
 local reports. It excludes only each row's retrieval latency from this quality
 comparison; ingestion time and run provenance are retained separately. Hosted
 reproduction and maintainer leaderboard acceptance remain distinct milestones.
+
+## Optional lexical selection and independent score checking
+
+The development branch also provides an explicit
+`memory_book.precision_recall.recall` entry point, identified as
+`lexical-frontier-v1`. It selects an ordered subset of already-budgeted native
+evidence; original recall remains the default. It does not change the frozen
+wrapper submitted in upstream PR #22.
+
+The [complete frozen comparison](../benchmarks/reports/precision-recall-20261209/README.md)
+records 27/77 single-turn strict passes versus native's 23/77, while preserving
+the two compound-question recall regressions and one session recall
+regression. Session strict passes remain 0/12. The candidate therefore stays
+experimental. Its non-null precision denominator changes from 61 to 60;
+read the complete metric table before comparing means.
+
+The standalone `benchmarks.audit_precision_experiment` checks saved reports
+against the pinned official fixtures and scoring definitions. It independently
+recomputes scores and denominators, verifies the frozen source/protocol and
+artifact hashes, and records improvements and regressions. An intact, fully
+executed report may contain many failed assertions; audit success is evidence
+integrity, not a quality pass or official placement.
+
+The [precision experiment workflow](../.github/workflows/precision-recall-validation.yml)
+covers core retrieval, both services, the controller, auditor, dependency
+bundle, and precision tests. It runs for matching pull requests and main
+pushes, with a manual trigger retained. This prevents a core or harness change
+from silently retaining an obsolete experimental result.
