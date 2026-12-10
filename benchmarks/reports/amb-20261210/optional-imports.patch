@@ -1,0 +1,105 @@
+diff --git a/src/memory_bench/memory/hybrid_search.py b/src/memory_bench/memory/hybrid_search.py
+index d0b28e7..aacfc11 100644
+--- a/src/memory_bench/memory/hybrid_search.py
++++ b/src/memory_bench/memory/hybrid_search.py
+@@ -1,9 +1,13 @@
++from __future__ import annotations
++
+ import tempfile
+ import uuid
+ from pathlib import Path
++from typing import TYPE_CHECKING
+ 
+-from qdrant_client import QdrantClient, models
+-from sentence_transformers import SentenceTransformer
++if TYPE_CHECKING:
++    from qdrant_client import QdrantClient, models
++    from sentence_transformers import SentenceTransformer
+ 
+ from ..models import Document
+ from ..utils import chunk_text
+@@ -34,6 +38,8 @@ class HybridSearchMemoryProvider(MemoryProvider):
+         self._sparse_model = None
+ 
+     def prepare(self, store_dir: Path, unit_ids: set[str] | None = None, reset: bool = True) -> None:
++        from qdrant_client import QdrantClient
++
+         qdrant_path = store_dir / "qdrant"
+         qdrant_path.mkdir(parents=True, exist_ok=True)
+         self._client = QdrantClient(path=str(qdrant_path))
+@@ -41,6 +47,8 @@ class HybridSearchMemoryProvider(MemoryProvider):
+         self._setup_collection(reset=reset)
+ 
+     def _ensure_ready(self) -> QdrantClient:
++        from qdrant_client import QdrantClient
++
+         if self._client is None:
+             self._client = QdrantClient(path=tempfile.mkdtemp(prefix="qdrant_bench_"))
+             self._init_models()
+@@ -49,10 +57,13 @@ class HybridSearchMemoryProvider(MemoryProvider):
+ 
+     def _init_models(self) -> None:
+         from fastembed import SparseTextEmbedding
++        from sentence_transformers import SentenceTransformer
+         self._dense_model = SentenceTransformer(_DENSE_MODEL, trust_remote_code=True, device="cpu")
+         self._sparse_model = SparseTextEmbedding(model_name=_SPARSE_MODEL)
+ 
+     def _setup_collection(self, reset: bool = True) -> None:
++        from qdrant_client import models
++
+         existing = {c.name for c in self._client.get_collections().collections}
+         if _COLLECTION in existing:
+             if not reset:
+@@ -78,12 +89,16 @@ class HybridSearchMemoryProvider(MemoryProvider):
+         return self._dense_model.encode(texts, prompt_name=prompt_name, normalize_embeddings=True).tolist()
+ 
+     def _sparse(self, texts: list[str]) -> list[models.SparseVector]:
++        from qdrant_client import models
++
+         return [
+             models.SparseVector(indices=e.indices.tolist(), values=e.values.tolist())
+             for e in self._sparse_model.embed(texts)
+         ]
+ 
+     def ingest(self, documents: list[Document]) -> None:
++        from qdrant_client import models
++
+         client = self._ensure_ready()
+ 
+         # Expand each document into chunks
+@@ -121,6 +136,8 @@ class HybridSearchMemoryProvider(MemoryProvider):
+         user_id: str | None = None,
+         query_timestamp: str | None = None,
+     ) -> tuple[list[Document], dict | None]:
++        from qdrant_client import models
++
+         client = self._ensure_ready()
+         dense_query = self._dense([query], is_query=True)[0]
+         sparse_query = self._sparse([query])[0]
+diff --git a/src/memory_bench/memory/mem0.py b/src/memory_bench/memory/mem0.py
+index b4e0661..0ba4594 100644
+--- a/src/memory_bench/memory/mem0.py
++++ b/src/memory_bench/memory/mem0.py
+@@ -1,8 +1,12 @@
++from __future__ import annotations
++
+ import tempfile
+ import uuid
+ from pathlib import Path
++from typing import TYPE_CHECKING
+ 
+-from mem0 import Memory
++if TYPE_CHECKING:
++    from mem0 import Memory
+ 
+ from ..models import Document
+ from .base import MemoryProvider
+@@ -32,6 +36,8 @@ class Mem0MemoryProvider(MemoryProvider):
+         self._memory = self._build_memory(str(qdrant_path))
+ 
+     def _build_memory(self, qdrant_path: str) -> Memory:
++        from mem0 import Memory
++
+         return Memory.from_config(
+             {
+                 "llm": {

@@ -1,0 +1,226 @@
+{
+  "frozen_at_utc": "2026-12-10T04:54:22.776363+00:00",
+  "name": "ai-memory-book-tagged",
+  "version": "subject-tags-v1",
+  "source_sha256": "6324429e0ea2bf89dec1ed3d27f032dd9b34c4d3f5373c4442863d930a593b45",
+  "test_sha256": "0e876ab1c06e7702ae093a3b5d5da13bc7e6e294efa3bcf076e564ecf024c82a",
+  "backend": "native",
+  "protocol": "Synthetic developer-authored contract examples only. Same query with eight filter configurations, six notes, two users. No independent holdout or generalization claim. Parent retrieves top 10, then subject tags filter its document-deduplicated prefix without backfilling.",
+  "development": "Fixed parenthesized aka aliases after an initial contract failure. All five contracts now pass.",
+  "native": {
+    "required": 7,
+    "found": 7,
+    "extra": 33,
+    "exact": 0
+  },
+  "tagged": {
+    "required": 7,
+    "found": 7,
+    "extra": 0,
+    "exact": 8
+  },
+  "rows": [
+    {
+      "subject_query": "Solstice orchard schedule",
+      "user_id": "L",
+      "filters": {
+        "any": [
+          [
+            "scope:west"
+          ]
+        ],
+        "none": [
+          "state:open_question",
+          "state:historical"
+        ],
+        "narrow_any": [
+          {
+            "resolve": "exact",
+            "tags": [
+              "name:solstice"
+            ]
+          }
+        ]
+      },
+      "expected": [
+        "sun"
+      ],
+      "native": [
+        "plan",
+        "old",
+        "sun",
+        "east",
+        "rain"
+      ],
+      "tagged": [
+        "sun"
+      ]
+    },
+    {
+      "subject_query": "Solstice orchard schedule",
+      "user_id": "L",
+      "filters": {
+        "any": [
+          [
+            "scope:east"
+          ]
+        ]
+      },
+      "expected": [
+        "east"
+      ],
+      "native": [
+        "plan",
+        "old",
+        "sun",
+        "east",
+        "rain"
+      ],
+      "tagged": [
+        "east"
+      ]
+    },
+    {
+      "subject_query": "Solstice orchard schedule",
+      "user_id": "L",
+      "filters": {
+        "all": [
+          "state:historical"
+        ]
+      },
+      "expected": [
+        "old"
+      ],
+      "native": [
+        "plan",
+        "old",
+        "sun",
+        "east",
+        "rain"
+      ],
+      "tagged": [
+        "old"
+      ]
+    },
+    {
+      "subject_query": "Solstice orchard schedule",
+      "user_id": "L",
+      "filters": {
+        "all": [
+          "state:open_question"
+        ]
+      },
+      "expected": [
+        "plan"
+      ],
+      "native": [
+        "plan",
+        "old",
+        "sun",
+        "east",
+        "rain"
+      ],
+      "tagged": [
+        "plan"
+      ]
+    },
+    {
+      "subject_query": "Solstice orchard schedule",
+      "user_id": "L",
+      "filters": {
+        "all": [
+          "name:rain monitor"
+        ]
+      },
+      "expected": [
+        "rain"
+      ],
+      "native": [
+        "plan",
+        "old",
+        "sun",
+        "east",
+        "rain"
+      ],
+      "tagged": [
+        "rain"
+      ]
+    },
+    {
+      "subject_query": "Solstice orchard schedule",
+      "user_id": "L",
+      "filters": {
+        "all": [
+          "name:helio"
+        ]
+      },
+      "expected": [
+        "sun"
+      ],
+      "native": [
+        "plan",
+        "old",
+        "sun",
+        "east",
+        "rain"
+      ],
+      "tagged": [
+        "sun"
+      ]
+    },
+    {
+      "subject_query": "Solstice orchard schedule",
+      "user_id": "L",
+      "filters": {
+        "any": [
+          [
+            "scope:west"
+          ]
+        ],
+        "none": [
+          "state:open_question",
+          "state:historical"
+        ],
+        "narrow_any": [
+          {
+            "resolve": "fuzzy",
+            "tags": [
+              "name:solstcie"
+            ]
+          }
+        ]
+      },
+      "expected": [
+        "sun"
+      ],
+      "native": [
+        "plan",
+        "old",
+        "sun",
+        "east",
+        "rain"
+      ],
+      "tagged": [
+        "sun"
+      ]
+    },
+    {
+      "subject_query": "Solstice orchard schedule",
+      "user_id": "L",
+      "filters": {
+        "all": [
+          "scope:north"
+        ]
+      },
+      "expected": [],
+      "native": [
+        "plan",
+        "old",
+        "sun",
+        "east",
+        "rain"
+      ],
+      "tagged": []
+    }
+  ]
+}

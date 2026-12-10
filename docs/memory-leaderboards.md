@@ -1,5 +1,10 @@
 # External memory evaluations and leaderboard preparation
 
+The [10 December 2026 retrieval report](../benchmarks/reports/amb-20261210/README.md)
+contains the two complete runs submitted to [Agent Memory Benchmark #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112),
+all three comparisons and instructions for reproducing the scores.
+The submission awaits upstream review.
+
 This work adds executable evaluation and submission adapters. **It does not
 establish an AML or LongMemEval-V2 ranking.** Local source-evidence coverage,
 answer quality, and a leaderboard's accepted score are separate measurements.
