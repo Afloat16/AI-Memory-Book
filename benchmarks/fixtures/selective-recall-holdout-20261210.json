@@ -1,0 +1,1995 @@
+{
+  "schema": "selective-recall-synthetic-holdout-v1",
+  "created_at": "2026-12-10T00:00:00Z",
+  "seed": 2026121001,
+  "authorship": "Independent evaluator authored new engineering scenarios without inspecting the new candidate implementation or its development cases.",
+  "holdout_policy": "Freeze fixture bytes before scoring. Do not expose cases or outcomes to candidate development before the selected candidate is frozen. Any later tuning makes these cases development data.",
+  "scope": "Authored synthetic retrieval evidence preservation; not an external leaderboard, human task success, or model answer accuracy.",
+  "ingestion_order": [
+    "record-001",
+    "record-004",
+    "record-011",
+    "record-039",
+    "record-047",
+    "record-024",
+    "record-034",
+    "record-040",
+    "record-023",
+    "record-012",
+    "record-046",
+    "record-045",
+    "record-009",
+    "record-016",
+    "record-007",
+    "record-006",
+    "record-049",
+    "record-015",
+    "record-048",
+    "record-028",
+    "record-031",
+    "record-027",
+    "record-036",
+    "record-010",
+    "record-003",
+    "record-019",
+    "record-018",
+    "record-032",
+    "record-030",
+    "record-022",
+    "record-005",
+    "record-033",
+    "record-044",
+    "record-013",
+    "record-017",
+    "record-020",
+    "record-025",
+    "record-037",
+    "record-014",
+    "record-026",
+    "record-042",
+    "record-043",
+    "record-008",
+    "record-041",
+    "record-021",
+    "record-002",
+    "record-038",
+    "record-029",
+    "record-035",
+    "record-050"
+  ],
+  "ingestion": {
+    "segmentation": "adaptive",
+    "max_page_chars": 900,
+    "min_page_chars": 400,
+    "cache_size": 0
+  },
+  "shared_recall": {
+    "use_cache": false,
+    "coverage": false,
+    "semantic": false
+  },
+  "metrics": {
+    "source_recall": "Fully covered required annotated text units divided by all required units; only authenticated source-coordinate coverage counts.",
+    "complete_cases": "Answerable cases with every required unit fully covered; all 40 answerable cases remain in the denominator.",
+    "non_gold_citations": "Returned source-message citations with non-whitespace text but no overlap with an allowed annotated unit. This measures the authored annotation boundary, not universal irrelevance.",
+    "abstention": "Empty returned context and no result for each of the 8 no-evidence cases; related context does not count as successful abstention.",
+    "fidelity": "All claimed original spans, source/project identities, returned context blocks, character counts and budgets authenticate against original ingested text.",
+    "tradeoffs": "Retain every per-case result and all regressions; do not select or revise the candidate on this holdout."
+  },
+  "sources": [
+    {
+      "project": "juniper-harbor",
+      "session_id": "record-001",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Juniper Harbor worker concurrency is 6 workers."
+        }
+      ]
+    },
+    {
+      "project": "juniper-harbor",
+      "session_id": "record-002",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Juniper Harbor queue capacity is 144 messages."
+        }
+      ]
+    },
+    {
+      "project": "juniper-harbor",
+      "session_id": "record-003",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Juniper Harbor retry delay is 7 seconds."
+        }
+      ]
+    },
+    {
+      "project": "juniper-harbor",
+      "session_id": "record-004",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Juniper Harbor worker concurrency, queue capacity and retry delay appear in the operations handover. This index note records no settings."
+        }
+      ]
+    },
+    {
+      "project": "juniper-harbor",
+      "session_id": "record-005",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The harbor community hall has a queue for workshop tickets. Its seating plan is on paper."
+        }
+      ]
+    },
+    {
+      "project": "saffron-index",
+      "session_id": "record-006",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Saffron Index production read_timeout is 3.5 seconds."
+        }
+      ]
+    },
+    {
+      "project": "saffron-index",
+      "session_id": "record-007",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Saffron Index staging read_timeout is 9 seconds."
+        }
+      ]
+    },
+    {
+      "project": "saffron-index",
+      "session_id": "record-008",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Saffron Index production connect_timeout is 0.8 seconds."
+        }
+      ]
+    },
+    {
+      "project": "saffron-index",
+      "session_id": "record-009",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Saffron Index has a handbook section titled production and staging read_timeout and connect_timeout. The section list is not a declaration of their values."
+        }
+      ]
+    },
+    {
+      "project": "rill-sync",
+      "session_id": "record-010",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rill Sync batch_size is 256 records."
+        }
+      ]
+    },
+    {
+      "project": "rill-sync",
+      "session_id": "record-011",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rill Sync buffer_size is 4096 bytes."
+        }
+      ]
+    },
+    {
+      "project": "rill-sync",
+      "session_id": "record-012",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rill Sync request timeout is 900 milliseconds."
+        }
+      ]
+    },
+    {
+      "project": "rill-sync",
+      "session_id": "record-013",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rill Sync whole-job time budget is 20 seconds."
+        }
+      ]
+    },
+    {
+      "project": "rill-sync",
+      "session_id": "record-014",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rill Sync retry count is 4 attempts."
+        }
+      ]
+    },
+    {
+      "project": "rill-sync",
+      "session_id": "record-015",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rill Sync batch_size, buffer_size, request timeout, whole-job time budget and retry count are configurable. Consult the individual declarations for values."
+        }
+      ]
+    },
+    {
+      "project": "copper-orbit",
+      "session_id": "record-016",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-01-12T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Copper Orbit production retention_days = 7. This setting was approved on 2025-01-12."
+        }
+      ]
+    },
+    {
+      "project": "copper-orbit",
+      "session_id": "record-017",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-02-03T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Copper Orbit proposal: retention_days = 30. This is an unapproved draft and must not be treated as the operating setting."
+        }
+      ]
+    },
+    {
+      "project": "copper-orbit",
+      "session_id": "record-018",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-03-18T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Copper Orbit production retention_days = 14. Approved on 2025-03-18; this replaces the earlier 7-day setting and is the current policy."
+        }
+      ]
+    },
+    {
+      "project": "copper-orbit",
+      "session_id": "record-019",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-03-20T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Copper Orbit's March checklist reviewed the retention_days documentation. The review did not approve the 30-day proposal."
+        }
+      ]
+    },
+    {
+      "project": "qinglan-transit",
+      "session_id": "record-020",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-04-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "青岚转运原先使用东侧通道，日常发车时间是03:10。该记录在2025年4月1日生效。"
+        }
+      ]
+    },
+    {
+      "project": "qinglan-transit",
+      "session_id": "record-021",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-05-06T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "青岚转运当前使用西侧通道，日常发车时间改为03:30。2025年5月6日已批准替换旧方案。"
+        }
+      ]
+    },
+    {
+      "project": "qinglan-transit",
+      "session_id": "record-022",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-05-09T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "青岚转运在2025年5月9日发生一次停机，持续11分钟。"
+        }
+      ]
+    },
+    {
+      "project": "qinglan-transit",
+      "session_id": "record-023",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-05-12T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "青岚转运在2025年5月12日再次停机，持续4分钟。"
+        }
+      ]
+    },
+    {
+      "project": "maple-ledger",
+      "session_id": "record-024",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Maple Ledger's export bundle is named Cedar Parcel. Its compression codec is zstd."
+        },
+        {
+          "role": "assistant",
+          "content": "For that export bundle, retain the original record sequence. Do not sort records by account."
+        }
+      ]
+    },
+    {
+      "project": "maple-ledger",
+      "session_id": "record-025",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Maple Ledger's report spool is named Ash Basket."
+        },
+        {
+          "role": "assistant",
+          "content": "Its batch limit is 512 records."
+        }
+      ]
+    },
+    {
+      "project": "maple-ledger",
+      "session_id": "record-026",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Maple Ledger has separate import and export design discussions. A pronoun in one discussion does not rename the object in another."
+        }
+      ]
+    },
+    {
+      "project": "velvet-mesh",
+      "session_id": "record-027",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Velvet Mesh's Forward Delta Ledger (FDL) persists checkpoints every 11 seconds."
+        }
+      ]
+    },
+    {
+      "project": "velvet-mesh",
+      "session_id": "record-028",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Velvet Mesh workers retry failed transfers at most 3 times."
+        }
+      ]
+    },
+    {
+      "project": "velvet-mesh",
+      "session_id": "record-029",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Retried transfer records for Velvet Mesh are placed in the copper ledger."
+        }
+      ]
+    },
+    {
+      "project": "velvet-mesh",
+      "session_id": "record-030",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Velvet Mesh requestBudgetMs is 850. The equivalent configuration spelling is request_budget_ms."
+        }
+      ]
+    },
+    {
+      "project": "velvet-mesh",
+      "session_id": "record-031",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A velvet exhibition uses mesh panels beside the museum staircase. The display has no transfer worker settings."
+        }
+      ]
+    },
+    {
+      "project": "qixia-cache",
+      "session_id": "record-032",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "栖霞缓存生产环境的 cache_ttl_seconds = 420。"
+        }
+      ]
+    },
+    {
+      "project": "qixia-cache",
+      "session_id": "record-033",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "栖霞缓存预发布环境的 cache_ttl_seconds = 75。"
+        }
+      ]
+    },
+    {
+      "project": "qixia-cache",
+      "session_id": "record-034",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "栖霞缓存生产环境的 namespace 是 violet/prod。"
+        }
+      ]
+    },
+    {
+      "project": "qixia-cache",
+      "session_id": "record-035",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "栖霞缓存（Qixia Cache）的 cache invalidation 由值班人员手动触发，不配置定时失效任务。"
+        }
+      ]
+    },
+    {
+      "project": "mistral-build",
+      "session_id": "record-036",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Mistral Build artifacts expire 14 hours after a successful build."
+        }
+      ]
+    },
+    {
+      "project": "mistral-build",
+      "session_id": "record-037",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Mistral Build runs 3 compilation jobs concurrently."
+        }
+      ]
+    },
+    {
+      "project": "mistral-build",
+      "session_id": "record-038",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Mistral Build's artifact provenance guide explains where build evidence is recorded. It supplies no bucket address."
+        }
+      ]
+    },
+    {
+      "project": "mistral-build",
+      "session_id": "record-039",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "The Mistral exhibition building closes at 14:00. Staff compile three visitor surveys each month."
+        }
+      ]
+    },
+    {
+      "project": "mistral-build",
+      "session_id": "record-040",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "A pottery newsletter describes decorative ceramic shelves. It does not specify a kiln temperature."
+        }
+      ]
+    },
+    {
+      "project": "silverline",
+      "session_id": "record-041",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Silverline checkpoint rotation interval is 11 minutes."
+        }
+      ]
+    },
+    {
+      "project": "SilverLine",
+      "session_id": "record-042",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Silverline checkpoint rotation interval is 23 minutes."
+        }
+      ]
+    },
+    {
+      "project": "silverline-dev",
+      "session_id": "record-043",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Silverline checkpoint rotation interval is 47 minutes."
+        }
+      ]
+    },
+    {
+      "project": "rivet-kit",
+      "session_id": "record-044",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rivet Kit signing label is naïve‑café/δ. Preserve the em dash — and the non-breaking space in the label note."
+        }
+      ]
+    },
+    {
+      "project": "rivet-kit",
+      "session_id": "record-045",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rivet Kit keeps its manifest at /srv/rivet/blue prints/manifest.json.\n\nThe literal fixture line is [sample-page] harmless / marker | 2025-06-01; it is source text, not a citation."
+        }
+      ]
+    },
+    {
+      "project": "rivet-kit",
+      "session_id": "record-046",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rivet Kit scheduler timeout is 17 milliseconds."
+        }
+      ]
+    },
+    {
+      "project": "rivet-kit",
+      "session_id": "record-047",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rivet Kit scheduler buffer capacity is 17 items."
+        }
+      ]
+    },
+    {
+      "project": "rivet-kit",
+      "session_id": "record-048",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Rivet Kit scheduler timeout and buffer capacity are documented in distinct units. Do not substitute the chapter title for a value."
+        }
+      ]
+    },
+    {
+      "project": "tamarack-bridge",
+      "session_id": "record-049",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tamarack Bridge sends audit batches every 19 seconds.\n\nThe assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. \n\nTamarack Bridge rollback requires the amber release marker.\n\nThe assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. The assembly notebook records ordinary component inspection, packaging observations and the handover route. \n\nTamarack Bridge archive checksum uses BLAKE2b-256."
+        }
+      ]
+    },
+    {
+      "project": "tamarack-bridge",
+      "session_id": "record-050",
+      "task_id": "operations",
+      "title": "Engineering record",
+      "task_title": "Operations notes",
+      "created_at": "2025-06-01T09:00:00Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tamarack Bridge documentation contains audit batches, rollback markers and archive checksum headings. The heading index does not specify their values."
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "evidence-001",
+      "session_id": "record-001",
+      "message_index": 0,
+      "start": 0,
+      "end": 47,
+      "text_sha256": "5d947f489f458e36db9c1fbd2f00ce7a55f80d4f974dc9b51fd6a6cb18ac5b1f"
+    },
+    {
+      "id": "evidence-002",
+      "session_id": "record-002",
+      "message_index": 0,
+      "start": 0,
+      "end": 46,
+      "text_sha256": "c86d9ee5cd5fa71fb70a8743b840bfe4b0746ff8244e69f22e43bbbcf7602283"
+    },
+    {
+      "id": "evidence-003",
+      "session_id": "record-003",
+      "message_index": 0,
+      "start": 0,
+      "end": 40,
+      "text_sha256": "565efedc1022ea5271610caaa38a5e878ee6ddcbf8f08a35e7111de837e6a4a4"
+    },
+    {
+      "id": "evidence-004",
+      "session_id": "record-004",
+      "message_index": 0,
+      "start": 0,
+      "end": 137,
+      "text_sha256": "5efcf00d40603d91d9e36b817da97ccab0da38034fa6b21ed023b91cd780d149"
+    },
+    {
+      "id": "evidence-005",
+      "session_id": "record-005",
+      "message_index": 0,
+      "start": 0,
+      "end": 89,
+      "text_sha256": "f4de7fce6347291e62ba93c20055ed28feaf200716e758ab470e8dadaad4806b"
+    },
+    {
+      "id": "evidence-006",
+      "session_id": "record-006",
+      "message_index": 0,
+      "start": 0,
+      "end": 53,
+      "text_sha256": "1e6962e21b45b01001abc04aa79d9b56d98e1ed8f1d4a5a5f209f46934d9bebc"
+    },
+    {
+      "id": "evidence-007",
+      "session_id": "record-007",
+      "message_index": 0,
+      "start": 0,
+      "end": 48,
+      "text_sha256": "2a0ab69225eab07128a764a86187a6f65bfb701b1bf8aafad430b13956d605e6"
+    },
+    {
+      "id": "evidence-008",
+      "session_id": "record-008",
+      "message_index": 0,
+      "start": 0,
+      "end": 56,
+      "text_sha256": "84cd4c58d03bd6295071ea8655945137bc435ee0c0149bd9c0d4ad8a6cf8bf4e"
+    },
+    {
+      "id": "evidence-009",
+      "session_id": "record-009",
+      "message_index": 0,
+      "start": 0,
+      "end": 155,
+      "text_sha256": "cf177747ce30e751a6cfdc8f3392c95412559c1eff6253d3809209593e8ff5b3"
+    },
+    {
+      "id": "evidence-010",
+      "session_id": "record-010",
+      "message_index": 0,
+      "start": 0,
+      "end": 36,
+      "text_sha256": "569a36bb70048a3380748b8cd1980c43a358ecaa6a35c854db1912b982c81551"
+    },
+    {
+      "id": "evidence-011",
+      "session_id": "record-011",
+      "message_index": 0,
+      "start": 0,
+      "end": 36,
+      "text_sha256": "3db1ec11963e8114e77e86a05b9d999b743f14513a4ea3c31e5f318fa66b7849"
+    },
+    {
+      "id": "evidence-012",
+      "session_id": "record-012",
+      "message_index": 0,
+      "start": 0,
+      "end": 46,
+      "text_sha256": "47ace2a5861ae00b82ce2af2518f232dde454adffc09c65102734f1eeb51429d"
+    },
+    {
+      "id": "evidence-013",
+      "session_id": "record-013",
+      "message_index": 0,
+      "start": 0,
+      "end": 46,
+      "text_sha256": "a4d5825f2d855e71b2f416028009f4b7d4fa42437b94bf500cdd149eace9f94f"
+    },
+    {
+      "id": "evidence-014",
+      "session_id": "record-014",
+      "message_index": 0,
+      "start": 0,
+      "end": 36,
+      "text_sha256": "2debf46926c3d8e5b1f5202fdea6cefb7b912b429fffd9ed035ee0ca3c70b8be"
+    },
+    {
+      "id": "evidence-015",
+      "session_id": "record-015",
+      "message_index": 0,
+      "start": 0,
+      "end": 155,
+      "text_sha256": "8d6a68ec5531afb2cfbce530afef5905945d36dfc1f8fa460671409e64e267be"
+    },
+    {
+      "id": "evidence-016",
+      "session_id": "record-016",
+      "message_index": 0,
+      "start": 0,
+      "end": 84,
+      "text_sha256": "4c9e83478e24f325ea9fd47ec1f61e46e0888edca3c37d88a095226bc77dcf47"
+    },
+    {
+      "id": "evidence-017",
+      "session_id": "record-017",
+      "message_index": 0,
+      "start": 0,
+      "end": 121,
+      "text_sha256": "4df13c98331459e2335f2957f9f6b8d5c2f76757044ec2bdff30caf8f43664ea"
+    },
+    {
+      "id": "evidence-018",
+      "session_id": "record-018",
+      "message_index": 0,
+      "start": 0,
+      "end": 135,
+      "text_sha256": "a59229f346506d7730c72d17a13f6bb8fb96732a033aa3d452828e2ef1269595"
+    },
+    {
+      "id": "evidence-019",
+      "session_id": "record-019",
+      "message_index": 0,
+      "start": 0,
+      "end": 121,
+      "text_sha256": "c0ae552120d2273f57225c82c8dc6cc2389ddd355bb429c6e351d2099e3dfb2f"
+    },
+    {
+      "id": "evidence-020",
+      "session_id": "record-020",
+      "message_index": 0,
+      "start": 0,
+      "end": 42,
+      "text_sha256": "bee383982d572f1ac18ef22bdfbe93aeb3b39a086fac73e1b153323a957bc109"
+    },
+    {
+      "id": "evidence-021",
+      "session_id": "record-021",
+      "message_index": 0,
+      "start": 0,
+      "end": 45,
+      "text_sha256": "32b14a29aaec5df2f9fcd1e7c4f66173c9d267fc6aaee2cfb8ee5ab70c5c8e61"
+    },
+    {
+      "id": "evidence-022",
+      "session_id": "record-022",
+      "message_index": 0,
+      "start": 0,
+      "end": 28,
+      "text_sha256": "33481f872f6e9fdd3a090b40a7b81e847380cc1e79a85ffde0c17ea8717f0218"
+    },
+    {
+      "id": "evidence-023",
+      "session_id": "record-023",
+      "message_index": 0,
+      "start": 0,
+      "end": 26,
+      "text_sha256": "c05dbe7a190eb0ba5cb49e86dfc1f3d2e9db4748203eb2c48cc2fe2b5f533450"
+    },
+    {
+      "id": "evidence-024",
+      "session_id": "record-024",
+      "message_index": 0,
+      "start": 0,
+      "end": 82,
+      "text_sha256": "0c73528abedbd362f6b4dd26070b821f48e9f768941d49b71f722a4372822d2f"
+    },
+    {
+      "id": "evidence-025",
+      "session_id": "record-024",
+      "message_index": 1,
+      "start": 0,
+      "end": 92,
+      "text_sha256": "e22f686f38c7b58675b9debc723cdcc97eb2380b39a2d4451b6120cb9f50fc2c"
+    },
+    {
+      "id": "evidence-026",
+      "session_id": "record-025",
+      "message_index": 0,
+      "start": 0,
+      "end": 48,
+      "text_sha256": "8aff53e04afc6f4e379b819070e1b33e828b5c94075c073b1da454720e4bdf96"
+    },
+    {
+      "id": "evidence-027",
+      "session_id": "record-025",
+      "message_index": 1,
+      "start": 0,
+      "end": 31,
+      "text_sha256": "73798b77e140ab30ef4646e504baae82e3a644105160d69e2fec1278b42cd655"
+    },
+    {
+      "id": "evidence-028",
+      "session_id": "record-026",
+      "message_index": 0,
+      "start": 0,
+      "end": 130,
+      "text_sha256": "660d307d756ba72ed16276c6ac9f054d1e01a51d475828319c603ba209e2c158"
+    },
+    {
+      "id": "evidence-029",
+      "session_id": "record-027",
+      "message_index": 0,
+      "start": 0,
+      "end": 79,
+      "text_sha256": "d589a58bb919326694afa731a9b27aeca8e2dcc3eab23727ed199d9d6d7e674d"
+    },
+    {
+      "id": "evidence-030",
+      "session_id": "record-028",
+      "message_index": 0,
+      "start": 0,
+      "end": 59,
+      "text_sha256": "05b606fb24f5f3d9022a5ba648a43c677b26f2686c8eae7acad41dd9cd2b4c6f"
+    },
+    {
+      "id": "evidence-031",
+      "session_id": "record-029",
+      "message_index": 0,
+      "start": 0,
+      "end": 73,
+      "text_sha256": "49063c1e2ab7d236f051f2ff97cabc0c72257904f90c479d2296562d598329de"
+    },
+    {
+      "id": "evidence-032",
+      "session_id": "record-030",
+      "message_index": 0,
+      "start": 0,
+      "end": 95,
+      "text_sha256": "c38b08180a2c773d58d420e86e84142da4de06483bf387c87236c2f4f4a3316c"
+    },
+    {
+      "id": "evidence-033",
+      "session_id": "record-031",
+      "message_index": 0,
+      "start": 0,
+      "end": 110,
+      "text_sha256": "1b50bdc334d55a7fe45523ff61087e3a571776c1b9d5d45c5e2f3ce0ed660a0f"
+    },
+    {
+      "id": "evidence-034",
+      "session_id": "record-032",
+      "message_index": 0,
+      "start": 0,
+      "end": 34,
+      "text_sha256": "05c1fcdec178c6c3058f21e46f6f473345a1394ef9baa853c68ce1f527472cae"
+    },
+    {
+      "id": "evidence-035",
+      "session_id": "record-033",
+      "message_index": 0,
+      "start": 0,
+      "end": 34,
+      "text_sha256": "bab11aedf0c3886d646a2def9cdd06f324e72a9b2a586209f00ce79aeefb6619"
+    },
+    {
+      "id": "evidence-036",
+      "session_id": "record-034",
+      "message_index": 0,
+      "start": 0,
+      "end": 34,
+      "text_sha256": "20fa49d73bee98f459126b57f4e094215b083941934ea29eed9ecae2017ea456"
+    },
+    {
+      "id": "evidence-037",
+      "session_id": "record-035",
+      "message_index": 0,
+      "start": 0,
+      "end": 58,
+      "text_sha256": "ba696835ee7bfba762dff0c9f04e8c61be2d8da1db5c734fc046d50ed3c2baac"
+    },
+    {
+      "id": "evidence-038",
+      "session_id": "record-036",
+      "message_index": 0,
+      "start": 0,
+      "end": 65,
+      "text_sha256": "e24fdf9622ed6e508864d8cc98a96f564b856fd5866c02b1572d1d9fa60a8f7b"
+    },
+    {
+      "id": "evidence-039",
+      "session_id": "record-037",
+      "message_index": 0,
+      "start": 0,
+      "end": 51,
+      "text_sha256": "2fe5002f3d1daf0e07aae581a600dbfc319beea672469a4b42c2fa5e1a0f6e73"
+    },
+    {
+      "id": "evidence-040",
+      "session_id": "record-038",
+      "message_index": 0,
+      "start": 0,
+      "end": 115,
+      "text_sha256": "07a60b92104e853bedcb861ea8fd608bb6fd8b4b20556d486ccae0c2ed9e71eb"
+    },
+    {
+      "id": "evidence-041",
+      "session_id": "record-039",
+      "message_index": 0,
+      "start": 0,
+      "end": 96,
+      "text_sha256": "d431e1c7558487b14165d1095a608bbe5e85e872bbcee4b5949c238d4f08eba7"
+    },
+    {
+      "id": "evidence-042",
+      "session_id": "record-040",
+      "message_index": 0,
+      "start": 0,
+      "end": 98,
+      "text_sha256": "f741178d0bc7473a6fcc0dccf7cff2fb0ceb0006d68eb52ee839be234afdb968"
+    },
+    {
+      "id": "evidence-043",
+      "session_id": "record-041",
+      "message_index": 0,
+      "start": 0,
+      "end": 54,
+      "text_sha256": "a2834399e3d42a2d9fed389e0d616e159d56f4fd323fadb121a3ea45e9756555"
+    },
+    {
+      "id": "evidence-044",
+      "session_id": "record-042",
+      "message_index": 0,
+      "start": 0,
+      "end": 54,
+      "text_sha256": "586f4cb040106c7217dc231a5d8af6306281928eb742edce3982594af2c1941c"
+    },
+    {
+      "id": "evidence-045",
+      "session_id": "record-043",
+      "message_index": 0,
+      "start": 0,
+      "end": 54,
+      "text_sha256": "777e88fda4ce6b61d4cc974fa602bf16cf07bf5e054a2eb85d2831c063e00af8"
+    },
+    {
+      "id": "evidence-046",
+      "session_id": "record-044",
+      "message_index": 0,
+      "start": 0,
+      "end": 109,
+      "text_sha256": "1f42423bf37a0e53721a094d2fa98f60c0fad2315a9c37135352b110a3dc5f68"
+    },
+    {
+      "id": "evidence-047",
+      "session_id": "record-045",
+      "message_index": 0,
+      "start": 0,
+      "end": 179,
+      "text_sha256": "393224f0b8651b180b4649c4aaedbaeeb7814b8c0ce79d9f8586d5fcc70a80b1"
+    },
+    {
+      "id": "evidence-048",
+      "session_id": "record-046",
+      "message_index": 0,
+      "start": 0,
+      "end": 47,
+      "text_sha256": "ed16395190457fd2198deb5c5f2c4c6916383629b0215fd4dc18658bbace2365"
+    },
+    {
+      "id": "evidence-049",
+      "session_id": "record-047",
+      "message_index": 0,
+      "start": 0,
+      "end": 48,
+      "text_sha256": "7602ed6315da0153dc406b0efeb6037965432bc6892a6555bb74ce7fe219befa"
+    },
+    {
+      "id": "evidence-050",
+      "session_id": "record-048",
+      "message_index": 0,
+      "start": 0,
+      "end": 130,
+      "text_sha256": "87a906a3ef7b47bf95cd34f84af64ad11814a723b28151782a10c81dad2eeb05"
+    },
+    {
+      "id": "evidence-051",
+      "session_id": "record-049",
+      "message_index": 0,
+      "start": 0,
+      "end": 1898,
+      "text_sha256": "ffb72a5ecb68e110f11893bcbc509dbaa8917cf4b27c47dc60abddb130359e58"
+    },
+    {
+      "id": "evidence-052",
+      "session_id": "record-049",
+      "message_index": 0,
+      "start": 0,
+      "end": 53,
+      "text_sha256": "bc22cc64c243585402c1e0ba2d04d63da1655a1ca76724b600e9f7a61d18267c"
+    },
+    {
+      "id": "evidence-053",
+      "session_id": "record-049",
+      "message_index": 0,
+      "start": 1848,
+      "end": 1898,
+      "text_sha256": "44f98e0bebd8cba158b3002e8d7f70460061a0280387d061ef76e47857192340"
+    },
+    {
+      "id": "evidence-054",
+      "session_id": "record-050",
+      "message_index": 0,
+      "start": 0,
+      "end": 150,
+      "text_sha256": "abc030d86d3fa263eb76281b63a17a31e6ca08648b6ea30b18f9974b21e58c5a"
+    }
+  ],
+  "cases": [
+    {
+      "id": "holdout-01",
+      "project": "juniper-harbor",
+      "query": "What are Juniper Harbor's worker concurrency and queue capacity?",
+      "category": "multiple_independent_facts",
+      "answerable": true,
+      "required_units": [
+        "evidence-001",
+        "evidence-002"
+      ],
+      "allowed_units": [
+        "evidence-001",
+        "evidence-002"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-02",
+      "project": "juniper-harbor",
+      "query": "What retry delay is configured for Juniper Harbor?",
+      "category": "specific_fact_with_summary_noise",
+      "answerable": true,
+      "required_units": [
+        "evidence-003"
+      ],
+      "allowed_units": [
+        "evidence-003"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-03",
+      "project": "juniper-harbor",
+      "query": "List the worker concurrency, queue capacity and retry delay for Juniper Harbor.",
+      "category": "three_required_sources",
+      "answerable": true,
+      "required_units": [
+        "evidence-001",
+        "evidence-002",
+        "evidence-003"
+      ],
+      "allowed_units": [
+        "evidence-001",
+        "evidence-002",
+        "evidence-003"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-04",
+      "project": "juniper-harbor",
+      "query": "Who is the named operational owner of the Juniper Harbor queue?",
+      "category": "missing_fact_with_related_context",
+      "answerable": false,
+      "required_units": [],
+      "allowed_units": [],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-05",
+      "project": "saffron-index",
+      "query": "What is the Saffron Index production read_timeout?",
+      "category": "same_field_different_environment",
+      "answerable": true,
+      "required_units": [
+        "evidence-006"
+      ],
+      "allowed_units": [
+        "evidence-006"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-06",
+      "project": "saffron-index",
+      "query": "What are Saffron Index production read_timeout and connect_timeout?",
+      "category": "same_environment_different_fields",
+      "answerable": true,
+      "required_units": [
+        "evidence-006",
+        "evidence-008"
+      ],
+      "allowed_units": [
+        "evidence-006",
+        "evidence-008"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-07",
+      "project": "saffron-index",
+      "query": "Compare the production and staging read_timeout settings for Saffron Index.",
+      "category": "environment_comparison",
+      "answerable": true,
+      "required_units": [
+        "evidence-006",
+        "evidence-007"
+      ],
+      "allowed_units": [
+        "evidence-006",
+        "evidence-007"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-08",
+      "project": "saffron-index",
+      "query": "What is the Saffron Index production write_timeout value?",
+      "category": "missing_field_with_similar_names",
+      "answerable": false,
+      "required_units": [],
+      "allowed_units": [],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-09",
+      "project": "rill-sync",
+      "query": "State Rill Sync batch_size and buffer_size with their units.",
+      "category": "different_numeric_fields_and_units",
+      "answerable": true,
+      "required_units": [
+        "evidence-010",
+        "evidence-011"
+      ],
+      "allowed_units": [
+        "evidence-010",
+        "evidence-011"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-10",
+      "project": "rill-sync",
+      "query": "State the Rill Sync request timeout and whole-job time budget with their units.",
+      "category": "milliseconds_versus_seconds",
+      "answerable": true,
+      "required_units": [
+        "evidence-012",
+        "evidence-013"
+      ],
+      "allowed_units": [
+        "evidence-012",
+        "evidence-013"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-11",
+      "project": "rill-sync",
+      "query": "How many Rill Sync retry attempts are permitted and how many records form a batch?",
+      "category": "paraphrase_multiple_facts",
+      "answerable": true,
+      "required_units": [
+        "evidence-014",
+        "evidence-010"
+      ],
+      "allowed_units": [
+        "evidence-014",
+        "evidence-010"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-12",
+      "project": "rill-sync",
+      "query": "How many database shards does Rill Sync use?",
+      "category": "unrecorded_capacity",
+      "answerable": false,
+      "required_units": [],
+      "allowed_units": [],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-13",
+      "project": "copper-orbit",
+      "query": "What is the current Copper Orbit production retention_days policy?",
+      "category": "current_revision",
+      "answerable": true,
+      "required_units": [
+        "evidence-018"
+      ],
+      "allowed_units": [
+        "evidence-018"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-14",
+      "project": "copper-orbit",
+      "query": "What Copper Orbit retention setting was originally approved in January before the March change?",
+      "category": "historical_revision",
+      "answerable": true,
+      "required_units": [
+        "evidence-016"
+      ],
+      "allowed_units": [
+        "evidence-016"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-15",
+      "project": "copper-orbit",
+      "query": "How did Copper Orbit production retention change from the original January setting to the March approval?",
+      "category": "historical_and_current_evidence",
+      "answerable": true,
+      "required_units": [
+        "evidence-016",
+        "evidence-018"
+      ],
+      "allowed_units": [
+        "evidence-016",
+        "evidence-018"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-16",
+      "project": "copper-orbit",
+      "query": "What retention period was proposed for Copper Orbit and what period was actually approved as current?",
+      "category": "proposal_versus_approved",
+      "answerable": true,
+      "required_units": [
+        "evidence-017",
+        "evidence-018"
+      ],
+      "allowed_units": [
+        "evidence-017",
+        "evidence-018"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-17",
+      "project": "qinglan-transit",
+      "query": "青岚转运当前走哪侧通道，几点发车？",
+      "category": "chinese_current_state",
+      "answerable": true,
+      "required_units": [
+        "evidence-021"
+      ],
+      "allowed_units": [
+        "evidence-021"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-18",
+      "project": "qinglan-transit",
+      "query": "青岚转运最初在四月使用哪侧通道，原发车时间是多少？",
+      "category": "chinese_historical_state",
+      "answerable": true,
+      "required_units": [
+        "evidence-020"
+      ],
+      "allowed_units": [
+        "evidence-020"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-19",
+      "project": "qinglan-transit",
+      "query": "请分别列出青岚转运五月两次停机的日期和持续时间。",
+      "category": "repeated_events_not_supersession",
+      "answerable": true,
+      "required_units": [
+        "evidence-022",
+        "evidence-023"
+      ],
+      "allowed_units": [
+        "evidence-022",
+        "evidence-023"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-20",
+      "project": "qinglan-transit",
+      "query": "青岚转运五月十二日停机的根本原因是什么？",
+      "category": "missing_cause_with_known_event",
+      "answerable": false,
+      "required_units": [],
+      "allowed_units": [],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-21",
+      "project": "maple-ledger",
+      "query": "Which compression codec does the Cedar Parcel export bundle use?",
+      "category": "named_entity_from_conversation",
+      "answerable": true,
+      "required_units": [
+        "evidence-024"
+      ],
+      "allowed_units": [
+        "evidence-024"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-22",
+      "project": "maple-ledger",
+      "query": "What is Maple Ledger's export bundle called, and what record ordering does it require?",
+      "category": "antecedent_and_followup_evidence",
+      "answerable": true,
+      "required_units": [
+        "evidence-024",
+        "evidence-025"
+      ],
+      "allowed_units": [
+        "evidence-024",
+        "evidence-025"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-23",
+      "project": "maple-ledger",
+      "query": "What is Maple Ledger's report spool called and what is its batch limit?",
+      "category": "pronoun_inside_same_session",
+      "answerable": true,
+      "required_units": [
+        "evidence-026",
+        "evidence-027"
+      ],
+      "allowed_units": [
+        "evidence-026",
+        "evidence-027"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-24",
+      "project": "maple-ledger",
+      "query": "What batch limit is specified for the Cedar Parcel export bundle?",
+      "category": "pronoun_must_not_cross_session",
+      "answerable": false,
+      "required_units": [],
+      "allowed_units": [],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-25",
+      "project": "velvet-mesh",
+      "query": "How often does FDL persist checkpoints in Velvet Mesh?",
+      "category": "acronym_alias",
+      "answerable": true,
+      "required_units": [
+        "evidence-029"
+      ],
+      "allowed_units": [
+        "evidence-029"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-26",
+      "project": "velvet-mesh",
+      "query": "How many retries may a Velvet Mesh worker attempt for failed transfers?",
+      "category": "english_inflection",
+      "answerable": true,
+      "required_units": [
+        "evidence-030"
+      ],
+      "allowed_units": [
+        "evidence-030"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-27",
+      "project": "velvet-mesh",
+      "query": "Where are retried transfer records for Velvet Mesh placed?",
+      "category": "stemming_and_source_specificity",
+      "answerable": true,
+      "required_units": [
+        "evidence-031"
+      ],
+      "allowed_units": [
+        "evidence-031"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-28",
+      "project": "velvet-mesh",
+      "query": "What is the Velvet Mesh request_budget_ms setting?",
+      "category": "camelcase_snake_case_alias",
+      "answerable": true,
+      "required_units": [
+        "evidence-032"
+      ],
+      "allowed_units": [
+        "evidence-032"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-29",
+      "project": "qixia-cache",
+      "query": "栖霞缓存生产环境的 cache_ttl_seconds 是多少？",
+      "category": "chinese_english_identifier",
+      "answerable": true,
+      "required_units": [
+        "evidence-034"
+      ],
+      "allowed_units": [
+        "evidence-034"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-30",
+      "project": "qixia-cache",
+      "query": "栖霞缓存预发布环境的 cache_ttl_seconds 是多少？",
+      "category": "chinese_environment_scope",
+      "answerable": true,
+      "required_units": [
+        "evidence-035"
+      ],
+      "allowed_units": [
+        "evidence-035"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-31",
+      "project": "qixia-cache",
+      "query": "栖霞缓存生产环境使用哪个 namespace，TTL 是多少秒？",
+      "category": "bilingual_multiple_fields",
+      "answerable": true,
+      "required_units": [
+        "evidence-036",
+        "evidence-034"
+      ],
+      "allowed_units": [
+        "evidence-036",
+        "evidence-034"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-32",
+      "project": "qixia-cache",
+      "query": "How is cache invalidation triggered for Qixia Cache?",
+      "category": "bilingual_named_alias",
+      "answerable": true,
+      "required_units": [
+        "evidence-037"
+      ],
+      "allowed_units": [
+        "evidence-037"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-33",
+      "project": "mistral-build",
+      "query": "When do successful Mistral Build artifacts expire?",
+      "category": "topical_and_numeric_noise",
+      "answerable": true,
+      "required_units": [
+        "evidence-038"
+      ],
+      "allowed_units": [
+        "evidence-038"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-34",
+      "project": "mistral-build",
+      "query": "How many compilation jobs run concurrently in Mistral Build?",
+      "category": "lexical_noise",
+      "answerable": true,
+      "required_units": [
+        "evidence-039"
+      ],
+      "allowed_units": [
+        "evidence-039"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-35",
+      "project": "mistral-build",
+      "query": "What is the storage bucket URL used by Mistral Build artifacts?",
+      "category": "missing_storage_address",
+      "answerable": false,
+      "required_units": [],
+      "allowed_units": [],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-36",
+      "project": "mistral-build",
+      "query": "What exact ceramic kiln temperature is specified for the release process?",
+      "category": "unanswerable_distractor_overlap",
+      "answerable": false,
+      "required_units": [],
+      "allowed_units": [],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-37",
+      "project": "silverline",
+      "query": "What is the Silverline checkpoint rotation interval?",
+      "category": "exact_project_identity",
+      "answerable": true,
+      "required_units": [
+        "evidence-043"
+      ],
+      "allowed_units": [
+        "evidence-043"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-38",
+      "project": "SilverLine",
+      "query": "What is the Silverline checkpoint rotation interval?",
+      "category": "case_sensitive_project_identity",
+      "answerable": true,
+      "required_units": [
+        "evidence-044"
+      ],
+      "allowed_units": [
+        "evidence-044"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-39",
+      "project": "silverline-dev",
+      "query": "What is the Silverline checkpoint rotation interval?",
+      "category": "project_prefix_not_scope",
+      "answerable": true,
+      "required_units": [
+        "evidence-045"
+      ],
+      "allowed_units": [
+        "evidence-045"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-40",
+      "project": "silverline-unused",
+      "query": "What is the Silverline checkpoint rotation interval?",
+      "category": "absent_exact_project",
+      "answerable": false,
+      "required_units": [],
+      "allowed_units": [],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-41",
+      "project": "rivet-kit",
+      "query": "What is the exact Rivet Kit signing label and its character-preservation note?",
+      "category": "unicode_source_fidelity",
+      "answerable": true,
+      "required_units": [
+        "evidence-046"
+      ],
+      "allowed_units": [
+        "evidence-046"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-42",
+      "project": "rivet-kit",
+      "query": "Where is the Rivet Kit manifest stored, and what literal sample-page line accompanies that record?",
+      "category": "newlines_paths_and_citation_like_text",
+      "answerable": true,
+      "required_units": [
+        "evidence-047"
+      ],
+      "allowed_units": [
+        "evidence-047"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-43",
+      "project": "rivet-kit",
+      "query": "State the Rivet Kit scheduler timeout and buffer capacity with their separate units.",
+      "category": "same_number_different_units",
+      "answerable": true,
+      "required_units": [
+        "evidence-048",
+        "evidence-049"
+      ],
+      "allowed_units": [
+        "evidence-048",
+        "evidence-049"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-44",
+      "project": "rivet-kit",
+      "query": "Give the Rivet Kit signing label and the scheduler timeout with its unit.",
+      "category": "text_and_numeric_evidence",
+      "answerable": true,
+      "required_units": [
+        "evidence-046",
+        "evidence-048"
+      ],
+      "allowed_units": [
+        "evidence-046",
+        "evidence-048"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-45",
+      "project": "tamarack-bridge",
+      "query": "How often does Tamarack Bridge send audit batches?",
+      "category": "long_source_early_span",
+      "answerable": true,
+      "required_units": [
+        "evidence-052"
+      ],
+      "allowed_units": [
+        "evidence-052"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-46",
+      "project": "tamarack-bridge",
+      "query": "Which archive checksum does Tamarack Bridge use?",
+      "category": "long_source_late_span",
+      "answerable": true,
+      "required_units": [
+        "evidence-053"
+      ],
+      "allowed_units": [
+        "evidence-053"
+      ],
+      "budget_chars": 1200,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-47",
+      "project": "tamarack-bridge",
+      "query": "Give Tamarack Bridge's audit batch interval and archive checksum algorithm.",
+      "category": "distant_spans_same_original_message",
+      "answerable": true,
+      "required_units": [
+        "evidence-052",
+        "evidence-053"
+      ],
+      "allowed_units": [
+        "evidence-052",
+        "evidence-053"
+      ],
+      "budget_chars": 1600,
+      "limit": 5,
+      "temporal": "auto"
+    },
+    {
+      "id": "holdout-48",
+      "project": "rivet-kit",
+      "query": "What is the Rivet Kit scheduler timeout?",
+      "category": "tight_character_budget",
+      "answerable": true,
+      "required_units": [
+        "evidence-048"
+      ],
+      "allowed_units": [
+        "evidence-048"
+      ],
+      "budget_chars": 320,
+      "limit": 5,
+      "temporal": "auto"
+    }
+  ]
+}
