@@ -1,0 +1,102 @@
+{
+  "questions": 500,
+  "all30AbstentionExamplesIncluded": true,
+  "sourceStructuralCounts": {
+    "sourceSessionCount": {
+      "min": 39,
+      "max": 66,
+      "total": 25112
+    },
+    "distinctSourceIds": {
+      "min": 39,
+      "max": 66,
+      "total": 25097
+    },
+    "indexableSessionOccurrences": {
+      "min": 38,
+      "max": 62,
+      "total": 23882
+    },
+    "distinctIndexableSourceIds": {
+      "min": 38,
+      "max": 62,
+      "total": 23869
+    },
+    "emptySessionOccurrences": {
+      "min": 0,
+      "max": 8,
+      "total": 1230
+    },
+    "duplicateSourceIdOccurrences": {
+      "min": 0,
+      "max": 1,
+      "total": 15
+    }
+  },
+  "onePagePerSessionAudit": {
+    "scope": "each indexable original session occurrence; empty sessions are not ingested; original duplicate IDs are deduplicated after ranking",
+    "implementation": "MemoryBook segmentation=session creates one uncapped page per nonempty session; SessionMemory asserts every page has exactly one source session and page count equals active session count in every completed query",
+    "completedConstructorExecutionsAcrossRuns": 1500,
+    "coreSourceCommit": "856775d4e0d7fde81fb7ccc922b9922dff2cdd7f"
+  },
+  "candidateLimit": 50,
+  "finalDistinctSessionLimit": 20,
+  "idMappingAndScoring": "ordinal engine IDs mapped to original IDs, insertion-order deduplication, first20; unchanged MemOS scoring also deduplicates before evaluating",
+  "runs": [
+    {
+      "run": 1,
+      "methods": {
+        "native": {
+          "questions": 500,
+          "minimumReturnedDistinctIds": 1,
+          "maximumReturnedDistinctIds": 20,
+          "duplicateReturnedIds": 0
+        },
+        "personal": {
+          "questions": 500,
+          "minimumReturnedDistinctIds": 1,
+          "maximumReturnedDistinctIds": 20,
+          "duplicateReturnedIds": 0
+        }
+      }
+    },
+    {
+      "run": 2,
+      "methods": {
+        "native": {
+          "questions": 500,
+          "minimumReturnedDistinctIds": 1,
+          "maximumReturnedDistinctIds": 20,
+          "duplicateReturnedIds": 0
+        },
+        "personal": {
+          "questions": 500,
+          "minimumReturnedDistinctIds": 1,
+          "maximumReturnedDistinctIds": 20,
+          "duplicateReturnedIds": 0
+        }
+      }
+    },
+    {
+      "run": 3,
+      "methods": {
+        "native": {
+          "questions": 500,
+          "minimumReturnedDistinctIds": 1,
+          "maximumReturnedDistinctIds": 20,
+          "duplicateReturnedIds": 0
+        },
+        "personal": {
+          "questions": 500,
+          "minimumReturnedDistinctIds": 1,
+          "maximumReturnedDistinctIds": 20,
+          "duplicateReturnedIds": 0
+        }
+      }
+    }
+  ],
+  "coreBenchmarkModuleMatchesPublishedArtifact": true,
+  "artifactChecksumFilesVerified": 33,
+  "noDatasetOrModelArchiveCopied": true,
+  "wrapperPinStatus": "__MEMOS_COMMIT__ intentionally awaits root publication pin"
+}
