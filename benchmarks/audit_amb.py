@@ -27,6 +27,8 @@ CORE = "856775d4e0d7fde81fb7ccc922b9922dff2cdd7f"
 HARNESS = "d0c47a0b5d84e06ffe4df0ebba1bee13d04c04b1"
 FREEZE_SHA = "4ddb94377276e89b3d788db558db1ddca6e4721204746b027bbd32f68b2cbac3"
 VARIANTS = {
+    "passage": "32bc4af68c6d1ba3b45a34d0e34ef7f7c6520dc6e67b43509325ba60e884dd3d",
+    "identity": "1c0eabbadc6bd23cfbb62443ec53414391b0ec8c6af2ccc781abe9582867e4ac",
     "subject": "ef3b272530b1b45bb03d6cf8adf054d913a925331612a1870b595bcab6d00656",
     "tagged": "784287c7ab3e31cd923d21356d42ea0d6a676c7284e931c863f19ca4ec7a7e59",
     "routed": "e172be3deee7f2788892aba572c979e58d3b968f1e54b155befc9966e4519107",
@@ -57,7 +59,7 @@ def input_digest(items):
     return h.hexdigest()
 
 
-def validate_sources(call, docs, q, knowledge, count, tagged, routed):
+def validate_sources(call, docs, q, knowledge, count, tagged, routed, identity=False):
     """Validate positions against both the ingestion order and actual source."""
     raw = call["provider_raw"]
     native = raw["native"]
@@ -70,6 +72,28 @@ def validate_sources(call, docs, q, knowledge, count, tagged, routed):
         check(call["documents"] == [] and raw["selected_source_spans"] == [], "unrouted hits")
         return [], [], 0
     query = raw["passage_query"] if routed else q.query
+    if identity:
+        check(native["budget_chars"] == 8192, "identity budget")
+        from memory_bench.memory.ai_memory_book_identity import (
+            _aliases, _DELIBERATION, _heading_names, _lookup, _tags,
+        )
+        lookup = {}
+        for source in docs.values():
+            if source.user_id != q.user_id:
+                continue
+            check(all(t.startswith("scope:") for t in source.tags), "input tags")
+            tags = _tags(source)
+            if "state:current" in tags and _DELIBERATION.search(source.content):
+                tags.remove("state:current")
+                tags.add("state:open_question")
+            aliases = _aliases(source.content)
+            if aliases is None:
+                tags.update(_heading_names(source.content))
+            else:
+                tags = {t for t in tags if not t.startswith("name:")} | aliases
+            lookup[source.id] = tags
+        query, accepts = _lookup(q.query, call["filters"], lookup.values())
+        check(query == raw["search_query"] and raw["tag_version"] == "identity-v1", "name lookup")
     check(native["query"] == query.strip(), "passage query")
     check(len(native["results"]) <= k and len(native["context"]) ==
           native["context_chars"] <= native["budget_chars"], "native bounds")
@@ -140,6 +164,9 @@ def validate_sources(call, docs, q, knowledge, count, tagged, routed):
     returned = call["documents"]
     selected = raw["selected_source_spans"]
     check(len(selected) == len(returned) <= k, "source count")
+    if identity:
+        check(selected == [s for s, _ in expected if accepts(lookup[s["document_id"]])],
+              "name-filtered source selection")
     if not tagged:
         check(selected == [s for s, _ in expected], "native source selection")
     remaining = iter(expected)
@@ -151,6 +178,61 @@ def validate_sources(call, docs, q, knowledge, count, tagged, routed):
     tokens = count("\n\n".join(d["content"] for d in returned))
     check(not knowledge or tokens <= 4096, "returned token budget")
     return returned, selected, tokens
+
+
+class PassageReplay:
+    """Rebuild the scoped directory. Independently bound every returned interval."""
+
+    def __init__(self, docs):
+        import sqlite3
+        from memory_book.token_budget import TokenCounter
+        self.db = sqlite3.connect(":memory:")
+        self.counter = TokenCounter("cl100k_base")
+        self.db.execute("CREATE VIRTUAL TABLE works USING fts5(heading,body,scope UNINDEXED)")
+        self.db.executemany("INSERT INTO works VALUES (?,?,?)",
+                            ((d.content[:4096], d.content, self.scope(d.user_id)) for d in docs))
+        self.docs = docs
+        self.last = None
+
+    @staticmethod
+    def scope(name):
+        return "amb_" + digest(json.dumps(name, ensure_ascii=False).encode())
+
+    def validate(self, call, q, count):
+        from memory_bench.memory.ai_memory_book_passage import _index, _parts, _route, _windows
+        raw = call["provider_raw"]
+        check(call["query"] == q.query and call["user_id"] == q.user_id and
+              call["k"] == q.meta["retrieval_limit"] == 5 and
+              call["filters"] == q.meta["retrieval_filter"] == {"max_tokens": 4096}, "request")
+        source, question = _parts(q.query)
+        check(raw["passage_query"] == question, "passage question")
+        row = _route(self.db, source, self.scope(q.user_id))
+        returned, selected = call["documents"], raw["selected_source_spans"]
+        check(len(returned) == len(selected) <= 5, "hit count")
+        if row is None:
+            check(not returned and raw["session"] is None and raw["project"] is None, "empty route")
+            return [], [], 0
+        doc = self.docs[row - 1]
+        check(doc.user_id == q.user_id and raw["project"] == self.scope(str(row))
+              and raw["session"] == f"document-{row - 1:012d}", "routed identity")
+        if self.last != row:
+            self.index = _index(doc.content, self.counter)
+            self.last = row
+        expected = _windows(doc.content, self.index, question, 5, 4096, self.counter)
+        check(len(expected) == len(selected), "ranking size")
+        intervals = []
+        for item, hit, span in zip(selected, returned, expected, strict=True):
+            (a, b), = item["spans"]
+            check(type(a) is int and type(b) is int and 0 <= a < b <= len(doc.content)
+                  and (a, b) == span and not any(x < b and a < y for x, y in intervals),
+                  "interval bounds, order or overlap")
+            check(doc.id == item["document_id"] == hit["id"] and hit["source_ids"] == [doc.id]
+                  and hit["user_id"] == doc.user_id and hit["content"] == doc.content[a:b],
+                  "source text or scope")
+            intervals.append((a, b))
+        tokens = count("\n\n".join(hit["content"] for hit in returned))
+        check(tokens <= 4096, "token cap")
+        return returned, selected, tokens
 
 
 def score_row(ds, q, row, documents, count):
@@ -224,12 +306,13 @@ def audit(args):
         path = path.with_suffix(".json.gz")
         result = json.loads(gzip.decompress(path.read_bytes()))
     provider = result["memory_provider"]
-    tagged = provider in {"ai-memory-book-tagged", "ai-memory-book-subject"}
+    tagged = provider in {"ai-memory-book-tagged", "ai-memory-book-identity", "ai-memory-book-subject"}
+    passage = provider == "ai-memory-book-passage"
     routed = provider == "ai-memory-book-routed"
-    check(provider in ({"ai-memory-book-knowledge", "ai-memory-book-routed"} if knowledge else
-                        {"ai-memory-book", "ai-memory-book-tagged", "ai-memory-book-subject"}), "provider")
+    check(provider in ({"ai-memory-book-knowledge", "ai-memory-book-routed", "ai-memory-book-passage"} if knowledge else
+                        {"ai-memory-book", "ai-memory-book-tagged", "ai-memory-book-identity", "ai-memory-book-subject"}), "provider")
     variant_sha = None
-    if tagged or routed:
+    if tagged or routed or passage:
         variant = provider.removeprefix("ai-memory-book-")
         variant_file = freeze_file.parent / f"{variant}-freeze.json"
         variant_sha = digest(variant_file.read_bytes())
@@ -240,9 +323,15 @@ def audit(args):
               args.freeze_sha, "variant inputs")
         path_in_repo = f"src/memory_bench/memory/ai_memory_book_{variant}.py"
         check(digest((root / path_in_repo).read_bytes()) == hashes[path_in_repo], "variant source")
-        if variant == "subject":
+        if variant in ("identity", "subject"):
+            if variant != "subject":
+                subject = "src/memory_bench/memory/ai_memory_book_subject.py"
+                check(digest((root / subject).read_bytes()) == hashes[subject], "subject implementation")
             dependency = "src/memory_bench/memory/ai_memory_book_tagged.py"
             check(digest((root / dependency).read_bytes()) == hashes[dependency], "tag implementation")
+        if passage:
+            dep = "src/memory_bench/memory/ai_memory_book_routed.py"
+            check(digest((root / dep).read_bytes()) == hashes[dep], "directory implementation")
     logfile = (base / "_store" / split / "all" /
                ("ai-memory-book-tagged-retrieval.jsonl" if tagged else "ai-memory-book-retrieval.jsonl"))
     docs = ds.load_documents(split)
@@ -253,6 +342,7 @@ def audit(args):
     check(len(docs) == n_docs and len(qs) == n_queries and
           len({q.id for q in qs}) == n_queries and
           len({(d.user_id, d.id) for d in docs}) == n_docs, "input counts")
+    replay = PassageReplay(docs) if passage else None
     by_session = {f"document-{i:012d}": d for i, d in enumerate(docs)}
     expected = dict(dataset=name, split=split, category=None, oracle=False, run_name=run,
                     mode="retrieval", answer_llm=None, judge_llm=None, score_type=ds.score_type,
@@ -273,8 +363,12 @@ def audit(args):
                     call = json.loads(next(stream))
                     if tagged:
                         check(call["filters"] == ds.retrieval_filter(q), "tag request")
-                    returned, selected, tokens = validate_sources(call, by_session, q, knowledge,
-                                                                 count_tokens, tagged, routed)
+                    if passage:
+                        returned, selected, tokens = replay.validate(call, q, count_tokens)
+                    else:
+                        returned, selected, tokens = validate_sources(call, by_session, q, knowledge,
+                                                                     count_tokens, tagged, routed,
+                                                                     provider == "ai-memory-book-identity")
                 score_row(ds, q, row, [Document(**d) for d in returned], count_tokens)
                 receipt = dict(query_id=q.id, correct=row["correct"], blank=blank,
                                score=row["score"] if knowledge else int(row["correct"]),

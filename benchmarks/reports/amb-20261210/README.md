@@ -1,5 +1,7 @@
 # Agent Memory Benchmark · 10 December 2026
 
+[Second round, updated AMB submissions and LoCoMo](ROUND2.md). The following sections preserve the initial submission and its replication evidence.
+
 [Upstream submission #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112) proposes two complete CPU retrieval runs. [Submission tree](https://github.com/Afloat16/agent-memory-benchmark/tree/3fba26f11451e7f27c9864249523dccaef34c2ac) · [reproduction notes](https://github.com/Afloat16/agent-memory-benchmark/blob/3fba26f11451e7f27c9864249523dccaef34c2ac/AI_MEMORY_BOOK.md). Status at capture was open, with no official placement. [Tenure submission #22](https://github.com/tenurehq/precisionMemBench/pull/22) uses a different revision, adapter and scorer.
 
 ## PrecisionMemBench single-turn
