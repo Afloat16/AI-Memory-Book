@@ -1,10 +1,11 @@
 # Round 5: frozen development and reviewable evidence — 2026-12-11
 
-**Current state: one ConvoMem configuration selected on development; complete
-525-question regression has not yet run.** This report will retain every
-predeclared attempt, including failed candidates. Existing accepted results
-are not implied: the three external submission PRs remain subject to their
-maintainers' reproduction and acceptance.
+**Current state: all three frozen ConvoMem regressions and independent audits
+pass.** Every complete trial scores **91.7313% Hit@10 / 90.6977% macro evidence
+recall@10 / 89.6641% all-evidence recall@10**. The three primary sample standard
+deviations are zero. A separate newly built runtime replay is being prepared
+before external score promotion. All predeclared attempts and failures remain
+archived. External leaderboard acceptance and first-place rank are not implied.
 
 The previous campaign is preserved in [Round 4](../round4-20261211/README.md).
 The repository owner merged its project PR #10 on 11 December at 07:44:43 UTC.
@@ -20,7 +21,7 @@ that check. The previous scientific freezes are unchanged.
 | Legal source boundaries | Six paragraph/sentence alignment policies at 32/64/128-token shifts; 267 development questions | Best 87.5646% is below sections-v2 87.7853%, with a MAUD regression | Reject all six; no full run |
 | Exact semantic batch reuse | Fixed 64 MiB / 1,024-entry cache; source-only screen of all 525 inputs | Zero source batches reused | Reject at the unchanged 10% resource gate |
 | Complete lexical coverage shortcut | Source-only screen; skip semantic encoding only if original lexical candidates cover every original source | 58 eligible inputs; 4.7311% source windows omittable | Reject at the unchanged 10% resource gate |
-| ConvoMem context calibration | Six candidates declared before inference; source-corpus SHA split into 105 development / 420 historical-check inputs | Only context_mix=0.25, protected=5 improves the fixed development gate | Freeze for one full run; two further runs only if the full gate passes |
+| ConvoMem context calibration | Six candidates declared before inference; source-corpus SHA split into 105 development / 420 historical-check inputs | Only context_mix=0.25, protected=5 improves the fixed development gate; all three complete fixed trials then pass | Select the verified three-trial candidate; verify portable replay before submission promotion |
 
 Detailed plans, original scores, source pins, complete per-question records and
 failed attempts are in [LoCoMo anchors](quality/README.md),
@@ -74,6 +75,64 @@ The [independent audit](convomem-quality-independent-audit.json) separately
 checks the split, full source/model closure, executable source contracts,
 selector replay, original scoring and control agreement with historical ranks.
 
+## Three complete frozen ConvoMem results
+
+The selected candidate was published before full inference at scientific source
+`33b2dd402067dbedc42658830634a81fb6a18f99`. Each trial retained all 525 inputs,
+387 scoreable questions, 138 empty-gold questions and 24,696 source messages.
+All original scopes, source coordinates, message text and strict output caps
+passed the original checks. The independent audit recomputed all three full
+score objects and the complete aggregate with the unchanged official scorer.
+
+| Complete result | Hit@10 | Macro evidence recall@10 | All-evidence recall@10 |
+|---|---:|---:|---:|
+| Preserved Round 4 hybrid, three-run mean | 89.6641% | 87.9845% | 86.3049% |
+| New fixed candidate, each of three trials | **91.7313%** | **90.6977%** | **89.6641%** |
+| Gain against the prior hybrid | **+2.0672 pp** | **+2.7132 pp** | **+3.3592 pp** |
+| Previously frozen published reference | 90.9561% | 89.4057% | 87.8553% |
+| Difference from that reference snapshot | +0.7752 pp | +1.2920 pp | +1.8088 pp |
+
+These reference comparisons do not establish a current official leaderboard
+position. The public reference lacks historical text hashes for five of its
+six data files; current input/model/scorer pins and question/gold-ID parity are
+verified, but complete historical source-byte identity cannot be established.
+
+All three complete ordered rankings are identical. Against the prior hybrid,
+Hit has 8 improved questions, 0 worse and 379 ties; macro and all-evidence have
+14 improved questions, **1 worse** and 372 ties. The loss remains visible: one
+changing-evidence question falls from both gold sources to one. No category
+routing or post-full parameter change was added. Every category's three recall
+means is nondecreasing, with gains concentrated in preference and changing
+information. Preference all-evidence improves from 63.8554% to 72.2892%;
+changing all-evidence improves from 81.8182% to 89.6104%. Implicit connections
+remain at 50% complete recall and are an unresolved weakness.
+
+The source-only split's 420 historical-check inputs also improve on all three
+primary metrics; they were already exposed in earlier work and remain historical
+regression evidence. Actual full output prefixes confirm that the first five
+returned IDs and all at-five metrics match the previous hybrid on all 525
+questions in each trial. The inference pipeline, models, candidate count and
+returned-source budget are unchanged. The new mixture puts more weight on a
+message's own relevance when selecting the remaining candidate positions.
+
+Observed durations are **692.129 / 713.444 / 716.068 seconds**. Trials 2 and 3
+run concurrently as two fresh processes after trial 1 passes. Their timings are
+shared-host observations, not controlled speed comparisons. There is no new
+speed claim or added paid API/reader/judge usage.
+
+[Complete frozen results](convomem-quality/FULL-RESULTS.md) ·
+[All-three aggregate](convomem-quality/full-regression/summary.json) ·
+[Independent final audit](convomem-quality-full-independent-audit.json) ·
+[Publication receipt](publication-receipt.json) ·
+[Eleven successful source-CI jobs](source-ci.json).
+
+A separate portable wrapper records a new Python/native/package/CPU identity
+while leaving the original parent freeze unchanged. Its result will not be
+counted as a fourth frozen trial. The [portability notes](convomem-quality/PORTABILITY-NOTES.md)
+explain why a fresh native build must be recorded separately. At this checkpoint,
+the new environment has passed 32 core-source hashes and has a different native
+binary; complete portable output parity has not yet been measured.
+
 ## Ordinary-text identity diagnosis
 
 The [read-only diagnosis](identity-diagnosis.md) traces why six existing AMB
@@ -102,6 +161,8 @@ status is an approved review or an accepted leaderboard entry. The complete
 records restored hashes/modes, 20 contract controls and all six original
 ConvoMem offline score replays. There is no new inference in this change.
 
-No new score manifest has been promoted at this checkpoint. Legal sections-v2,
-LoCoMo's three hybrid trials, ConvoMem's three Round 4 transfer trials and
-LongMemEval-S's original native trials remain the current complete evidence.
+No new external score manifest has been promoted at this checkpoint. The new
+ConvoMem three-trial result is complete and independently verified; its portable
+validation and submission bundle are pending. Legal sections-v2, LoCoMo and
+LongMemEval-S retain their prior best complete configurations. The prior
+ConvoMem transfer trials remain archived as the paired historical baseline.
