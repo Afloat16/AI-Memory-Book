@@ -2,17 +2,18 @@
 
 Status updated **2026-12-11**. This round has completed the selected
 LegalBench-RAG v2's actual-provider evaluation and source/store audits,
-rejected a less robust v3 follow-up, and started the frozen semantic-candidate
-LoCoMo experiment's first full evaluation. The
+rejected a less robust v3 follow-up, and completed three unchanged
+semantic-candidate LoCoMo trials. All three mean recall metrics improve
+against their paired fresh baselines, with disclosed subset regressions. The
 MemOS submission also contains a published reproduction-script fix. The
 three upstream submission PRs remain open and unmerged; no accepted
 first-place position is established by this report.
 
 | Workstream | Verified evidence | Current decision |
 |---|---|---|
-| LegalBench-RAG sections v2 | Complete official CLI run after fresh 714-document native ingestion: **86.40706448%**, up from 85.80086302%; exact frozen-ranker parity | Passed response/source/store audits; selected for upstream submission update |
+| LegalBench-RAG sections v2 | Complete official CLI run after fresh 714-document native ingestion: **86.40706448%**, up from 85.80086302%; exact frozen-ranker parity | Published in AMB PR #112; maintainer acceptance pending |
 | LegalBench-RAG sections v3 | Development improved, but complete and historical-check means both regressed against v2 | Rejected; all probes, frozen sources and failures retained |
-| LoCoMo semantic candidate union | 302 scoreable development questions: roughly **+1.3 percentage points** on each of the three overall recall metrics | Frozen; first full CI trial running; existing submitted neural provider remains current |
+| LoCoMo semantic candidate union | Three-run mean: **88.7319% Hit / 83.3361% macro evidence recall / 78.3216% all-evidence**; paired gains +0.6223 / +0.4462 / +0.0673 pp | All three frozen complete-corpus gates pass; audited three-run bundle being prepared for the existing MemOS submission |
 | MemOS reproduction scripts | Symlink-safe Node CLI entry detection, four regression tests, archived result-bundle validation | Published as `a6cfc5`; retrieval scores unchanged |
 
 ## LegalBench-RAG: v2 is the selected candidate
@@ -86,7 +87,7 @@ Detailed evidence:
 - [Actual-provider wrapper](legalbench-rag/run_official.py), [official result/source auditor](legalbench-rag/audit_official.py), and [audit tamper contracts](legalbench-rag/audit_contract_tests.py).
 - [Completed actual-provider execution](legalbench-rag/hosted-v2/execution.json), [official result](legalbench-rag/hosted-v2/official-result.json.gz), and [independent artifact verification](legalbench-rag/hosted-v2/verification.json).
 
-## LoCoMo: semantic coverage candidate frozen before full evaluation
+## LoCoMo: three complete frozen trials improve the mean metrics
 
 The candidate unions the original first 40 lexical candidates with up to
 40 semantic candidates, each representing an original speaker/text turn.
@@ -99,7 +100,7 @@ batches. This bounds source expansion while preserving baseline logits.
 Selection used only conversations 0 and 1: 304 inputs, of which the unchanged
 upstream scorer scores 302. Both conversations were already exposed in
 earlier development. The remaining public conversations were also evaluated
-in earlier project rounds, so the planned full run is a regression check.
+in earlier project rounds, so the completed full run is a regression check.
 
 | Development metric | Frozen neural baseline | Selected candidate | Change |
 |---|---:|---:|---:|
@@ -143,13 +144,50 @@ latency. Candidate search calls are measured, with indexing, model loading
 and shard hardware separately disclosed. This cannot establish a comparative
 end-to-end latency advantage.
 
-The candidate must improve or tie all three complete-suite recall metrics
-against the fresh baseline before promotion. The first
-[complete CI trial](https://github.com/Afloat16/AI-Memory-Book/actions/runs/48711223964)
-started at source `653dce2fc023fadbf422fb77e62c09f6017edc17` and was running
-at this report's status check; no full-corpus candidate score is claimed here.
-Only a passing source-audited first trial justifies additional complete
-repeats for a three-run submission.
+The first [complete CI trial](https://github.com/Afloat16/AI-Memory-Book/actions/runs/48711223964)
+at source `653dce2fc023fadbf422fb77e62c09f6017edc17` and the
+[two unchanged repeats](https://github.com/Afloat16/AI-Memory-Book/actions/runs/48713461777)
+at `fd77b6cd10d8f687376f473e2b0240e7ba8816a0` are complete and independently
+audited. Across all 18 original archives and 123 extracted files, digests,
+source/model/runtime receipts and frozen code identities match. Independent
+invocations of the unchanged scorer and aggregator reproduce each trial's
+summary and both full question files byte-for-byte. The source commits
+differ because the repeat workflow packages subsequent executions; retrieval
+parameters and all eight frozen retrieval/harness files are identical.
+
+The following are **three-run means ± sample standard deviation**. Scores
+are percentages; the standard deviations are percentage points and use
+denominator `n - 1` across three full trials.
+
+| Complete-corpus metric | Fresh preserved baseline | Frozen semantic union | Mean paired difference |
+|---|---:|---:|---:|
+| Hit@10 | 88.1097% ± 0.0291 pp | 88.7319% ± 0.0771 pp | +0.6223 pp |
+| Macro evidence recall@10 | 82.8899% ± 0.0136 pp | 83.3361% ± 0.0715 pp | +0.4462 pp |
+| All-evidence recall@10 | 78.2543% ± 0.0000 pp | 78.3216% ± 0.0771 pp | +0.0673 pp |
+
+All three complete-corpus non-regression gates pass. Trial 1 ties on
+all-evidence recall; trials 2 and 3 improve all three metrics. Net complete
+all-evidence successes increase by zero, one and three per run. Each
+question's improvements and losses remain preserved; the result uses the
+mean of all three executions, including the tie.
+
+The previously exposed conversations 2–9 lose all-evidence successes in
+**every run**, by four, one and one questions. Their mean all-evidence
+recall falls **77.5595% → 77.4405%**, while their hit and macro recall means
+improve. Development gains offset these losses in the complete scores.
+Multi-hop all-evidence improves from 74/282 in each baseline to 78, 78 and
+79/282, a candidate mean of 27.7778%. Adversarial and single-hop each lose
+five complete successes in every trial. These consistent regressions and
+the very small overall all-evidence gain limit the improvement claim.
+
+The mean of the three candidate run medians is **876.51 ms**; the mean of
+their mean latencies is **928.30 ms**. Pooling all 5,958 timed queries instead
+gives p50 **883.40 ms** and p95 **1,755.64 ms**. Four CPU models occur across
+the 15 jobs. Baseline timing remains unmeasured, so no cross-method latency
+ratio is available. Per-trial indexing sums are 93.456, 101.767 and 75.675
+seconds; the extra embedding weights/tokenizer total 127,535,388 bytes.
+The original fixed policy passed its stated gate; statistical significance,
+hidden-holdout generalization and accepted rank remain unestablished.
 
 Detailed evidence:
 
@@ -158,6 +196,8 @@ Detailed evidence:
 - [All development artifact hashes](dialogue/development-artifacts.json) and [selected development changes](dialogue/development/hybrid-protected/selected-development-paired.json).
 - [Synthetic independent/shared wrapper parity](dialogue/wrapper-smoke.json) and [source/model guard checks](dialogue/wrapper-guard-checks.json).
 - [Previously submitted three-run neural results](../round3-20261210/dialogue-neural/README.md).
+- [First complete trial, category/subset losses and costs](dialogue/FIRST-TRIAL.md) and [independent verification](dialogue/first-trial-verification.json).
+- [Final three-trial means, losses, costs and execution identities](dialogue/FINAL-THREE-TRIALS.md) and [complete independent verification](dialogue/final-three-trial-verification.json).
 
 ## Published MemOS reproduction fix
 
@@ -180,10 +220,10 @@ in [MemOS PR #129](https://github.com/Markgatcha/memos/pull/129).
 The following statuses were read from the live GitHub API on 2026-12-11.
 An open submission is not an accepted leaderboard entry.
 
-| Upstream submission | Latest visible state | Existing submitted evidence | This round's pending replacement |
+| Upstream submission | Latest visible state | Submitted evidence | Round 4 status |
 |---|---|---|---|
-| [MemOS #129](https://github.com/Markgatcha/memos/pull/129) | Open, unmerged; head `a6cfc5` | Three-run LoCoMo neural and original LongMemEval-S retrieval artifacts; symlink fix published | Semantic-union LoCoMo candidate only if complete evaluation and required repeats pass |
-| [Agent Memory Benchmark #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112) | Open, unmerged; head `100c6c0` at the submission-status check | Sections 85.8009% on all 776 questions; separate identity-provider evidence | Sections v2's 86.4071% actual-provider run and source/store audits have passed; upstream artifact update pending |
+| [MemOS #129](https://github.com/Markgatcha/memos/pull/129) | Open, unmerged; head `a6cfc5` | Three-run LoCoMo neural and original LongMemEval-S retrieval artifacts; symlink fix published | Three complete frozen hybrid trials and independent audits pass; artifact/submission update in preparation |
+| [Agent Memory Benchmark #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112) | Open, unmerged; head `da6766d` | Selected sections v2 **86.4071%** on all 776 questions, retained v1 85.8009%, and unchanged identity-provider evidence | New result and byte-identical provider published with source/store audits; awaiting maintainer acceptance |
 | [PrecisionMemBench #22](https://github.com/tenurehq/precisionMemBench/pull/22) | Open, unmerged; head `58c306f` | Reproducible native wrapper with all 77 single-query and 12 multi-turn result records; semantic failures retained | No new native PrecisionMemBench result from these retrieval experiments |
 
 The currently submitted MemOS configurations retain their complete metric
@@ -213,13 +253,12 @@ acceptance and the chosen metric still determine any leaderboard position.
 
 ## Remaining gates
 
-1. Publish the completed v2 actual-provider evidence in the existing AMB
-   submission, preserving all 776 emitted responses, official scores,
-   714-document source/store verification and prior failed attempts.
-2. Finish the frozen LoCoMo full trial, merge all five disjoint shards, and
-   inspect the complete and previously exposed conversations 2–9 results,
-   including category losses. Apply the declared three-metric gate before
-   deciding whether to repeat or reject.
+1. Complete the existing MemOS submission update with the verified hybrid
+   three-run means, complete raw artifacts, sample deviations and all
+   category/subset regressions. Retain the previous baseline submission.
+2. Await maintainer validation of the published AMB v2 result and existing
+   PrecisionMemBench submission; preserve the complete reproduction evidence
+   and report any requested compatibility corrections separately.
 3. Update the existing upstream submissions only with complete, reproducible
    evidence for the selected configuration. Preserve earlier submissions,
    rejected candidates, measured costs and all regression rows.
@@ -228,5 +267,6 @@ acceptance and the chosen metric still determine any leaderboard position.
    independence, even when each execution is fresh.
 
 The goal of multiple accepted leading results remains active. The current
-evidence supports a verified actual-provider legal improvement and a promising
-development-only dialogue candidate; it does not yet establish that goal.
+evidence supports a published actual-provider legal improvement and three
+complete dialogue trials with higher mean recall metrics and retained
+regressions; it does not yet establish that goal.

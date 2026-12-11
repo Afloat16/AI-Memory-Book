@@ -1,9 +1,33 @@
-# External memory evaluations and leaderboard preparation
+# External memory evaluations and leaderboard submissions
 
-The [10 December 2026 retrieval report](../benchmarks/reports/amb-20261210/README.md)
-contains the two complete runs submitted to [Agent Memory Benchmark #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112),
-all three comparisons and instructions for reproducing the scores.
-The submission awaits upstream review.
+## Latest audited retrieval results — 11 December 2026
+
+The [current campaign report](../benchmarks/reports/round4-20261211/README.md)
+retains development attempts, frozen source identities, complete hosted
+results, failed candidates and independent rescoring. External submissions
+remain subject to the corresponding maintainer's reproduction and acceptance;
+these measurements do not establish an accepted first-place ranking.
+
+| Evaluation | Complete measured result | Evidence and submission |
+| --- | --- | --- |
+| MemOS LoCoMo retrieval, 1,986 inputs / 1,982 scoreable, `k=10` | Three frozen hybrid trials: **88.7319% Hit**, **83.3361% macro evidence recall**, **78.3216% all-evidence recall**. Sample SDs are 0.0771, 0.0715 and 0.0771 percentage points. | [Three-trial report](../benchmarks/reports/round4-20261211/dialogue/FINAL-THREE-TRIALS.md); [submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
+| Agent Memory Benchmark LegalBench-RAG mini, 776 questions | Frozen sections-v2 mean character recall **86.4071%**, up from 85.8009% under the same source and context constraints. The official hosted replay matches the frozen result. | [Source audit and full result](../benchmarks/reports/round4-20261211/legalbench-rag/README.md); [submission PR #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112). |
+| MemOS LongMemEval-S retrieval, original 500 inputs, `k=20` | Existing three-run native result: **99.8% Hit**, **97.97% macro evidence recall**, **95.6% all-evidence recall**. This round does not change that measured system. | [Preserved submission](https://github.com/Afloat16/memos/blob/a6cfc585172da8eb6a1c2226826fa65814ed7c4c/benchmarks/leaderboard/ai-memory-book-longmemeval-s-retrieval.json); [submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
+
+The hybrid candidate passes the frozen overall non-regression rule in all
+three trials. Its all-evidence result on the previously exposed conversations
+2–9 nevertheless falls from **77.5595% to 77.4405%** on average. The candidate
+adds a local semantic model and averages **876.51 ms** across the three
+complete-trial median query latencies. The paired baseline latency was not
+measured, so this comparison does not establish a speed ratio. Full public
+LoCoMo and LegalBench-RAG results are historical regressions, not unseen tests.
+
+The LegalBench-RAG v3 packing experiment improved development scores but
+regressed relative to v2 on the full corpus and was rejected. Earlier legal
+results and the separate identity-provider result remain in the
+[10 December report](../benchmarks/reports/amb-20261210/README.md). Identity
+results from the AMB port must not be relabeled as a native PrecisionMemBench
+leaderboard score.
 
 This work adds executable evaluation and submission adapters. **It does not
 establish an AML or LongMemEval-V2 ranking.** Local source-evidence coverage,
