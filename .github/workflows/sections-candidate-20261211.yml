@@ -1,0 +1,151 @@
+name: Frozen section candidate evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: Frozen candidate to evaluate
+        type: choice
+        options: [v2, v3]
+        default: v2
+  push:
+    branches: [validation/leaderboard-optimization-20261211]
+    paths:
+      - 'benchmarks/amb_sections_v*_provider.py'
+      - 'benchmarks/reports/round4-20261211/legalbench-rag/**'
+      - 'tests/test_amb_sections_v*_provider.py'
+      - '.github/workflows/sections-candidate-20261211.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  sections:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CC: gcc
+      MEMORY_BOOK_BUILD_NATIVE: '1'
+      MEMORY_BOOK_TEXT_BACKEND: native
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONOPTIMIZE: '0'
+      CANDIDATE_VARIANT: ${{ inputs.variant || 'v2' }}
+      PYTHONPATH: ${{ github.workspace }}/amb/src:${{ github.workspace }}/submission
+      AMB_KNOWLEDGE_CACHE: ${{ runner.temp }}/knowledge
+      EVALUATION_OUTPUT: ${{ runner.temp }}/sections-evaluation
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          path: submission
+          sparse-checkout: |
+            benchmarks/reports/round4-20261211/legalbench-rag
+            benchmarks/reports/round3-20261210/legalbench-rag
+            benchmarks/reports/amb-20261210
+            tests
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Afloat16/agent-memory-benchmark
+          ref: 100c6c0725645b2a3199bf972fb0ad42ded1d0bd
+          path: amb
+          sparse-checkout: src
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Afloat16/AI-Memory-Book
+          ref: 856775d4e0d7fde81fb7ccc922b9922dff2cdd7f
+          path: core
+          sparse-checkout: src
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - name: Install pinned retrieval environment
+        run: |
+          python -m pip install \
+            -r submission/benchmarks/reports/amb-20261210/retrieval-requirements.txt \
+            -c submission/benchmarks/reports/amb-20261210/upstream-constraints.txt
+          python -m pip install --no-deps ./core
+          git -C amb apply ../submission/benchmarks/reports/amb-20261210/optional-imports.patch
+          python -c "from memory_book._text_backend import BACKEND_NAME; assert BACKEND_NAME == 'native'"
+          mkdir "$EVALUATION_OUTPUT"
+          python -m pip freeze > "$EVALUATION_OUTPUT/packages.txt"
+      - name: Exercise original source and isolation contracts
+        working-directory: submission
+        run: |
+          python -m unittest tests.test_amb_provider tests.test_amb_routed_provider \
+            tests.test_amb_passage_provider tests.test_amb_sections_provider \
+            tests.test_amb_sections_v2_provider tests.test_amb_sections_v3_provider -v
+      - name: Ingest all original documents and run the complete official scorer
+        working-directory: amb
+        run: |
+          unset AMB_LEGALBENCH_NAMES HINDSIGHT_EVAL_KNOWLEDGE_CACHE
+          test ! -e "outputs/legalbench-rag/ai-memory-book-sections-$CANDIDATE_VARIANT"
+          python ../submission/benchmarks/reports/round4-20261211/legalbench-rag/run_official.py \
+            --variant "$CANDIDATE_VARIANT" run --dataset legalbench-rag --split mini \
+            --memory "ai-memory-book-sections-$CANDIDATE_VARIANT" \
+            --name "ai-memory-book-sections-$CANDIDATE_VARIANT"
+      - name: Verify every source, score and persisted native document
+        working-directory: submission
+        run: |
+          SECTIONS_REPORT=benchmarks/reports/round4-20261211/legalbench-rag
+          SECTIONS_RUN="$GITHUB_WORKSPACE/amb/outputs/legalbench-rag/ai-memory-book-sections-$CANDIDATE_VARIANT"
+          SECTIONS_STORE="$SECTIONS_RUN/_store/mini/all"
+          SECTIONS_RESULT="$SECTIONS_RUN/retrieval/mini.json"
+          python "$SECTIONS_REPORT/audit_official.py" --variant "$CANDIDATE_VARIANT" \
+            "$SECTIONS_STORE/ai-memory-book-retrieval.jsonl" "$SECTIONS_RESULT" \
+            > "$EVALUATION_OUTPUT/source-audit.json"
+          python -O "$SECTIONS_REPORT/audit_official.py" --variant "$CANDIDATE_VARIANT" \
+            "$SECTIONS_STORE/ai-memory-book-retrieval.jsonl" "$SECTIONS_RESULT" \
+            > "$EVALUATION_OUTPUT/optimized-source-audit.json"
+          cmp "$EVALUATION_OUTPUT/source-audit.json" "$EVALUATION_OUTPUT/optimized-source-audit.json"
+          python "$SECTIONS_REPORT/audit_contract_tests.py" --variant "$CANDIDATE_VARIANT" \
+            "$SECTIONS_STORE/ai-memory-book-retrieval.jsonl" "$SECTIONS_RESULT" \
+            --work-dir "$RUNNER_TEMP/audit-contract-tests" \
+            --report "$EVALUATION_OUTPUT/audit-contract-tests.json"
+          python benchmarks/reports/round3-20261210/legalbench-rag/portable_audit_store.py \
+            --store "$SECTIONS_STORE" --output-dir "$EVALUATION_OUTPUT/store-audit"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          actual=json.loads((Path(os.environ['EVALUATION_OUTPUT'])/'store-audit/full-store-audit.json').read_text())
+          expected=json.loads(Path('benchmarks/reports/round3-20261210/legalbench-rag/full-store-audit.json').read_text())
+          for field in ('documents','native_sessions_equal_originals','directory_equals_originals','document_content_receipt_sha256'):
+              if actual[field] != expected[field]:
+                  raise ValueError('Original native source-store mismatch: '+field)
+          PY
+      - name: Preserve complete results and execution provenance
+        if: always()
+        working-directory: submission
+        run: |
+          python - <<'PY'
+          import gzip, hashlib, json, os, platform, shutil, subprocess, sys
+          from pathlib import Path
+          destination=Path(os.environ['EVALUATION_OUTPUT'])
+          destination.mkdir(exist_ok=True)
+          variant=os.environ['CANDIDATE_VARIANT']
+          run=Path('../amb/outputs/legalbench-rag')/('ai-memory-book-sections-'+variant)
+          for source,name in ((run/'retrieval/mini.json','official-result.json.gz'),
+                              (run/'_store/mini/all/ai-memory-book-retrieval.jsonl','retrieval-receipts.jsonl.gz')):
+              if source.is_file():
+                  with source.open('rb') as incoming, (destination/name).open('wb') as raw:
+                      with gzip.GzipFile(filename='',mode='wb',fileobj=raw,mtime=0) as outgoing:
+                          shutil.copyfileobj(incoming,outgoing)
+          report=dict(variant=variant,source_commit=os.environ['GITHUB_SHA'],
+                      workflow_run=os.environ['GITHUB_RUN_ID'],python=sys.version,
+                      platform=platform.platform(),processor=platform.processor(),
+                      core_commit='856775d4e0d7fde81fb7ccc922b9922dff2cdd7f',
+                      amb_commit='100c6c0725645b2a3199bf972fb0ad42ded1d0bd',
+                      inference_api_calls=0,files={})
+          for path in sorted(destination.rglob('*')):
+              if path.is_file():
+                  report['files'][str(path.relative_to(destination))]=hashlib.sha256(path.read_bytes()).hexdigest()
+          (destination/'execution.json').write_text(json.dumps(report,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sections-${{ env.CANDIDATE_VARIANT }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/sections-evaluation
+          if-no-files-found: error
+          retention-days: 30
