@@ -1,0 +1,61 @@
+name: Section and original LongMemEval replay
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'benchmarks/amb_sections_provider.py'
+      - 'benchmarks/session_retrieval.py'
+      - 'benchmarks/replay_sections.sh'
+      - 'benchmarks/replay_longmemeval.sh'
+      - 'benchmarks/reports/round3-20261210/legalbench-rag/**'
+      - 'benchmarks/reports/round3-20261210/longmemeval-s/**'
+      - 'tests/test_amb_sections_provider.py'
+      - '.github/workflows/round3-retrieval.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [sections, longmemeval]
+    env:
+      CC: gcc
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: |
+            src
+            tests
+            benchmarks/reports/amb-20261210
+            benchmarks/reports/round3-20261210
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install replay tools
+        run: python -m pip install uv
+      - name: Fresh complete evaluation and exact source verification
+        env:
+          TRACK: ${{ matrix.track }}
+        run: bash "benchmarks/replay_$TRACK.sh" "$RUNNER_TEMP/round3"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round3-${{ matrix.track }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/round3/source-audit.json
+            ${{ runner.temp }}/round3/store-audit
+            ${{ runner.temp }}/round3/replay/results/*.json
+            ${{ runner.temp }}/round3/replay/results/*.jsonl.gz
+          if-no-files-found: error
+          retention-days: 14

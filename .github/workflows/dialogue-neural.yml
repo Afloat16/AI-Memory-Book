@@ -1,0 +1,90 @@
+name: Frozen neural dialogue retrieval
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened]
+    paths:
+      - 'benchmarks/reports/round3-20261210/dialogue-neural/**'
+      - '.github/workflows/dialogue-neural.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  neural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        repeat: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          path: submission
+          sparse-checkout: benchmarks/reports/round3-20261210/dialogue-neural
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Afloat16/AI-Memory-Book
+          ref: 856775d4e0d7fde81fb7ccc922b9922dff2cdd7f
+          path: core-native-856775d4
+          sparse-checkout: src
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Markgatcha/memos
+          ref: aa01c7e9efddf81a2b0ab75747315ca7431a7ebc
+          path: memos-exp/vendor
+          sparse-checkout: |
+            scripts/dataset/locomo/data
+            scripts/lib
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install CPU runtime and verified frozen model
+        env:
+          MEMORY_BOOK_BUILD_NATIVE: '1'
+        run: |
+          python -m pip install ./core-native-856775d4 onnxruntime==1.24.3 tokenizers==0.22.2 numpy==2.4.3
+          python - <<'PY'
+          import hashlib, json, pathlib, shutil, urllib.request
+          root=pathlib.Path('dialogue-r3')
+          shutil.copytree('submission/benchmarks/reports/round3-20261210/dialogue-neural',root)
+          manifest=json.loads((root/'models/manifest.json').read_bytes())
+          for name,entry in manifest['files'].items():
+              url='https://huggingface.co/'+manifest['repository']+'/resolve/'+manifest['revision']+'/'+entry['source']
+              with urllib.request.urlopen(url,timeout=120) as response:
+                  data=response.read()
+              assert len(data)==entry['bytes'] and hashlib.sha256(data).hexdigest()==entry['sha256'],name
+              (root/'models'/name).write_bytes(data)
+          frozen=json.loads((root/'neural-freeze.json').read_text())
+          for name,sha in frozen['files'].items():
+              assert hashlib.sha256((root/name).read_bytes()).hexdigest()==sha,name
+          PY
+      - name: Fresh complete inference and unchanged scoring
+        working-directory: memos-exp/vendor
+        env:
+          PYTHON: python
+          PYTHONDONTWRITEBYTECODE: '1'
+          MEMORY_BOOK_TEXT_BACKEND: native
+          TOKENIZERS_PARALLELISM: 'false'
+          TRIAL: ${{ matrix.repeat }}
+        run: node ../../dialogue-r3/neural_replay.mjs "$RUNNER_TEMP/neural-repeat-$TRIAL" 1
+      - name: Independent source and metric audit
+        env:
+          TRIAL: ${{ matrix.repeat }}
+        run: python dialogue-r3/neural_independent_compare.py "$RUNNER_TEMP/neural-repeat-$TRIAL"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: neural-repeat-${{ matrix.repeat }}
+          path: ${{ runner.temp }}/neural-repeat-${{ matrix.repeat }}
+          if-no-files-found: error
+          retention-days: 14
