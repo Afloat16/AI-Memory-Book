@@ -1,0 +1,95 @@
+{
+  "observed_at_utc": "2026-12-11 05:42:18 UTC",
+  "scope": "Live upstream submission state after publication of the complete ConvoMem artifact and manifest. Open submissions are not accepted ranks.",
+  "project_report_branch": "validation/leaderboard-results-20261211",
+  "project_pull_request": "https://github.com/Afloat16/AI-Memory-Book/pull/10",
+  "external_submissions": [
+    {
+      "url": "https://github.com/Markgatcha/memos/pull/129",
+      "title": "leaderboard: AI-Memory-Book LoCoMo, ConvoMem and LongMemEval-S retrieval",
+      "state": "open",
+      "merged": false,
+      "draft": false,
+      "head_sha": "6be63f38383aa838123ed2aa58f30be96070b1bc",
+      "base_sha": "aa01c7e9efddf81a2b0ab75747315ca7431a7ebc",
+      "maintainer_acceptance_observed": false
+    },
+    {
+      "url": "https://github.com/hindsightai/agent-memory-benchmark/pull/112",
+      "title": "Add audited AI-Memory-Book identity and improved section retrieval",
+      "state": "open",
+      "merged": false,
+      "draft": false,
+      "head_sha": "da6766dbbc19e1771b7a5bf74b9f99887e8c28a9",
+      "base_sha": "d0c47a0b5d84e06ffe4df0ebba1bee13d04c04b1",
+      "maintainer_acceptance_observed": false
+    },
+    {
+      "url": "https://github.com/tenurehq/precisionMemBench/pull/22",
+      "title": "Add reproducible AI-Memory-Book native provider wrapper",
+      "state": "open",
+      "merged": false,
+      "draft": false,
+      "head_sha": "58c306f402adc949800de6930afb50c056df6a1a",
+      "base_sha": "61a712a1754e7d27b6dee42da32a2c214b003ece",
+      "maintainer_acceptance_observed": false
+    }
+  ],
+  "memos_publications": {
+    "locomo": {
+      "artifact_commit": "3a6d21097fe7303fe6506f910199a19c5eddb61a",
+      "manifest_commit": "2728a3a2e44c26997147e4c61242a47c5524bcb5",
+      "scientific_source": "653dce2fc023fadbf422fb77e62c09f6017edc17",
+      "runs": 3,
+      "hit": 0.8873192061890346,
+      "macro": 0.8333610926156296,
+      "all": 0.7832156071308443
+    },
+    "convomem": {
+      "artifact_commit": "2054b5245eb28eac7f93597a4ea2ab451acd819d",
+      "manifest_commit": "6be63f38383aa838123ed2aa58f30be96070b1bc",
+      "scientific_source": "7f0c51499cdb6cac509150d5272edbd6a1effa75",
+      "runs": 3,
+      "metrics": {
+        "hit_at_k": 0.896640826873385,
+        "evidence_recall_at_k": 0.8798449612403102,
+        "all_evidence_at_k": 0.8630490956072352
+      },
+      "all_input_questions": 525,
+      "scoreable_questions": 387,
+      "empty_gold_questions_retained": 138,
+      "inventory_sha256": "cb90f1df59966fdc293b8b6a20d800cf969eef8feae2ca778cf4bff8fc31b759",
+      "total_package_files": 79,
+      "total_package_bytes": 1478732,
+      "archived_original_files_byte_identical": 47
+    },
+    "longmemeval_s": {
+      "artifact_commit": "a6cfc585172da8eb6a1c2226826fa65814ed7c4c",
+      "runs": 3,
+      "original_inputs": 500,
+      "hit": 0.998,
+      "macro": 0.9797,
+      "all": 0.956,
+      "quality_unchanged_this_round": true
+    }
+  },
+  "validation": {
+    "publication_trees_match_reviewed_local_trees": true,
+    "artifact_published_before_active_manifest": true,
+    "frozen_source_ci_receipt": "CONVOMEM-SOURCE-CHECKS.json",
+    "frozen_source_ci_checks": 13,
+    "frozen_source_ci_all_passed": true,
+    "complete_packaged_inference_commands_rerun_end_to_end": false,
+    "packaging_uses_zero_new_benchmark_queries": true,
+    "evidence_scope": "LoCoMo quality comes from three completed hosted trials; ConvoMem from three real native plus three real hybrid executions. Setup and offline rescoring do not add benchmark trials.",
+    "memos_referenced_json_schema_available": false
+  },
+  "limitations": [
+    "All public evaluation suites are exposed regressions; no new unseen holdout or statistical-significance claim.",
+    "LoCoMo exposed conversations 2-9 lose all-evidence in every trial, with mean 77.5595% to 77.4405%; costs increase.",
+    "ConvoMem remains below the published reference on all three primary recall metrics; preferences regress and CPU costs are substantial.",
+    "ConvoMem historical source-text hashes are unavailable for five reference files; all current data and original question/gold arrays are pinned and audited.",
+    "AMB identity-port measurements are not native PrecisionMemBench leaderboard scores.",
+    "No accepted first-place status has been established."
+  ]
+}

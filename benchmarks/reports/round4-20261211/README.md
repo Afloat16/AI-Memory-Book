@@ -3,17 +3,20 @@
 Status updated **2026-12-11**. This round has completed the selected
 LegalBench-RAG v2's actual-provider evaluation and source/store audits,
 rejected a less robust v3 follow-up, and completed three unchanged
-semantic-candidate LoCoMo trials. All three mean recall metrics improve
-against their paired fresh baselines, with disclosed subset regressions. The
-MemOS submission also contains a published reproduction-script fix. The
-three upstream submission PRs remain open and unmerged; no accepted
+semantic-candidate LoCoMo trials and three unchanged ConvoMem transfer
+trials. Both candidates improve all three mean recall metrics against their
+fresh baselines, with individual losses and costs preserved. Complete LoCoMo
+and ConvoMem artifact bundles and three-trial manifests are published in the
+existing MemOS submission.
+The three upstream submission PRs remain open and unmerged; no accepted
 first-place position is established by this report.
 
 | Workstream | Verified evidence | Current decision |
 |---|---|---|
 | LegalBench-RAG sections v2 | Complete official CLI run after fresh 714-document native ingestion: **86.40706448%**, up from 85.80086302%; exact frozen-ranker parity | Published in AMB PR #112; maintainer acceptance pending |
 | LegalBench-RAG sections v3 | Development improved, but complete and historical-check means both regressed against v2 | Rejected; all probes, frozen sources and failures retained |
-| LoCoMo semantic candidate union | Three-run mean: **88.7319% Hit / 83.3361% macro evidence recall / 78.3216% all-evidence**; paired gains +0.6223 / +0.4462 / +0.0673 pp | All three frozen complete-corpus gates pass; audited three-run bundle being prepared for the existing MemOS submission |
+| LoCoMo semantic candidate union | Three-run mean: **88.7319% Hit / 83.3361% macro evidence recall / 78.3216% all-evidence**; paired gains +0.6223 / +0.4462 / +0.0673 pp | All three frozen complete-corpus gates pass; published in existing MemOS PR #129 at `2728a3a` |
+| ConvoMem unchanged hybrid transfer | Three-run mean: **89.6641% Hit / 87.9845% macro evidence recall / 86.3049% all-evidence** on 525 inputs / 387 scoreable; gains +0.7752 / +0.6460 / +0.5168 pp over native | All three predeclared gates pass with identical rankings; still below the published reference; published in existing MemOS PR #129 at `6be63f3` |
 | MemOS reproduction scripts | Symlink-safe Node CLI entry detection, four regression tests, archived result-bundle validation | Published as `a6cfc5`; retrieval scores unchanged |
 
 ## LegalBench-RAG: v2 is the selected candidate
@@ -198,6 +201,62 @@ Detailed evidence:
 - [Previously submitted three-run neural results](../round3-20261210/dialogue-neural/README.md).
 - [First complete trial, category/subset losses and costs](dialogue/FIRST-TRIAL.md) and [independent verification](dialogue/first-trial-verification.json).
 - [Final three-trial means, losses, costs and execution identities](dialogue/FINAL-THREE-TRIALS.md) and [complete independent verification](dialogue/final-three-trial-verification.json).
+- [Supplemental later CI of the previous neural policy](dialogue/baseline-validation-48712165211/README.md), kept separate from the three paired hybrid trials.
+
+## ConvoMem: three unchanged transfer trials improve the native baseline
+
+The new evaluation retains all **525 original inputs**, including 138 with
+empty gold evidence; the unchanged official scorer scores 387. Every question
+gets a fresh store containing only its original messages. The worker receives
+only its question and speaker/text sessions. It cannot see gold evidence,
+answers, categories, benchmark IDs or evidence flags. Original conversation
+boundaries and all 24,696 original messages are preserved.
+
+First, the unchanged native retriever ran three complete times. After its
+aggregate result was observed, the already-frozen LoCoMo hybrid was transferred
+without ConvoMem parameter search. A separate pre-query freeze fixed the
+source, input and model identities, the exact LoCoMo policy, and the first-run
+continuation gate. That gate required all three recall metrics to meet or
+exceed native before allowing exactly two unchanged repeats. All three pass.
+
+| Complete-corpus metric | Three-run native mean | Three-run transferred hybrid mean | Change | Published reference |
+|---|---:|---:|---:|---:|
+| Hit@10 | 88.8889% | **89.6641%** | +0.7752 pp | 90.9561% |
+| Macro evidence recall@10 | 87.3385% | **87.9845%** | +0.6460 pp | 89.4057% |
+| All-evidence recall@10 | 85.7881% | **86.3049%** | +0.5168 pp | 87.8553% |
+
+All three hybrid executions return identical ordered rankings. The displayed
+sample standard deviations are 0.0000 pp; the original JavaScript summary's
+approximately 1.36e-16 macro-recall residual is preserved as floating-point
+rounding, not measured ranking variation. Each trial has 15 improved and 12
+worse hit outcomes, and 20 improved and 18 worse all-evidence outcomes against
+native. The best tested configuration still trails the published reference
+by 1.2920, 1.4212 and 1.5504 pp respectively.
+
+The frozen output cap is `min(10, max(0, N-1))`, where N is the original
+message count. No case is padded with dummy sources, dropped, or allowed to
+return its entire source corpus. All 14 scoreable small-corpus cases reach
+100% on these three metrics in both methods, so the stricter cap does not
+explain the remaining reference gap. All six data files are now pinned, and
+all question and gold-ID arrays match the published reference. Its historical
+artifact lacks source-text hashes for five files, which limits full historical
+byte-identity claims.
+
+The local CPU hybrid takes **676.09, 729.13 and 724.54 seconds** for the three
+complete runs; the two repeats run concurrently on a shared host. Their query
+p50 values are 681.21, 745.19 and 738.56 ms. Source indexing, model loading,
+and query costs remain separate in the receipts. Native completes each full
+run in roughly 3.2–3.7 seconds, so the small recall gain has a substantial
+local compute cost. These observed timings are not a controlled cross-system
+speed comparison. This public sample is a known regression set, with native
+results observed before transfer; it is not an unseen generalization test.
+
+Detailed evidence:
+
+- [Native three-run protocol, results and data limitations](convomem/README.md).
+- [Hybrid transfer protocol and all three results](convomem/hybrid-transfer/README.md).
+- [Pre-query hybrid freeze](convomem/hybrid-transfer/freeze.json) and [unaltered three-trial summary](convomem/hybrid-transfer/summary.json).
+- [Independent fresh-directory rescoring and raw-source checks](convomem/hybrid-transfer/independent-three-trial-verification.json).
 
 ## Published MemOS reproduction fix
 
@@ -215,6 +274,37 @@ it introduces no new model inference, retrieval policy or scorer changes,
 and does not increase any previously submitted score. It is already included
 in [MemOS PR #129](https://github.com/Markgatcha/memos/pull/129).
 
+## Published complete result bundles
+
+The active LoCoMo manifest was promoted at
+[`2728a3a`](https://github.com/Afloat16/memos/commit/2728a3a2e44c26997147e4c61242a47c5524bcb5)
+only after the immutable
+[three-trial artifact bundle](https://github.com/Afloat16/memos/tree/3a6d21097fe7303fe6506f910199a19c5eddb61a/benchmarks/leaderboard/artifacts/ai-memory-book-hybrid-dialogue)
+was published. It retains all 18 original archives, raw complete outputs,
+independent rescoring, exact previous valid manifest and sixteen portable
+replay controls. A clean setup/model-initialization preflight passed; the
+packaged three-fresh-local-run command was not executed end to end. Its quality
+evidence is the three actual hosted trials.
+
+The new ConvoMem manifest was published at
+[`6be63f3`](https://github.com/Afloat16/memos/commit/6be63f38383aa838123ed2aa58f30be96070b1bc),
+after its immutable
+[six-trial artifact bundle](https://github.com/Afloat16/memos/tree/2054b5245eb28eac7f93597a4ea2ab451acd819d/benchmarks/leaderboard/artifacts/ai-memory-book-convomem).
+The bundle has 79 files and 1,478,732 bytes; its inventory covers every other
+file, and 47 archived files exactly match the original final evidence.
+It preserves both original freezes and creates explicitly separate local
+execution bindings for freshly compiled binaries. Clean native-only setup,
+prepared native/hybrid preflight, all six archive replays and seventeen
+portable controls passed. All six scored gzip files remain byte-identical in
+the clean-source offline check. Packaging ran zero new benchmark queries;
+the full packaged native-plus-hybrid inference sequence was not rerun end to
+end. All scientific source/model/input/reference identities remain fixed.
+
+All publication trees were independently matched to the reviewed local Git
+tree before branch updates. Existing LongMemEval-S scores and other systems'
+entries remain intact. The [submission snapshot](SUBMISSION-STATUS.json)
+records exact public heads, immutable bundles and observed review state.
+
 ## Upstream submission and leaderboard status
 
 The following statuses were read from the live GitHub API on 2026-12-11.
@@ -222,7 +312,7 @@ An open submission is not an accepted leaderboard entry.
 
 | Upstream submission | Latest visible state | Submitted evidence | Round 4 status |
 |---|---|---|---|
-| [MemOS #129](https://github.com/Markgatcha/memos/pull/129) | Open, unmerged; head `a6cfc5` | Three-run LoCoMo neural and original LongMemEval-S retrieval artifacts; symlink fix published | Three complete frozen hybrid trials and independent audits pass; artifact/submission update in preparation |
+| [MemOS #129](https://github.com/Markgatcha/memos/pull/129) | Open, unmerged; head `6be63f3` | Three-run LoCoMo hybrid, three-run ConvoMem transfer with all native baselines, and preserved original LongMemEval-S | Updated manifests and immutable complete bundles published; awaiting maintainer reproduction and acceptance |
 | [Agent Memory Benchmark #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112) | Open, unmerged; head `da6766d` | Selected sections v2 **86.4071%** on all 776 questions, retained v1 85.8009%, and unchanged identity-provider evidence | New result and byte-identical provider published with source/store audits; awaiting maintainer acceptance |
 | [PrecisionMemBench #22](https://github.com/tenurehq/precisionMemBench/pull/22) | Open, unmerged; head `58c306f` | Reproducible native wrapper with all 77 single-query and 12 multi-turn result records; semantic failures retained | No new native PrecisionMemBench result from these retrieval experiments |
 
@@ -231,8 +321,13 @@ sets:
 
 | Submitted configuration | Dataset and depth | Hit | Macro evidence recall | All-evidence recall |
 |---|---|---:|---:|---:|
-| Existing local cross-encoder dialogue provider, three-run mean | LoCoMo, 1,986 inputs / 1,982 scoreable, K=10 | 88.0928% | 82.8773% | 78.2375% |
+| Frozen semantic-candidate dialogue provider, three-run mean | LoCoMo, 1,986 inputs / 1,982 scoreable, K=10 | 88.7319% | 83.3361% | 78.3216% |
+| Unchanged frozen hybrid transfer, three-run mean | ConvoMem public sample, 525 inputs / 387 scoreable, K<=10 with strict source cap | 89.6641% | 87.9845% | 86.3049% |
 | Original native session retrieval, three runs | LongMemEval-S, full 500, K=20 | 99.8% | 97.9700% | 95.6% |
+
+The predecessor LoCoMo neural submission (88.0928% / 82.8773% / 78.2375%)
+and all its original artifacts remain preserved; it is not the active hybrid
+manifest. ConvoMem's preserved native mean is 88.8889% / 87.3385% / 85.7881%.
 
 The separate lexical LongMemEval-S candidate has 99.6% Hit@20 and 96.6%
 all-evidence recall. Its all-evidence result must not be combined with the
@@ -251,22 +346,31 @@ same-machine comparisons. The upstream table's separate conversations 0–1
 subset must not be compared with a complete-corpus score. Maintainer
 acceptance and the chosen metric still determine any leaderboard position.
 
+The [11 December entry audit](entry-audit/README.md) also rechecks AML and
+LongMemEval-V2 against official sources. No new AML admission opening was
+confirmed. LME-V2's complete two-domain reader/judge/package requirements
+remain; its readable public form is not evidence that a submitted package
+has been accepted. Neither target receives a ranking from retrieval-only
+scores in this report.
+
 ## Remaining gates
 
-1. Complete the existing MemOS submission update with the verified hybrid
-   three-run means, complete raw artifacts, sample deviations and all
-   category/subset regressions. Retain the previous baseline submission.
-2. Await maintainer validation of the published AMB v2 result and existing
-   PrecisionMemBench submission; preserve the complete reproduction evidence
-   and report any requested compatibility corrections separately.
-3. Update the existing upstream submissions only with complete, reproducible
-   evidence for the selected configuration. Preserve earlier submissions,
-   rejected candidates, measured costs and all regression rows.
+1. Address concrete maintainer reproduction/review findings in the three
+   existing submissions; their code and complete measured evidence are now
+   published. Acceptance and official ranking remain external decisions.
+2. Use retained question/category losses to predeclare the next general
+   retrieval experiment: LoCoMo complete multi-hop evidence, ConvoMem
+   preferences/implicit connections, remaining legal coverage and CPU costs.
+   Preserve the current candidates and promote only a complete verified gain.
+3. Follow confirmed AML admission and LME-V2 model/domain requirements before
+   extending accepted-ranking claims. Keep free-compute constraints and the
+   current text-only adapter limitation explicit.
 4. Use a genuinely new evaluation set for an independent generalization
    claim. Repeated optimization on these public suites cannot provide that
    independence, even when each execution is fresh.
 
 The goal of multiple accepted leading results remains active. The current
-evidence supports a published actual-provider legal improvement and three
-complete dialogue trials with higher mean recall metrics and retained
-regressions; it does not yet establish that goal.
+evidence supports a published actual-provider legal improvement, three
+complete improved dialogue trials and three complete improved ConvoMem
+transfer trials, with costs and regressions retained. It does not yet
+establish that goal.
