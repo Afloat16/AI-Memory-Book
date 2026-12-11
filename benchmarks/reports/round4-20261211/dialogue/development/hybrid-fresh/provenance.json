@@ -1,0 +1,153 @@
+{
+  "kind": "fresh paired development inference; no remaining conversations used",
+  "developmentConversations": [
+    0,
+    1
+  ],
+  "datasetSha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+  "baseline": "frozen neural40 independently executed; exact first40 inference batches retained",
+  "configurations": [
+    {
+      "name": "frozen-neural-fresh",
+      "selection": null
+    },
+    {
+      "name": "hybrid40-mix0.5-fusion0-protect3",
+      "selection": {
+        "dense_candidates": 40,
+        "context_mix": 0.5,
+        "fusion_weight": 0,
+        "protected": 3,
+        "neighbor_penalty": 0.0
+      }
+    },
+    {
+      "name": "hybrid40-mix0.5-fusion4-protect3",
+      "selection": {
+        "dense_candidates": 40,
+        "context_mix": 0.5,
+        "fusion_weight": 4,
+        "protected": 3,
+        "neighbor_penalty": 0.0
+      }
+    },
+    {
+      "name": "hybrid40-mix0.5-fusion8-protect3",
+      "selection": {
+        "dense_candidates": 40,
+        "context_mix": 0.5,
+        "fusion_weight": 8,
+        "protected": 3,
+        "neighbor_penalty": 0.0
+      }
+    },
+    {
+      "name": "hybrid40-mix0.5-fusion12-protect3",
+      "selection": {
+        "dense_candidates": 40,
+        "context_mix": 0.5,
+        "fusion_weight": 12,
+        "protected": 3,
+        "neighbor_penalty": 0.0
+      }
+    },
+    {
+      "name": "hybrid40-mix0.75-fusion0-protect3",
+      "selection": {
+        "dense_candidates": 40,
+        "context_mix": 0.75,
+        "fusion_weight": 0,
+        "protected": 3,
+        "neighbor_penalty": 0.0
+      }
+    },
+    {
+      "name": "hybrid40-mix0.75-fusion4-protect3",
+      "selection": {
+        "dense_candidates": 40,
+        "context_mix": 0.75,
+        "fusion_weight": 4,
+        "protected": 3,
+        "neighbor_penalty": 0.0
+      }
+    },
+    {
+      "name": "hybrid40-mix0.75-fusion8-protect3",
+      "selection": {
+        "dense_candidates": 40,
+        "context_mix": 0.75,
+        "fusion_weight": 8,
+        "protected": 3,
+        "neighbor_penalty": 0.0
+      }
+    },
+    {
+      "name": "hybrid40-mix0.75-fusion12-protect3",
+      "selection": {
+        "dense_candidates": 40,
+        "context_mix": 0.75,
+        "fusion_weight": 12,
+        "protected": 3,
+        "neighbor_penalty": 0.0
+      }
+    }
+  ],
+  "models": {
+    "reranker": {
+      "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "files": {
+        "rerank.onnx": {
+          "source": "onnx/model_qint8_avx512.onnx",
+          "bytes": 23200716,
+          "sha256": "3573b6b9593cb2f75987a31815d409ca3dd8808629118fd20451bb1a5d90cec7"
+        },
+        "tokenizer.json": {
+          "source": "tokenizer.json",
+          "bytes": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        },
+        "config.json": {
+          "source": "config.json",
+          "bytes": 794,
+          "sha256": "380e02c93f431831be65d99a4e7e5f67c133985bf2e77d9d4eba46847190bacc"
+        }
+      }
+    },
+    "embedding": {
+      "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "files": [
+        {
+          "path": "onnx/model_quint8_avx2.onnx",
+          "bytes": 118453870,
+          "sha256": "98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 9081518,
+          "sha256": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8"
+        }
+      ],
+      "dimensions": 384,
+      "max_sequence_tokens": 128,
+      "overlap_tokens": 32,
+      "pooling": "attention-mask mean pooling followed by L2 normalization",
+      "semantic_version": 1
+    }
+  },
+  "runtime": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "onnxruntime": "1.24.3",
+      "tokenizers": "0.22.2",
+      "numpy": "2.4.3"
+    }
+  },
+  "sourceSha256": {
+    "benchmarks/dialogue_multihop.py": "0385c06c754f4e2adc8ebee5b3e8c3c2ae60d228f3cffcdce0ef24eb8ff427cf",
+    "benchmarks/reports/round4-20261211/dialogue/infer_development.py": "620ae81178a87fe9ddfadecb578163a07b4a9ae7bede57dfa8c18039f6543425"
+  },
+  "sourceReceipt": "development features and baseline timings are measured; per-configuration timings are not separately inferred"
+}

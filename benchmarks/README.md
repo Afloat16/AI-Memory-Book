@@ -1,5 +1,16 @@
 # Retrieval experiments
 
+## Latest public retrieval submissions — 11 December 2026
+
+The [current campaign report](reports/round4-20261211/README.md) records
+three complete frozen LoCoMo hybrid trials, three unchanged ConvoMem transfer
+trials, the improved official LegalBench-RAG sections-v2 replay, rejected
+alternatives, source audits and original per-question artifacts. See the
+[submission overview](../docs/memory-leaderboards.md#latest-audited-retrieval-results--11-december-2026)
+for measured scores, limitations and the external review links. An open
+submission is not an accepted leaderboard rank. Historical release results
+below retain their original scope.
+
 ## Development: long-running engineering memory
 
 The [engineering protocol](../docs/engineering-memory-evaluation.md) makes

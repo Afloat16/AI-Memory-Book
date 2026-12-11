@@ -1,0 +1,53 @@
+{
+  "failed_tests_run": "https://github.com/Afloat16/AI-Memory-Book/actions/runs/48712165193",
+  "failed_amb_run": "https://github.com/Afloat16/AI-Memory-Book/actions/runs/48712165189",
+  "diagnosis": {
+    "bare_core_python_versions": [
+      "3.10",
+      "3.12",
+      "3.13",
+      "3.14",
+      "3.15"
+    ],
+    "bare_core_errors_each": 5,
+    "bare_core_cause": "Optional NumPy absent in five hybrid vector fixtures. All other core tests passed; MCP job with NumPy passed.",
+    "amb_errors": 2,
+    "amb_cause": "Pinned pre-sections AMB378f92 lacks the ai_memory_book_sections dependency imported by new v2/v3 tests."
+  },
+  "edits": {
+    "benchmarks/replay_amb.sh": "9c30731801595dccc096b71263a466e46cd80c95c90440092bfc5c46d615b8c0",
+    "tests/test_dialogue_multihop.py": "a0a5880760733a029ba115dcfd6693642499896f4546c173573bf71cb32cdb6f"
+  },
+  "local_validation": {
+    "without_site_packages": {
+      "tests_discovered": 7,
+      "passed": 2,
+      "skipped_optional_vector_fixtures": 5,
+      "errors": 0
+    },
+    "with_numpy": {
+      "passed": 7,
+      "skipped": 0,
+      "errors": 0
+    },
+    "amb_all_provider_contracts": {
+      "passed": 48,
+      "skipped": 0,
+      "errors": 0
+    },
+    "shell_syntax_valid": true,
+    "git_diff_check_passed": true
+  },
+  "preservation": {
+    "legal_and_hybrid_frozen_source_hashes_verified": 14,
+    "core_source_hashes_verified": 32,
+    "original_amb_auditor_source_modules_verified": 9,
+    "byte_identical_provider_copies_verified": 7,
+    "input_freeze_unchanged": true,
+    "models_unchanged": true,
+    "frozen_algorithms_unchanged": true,
+    "score_data_unchanged": true,
+    "ci_workflows_unchanged": true
+  },
+  "next_gate": "Publish these two integration-only edits and require a fresh successful hosted Tests + AMB replay run."
+}

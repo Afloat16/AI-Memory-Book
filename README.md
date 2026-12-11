@@ -246,7 +246,7 @@ On a compatible native installation, this prints `0.13.0 native`; the portable f
 | Try engineering retrieval and backup | [Engineering workflow](docs/engineering-workflows.md) · [Runnable example](examples/engineering-workflow.json) |
 | Inspect every score and measurement boundary | [Current results](docs/current-results.md) · [v0.13 validation](docs/v0.13.0-validation.md) · [Historical v0.12 results](docs/v0.12.0-readme-results.md) · [Validation index](docs/validation.md) |
 | Compare architectures and deployment needs | [Open-source comparison](docs/open-source-memory-comparison.md) |
-| Prepare external memory leaderboard evaluations | [AML, LongMemEval and LoCoMo](docs/memory-leaderboards.md) |
+| Run external memory evaluations and review submissions | [Protocols and audited retrieval results](docs/memory-leaderboards.md) |
 | Develop or release the project | [Contributing](CONTRIBUTING.md) · [Release runbook](docs/releasing.md) |
 
 Run `memory-book serve` to browse the archive at [127.0.0.1:8765](http://127.0.0.1:8765). Archives are local and unencrypted; recalled evidence enters the selected client's model context. [Data locations and maintenance](docs/deployment.md#data-and-configuration-paths).

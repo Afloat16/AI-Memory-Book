@@ -1,0 +1,120 @@
+{
+  "audit": "Current admission and submission-path check",
+  "checked_at_utc": "2026-12-11T05:17:58Z",
+  "checked_at_asia_shanghai": "2026-12-11T13:17:58+08:00",
+  "status": "READ-ONLY COMPLETE",
+  "scope": "AML and LongMemEval-V2 only; no registration, deployment, Add/Search evaluation request, paid model use, submission or contact.",
+  "repository_heads": [
+    {
+      "repository": "AML-memory/agent-memory-leaderboard",
+      "api_url": "https://api.github.com/repos/AML-memory/agent-memory-leaderboard/commits/main",
+      "head": "44c725793fec72b9c9e90a1e85cc1093377d39c8",
+      "committed_at_utc": "2026-11-27T09:53:17Z",
+      "message": "Merge pull request #33 from AML-memory/update-readmes\n\ndocs: add cycle 2 challenge results to both READMEs",
+      "commit_url": "https://github.com/AML-memory/agent-memory-leaderboard/commit/44c725793fec72b9c9e90a1e85cc1093377d39c8"
+    },
+    {
+      "repository": "xiaowu0162/LongMemEval-V2",
+      "api_url": "https://api.github.com/repos/xiaowu0162/LongMemEval-V2/commits/main",
+      "head": "2cc8c540bdb87fe6761629b585e727e1c4704520",
+      "committed_at_utc": "2026-08-09T22:31:22Z",
+      "message": "Add news section to README with latest updates\n\nAdded news section with update on AgentRunbook-C V2.",
+      "commit_url": "https://github.com/xiaowu0162/LongMemEval-V2/commit/2cc8c540bdb87fe6761629b585e727e1c4704520"
+    }
+  ],
+  "aml": {
+    "official_current_announcements": "Cycle 2 remains the latest public cycle found; no reopened admission or new cycle was found in the bounded current official-source review.",
+    "material_deadline_asia_shanghai": "2026-10-31T23:59:00+08:00",
+    "portal_closed_asia_shanghai": "2026-11-01T02:00:00+08:00",
+    "formal_evaluation_closed_asia_shanghai": "2026-11-04T23:59:00+08:00",
+    "results_published": "2026-11-19",
+    "change_since_2026_12_08": "No changed admission announcement or requirement identified. Current repository head predates December 8.",
+    "public_entry_actionability": "No confirmed open admission now. Preparation is possible; a formal run still needs an announced/admitted window, deployed Add/Search API, approved Eval Key, Smoke, Full and review.",
+    "cpu_and_local_models": "The API contract does not require a GPU. The existing model-free CPU adapter can be prepared, but model-free academic eligibility is not explicitly resolved in the reviewed rules. Academic embeddings must be text-embedding-v4 and LLM components gpt-4o-mini; rerankers are unrestricted. The official FAQ directs other open-weight/self-trained models to Industry and explicitly allows noncommercial/open-source projects there.",
+    "project_implication": "The LoCoMo/ConvoMem MiniLM embedding is not the prescribed academic embedding. Reusing it requires the appropriate admitted division or a separately frozen compliant variant, never relabeling its existing benchmark scores as AML.",
+    "limits": "Direct public evaluation/api-guide/rules HTTP GETs timed out and web open repeatedly failed; no authenticated portal state was inspected. Current indexed official pages and live GitHub primary metadata support the announcement-level finding, not a claim about every private admission exception.",
+    "sources": [
+      {
+        "url": "https://github.com/AML-memory/agent-memory-leaderboard/blob/44c725793fec72b9c9e90a1e85cc1093377d39c8/README.md",
+        "supports": "Cycle 2 deadlines/results and fixed current repository state",
+        "retrieval": "Live GitHub commit API plus official repository page"
+      },
+      {
+        "url": "https://agentmemoryleaderboard.ai/blog?post=phase2-results-20261119",
+        "supports": "Centralized evaluation ended; future evaluation arrangements to be announced through official channels",
+        "retrieval": "Official-site search result and successfully opened official page"
+      },
+      {
+        "url": "https://agentmemoryleaderboard.ai/competition/",
+        "supports": "Participant deployment, costs, academic model restrictions and Industry route for other open-weight models",
+        "retrieval": "Official-site search result; directly opening this route failed"
+      },
+      {
+        "url": "https://agentmemoryleaderboard.ai/",
+        "supports": "Current Cycle 2 state, participation guide, public deployment and key workflow",
+        "retrieval": "Official-site search result crawled today"
+      },
+      {
+        "url": "https://agentmemoryleaderboard.ai/evaluation",
+        "supports": "Official application/evaluation entry; direct availability not established",
+        "retrieval": "GET timed out"
+      }
+    ]
+  },
+  "longmemeval_v2": {
+    "change_since_2026_12_08": "Main remains exactly 2cc8c540bdb87fe6761629b585e727e1c4704520, the project's documented December 8 evaluator pin. No model/domain/package rule change found.",
+    "reader": "Qwen/Qwen3.5-9B through an OpenAI-compatible endpoint; package checks model name contains qwen3.5-9b.",
+    "judge": "gpt-5.2; official setup uses OPENAI_API_KEY and defaults to medium reasoning.",
+    "domains": [
+      "web",
+      "enterprise"
+    ],
+    "tiers": "Choose small or medium for one package; both domains must complete at that same tier and method.",
+    "full_run": "Cover every official selected-tier question in both domains, retaining all original IDs. The released benchmark describes 451 questions overall. A --limit pilot is not a full submission even if runtime-input checks pass.",
+    "scoring": "Example-count-weighted domain metrics; ranking uses LAFS gain over the fixed accuracy/memory-query-latency reference frontier, not retrieval-only Hit or answer accuracy alone.",
+    "package": "Official step 1 builds an operating point from both completed run folders; step 2 bundles one or more compatible points, SYSTEM_DESCRIPTION.md and one code artifact file. Method/tier/question IDs/haystacks must agree across points.",
+    "cpu_and_local_models": "Official setup explicitly permits an appropriate CPU PyTorch build and user-hosted model endpoints. No mandatory GPU requirement found. This does not remove the fixed reader and official judge requirement; CPU-only or zero-paid-API completion has not been established.",
+    "current_project_blockers": [
+      "No complete official two-domain reader/judge run.",
+      "Need prepared full data/screenshots and a functioning compliant Qwen3.5-9B reader endpoint.",
+      "Need authorized access/budget for the official GPT-5.2 judge.",
+      "Current adapter is text-only memory; disclose omitted screenshots, retain image-bearing questions and keep the official reader's question image unchanged.",
+      "Need measured real memory-query latency, evaluated-source artifact, validated complete package and maintainer review."
+    ],
+    "form": {
+      "url": "https://forms.gle/rxUpiuRKDERqpqSi9",
+      "resolved_url": "https://docs.google.com/forms/d/e/1FAIpQLSda7mAehh-r3U2sUn5ETmBdpQiwerczJISeZuBMeofW3vkbLw/viewform?usp=send_form",
+      "get_status": 200,
+      "retrieved_at_utc": "2026-12-11T05:17:42.658465+00:00",
+      "response_bytes": 96955,
+      "response_sha256": "67e4e928f00e01152e3cafa95d0d1adfc39de554c8d408d69c8699223acb9ea3",
+      "title": "LongMemEval-V2 Leaderboard Submission",
+      "observed": "Public multi-section form with initial email/public-display-consent fields and Next control. It asks for an accessible final package artifact. No closed-form notice observed.",
+      "not_tested": "No fields entered, no sign-in, no Next/Submit action; final acceptance and validation were not tested.",
+      "response_retained": false
+    },
+    "sources": [
+      {
+        "url": "https://github.com/xiaowu0162/LongMemEval-V2/blob/2cc8c540bdb87fe6761629b585e727e1c4704520/README.md",
+        "supports": "CPU setup, fixed reader endpoint, judge access, full benchmark scope",
+        "retrieval": "Live official GitHub file fetch"
+      },
+      {
+        "url": "https://github.com/xiaowu0162/LongMemEval-V2/blob/2cc8c540bdb87fe6761629b585e727e1c4704520/leaderboard/README.md",
+        "supports": "Both domains, one tier, model checks, complete question logs and two-stage package",
+        "retrieval": "Live official GitHub file fetch and web open"
+      },
+      {
+        "url": "https://xiaowu0162.github.io/longmemeval-v2/",
+        "supports": "LAFS frontier ranking and maintainer validation",
+        "retrieval": "Official webpage opened today"
+      },
+      {
+        "url": "https://forms.gle/rxUpiuRKDERqpqSi9",
+        "supports": "Current public form response and artifact preparation route",
+        "retrieval": "Read-only HTTP GET, redirected to official linked Google Form"
+      }
+    ]
+  },
+  "conclusion": "LME-V2 has an advertised, readable package-submission route and explicit CPU setup support, but needs full prescribed model evaluation. AML currently has no confirmed reopened window; its Industry route is a documented future option for local open-weight models. Neither audit establishes an accepted score."
+}

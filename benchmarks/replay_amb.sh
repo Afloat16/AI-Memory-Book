@@ -16,14 +16,16 @@ git -C "$amb" init -q
 git -C "$amb" remote add origin https://github.com/Afloat16/agent-memory-benchmark.git
 git -C "$amb" sparse-checkout init --cone
 git -C "$amb" sparse-checkout set src tests
-git -C "$amb" fetch --filter=blob:none --depth 1 origin 378f92ebb94d73b038541eb99321689cf5ed704d
+# Include the frozen section dependency used by the opt-in v2/v3 contracts.
+# Earlier selected providers and the official scoring sources are unchanged.
+git -C "$amb" fetch --filter=blob:none --depth 1 origin 100c6c0725645b2a3199bf972fb0ad42ded1d0bd
 git -C "$amb" checkout --detach FETCH_HEAD
 git -C "$amb" apply "$report/optional-imports.patch"
 if ! git -C "$root" cat-file -e 856775d4e0d7fde81fb7ccc922b9922dff2cdd7f^{commit} 2>/dev/null; then
   git -C "$root" fetch --no-tags --filter=blob:none --depth 1 origin 856775d4e0d7fde81fb7ccc922b9922dff2cdd7f
 fi
 git -C "$root" archive 856775d4e0d7fde81fb7ccc922b9922dff2cdd7f src setup.py pyproject.toml README.md LICENSE | tar -xf - -C "$core"
-for variant in '' _routed _subject _tagged _identity _passage; do
+for variant in '' _routed _subject _tagged _identity _passage _sections; do
   cmp "$root/benchmarks/amb${variant}_provider.py" "$amb/src/memory_bench/memory/ai_memory_book${variant}.py"
 done
 export AI_MEMORY_BOOK_REPO="$core"

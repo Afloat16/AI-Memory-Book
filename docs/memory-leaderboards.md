@@ -1,9 +1,43 @@
-# External memory evaluations and leaderboard preparation
+# External memory evaluations and leaderboard submissions
 
-The [10 December 2026 retrieval report](../benchmarks/reports/amb-20261210/README.md)
-contains the two complete runs submitted to [Agent Memory Benchmark #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112),
-all three comparisons and instructions for reproducing the scores.
-The submission awaits upstream review.
+## Latest audited retrieval results — 11 December 2026
+
+The [current campaign report](../benchmarks/reports/round4-20261211/README.md)
+retains development attempts, frozen source identities, complete hosted
+results, failed candidates and independent rescoring. External submissions
+remain subject to the corresponding maintainer's reproduction and acceptance;
+these measurements do not establish an accepted first-place ranking.
+
+| Evaluation | Complete measured result | Evidence and submission |
+| --- | --- | --- |
+| MemOS LoCoMo retrieval, 1,986 inputs / 1,982 scoreable, `k=10` | Three frozen hybrid trials: **88.7319% Hit**, **83.3361% macro evidence recall**, **78.3216% all-evidence recall**. Sample SDs are 0.0771, 0.0715 and 0.0771 percentage points. | [Three-trial report](../benchmarks/reports/round4-20261211/dialogue/FINAL-THREE-TRIALS.md); [submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
+| MemOS ConvoMem public sample, 525 inputs / 387 scoreable, `k<=10` | Three unchanged hybrid transfer trials: **89.6641% Hit**, **87.9845% macro evidence recall**, **86.3049% all-evidence recall**; all rankings identical. Higher than the native baseline, below the published reference on all three metrics. | [Three-trial transfer report](../benchmarks/reports/round4-20261211/convomem/hybrid-transfer/README.md); [existing submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
+| Agent Memory Benchmark LegalBench-RAG mini, 776 questions | Frozen sections-v2 mean character recall **86.4071%**, up from 85.8009% under the same source and context constraints. The official hosted replay matches the frozen result. | [Source audit and full result](../benchmarks/reports/round4-20261211/legalbench-rag/README.md); [submission PR #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112). |
+| MemOS LongMemEval-S retrieval, original 500 inputs, `k=20` | Existing three-run native result: **99.8% Hit**, **97.97% macro evidence recall**, **95.6% all-evidence recall**. This round does not change that measured system. | [Preserved submission](https://github.com/Afloat16/memos/blob/a6cfc585172da8eb6a1c2226826fa65814ed7c4c/benchmarks/leaderboard/ai-memory-book-longmemeval-s-retrieval.json); [submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
+
+The hybrid candidate passes the frozen overall non-regression rule in all
+three trials. Its all-evidence result on the previously exposed conversations
+2–9 nevertheless falls from **77.5595% to 77.4405%** on average. The candidate
+adds a local semantic model and averages **876.51 ms** across the three
+complete-trial median query latencies. The paired baseline latency was not
+measured, so this comparison does not establish a speed ratio. Full public
+LoCoMo and LegalBench-RAG results are historical regressions, not unseen tests.
+
+ConvoMem transfers the exact LoCoMo configuration without dataset-specific
+parameter search, after its native aggregate was already observed. Every
+question keeps its original corpus and a fresh isolated store, with cap
+`min(10, max(0, N-1))`. All 138 empty-gold inputs remain archived. The small
+recall gain costs roughly 11–12 minutes per full CPU hybrid run; the last two
+run concurrently. This is a known public regression sample. Its historical
+reference lacks text hashes for five data files, so full historical byte
+identity cannot be established.
+
+The LegalBench-RAG v3 packing experiment improved development scores but
+regressed relative to v2 on the full corpus and was rejected. Earlier legal
+results and the separate identity-provider result remain in the
+[10 December report](../benchmarks/reports/amb-20261210/README.md). Identity
+results from the AMB port must not be relabeled as a native PrecisionMemBench
+leaderboard score.
 
 This work adds executable evaluation and submission adapters. **It does not
 establish an AML or LongMemEval-V2 ranking.** Local source-evidence coverage,
@@ -15,7 +49,8 @@ The core's default retrieval policy and existing v0.13 claims remain unchanged.
 
 ## Targets and official requirements
 
-Verified on 2026-12-08; recheck the official links before submission.
+Rechecked on **2026-12-11**; see the [current entry audit](../benchmarks/reports/round4-20261211/entry-audit/README.md)
+for pinned official sources, timing and retrieval limits.
 
 | Target | Available route | What is still required for an accepted score |
 |---|---|---|
@@ -27,10 +62,14 @@ Verified on 2026-12-08; recheck the official links before submission.
 AML controls answering and grading; the participant returns evidence only.
 Its [API guide](https://agentmemoryleaderboard.ai/api-guide) requires exact user
 isolation, synchronous durable Add, stable request identities, ranked Search,
-and compliance with model restrictions. Open-source embeddings must use
-`text-embedding-v4`, and LLM components `gpt-4o-mini`; the current adapter is
-lexical and does not call either. Model-free eligibility must be checked against
-the current admission rules. The adapter's source/API tests are not AML Smoke.
+and compliance with model restrictions. The Academic division prescribes
+`text-embedding-v4` embeddings and `gpt-4o-mini` LLM components. The official
+FAQ directs other open-weight models to Industry, which also permits
+noncommercial/open-source projects. The existing adapter is lexical, while
+the newer MiniLM hybrid does not meet the Academic embedding prescription.
+Model-free Academic admission remains to be confirmed. No reopened cycle was
+found in current official announcements; the adapter's source/API tests are
+not AML Smoke.
 
 LongMemEval-V2's [submission instructions](https://github.com/xiaowu0162/LongMemEval-V2/blob/main/leaderboard/README.md)
 require a `qwen3.5-9b` reader and `gpt-5.2` judge, complete results from both

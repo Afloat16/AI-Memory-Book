@@ -1,0 +1,165 @@
+{
+  "dataset": "legalbench-rag/mini",
+  "development_questions": 267,
+  "searchable_documents": 714,
+  "selection_data": "Only the pre-existing development partition was used before freeze.json; later full results are a historical check.",
+  "attempts": [
+    {
+      "tag": "baseline-development",
+      "source_snapshot": "benchmarks/amb_sections_provider.py",
+      "source_snapshot_sha256": "035bf2b0184c9ecc9d599a85ddda7e2c709264cd58add1650911a3cfb06ac4e4",
+      "score": 0.8710428157964356,
+      "groups": {
+        "privacy_qa": {
+          "questions": 72,
+          "score": 0.8041772926141227
+        },
+        "contractnli": {
+          "questions": 68,
+          "score": 1.0
+        },
+        "maud": {
+          "questions": 57,
+          "score": 0.8212740567924953
+        },
+        "cuad": {
+          "questions": 70,
+          "score": 0.8550720787465603
+        }
+      },
+      "decision": "Frozen baseline; exact 267-query source-window/token parity verified.",
+      "questions": 267
+    },
+    {
+      "tag": "headings-development",
+      "source_snapshot": "benchmarks/reports/round4-20261211/legalbench-rag/headings_candidate.py",
+      "source_snapshot_sha256": "d7d1e12feaf48445a7145fa7153644d3243dc14852f2d362fabaa4b23f2a5d04",
+      "score": 0.8704013751534126,
+      "groups": {
+        "privacy_qa": {
+          "questions": 72,
+          "score": 0.8017986168962462
+        },
+        "contractnli": {
+          "questions": 68,
+          "score": 1.0
+        },
+        "maud": {
+          "questions": 57,
+          "score": 0.8212740567924953
+        },
+        "cuad": {
+          "questions": 70,
+          "score": 0.8550720787465603
+        }
+      },
+      "decision": "Rejected: ordinary/lettered headings reduced development score.",
+      "questions": 267
+    },
+    {
+      "tag": "aliases-definition-development",
+      "source_snapshot": "benchmarks/reports/round4-20261211/legalbench-rag/aliases_definition_candidate.py",
+      "source_snapshot_sha256": "61933dc066f98c1f99e8146d3f1998c9fe4c552b241f61958c64f51b597f4440",
+      "score": 0.8778526631968395,
+      "groups": {
+        "privacy_qa": {
+          "questions": 72,
+          "score": 0.8063543838930447
+        },
+        "contractnli": {
+          "questions": 68,
+          "score": 1.0
+        },
+        "maud": {
+          "questions": 57,
+          "score": 0.8328789459824159
+        },
+        "cuad": {
+          "questions": 70,
+          "score": 0.8693577930322747
+        }
+      },
+      "decision": "General aliases plus definition-phrase matching improved development.",
+      "questions": 267
+    },
+    {
+      "tag": "definition-only-development",
+      "source_snapshot": "benchmarks/reports/round4-20261211/legalbench-rag/aliases_definition_candidate.py",
+      "source_snapshot_sha256": "61933dc066f98c1f99e8146d3f1998c9fe4c552b241f61958c64f51b597f4440",
+      "score": 0.8710428157964356,
+      "groups": {
+        "privacy_qa": {
+          "questions": 72,
+          "score": 0.8041772926141227
+        },
+        "contractnli": {
+          "questions": 68,
+          "score": 1.0
+        },
+        "maud": {
+          "questions": 57,
+          "score": 0.8212740567924953
+        },
+        "cuad": {
+          "questions": 70,
+          "score": 0.8550720787465603
+        }
+      },
+      "decision": "Ablation with _EXTRA_CONCEPTS=(): no score change; definition modification not selected.",
+      "questions": 267
+    },
+    {
+      "tag": "aliases-development",
+      "source_snapshot": "benchmarks/amb_sections_v2_provider.py",
+      "source_snapshot_sha256": "8773283ef97feee25842b5ea3b7897a2ea866ebb1cfbdd717d728300d4092efb",
+      "score": 0.8778526631968395,
+      "groups": {
+        "privacy_qa": {
+          "questions": 72,
+          "score": 0.8063543838930447
+        },
+        "contractnli": {
+          "questions": 68,
+          "score": 1.0
+        },
+        "maud": {
+          "questions": 57,
+          "score": 0.8328789459824159
+        },
+        "cuad": {
+          "questions": 70,
+          "score": 0.8693577930322747
+        }
+      },
+      "decision": "Selected: aliases alone retain the same gain with fewer behavior changes.",
+      "questions": 267
+    },
+    {
+      "tag": "definition-only-replay",
+      "source_snapshot": "benchmarks/reports/round4-20261211/legalbench-rag/aliases_definition_candidate.py",
+      "source_snapshot_sha256": "61933dc066f98c1f99e8146d3f1998c9fe4c552b241f61958c64f51b597f4440",
+      "score": 0.8710428157964356,
+      "groups": {
+        "privacy_qa": {
+          "questions": 72,
+          "score": 0.8041772926141227
+        },
+        "contractnli": {
+          "questions": 68,
+          "score": 1.0
+        },
+        "maud": {
+          "questions": 57,
+          "score": 0.8212740567924953
+        },
+        "cuad": {
+          "questions": 70,
+          "score": 0.8550720787465603
+        }
+      },
+      "decision": "Replayed archived definition ablation via pinned helper, exact equality with original ablation rows; no new selection.",
+      "questions": 267
+    }
+  ],
+  "ablation_replay_matches_original": true
+}

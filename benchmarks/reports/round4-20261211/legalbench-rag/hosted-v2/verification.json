@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-12-11T04:13:17.293747+00:00",
+  "scope": "Independent downloaded-file integrity, frozen score/route/span parity and 714-source receipt checks. No new ingestion, retrieval or inference; actual-source validation and tamper cases use the preserved completed CI audits.",
+  "ci": {
+    "repository": "Afloat16/AI-Memory-Book",
+    "run_id": 48710633761,
+    "url": "https://github.com/Afloat16/AI-Memory-Book/actions/runs/48710633761",
+    "conclusion": "success",
+    "source_commit": "e2c67181250f302601c2b2b453bfcbbd6f81a41b",
+    "core_commit": "856775d4e0d7fde81fb7ccc922b9922dff2cdd7f",
+    "amb_commit": "100c6c0725645b2a3199bf972fb0ad42ded1d0bd"
+  },
+  "artifact": {
+    "id": 16486666220,
+    "name": "sections-v2-48710633761",
+    "bytes": 3838745,
+    "sha256": "84d1ec5cae8a442bf40689a602ea37ebed4e53f97790dce1da8cf651a2927de1",
+    "metadata_source": "GitHub Actions artifacts API",
+    "archive_verification": "Parent/root verified byte length and SHA-256 of the downloaded in-memory ZIP before extraction; no duplicate ZIP retained. This secondary check independently verifies the extracted files below."
+  },
+  "execution_sha256": "6729e17a3dd88402a09a2ca48531adf6039bfa4dfe754392608417c917ea938b",
+  "manifest_files_verified": 8,
+  "verified_file_sha256": {
+    "audit-contract-tests.json": "b6847f7a69c20c2a85b444be1b37e58eab05742b728390d1fab522f15f9bea38",
+    "official-result.json.gz": "c7a6d439657e9191d343a3ce8d2d294c63ad7f59dbcaad60c853f6b1dd365102",
+    "optimized-source-audit.json": "a00e35ce73440094e1a2c2308f6e8d81af673997b777a66c63a8f642d46caff2",
+    "packages.txt": "f1996b43e0be99c77c8d1785923a5c9306c1becd30dee9508f15caba1cc17348",
+    "retrieval-receipts.jsonl.gz": "afadd33f323e62c3654ce8af1be6d0d7dfc7b0f94dfe8199b238481acdccd293",
+    "source-audit.json": "a00e35ce73440094e1a2c2308f6e8d81af673997b777a66c63a8f642d46caff2",
+    "store-audit/full-store-audit.json": "963848a0fbe85baf7ac0f4d85c728ab1d7d4e40a4beb1090c1249a65c1583260",
+    "store-audit/full-store-content-receipts.jsonl": "4114dad7fdedff203766fa28427d29a618afb25ead9082a9895aa3480f650732"
+  },
+  "decompressed": {
+    "retrieval_receipts": {
+      "sha256": "6f41403a7eba74bc8dcbd91b3080c8b12a0dc6d9b35a420288943e93dcb750cf",
+      "bytes": 14481754,
+      "rows": 776
+    },
+    "official_result": {
+      "sha256": "523ff563654c3ea4a51928c799123615d42d859f3a5bf5fe379fca848c9aaae9",
+      "bytes": 14488655,
+      "rows": 776
+    }
+  },
+  "frozen_reference": {
+    "file": "../candidate-full/queries.jsonl.gz",
+    "sha256": "cd8594166a4828e920e4f2302dc892d84bffe7d4922a58f5acdae0611b1871ee",
+    "all_776_scores_correctness_reasons_routes_and_spans_match": true
+  },
+  "source_audits": {
+    "normal_and_optimized_byte_identical": true,
+    "all_source_coordinates_verified": true,
+    "max_joined_excerpt_tokens": 4096,
+    "corpus_content_receipt_sha256": "ccb5a1db29081a3a73abe826667eb6d7883294d94c8a639c117132e384e1abf7",
+    "audit_source_pins_sha256": "486d4bf23fe8c7c00fa91b1afd9893acaea8bea476a2429993cf93a0474bcee3"
+  },
+  "stored_originals": {
+    "documents": 714,
+    "native_sessions_equal_originals": true,
+    "directory_equals_originals": true,
+    "document_content_receipt_sha256": "4114dad7fdedff203766fa28427d29a618afb25ead9082a9895aa3480f650732",
+    "prior_receipt": "../../../round3-20261210/legalbench-rag/full-store-content-receipts.jsonl",
+    "byte_identical_to_prior_714_document_receipt": true
+  },
+  "preserved_ci_contracts": {
+    "passed": 12,
+    "complete_control": 1,
+    "rejected_tampered_copies": 11,
+    "python_optimize": 2,
+    "original_evidence_unchanged": true
+  },
+  "official_result": {
+    "provider": "ai-memory-book-sections-v2",
+    "score_type": "recall@5",
+    "score": 0.8640706447935782,
+    "queries": 776,
+    "correct_flags": 703,
+    "ingested_docs": 714,
+    "ingestion_time_ms": 44085.8,
+    "avg_retrieve_time_ms": 58.4,
+    "avg_rendered_context_tokens": 3434.5,
+    "max_rendered_context_tokens": 4172,
+    "inference_api_calls": 0
+  },
+  "limitations": [
+    "Official headline score is mean marked-character recall, not correct_flags divided by queries.",
+    "Rendered context includes presentation headers beyond the joined source-excerpt token budget.",
+    "Single actual-provider replay on the recorded hosted runner; no cross-machine comparative latency claim.",
+    "Public historical regression, not an unseen holdout or accepted leaderboard rank."
+  ]
+}
