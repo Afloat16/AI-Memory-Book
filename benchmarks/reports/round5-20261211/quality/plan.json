@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-12-11T07:47:17.753167+00:00",
+  "status": "pre-score bounded development plan",
+  "base_source": "e62b3014f606049ecd03352148d3f3440e8bfcf8",
+  "hypothesis": "retain independent native high-rank evidence missing from hybrid tail",
+  "configurations": [
+    {
+      "native_anchors": 1
+    },
+    {
+      "native_anchors": 2
+    },
+    {
+      "native_anchors": 3
+    }
+  ],
+  "control": "Round4 frozen hybrid dense40/context0.75/fusion0/protected5/neighbor0",
+  "development_conversations": [
+    0,
+    1
+  ],
+  "development_inputs": 304,
+  "development_scoreable": 302,
+  "new_inference": "native retrieval only; frozen cached hybrid development features",
+  "development_gate": "all three recall metrics must meet or exceed frozen hybrid control, with at least one strict increase; then maximize all-evidence, macro, hit, and prefer fewer anchors on ties",
+  "continuation": "if none pass stop with retained complete development results; otherwise freeze selected policy before one complete full evaluation, followed by two unchanged repeats only after all three full recall metrics meet or exceed paired frozen hybrid baseline",
+  "source_contract": "original speaker/text only; all input questions retained; k<=10; no gold/category/ID routing; at most 80 old scored candidates plus up to 3 native anchors; every return is one original source message",
+  "exposure": "all public data previously exposed; no unseen-holdout or significance claim",
+  "sources": {
+    "benchmarks/dialogue_retrieval.py": "eb10b22c96365ff8d3b52481e1ab78955ea598e355aa5072cb581458d5fc3cda",
+    "benchmarks/dialogue_multihop.py": "0385c06c754f4e2adc8ebee5b3e8c3c2ae60d228f3cffcdce0ef24eb8ff427cf",
+    "benchmarks/reports/round4-20261211/dialogue/score_development.mjs": "f76b7311d926734b50c04d706c053cd62e984c2ce8512582ab4d33b5123d6d94",
+    "benchmarks/reports/round4-20261211/dialogue/development/hybrid-fresh/features.json.gz": "bac773505782790f5bc97458c22f63169b06d0b7eb1f069bb8e42c741d6e687c",
+    "benchmarks/reports/round5-20261211/quality/anchored_selection.py": "7cb3eaba7f00240bdbcdf74623de1e43e8d79001e50b7aebdba008b2ab04479f"
+  }
+}

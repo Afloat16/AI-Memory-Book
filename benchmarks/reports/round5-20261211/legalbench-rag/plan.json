@@ -1,0 +1,60 @@
+{
+  "created_at_utc": "2026-12-11T07:49:04.361616+00:00",
+  "hypothesis": "Bounded original-source sentence/paragraph boundary alignment reduces clipped legal evidence without changing v2 source routing, scores or nominal window allocation.",
+  "candidate_policies": [
+    {
+      "name": "paragraph-32",
+      "mode": "paragraph",
+      "max_shift": 32
+    },
+    {
+      "name": "paragraph-64",
+      "mode": "paragraph",
+      "max_shift": 64
+    },
+    {
+      "name": "paragraph-128",
+      "mode": "paragraph",
+      "max_shift": 128
+    },
+    {
+      "name": "sentence-32",
+      "mode": "sentence",
+      "max_shift": 32
+    },
+    {
+      "name": "sentence-64",
+      "mode": "sentence",
+      "max_shift": 64
+    },
+    {
+      "name": "sentence-128",
+      "mode": "sentence",
+      "max_shift": 128
+    }
+  ],
+  "source_hashes": {
+    "benchmarks/reports/round5-20261211/legalbench-rag/boundary_candidate.py": "bee7a5e0be3fc99fd97cb6be52e2463f83524a3d23d32ed277e0299231fa6f05",
+    "benchmarks/reports/round5-20261211/legalbench-rag/run_boundary.py": "c4ffdb092dc86cd8974b85baf66d411251305fa86a834ab5430a6320fce4532f",
+    "benchmarks/reports/round5-20261211/legalbench-rag/test_boundary_contracts.py": "cb5899b3807b18d3198b21dafb7454947046585c979e0779d73018293e724b97",
+    "benchmarks/amb_sections_v2_provider.py": "8773283ef97feee25842b5ea3b7897a2ea866ebb1cfbdd717d728300d4092efb",
+    "benchmarks/amb_sections_provider.py": "035bf2b0184c9ecc9d599a85ddda7e2c709264cd58add1650911a3cfb06ac4e4"
+  },
+  "base_commit": "e62b3014f606049ecd03352148d3f3440e8bfcf8",
+  "amb_commit": "100c6c0725645b2a3199bf972fb0ad42ded1d0bd",
+  "split_sha256": "f0d0e193eca3911785ff09beb55b9591332f29e2e508445538182a99b320eb95",
+  "development_questions": 267,
+  "historical_check_questions": 509,
+  "full_questions": 776,
+  "original_documents": 714,
+  "return_limit": 5,
+  "joined_cl100k_token_limit": 4096,
+  "selection_rule": "Evaluate exactly six source-only policies plus v2 and zero-shift parity. Eligible iff dev mean strictly improves and each of four dev group means does not fall (tolerance1e-12). Choose highest mean, then smaller shift, then alphabetical mode. If none, preserve failures and stop without full evaluation.",
+  "freeze_rule": "Write immutable selected policy/source/test/development hashes before any full selected run. No candidate/configuration additions after development metrics.",
+  "promotion_rule": "One unchanged full776 regression replay. Require strict full mean improvement, non-regression of historical509 mean and all four complete group means. Then actual fresh native MemoryBook ingestion and original official CLI parity/source/store audits are required for submission. Otherwise reject and retain all outputs.",
+  "exposure": "All public queries have been exposed historically. Development267 alone selects this experiment. Full776/509 are historical regression checks, not a hidden holdout.",
+  "prohibited_inputs": "Question IDs, gold spans, expected answers, dataset categories, filenames and source IDs never enter candidate scoring or boundary selection.",
+  "budget_notes": "Every output remains a disjoint contiguous original-source slice. Candidate shifts are bounded by min(fixedMaxShift,width//4) and keep the chosen score anchor inside the window; all queries/source documents retained. No dummy text or score edits.",
+  "source_data_verification": "Current original corpus will be byte-hash checked document-by-document against all714 archived official content receipts. Upstream loader deletes its raw archive after extraction, so no new archive digest is claimed.",
+  "setup_note": "First preparation completed but its post-download stats tried to stat the archive after the upstream loader had deleted it; no candidate evaluation had started."
+}
