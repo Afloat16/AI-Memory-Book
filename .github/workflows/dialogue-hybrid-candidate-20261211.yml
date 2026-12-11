@@ -1,0 +1,331 @@
+name: Frozen hybrid dialogue candidate - one complete trial
+
+on:
+  push:
+    branches: ['validation/leaderboard-optimization-20261211']
+    paths:
+      - '.github/workflows/dialogue-hybrid-candidate-20261211.yml'
+      - 'benchmarks/dialogue_multihop.py'
+      - 'benchmarks/dialogue_retrieval.py'
+      - 'benchmarks/reports/round3-20261210/dialogue-neural/baseline.py'
+      - 'benchmarks/reports/round3-20261210/dialogue-neural/neural_dialogue.py'
+      - 'benchmarks/reports/round3-20261210/dialogue-neural/rerank.py'
+      - 'benchmarks/reports/round4-20261211/dialogue/hybrid-freeze.json'
+      - 'benchmarks/reports/round4-20261211/dialogue/search_worker.py'
+      - 'benchmarks/reports/round4-20261211/dialogue/replay_hybrid.mjs'
+      - 'benchmarks/reports/round4-20261211/dialogue/aggregate_hybrid.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: dialogue-hybrid-candidate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  shard:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.ref == 'refs/heads/validation/leaderboard-optimization-20261211'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - shard: '01'
+            conversations: '0,1'
+          - shard: '23'
+            conversations: '2,3'
+          - shard: '45'
+            conversations: '4,5'
+          - shard: '67'
+            conversations: '6,7'
+          - shard: '89'
+            conversations: '8,9'
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONOPTIMIZE: '0'
+      MEMORY_BOOK_TEXT_BACKEND: native
+      TOKENIZERS_PARALLELISM: 'false'
+      ORT_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: ${{ github.workspace }}/submission
+      MEMORY_BOOK_RERANK_MODEL: ${{ github.workspace }}/model-cache/reranker
+      MEMORY_BOOK_EMBEDDING_MODEL: ${{ github.workspace }}/model-cache/embedding
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: submission
+          sparse-checkout: |
+            .github/workflows
+            benchmarks/reports/round3-20261210/dialogue-neural
+            benchmarks/reports/round4-20261211/dialogue
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Afloat16/AI-Memory-Book
+          ref: 856775d4e0d7fde81fb7ccc922b9922dff2cdd7f
+          path: core-pinned
+          sparse-checkout: src
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Markgatcha/memos
+          ref: aa01c7e9efddf81a2b0ab75747315ca7431a7ebc
+          path: upstream
+          sparse-checkout: |
+            scripts/dataset/locomo/data
+            scripts/lib
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install pinned native core and CPU inference runtime
+        env:
+          CC: gcc
+          MEMORY_BOOK_BUILD_NATIVE: '1'
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --no-cache-dir \
+            ./core-pinned onnxruntime==1.24.3 tokenizers==0.22.2 numpy==2.4.3
+      - name: Verify frozen source, data, native core and model bytes
+        env:
+          SHARD: ${{ matrix.shard }}
+          CONVERSATIONS: ${{ matrix.conversations }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, importlib.metadata, json, os, pathlib, platform, shutil, subprocess, sys, time, urllib.request
+          import memory_book
+          from memory_book._text_backend import NATIVE
+          from memory_book.semantic import verify_model_files
+          workspace = pathlib.Path(os.environ['GITHUB_WORKSPACE'])
+          source = workspace / 'submission'
+          freeze_path = source / 'benchmarks/reports/round4-20261211/dialogue/hybrid-freeze.json'
+          digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          expected_freeze = '4507d22393a20ce7401e81186c464161d34bdebb0213c0cf2be8c37b1593b16a'
+          if digest(freeze_path) != expected_freeze:
+              raise ValueError('Candidate freeze changed; review and explicitly update this workflow before another evaluation')
+          freeze = json.loads(freeze_path.read_bytes())
+          out = workspace / 'receipts' / ('shard-' + os.environ['SHARD'])
+          out.mkdir(parents=True, exist_ok=False)
+          shutil.copyfile(freeze_path, out / 'hybrid-freeze.json')
+          if NATIVE is None:
+              raise RuntimeError('The pinned native extension did not load')
+          core = pathlib.Path(memory_book.__file__).resolve().parent
+          for name, expected in freeze['sourceHashes'].items():
+              if digest(source / name) != expected:
+                  raise ValueError('Frozen retrieval source mismatch: ' + name)
+          for name, expected in freeze['coreSourceHashes'].items():
+              if digest(core / name) != expected:
+                  raise ValueError('Installed core source mismatch: ' + name)
+          git_head = lambda path: subprocess.check_output(['git', '-C', str(path), 'rev-parse', 'HEAD'], text=True).strip()
+          if git_head(workspace / 'core-pinned') != freeze['coreCommit']:
+              raise ValueError('Incorrect core checkout')
+          if git_head(workspace / 'upstream') != freeze['upstreamCommit']:
+              raise ValueError('Incorrect upstream checkout')
+          dataset = workspace / 'upstream/scripts/dataset/locomo/data/locomo10.json'
+          metrics = workspace / 'upstream/scripts/lib/bench-metrics.ts'
+          if digest(dataset) != freeze['datasetSha256'] or digest(metrics) != freeze['metricsSha256']:
+              raise ValueError('Pinned dataset or official scorer mismatch')
+          packages = {name: importlib.metadata.version(name) for name in ('onnxruntime', 'tokenizers', 'numpy')}
+          if any(packages[name] != freeze['runtimePins'][name] for name in packages):
+              raise ValueError('Inference package version mismatch')
+          model_receipts = []
+          for family, environment in (('reranker', 'MEMORY_BOOK_RERANK_MODEL'), ('embedding', 'MEMORY_BOOK_EMBEDDING_MODEL')):
+              identity = freeze['models'][family]
+              directory = pathlib.Path(os.environ[environment])
+              directory.mkdir(parents=True, exist_ok=True)
+              entries = identity['files'].items() if family == 'reranker' else ((entry['path'], entry) for entry in identity['files'])
+              for name, entry in entries:
+                  path = directory / name
+                  path.parent.mkdir(parents=True, exist_ok=True)
+                  url = 'https://huggingface.co/' + identity['repository'] + '/resolve/' + identity['revision'] + '/' + entry.get('source', entry.get('path', name))
+                  temporary = path.with_name(path.name + '.partial')
+                  for attempt in range(3):
+                      try:
+                          with urllib.request.urlopen(url, timeout=120) as response, temporary.open('wb') as stream:
+                              shutil.copyfileobj(response, stream, length=1024 * 1024)
+                          if temporary.stat().st_size != entry['bytes'] or digest(temporary) != entry['sha256']:
+                              raise ValueError('Model byte length or SHA-256 mismatch: ' + name)
+                          temporary.replace(path)
+                          break
+                      except Exception:
+                          temporary.unlink(missing_ok=True)
+                          if attempt == 2:
+                              raise
+                          time.sleep(2 ** attempt)
+                  model_receipts.append({'family': family, 'path': name, 'url': url, 'bytes': path.stat().st_size, 'sha256': digest(path)})
+              if family == 'reranker':
+                  (directory / 'manifest.json').write_text(json.dumps(identity, indent=2) + '\n')
+          if verify_model_files(os.environ['MEMORY_BOOK_EMBEDDING_MODEL']) != freeze['models']['embedding']:
+              raise ValueError('Pinned embedding identity mismatch')
+          receipt = {
+              'status': 'verified_before_inference', 'trial': 1, 'shard': os.environ['SHARD'],
+              'conversations': [int(value) for value in os.environ['CONVERSATIONS'].split(',')],
+              'totalShardsInThisSingleTrial': 5, 'sourceCommit': git_head(source),
+              'coreCommit': git_head(workspace / 'core-pinned'), 'upstreamCommit': git_head(workspace / 'upstream'),
+              'freezeSha256': expected_freeze, 'sourceHashes': freeze['sourceHashes'],
+              'coreSourceHashes': freeze['coreSourceHashes'], 'nativeBackendLoaded': True,
+              'datasetSha256': digest(dataset), 'metricsSha256': digest(metrics),
+              'workflowSha256': digest(source / '.github/workflows/dialogue-hybrid-candidate-20261211.yml'),
+              'modelFiles': model_receipts, 'packages': packages, 'python': sys.version,
+              'platform': platform.platform(), 'runId': os.environ['GITHUB_RUN_ID'],
+              'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'timingDisclosure': 'One five-shard quality trial; baseline latency unmeasured/null. Candidate search latency is measured; no cross-method end-to-end latency comparison.'}
+          (out / 'source-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          (out / 'packages.txt').write_text(subprocess.check_output([sys.executable, '-m', 'pip', 'freeze', '--all'], text=True))
+          print(json.dumps({'verified': True, 'shard': receipt['shard'], 'conversations': receipt['conversations'], 'native': True, 'modelFiles': len(model_receipts)}))
+          PY
+      - name: Fresh shared-quality inference for this conversation pair
+        working-directory: submission
+        env:
+          PYTHON: python
+          SHARD: ${{ matrix.shard }}
+          CONVERSATIONS: ${{ matrix.conversations }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/receipts/shard-$SHARD"
+          node benchmarks/reports/round4-20261211/dialogue/replay_hybrid.mjs \
+            "$GITHUB_WORKSPACE/upstream/scripts/dataset/locomo/data/locomo10.json" \
+            "$GITHUB_WORKSPACE/upstream/scripts/lib/bench-metrics.ts" \
+            benchmarks/reports/round4-20261211/dialogue/hybrid-freeze.json \
+            "$out/results" full shared-quality "$CONVERSATIONS" 2>&1 | tee "$out/replay.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hybrid-candidate-shard-${{ matrix.shard }}-${{ github.run_id }}
+          path: ${{ github.workspace }}/receipts/shard-${{ matrix.shard }}
+          if-no-files-found: error
+          retention-days: 30
+
+  complete_trial:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: submission
+          sparse-checkout: benchmarks/reports/round4-20261211/dialogue
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Markgatcha/memos
+          ref: aa01c7e9efddf81a2b0ab75747315ca7431a7ebc
+          path: upstream
+          sparse-checkout: |
+            scripts/dataset/locomo/data
+            scripts/lib
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: hybrid-candidate-shard-*-${{ github.run_id }}
+          path: ${{ github.workspace }}/downloaded-shards
+          merge-multiple: false
+      - name: Verify five receipts and merge one complete official-score trial
+        working-directory: submission
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, pathlib, shutil
+          workspace = pathlib.Path(os.environ['GITHUB_WORKSPACE'])
+          source = workspace / 'submission'
+          freeze_path = source / 'benchmarks/reports/round4-20261211/dialogue/hybrid-freeze.json'
+          digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          expected_freeze = '4507d22393a20ce7401e81186c464161d34bdebb0213c0cf2be8c37b1593b16a'
+          if digest(freeze_path) != expected_freeze:
+              raise ValueError('Frozen candidate changed')
+          freeze = json.loads(freeze_path.read_bytes())
+          for name, expected in freeze['sourceHashes'].items():
+              if name.endswith('aggregate_hybrid.mjs') and digest(source / name) != expected:
+                  raise ValueError('Frozen aggregator changed')
+          out = workspace / 'receipts/complete'
+          out.mkdir(parents=True, exist_ok=False)
+          shutil.copyfile(freeze_path, out / 'hybrid-freeze.json')
+          receipts = []
+          for shard, conversations in [('01', [0, 1]), ('23', [2, 3]), ('45', [4, 5]), ('67', [6, 7]), ('89', [8, 9])]:
+              directory = workspace / 'downloaded-shards' / ('hybrid-candidate-shard-' + shard + '-' + os.environ['GITHUB_RUN_ID'])
+              receipt = json.loads((directory / 'source-receipt.json').read_bytes())
+              if receipt['status'] != 'verified_before_inference' or receipt['trial'] != 1 or receipt['conversations'] != conversations:
+                  raise ValueError('Incorrect shard receipt')
+              for name in ('sourceHashes', 'coreSourceHashes', 'coreCommit', 'upstreamCommit', 'datasetSha256', 'metricsSha256'):
+                  if receipt[name] != freeze[name]:
+                      raise ValueError('Inconsistent shard provenance: ' + name)
+              if receipt['freezeSha256'] != expected_freeze or receipt['sourceCommit'] != os.environ['GITHUB_SHA'] or not receipt['nativeBackendLoaded']:
+                  raise ValueError('Incorrect candidate or backend receipt')
+              if any(receipt['packages'][name] != freeze['runtimePins'][name] for name in ('onnxruntime', 'tokenizers', 'numpy')):
+                  raise ValueError('Incorrect shard runtime')
+              expected_models = {}
+              for family, identity in freeze['models'].items():
+                  entries = identity['files'].items() if family == 'reranker' else ((entry['path'], entry) for entry in identity['files'])
+                  expected_models.update(((family, name), (entry['bytes'], entry['sha256'])) for name, entry in entries)
+              actual_models = {(entry['family'], entry['path']): (entry['bytes'], entry['sha256']) for entry in receipt['modelFiles']}
+              if actual_models != expected_models or len(receipt['modelFiles']) != len(expected_models):
+                  raise ValueError('Inconsistent model bytes across shards')
+              receipts.append(receipt)
+          (out / 'source-receipts.json').write_text(json.dumps(receipts, indent=2) + '\n')
+          print('All five source/model/runtime receipts verified; these constitute one trial.')
+          PY
+          node benchmarks/reports/round4-20261211/dialogue/aggregate_hybrid.mjs \
+            "$GITHUB_WORKSPACE/upstream/scripts/dataset/locomo/data/locomo10.json" \
+            "$GITHUB_WORKSPACE/upstream/scripts/lib/bench-metrics.ts" \
+            benchmarks/reports/round4-20261211/dialogue/hybrid-freeze.json \
+            "$GITHUB_WORKSPACE/receipts/complete/results" \
+            "$GITHUB_WORKSPACE/downloaded-shards/hybrid-candidate-shard-01-$GITHUB_RUN_ID/results" \
+            "$GITHUB_WORKSPACE/downloaded-shards/hybrid-candidate-shard-23-$GITHUB_RUN_ID/results" \
+            "$GITHUB_WORKSPACE/downloaded-shards/hybrid-candidate-shard-45-$GITHUB_RUN_ID/results" \
+            "$GITHUB_WORKSPACE/downloaded-shards/hybrid-candidate-shard-67-$GITHUB_RUN_ID/results" \
+            "$GITHUB_WORKSPACE/downloaded-shards/hybrid-candidate-shard-89-$GITHUB_RUN_ID/results"
+      - name: Record the promotion gate without changing any submission
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, pathlib
+          out = pathlib.Path(os.environ['GITHUB_WORKSPACE']) / 'receipts/complete'
+          measured = json.loads((out / 'results/measurement.json').read_bytes())
+          baseline = measured['variants']['baseline']['at10']
+          candidate = measured['variants']['hybrid']['at10']
+          metrics = ('hitRate', 'evidenceRecall', 'allEvidenceRecall')
+          differences = {key: candidate[key] - baseline[key] for key in metrics}
+          gate = {'status': 'one_complete_source_audited_trial', 'trials': 1, 'shards': 5,
+                  'submittedQuestions': measured['submittedQuestions'], 'scoreableQuestions': candidate['questionCount'],
+                  'differences': differences, 'passesNonRegression': all(value >= -1e-12 for value in differences.values()),
+                  'allThreeStrictlyImprove': all(value > 1e-12 for value in differences.values()),
+                  'baselineLatency': None, 'candidateLatency': measured['variants']['hybrid']['latency'],
+                  'scope': 'Previously exposed public regression, not an unseen holdout or accepted leaderboard rank',
+                  'action': 'No automatic promotion or repeat. Review paired losses, category/subset scores and added compute costs.'}
+          (out / 'promotion-gate.json').write_text(json.dumps(gate, indent=2) + '\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as stream:
+              stream.write('## One complete hybrid dialogue trial\n\n')
+              stream.write('Five disjoint conversation pairs form one 1,986-input trial (1,982 scoreable).\n\n')
+              stream.write('| Metric | Baseline | Candidate | Difference |\n|---|---:|---:|---:|\n')
+              for key in metrics:
+                  stream.write(f'| {key} | {baseline[key]:.6f} | {candidate[key]:.6f} | {differences[key]:+.6f} |\n')
+              stream.write('\nBaseline latency is unmeasured in shared-quality mode. Candidate latency comes from the recorded shard hardware. No cross-method latency claim or official rank is established.\n\n')
+              stream.write('Non-regression gate: ' + str(gate['passesNonRegression']) + '; all three metrics strictly improve: ' + str(gate['allThreeStrictlyImprove']) + '. No submission was changed.\n')
+          print(json.dumps(gate, indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hybrid-candidate-complete-${{ github.run_id }}
+          path: ${{ github.workspace }}/receipts/complete
+          if-no-files-found: error
+          retention-days: 30
