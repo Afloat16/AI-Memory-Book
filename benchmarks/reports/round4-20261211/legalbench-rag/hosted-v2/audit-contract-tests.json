@@ -1,0 +1,131 @@
+{
+  "scope": "One complete receipt/scorer replay and temporary-copy rejection checks; no new retrieval or model inference.",
+  "testsRun": 12,
+  "passed": true,
+  "originalEvidenceUnchanged": true,
+  "sourceSha256": {
+    "/home/runner/work/AI-Memory-Book/AI-Memory-Book/amb/outputs/legalbench-rag/ai-memory-book-sections-v2/_store/mini/all/ai-memory-book-retrieval.jsonl": "6f41403a7eba74bc8dcbd91b3080c8b12a0dc6d9b35a420288943e93dcb750cf",
+    "/home/runner/work/AI-Memory-Book/AI-Memory-Book/amb/outputs/legalbench-rag/ai-memory-book-sections-v2/retrieval/mini.json": "523ff563654c3ea4a51928c799123615d42d859f3a5bf5fe379fca848c9aaae9",
+    "/home/runner/work/AI-Memory-Book/AI-Memory-Book/submission/benchmarks/reports/round4-20261211/legalbench-rag/audit_official.py": "261cf2dadd08bd4f346685cda56cd1bc65419b80d3908264961b5c5a57dc25a7",
+    "/home/runner/work/AI-Memory-Book/AI-Memory-Book/submission/benchmarks/reports/round4-20261211/legalbench-rag/audit-source-pins.json": "486d4bf23fe8c7c00fa91b1afd9893acaea8bea476a2429993cf93a0474bcee3",
+    "/home/runner/work/AI-Memory-Book/AI-Memory-Book/submission/benchmarks/reports/round4-20261211/legalbench-rag/freeze.json": "1ec6866fabd3a5be189de200aa940915279fe6e2b91a2a1e3acee70f87200b36",
+    "/home/runner/work/AI-Memory-Book/AI-Memory-Book/submission/benchmarks/reports/round4-20261211/legalbench-rag/candidate-full/queries.jsonl.gz": "cd8594166a4828e920e4f2302dc892d84bffe7d4922a58f5acdae0611b1871ee"
+  },
+  "testSourceSha256": "7451fb294ab6d964444699469a4709ec642908bd37e0ff167393678f4af62dfc",
+  "cases": [
+    {
+      "name": "complete_official_receipts",
+      "passed": true,
+      "returncode": 0,
+      "pythonOptimize": 2,
+      "expectedError": null,
+      "audit": {
+        "provider": "ai-memory-book-sections-v2",
+        "questions": 776,
+        "documents": 714,
+        "score": 0.8640706447935782,
+        "max_joined_tokens": 4096,
+        "reported_ingested_docs": 714,
+        "ranker_parity": true,
+        "all_source_coordinates_verified": true,
+        "upstream_sources_verified_at": "100c6c0725645b2a3199bf972fb0ad42ded1d0bd",
+        "original_queries_and_gold_sha256": "6f8deeb0dbe48fa4ea2bffb208fd924c8f2c32445067cb67893d9ad6cd087ca0",
+        "audit_source_pins_sha256": "486d4bf23fe8c7c00fa91b1afd9893acaea8bea476a2429993cf93a0474bcee3",
+        "limitations": [
+          "Receipt and scorer consistency audit; fresh execution and persisted native store contents require separate provenance and store audits."
+        ],
+        "corpus_content_receipt_sha256": "ccb5a1db29081a3a73abe826667eb6d7883294d94c8a639c117132e384e1abf7",
+        "receipts_sha256": "6f41403a7eba74bc8dcbd91b3080c8b12a0dc6d9b35a420288943e93dcb750cf",
+        "result_sha256": "523ff563654c3ea4a51928c799123615d42d859f3a5bf5fe379fca848c9aaae9"
+      }
+    },
+    {
+      "name": "headline_metric",
+      "passed": true,
+      "returncode": 1,
+      "pythonOptimize": 2,
+      "expectedError": "Wrong headline metric",
+      "lastError": "ValueError: Wrong headline metric"
+    },
+    {
+      "name": "scored_query",
+      "passed": true,
+      "returncode": 1,
+      "pythonOptimize": 2,
+      "expectedError": "Scored query or gold answers changed",
+      "lastError": "ValueError: Scored query or gold answers changed"
+    },
+    {
+      "name": "scored_gold",
+      "passed": true,
+      "returncode": 1,
+      "pythonOptimize": 2,
+      "expectedError": "Scored query or gold answers changed",
+      "lastError": "ValueError: Scored query or gold answers changed"
+    },
+    {
+      "name": "answer_rendering",
+      "passed": true,
+      "returncode": 1,
+      "pythonOptimize": 2,
+      "expectedError": "Retrieval answer rendering differs",
+      "lastError": "ValueError: Retrieval answer rendering differs"
+    },
+    {
+      "name": "score_value",
+      "passed": true,
+      "returncode": 1,
+      "pythonOptimize": 2,
+      "expectedError": "Official score differs",
+      "lastError": "ValueError: Official score differs"
+    },
+    {
+      "name": "rendered_context",
+      "passed": true,
+      "returncode": 1,
+      "pythonOptimize": 2,
+      "expectedError": "Rendered response differs",
+      "lastError": "ValueError: Rendered response differs"
+    },
+    {
+      "name": "caller_scope",
+      "passed": true,
+      "returncode": 1,
+      "pythonOptimize": 2,
+      "expectedError": "Request identity changed",
+      "lastError": "ValueError: Request identity changed"
+    },
+    {
+      "name": "requested_limit",
+      "passed": true,
+      "returncode": 1,
+      "pythonOptimize": 2,
+      "expectedError": "Budget request changed",
+      "lastError": "ValueError: Budget request changed"
+    },
+    {
+      "name": "source_text",
+      "passed": true,
+      "returncode": 1,
+      "pythonOptimize": 2,
+      "expectedError": "Returned content is not an exact source slice",
+      "lastError": "ValueError: Returned content is not an exact source slice"
+    },
+    {
+      "name": "span_type",
+      "passed": true,
+      "returncode": 1,
+      "pythonOptimize": 2,
+      "expectedError": "Source coordinates must be integer pairs",
+      "lastError": "ValueError: Source coordinates must be integer pairs"
+    },
+    {
+      "name": "missing_receipts",
+      "passed": true,
+      "returncode": 1,
+      "pythonOptimize": 2,
+      "expectedError": "Missing receipt",
+      "lastError": "ValueError: Missing receipt for privacy_qa-1"
+    }
+  ]
+}

@@ -1,17 +1,19 @@
 # General section aliases: frozen December 11 iteration
 
-The optional `ai-memory-book-sections-v2` candidate improves the complete
-LegalBench-RAG mini source-ranker replay from **85.8008630% to 86.4070645%**
-marked-character recall, a **0.6062015 percentage-point** increase. All 714
-original documents remain searchable, every one of the 776 questions is
-included, and the unchanged AMB scorer is used. The baseline replay matches
-all 776 previously archived official score, correctness and reason fields.
+The optional `ai-memory-book-sections-v2` provider improves complete
+LegalBench-RAG mini marked-character recall from **85.8008630% to
+86.4070645%**, a **0.6062015 percentage-point** increase. A fresh hosted
+invocation of the actual provider through the unchanged AMB CLI completed
+native ingestion of all 714 original documents and all 776 questions. Its
+scores, source routes and excerpt spans exactly match the previously frozen
+complete source-ranker replay. Both response/source and persisted-store
+audits passed.
 
-This is initially a **complete ranker replay**, not evidence of a newly
-accepted leaderboard position. A fresh invocation of the actual provider
-must also complete ingestion and pass the source and store audits below
-before these results can replace an upstream submission. The source-ranker
-outputs are the frozen parity reference for that run.
+The complete baseline ranker replay also matches all 776 previously archived
+official score, correctness and reason fields. These are now verified
+actual-provider results, with the original ranker replay retained as their
+frozen parity reference. Upstream maintainer acceptance and a leaderboard
+position remain separate; no first-place result is established here.
 
 ## What changed
 
@@ -65,6 +67,70 @@ Unicode budgets, reset of the stored-source cache, and query-history
 independence. They all passed. The original six section-provider contracts
 remain separate compatibility checks.
 
+## Completed actual-provider verification
+
+[GitHub Actions run 48710633761](https://github.com/Afloat16/AI-Memory-Book/actions/runs/48710633761)
+completed successfully on 2026-12-11 at 04:10 UTC (12:10 Asia/Shanghai).
+The workflow used a fresh output/store directory, ingested the original
+corpus, invoked the actual v2 provider through the unchanged official CLI,
+and retained the result, retrieval receipts, source audits, complete original
+document receipts and package versions in [hosted-v2/](hosted-v2/).
+
+| Execution identity | Value |
+|---|---|
+| Evaluation source commit | `e2c67181250f302601c2b2b453bfcbbd6f81a41b` |
+| Native core commit | `856775d4e0d7fde81fb7ccc922b9922dff2cdd7f` |
+| AMB commit and unchanged scorer | `100c6c0725645b2a3199bf972fb0ad42ded1d0bd` |
+| Actions artifact | `16486666220`, `sections-v2-48710633761`, 3,838,745 bytes |
+| Artifact ZIP SHA-256 | `84d1ec5cae8a442bf40689a602ea37ebed4e53f97790dce1da8cf651a2927de1` |
+| Runtime | Python 3.12.16; Linux x86_64 Azure runner; native text backend |
+
+The download's byte length and SHA-256 matched the GitHub artifact metadata
+before extraction. An independent check verified all eight file hashes in
+[execution.json](hosted-v2/execution.json), both decompressed receipt/result
+hashes, and exact score/correctness/reason/source-route/span parity for every
+question. The 714-document content receipt is byte-identical to the archived
+original receipt, with SHA-256
+`4114dad7fdedff203766fa28427d29a618afb25ead9082a9895aa3480f650732`.
+The original native sessions and directory contents both match their source
+documents. [verification.json](hosted-v2/verification.json) records these
+checks and distinguishes the downloaded ZIP verification from the independent
+extracted-file checks.
+
+Normal and optimized source audits produced identical reports. The recorded
+12 audit contracts also passed under `python -OO`: one complete control and
+11 deliberately altered receipt/result copies, all rejected as intended.
+The original artifacts remained unchanged. These checks cover headline
+metrics, query/gold identity, answer/context rendering, official scores,
+caller scope, retrieval limits, source text, span types and missing receipts.
+No additional full retrieval run was needed for this download verification.
+
+| Actual-provider result or cost | Recorded value |
+|---|---:|
+| Mean marked-character recall (`recall@5`) | **0.8640706447935782** |
+| Complete queries / original documents ingested | 776 / 714 |
+| Official `correct` flags | 703 |
+| Native ingestion time | 44.0858 seconds |
+| Mean retrieval time | 58.4 ms |
+| Mean rendered context size | 3,434.5 tokens |
+| Maximum joined source-excerpt size | 4,096 tokens |
+| Inference API calls | 0 |
+
+The headline score is the mean of per-question marked-character recall;
+it is not `703 / 776`. The official rendered context includes presentation
+headers, so its maximum is 4,172 tokens while the joined source excerpts
+remain within their 4,096-token budget. Timing is from this recorded hosted
+execution, not a same-machine latency comparison with the earlier baseline.
+The full package snapshot is preserved in [packages.txt](hosted-v2/packages.txt).
+
+The earlier [workflow attempt 48710065644](https://github.com/Afloat16/AI-Memory-Book/actions/runs/48710065644)
+at source `47b08f6a` failed workflow validation because of an invalid job
+environment expression before benchmark execution. That configuration was
+corrected; the failure remains visible and is not a rejected retrieval score.
+Earlier frozen development/replay JSON files retain their original
+"ingestion pending" wording as historical snapshots; the completed actual
+execution is documented by the separate hosted receipts above.
+
 ## Reproduction
 
 ### Follow-up allocation experiment: v3 rejected
@@ -86,7 +152,8 @@ historical check.
 V3 then scored **86.3803%** on the complete suite, below v2's **86.4071%**.
 Its 509-question historical-check score also fell below v2. It therefore
 **failed its predeclared promotion rule and was rejected**. V2 remains the
-candidate for fresh provider execution and submission. No parameters changed
+selected provider, with its completed hosted execution reported above.
+No parameters changed
 after this result, and no additional configurations were tried. The v3 source,
 freeze, all six probe outputs and the complete paired regressions are retained
 in `packing-probe-history.json`, `v3-full/` and `v3-paired.json`; v3 is not a
@@ -146,7 +213,10 @@ ingestion count in result metadata alone is not a source-store audit.
 - `baseline-full/` and `candidate-full/`: all 776 per-question ranker results.
 - `paired.json` and `paired.jsonl.gz`: all deltas, including regressions.
 - `run_official.py` and `audit_official.py`: actual-provider execution and audit.
+- `hosted-v2/`: completed fresh actual-provider result, source/store audits,
+  integrity verification, original document receipts and execution identity.
 
-Only a completed actual-provider replay and accepted maintainer result can
-establish a new official submission score or position. A retrieval recall
-percentage does not establish answer accuracy.
+The completed actual-provider replay establishes this reproducible submission
+result. Upstream acceptance and an official leaderboard position still require
+maintainer review. A retrieval recall percentage does not establish answer
+accuracy.
