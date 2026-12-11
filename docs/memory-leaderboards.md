@@ -2,7 +2,7 @@
 
 ## Latest audited retrieval results — 11 December 2026
 
-The [current campaign report](../benchmarks/reports/round4-20261211/README.md)
+The [current campaign report](../benchmarks/reports/round5-20261211/README.md)
 retains development attempts, frozen source identities, complete hosted
 results, failed candidates and independent rescoring. External submissions
 remain subject to the corresponding maintainer's reproduction and acceptance;
@@ -11,7 +11,7 @@ these measurements do not establish an accepted first-place ranking.
 | Evaluation | Complete measured result | Evidence and submission |
 | --- | --- | --- |
 | MemOS LoCoMo retrieval, 1,986 inputs / 1,982 scoreable, `k=10` | Three frozen hybrid trials: **88.7319% Hit**, **83.3361% macro evidence recall**, **78.3216% all-evidence recall**. Sample SDs are 0.0771, 0.0715 and 0.0771 percentage points. | [Three-trial report](../benchmarks/reports/round4-20261211/dialogue/FINAL-THREE-TRIALS.md); [submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
-| MemOS ConvoMem public sample, 525 inputs / 387 scoreable, `k<=10` | Three unchanged hybrid transfer trials: **89.6641% Hit**, **87.9845% macro evidence recall**, **86.3049% all-evidence recall**; all rankings identical. Higher than the native baseline, below the published reference on all three metrics. | [Three-trial transfer report](../benchmarks/reports/round4-20261211/convomem/hybrid-transfer/README.md); [existing submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
+| MemOS ConvoMem public sample, 525 inputs / 387 scoreable, `k<=10` | Three frozen ConvoMem-specific trials: **91.7313% Hit**, **90.6977% macro evidence recall**, **89.6641% all-evidence recall**; all full rankings identical and all three primary sample SDs zero. Gains over the prior hybrid: **+2.0672 / +2.7132 / +3.3592 pp**. | [Complete three-trial result](../benchmarks/reports/round5-20261211/convomem-quality/FULL-RESULTS.md); [independent audit](../benchmarks/reports/round5-20261211/convomem-quality-full-independent-audit.json); [separate portable replay](../benchmarks/reports/round5-20261211/convomem-quality/portable-validation/README.md) matches every ordered result and quality field; promotion to [existing PR #129](https://github.com/Markgatcha/memos/pull/129) is being packaged at this checkpoint. |
 | Agent Memory Benchmark LegalBench-RAG mini, 776 questions | Frozen sections-v2 mean character recall **86.4071%**, up from 85.8009% under the same source and context constraints. The official hosted replay matches the frozen result. | [Source audit and full result](../benchmarks/reports/round4-20261211/legalbench-rag/README.md); [submission PR #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112). |
 | MemOS LongMemEval-S retrieval, original 500 inputs, `k=20` | Existing three-run native result: **99.8% Hit**, **97.97% macro evidence recall**, **95.6% all-evidence recall**. This round does not change that measured system. | [Preserved submission](https://github.com/Afloat16/memos/blob/a6cfc585172da8eb6a1c2226826fa65814ed7c4c/benchmarks/leaderboard/ai-memory-book-longmemeval-s-retrieval.json); [submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
 
@@ -23,14 +23,34 @@ complete-trial median query latencies. The paired baseline latency was not
 measured, so this comparison does not establish a speed ratio. Full public
 LoCoMo and LegalBench-RAG results are historical regressions, not unseen tests.
 
-ConvoMem transfers the exact LoCoMo configuration without dataset-specific
-parameter search, after its native aggregate was already observed. Every
-question keeps its original corpus and a fresh isolated store, with cap
-`min(10, max(0, N-1))`. All 138 empty-gold inputs remain archived. The small
-recall gain costs roughly 11–12 minutes per full CPU hybrid run; the last two
-run concurrently. This is a known public regression sample. Its historical
-reference lacks text hashes for five data files, so full historical byte
+ConvoMem now uses a dataset-specific configuration selected from six alternatives
+fixed before a 105-question source-hash development split. Only context mixture
+changes from 0.75 to 0.25; the five protected baseline positions, original models,
+candidate collection and source budgets remain fixed. All 525 output prefixes
+through rank five and all at-five metrics are observed unchanged across the
+three full trials. The [previous unchanged transfer](../benchmarks/reports/round4-20261211/convomem/hybrid-transfer/README.md)
+remains archived at 89.6641% / 87.9845% / 86.3049%; native remains 88.8889% /
+87.3385% / 85.7881%. Against the prior hybrid, complete evidence improves on
+14 questions and declines on one. Implicit-connection complete recall remains
+50%, despite aggregate improvement.
+
+Every question keeps its original corpus and a fresh isolated store, with cap
+`min(10, max(0, N-1))`. All 138 empty-gold inputs and 24,696 original messages
+remain in the execution records. The three full runs take 692.129 / 713.444 /
+716.068 seconds; the last two run concurrently. No controlled speed improvement
+is claimed. These are previously exposed public regression questions. The new
+scores exceed the preserved published reference snapshot (90.9561% / 89.4057% /
+87.8553%), which does not establish an accepted ranking. That reference lacks
+historical text hashes for five data files, so complete historical source-byte
 identity cannot be established.
+
+A separately built runtime completes all 525 inputs in 707.145416 seconds and
+matches every ordered output and all official quality fields against each
+original trial. It keeps the original scientific freeze read-only and records
+its actual new native/Python/package identity, including a different native
+binary. It is not counted in the three-trial mean. This is observed parity on
+the same host and public inputs; cross-host or unseen-input equivalence is not
+established.
 
 The LegalBench-RAG v3 packing experiment improved development scores but
 regressed relative to v2 on the full corpus and was rejected. Earlier legal

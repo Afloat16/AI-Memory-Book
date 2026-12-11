@@ -3,8 +3,9 @@
 **Current state: all three frozen ConvoMem regressions and independent audits
 pass.** Every complete trial scores **91.7313% Hit@10 / 90.6977% macro evidence
 recall@10 / 89.6641% all-evidence recall@10**. The three primary sample standard
-deviations are zero. A separate newly built runtime replay is being prepared
-before external score promotion. All predeclared attempts and failures remain
+deviations are zero. A separate newly built runtime completes all 525 inputs
+with exactly matching ordered results and official quality fields against each
+original trial. External score promotion follows final submission packaging. All predeclared attempts and failures remain
 archived. External leaderboard acceptance and first-place rank are not implied.
 
 The previous campaign is preserved in [Round 4](../round4-20261211/README.md).
@@ -21,7 +22,7 @@ that check. The previous scientific freezes are unchanged.
 | Legal source boundaries | Six paragraph/sentence alignment policies at 32/64/128-token shifts; 267 development questions | Best 87.5646% is below sections-v2 87.7853%, with a MAUD regression | Reject all six; no full run |
 | Exact semantic batch reuse | Fixed 64 MiB / 1,024-entry cache; source-only screen of all 525 inputs | Zero source batches reused | Reject at the unchanged 10% resource gate |
 | Complete lexical coverage shortcut | Source-only screen; skip semantic encoding only if original lexical candidates cover every original source | 58 eligible inputs; 4.7311% source windows omittable | Reject at the unchanged 10% resource gate |
-| ConvoMem context calibration | Six candidates declared before inference; source-corpus SHA split into 105 development / 420 historical-check inputs | Only context_mix=0.25, protected=5 improves the fixed development gate; all three complete fixed trials then pass | Select the verified three-trial candidate; verify portable replay before submission promotion |
+| ConvoMem context calibration | Six candidates declared before inference; source-corpus SHA split into 105 development / 420 historical-check inputs | Only context_mix=0.25, protected=5 improves the fixed development gate; all three complete fixed trials then pass | Select the verified three-trial candidate; portable parity measured, submission packaging in progress |
 
 Detailed plans, original scores, source pins, complete per-question records and
 failed attempts are in [LoCoMo anchors](quality/README.md),
@@ -126,12 +127,24 @@ speed claim or added paid API/reader/judge usage.
 [Publication receipt](publication-receipt.json) ·
 [Eleven successful source-CI jobs](source-ci.json).
 
-A separate portable wrapper records a new Python/native/package/CPU identity
-while leaving the original parent freeze unchanged. Its result will not be
-counted as a fourth frozen trial. The [portability notes](convomem-quality/PORTABILITY-NOTES.md)
-explain why a fresh native build must be recorded separately. At this checkpoint,
-the new environment has passed 32 core-source hashes and has a different native
-binary; complete portable output parity has not yet been measured.
+A separately published portable wrapper and newly built private runtime now
+complete all 525 inputs in 707.145416 seconds. The fixed validator independently
+rehashes the actual installed runtime and confirms exact ordered-list and full
+quality-field parity against **each** original trial. The actual native binary
+has a different hash from the original binary, while all 32 core source hashes
+and five model-file hashes match. The original scientific freeze remains
+unchanged. This run is not counted as a fourth frozen trial.
+
+The [complete portable result](convomem-quality/portable-validation/README.md),
+[all raw receipts and actual process exits](convomem-quality/portable-validation/run-1/),
+and [separate independent audit](convomem-quality-portable-result-audit.json)
+record the complete comparison and all retained audit-tool failures. This is a
+newly installed environment on the same host; it does not establish cross-host
+or unseen-input equivalence, identical internal logits, or a speed advantage.
+The [portability notes](convomem-quality/PORTABILITY-NOTES.md) remain the unchanged
+pre-execution explanation. Both scientific and portable source commits each
+pass all 11 CI jobs; [the portable publication record](portable-source-publication.json)
+links the latter exact source run.
 
 ## Ordinary-text identity diagnosis
 
@@ -145,24 +158,29 @@ post-filter; this diagnosis cannot be reported as a native benchmark gain.
 ## Existing submission evidence
 
 The existing MemOS PR #129 exceeded an automated review tool's diff-size
-limit. A separate lossless packaging change retains all 399 original artifact
-files, all original frozen sources and all three active score manifests. Its
-restorer preserves original bytes, modes, launcher arguments and sibling
-helpers. Original immutable commits remain available. The packaging is published at
-`7562fe0b1289be9b9813520671326e616d0e5856`; its remote tree exactly matches the
-reviewed local tree. The full PR falls from 402 files / 122,748 added lines to
-194 files / 24,217 lines, a reduction of 80.27% in added text.
+limit. Lossless packaging retains all 399 original artifact files, frozen
+sources, original launchers and modes, and all three previously active score
+manifests. Its initial reduction was 402 files / 122,748 added lines to
+194 files / 24,217 lines. Two follow-up fixes address actual reviewer findings
+in prepared replay, read-only checkout handling, executable modes and output-path
+protection. The verified repair head is
+`612079cba754a4318cc4b4544c3e449471b04a05`, with 195 files / 25,246 added lines.
 
-At the [recorded live checkpoint](submission-packaging.json), Devin has entered
-actual analysis after previously skipping the oversized diff. CodeRabbit
-still skips because its 146 counted files exceed a 100-file limit. Neither
-status is an approved review or an accepted leaderboard entry. The complete
-[packaging report](https://github.com/Afloat16/memos/blob/7562fe0b1289be9b9813520671326e616d0e5856/benchmarks/leaderboard/artifacts/ai-memory-book-evidence/REPORT.md)
-records restored hashes/modes, 20 contract controls and all six original
-ConvoMem offline score replays. There is no new inference in this change.
+At that head, all 33 packaging contracts pass; all 399 restored files have their
+original hashes and modes, and all six earlier native/transfer ConvoMem reports
+recompute exactly. The actual Devin review completes successfully and marks its
+remaining reported write-path issue resolved, with no new issue in that review.
+CodeRabbit still skips because its 147 counted files exceed its 100-file limit.
+No review-tool configuration was changed and no maintainer was pinged. Neither
+review completion nor packaging establishes an accepted leaderboard entry.
+The [original packaging checkpoint](submission-packaging.json) is preserved;
+the [final packaging receipt](submission-packaging-final.json) and
+[updated upstream report](https://github.com/Afloat16/memos/blob/612079cba754a4318cc4b4544c3e449471b04a05/benchmarks/leaderboard/artifacts/ai-memory-book-evidence/REPORT.md)
+retains the full reconstruction and verification protocol. There is no new
+inference in that packaging repair.
 
 No new external score manifest has been promoted at this checkpoint. The new
-ConvoMem three-trial result is complete and independently verified; its portable
-validation and submission bundle are pending. Legal sections-v2, LoCoMo and
+ConvoMem three-trial result and separate portable replay are complete. Its new
+submission bundle is being packaged for an immutable evidence-first update. Legal sections-v2, LoCoMo and
 LongMemEval-S retain their prior best complete configurations. The prior
 ConvoMem transfer trials remain archived as the paired historical baseline.
