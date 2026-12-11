@@ -1,4 +1,5 @@
 """Source membership and bounded semantic expansion with independent fixtures."""
+from importlib.util import find_spec
 import unittest
 
 from benchmarks.dialogue_multihop import (
@@ -44,6 +45,8 @@ class FixtureEmbedding:
 
 class ComplementaryDialogueTests(unittest.TestCase):
     def engine(self, **options):
+        if find_spec("numpy") is None:
+            self.skipTest("optional hybrid vector fixtures need NumPy")
         reranker, embedding = RecordingReranker(), FixtureEmbedding()
         engine = HybridDialogue(reranker, embedding, HybridSelection(**options))
         self.addCleanup(engine.close)
