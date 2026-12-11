@@ -11,7 +11,7 @@ these measurements do not establish an accepted first-place ranking.
 | Evaluation | Complete measured result | Evidence and submission |
 | --- | --- | --- |
 | MemOS LoCoMo retrieval, 1,986 inputs / 1,982 scoreable, `k=10` | Three frozen hybrid trials: **88.7319% Hit**, **83.3361% macro evidence recall**, **78.3216% all-evidence recall**. Sample SDs are 0.0771, 0.0715 and 0.0771 percentage points. | [Three-trial report](../benchmarks/reports/round4-20261211/dialogue/FINAL-THREE-TRIALS.md); [submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
-| MemOS ConvoMem public sample, 525 inputs / 387 scoreable, `k<=10` | Three frozen ConvoMem-specific trials: **91.7313% Hit**, **90.6977% macro evidence recall**, **89.6641% all-evidence recall**; all full rankings identical and all three primary sample SDs zero. Gains over the prior hybrid: **+2.0672 / +2.7132 / +3.3592 pp**. | [Complete three-trial result](../benchmarks/reports/round5-20261211/convomem-quality/FULL-RESULTS.md); [independent audit](../benchmarks/reports/round5-20261211/convomem-quality-full-independent-audit.json); [separate portable replay](../benchmarks/reports/round5-20261211/convomem-quality/portable-validation/README.md) matches every ordered result and quality field; promotion to [existing PR #129](https://github.com/Markgatcha/memos/pull/129) is being packaged at this checkpoint. |
+| MemOS ConvoMem public sample, 525 inputs / 387 scoreable, `k<=10` | Three frozen ConvoMem-specific trials: **91.7313% Hit**, **90.6977% macro evidence recall**, **89.6641% all-evidence recall**; all full rankings identical and all three primary sample SDs zero. Gains over the prior hybrid: **+2.0672 / +2.7132 / +3.3592 pp**. | [Complete three-trial result](../benchmarks/reports/round5-20261211/convomem-quality/FULL-RESULTS.md); [independent audit](../benchmarks/reports/round5-20261211/convomem-quality-full-independent-audit.json); [separate portable replay](../benchmarks/reports/round5-20261211/convomem-quality/portable-validation/README.md) matches every ordered result and quality field; [new three-trial manifest](https://github.com/Afloat16/memos/blob/96e32e1849d6d5c3723cc2aa750e77e90d66d91a/benchmarks/leaderboard/ai-memory-book-convomem-retrieval.json) is submitted through [existing PR #129](https://github.com/Markgatcha/memos/pull/129). |
 | Agent Memory Benchmark LegalBench-RAG mini, 776 questions | Frozen sections-v2 mean character recall **86.4071%**, up from 85.8009% under the same source and context constraints. The official hosted replay matches the frozen result. | [Source audit and full result](../benchmarks/reports/round4-20261211/legalbench-rag/README.md); [submission PR #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112). |
 | MemOS LongMemEval-S retrieval, original 500 inputs, `k=20` | Existing three-run native result: **99.8% Hit**, **97.97% macro evidence recall**, **95.6% all-evidence recall**. This round does not change that measured system. | [Preserved submission](https://github.com/Afloat16/memos/blob/a6cfc585172da8eb6a1c2226826fa65814ed7c4c/benchmarks/leaderboard/ai-memory-book-longmemeval-s-retrieval.json); [submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
 
@@ -51,6 +51,15 @@ its actual new native/Python/package identity, including a different native
 binary. It is not counted in the three-trial mean. This is observed parity on
 the same host and public inputs; cross-host or unseen-input equivalence is not
 established.
+
+The current organizer-source check distinguishes LegalBench-RAG profiles.
+Our measured sections-v2 uses neutral filenames, with no real contract names
+in the searchable input. The official neutral/no-filenames reference is
+87.2241%; a separate filenames profile is 94.9662%. These are different input
+conditions. Official MemOS repository and website tables also disagree on the
+LongMemEval-S all-evidence reference (96.4% versus 97.8%). The
+[organizer checkpoint](../benchmarks/reports/round5-20261211/official-results-checkpoint.json)
+records both values and the inspected sources; no official rank is inferred.
 
 The LegalBench-RAG v3 packing experiment improved development scores but
 regressed relative to v2 on the full corpus and was rejected. Earlier legal

@@ -5,7 +5,8 @@ pass.** Every complete trial scores **91.7313% Hit@10 / 90.6977% macro evidence
 recall@10 / 89.6641% all-evidence recall@10**. The three primary sample standard
 deviations are zero. A separate newly built runtime completes all 525 inputs
 with exactly matching ordered results and official quality fields against each
-original trial. External score promotion follows final submission packaging. All predeclared attempts and failures remain
+original trial. The complete three-trial candidate is now submitted through the
+existing MemOS PR #129 with immutable evidence and a separate score-manifest commit. All predeclared attempts and failures remain
 archived. External leaderboard acceptance and first-place rank are not implied.
 
 The previous campaign is preserved in [Round 4](../round4-20261211/README.md).
@@ -22,7 +23,7 @@ that check. The previous scientific freezes are unchanged.
 | Legal source boundaries | Six paragraph/sentence alignment policies at 32/64/128-token shifts; 267 development questions | Best 87.5646% is below sections-v2 87.7853%, with a MAUD regression | Reject all six; no full run |
 | Exact semantic batch reuse | Fixed 64 MiB / 1,024-entry cache; source-only screen of all 525 inputs | Zero source batches reused | Reject at the unchanged 10% resource gate |
 | Complete lexical coverage shortcut | Source-only screen; skip semantic encoding only if original lexical candidates cover every original source | 58 eligible inputs; 4.7311% source windows omittable | Reject at the unchanged 10% resource gate |
-| ConvoMem context calibration | Six candidates declared before inference; source-corpus SHA split into 105 development / 420 historical-check inputs | Only context_mix=0.25, protected=5 improves the fixed development gate; all three complete fixed trials then pass | Select the verified three-trial candidate; portable parity measured, submission packaging in progress |
+| ConvoMem context calibration | Six candidates declared before inference; source-corpus SHA split into 105 development / 420 historical-check inputs | Only context_mix=0.25, protected=5 improves the fixed development gate; all three complete fixed trials then pass | Selected, complete portable parity verified, submitted through existing PR #129 |
 
 Detailed plans, original scores, source pins, complete per-question records and
 failed attempts are in [LoCoMo anchors](quality/README.md),
@@ -179,8 +180,60 @@ the [final packaging receipt](submission-packaging-final.json) and
 retains the full reconstruction and verification protocol. There is no new
 inference in that packaging repair.
 
-No new external score manifest has been promoted at this checkpoint. The new
-ConvoMem three-trial result and separate portable replay are complete. Its new
-submission bundle is being packaged for an immutable evidence-first update. Legal sections-v2, LoCoMo and
-LongMemEval-S retain their prior best complete configurations. The prior
-ConvoMem transfer trials remain archived as the paired historical baseline.
+## Best verified ConvoMem result submitted
+
+The complete verified three-trial candidate is now submitted through
+[existing MemOS PR #129](https://github.com/Markgatcha/memos/pull/129). Publication
+uses two separate commits: the [immutable evidence artifact](https://github.com/Afloat16/memos/tree/084c25a980714da2fed705972b2fc4afb54b512a/benchmarks/leaderboard/artifacts/ai-memory-book-convomem-context025)
+first, then [only the ConvoMem active score manifest](https://github.com/Afloat16/memos/blob/96e32e1849d6d5c3723cc2aa750e77e90d66d91a/benchmarks/leaderboard/ai-memory-book-convomem-retrieval.json).
+The remote complete trees match their reviewed local trees. Updates use
+expected-head checks without force. The published manifest SHA-256 is
+`970ae942437896773dc568212a3cbc4ba3e99d7c0c1e83a86a4235ba630c9309`.
+It reports the mean of all three original trials; the portable run is separate.
+
+The new package reconstructs 160 original evidence files, 2,923,021 bytes, with
+original SHA-256 and Git modes. Seven development policies, all three full runs,
+the separate portable replay, complete independent audits and failed attempts
+remain included. Its actual prepared-mode preflight and 18 package contracts
+pass without extra model queries. The measured full replay uses the same pinned
+runner and validator; the new cold download/install/inference entrypoint has
+not separately been exercised end to end. The earlier 399-file artifact
+population and the LoCoMo/LongMemEval active manifests remain preserved.
+
+The [scientific submission checkpoint](convomem-submission-publication.json)
+records the actual first publication and readback. At manifest head `96e32e18`,
+Devin skips the enlarged diff for its size limit, and CodeRabbit skips 200 files
+against its 100-file limit. These are review-size restrictions, not failed
+model tests. A separate lossless packaging follow-up is tracked in the existing
+PR; read its latest head and review status for the current review outcome.
+This historical checkpoint is retained rather than overwritten by later review
+results. No review-tool configuration is changed and no maintainer is pinged.
+
+Legal sections-v2, LoCoMo and LongMemEval-S retain their prior best complete
+configurations. The prior ConvoMem native and hybrid-transfer trials remain
+archived as historical baselines. Submission does not imply maintainer
+acceptance or official rank.
+
+## Current organizer sources and comparison conditions
+
+The [read-only organizer checkpoint](official-results-checkpoint.json) records
+three current official repository sources. None of the inspected result tables
+lists AI-Memory-Book at this checkpoint. A score manifest in our fork and an open
+submission PR are not organizer acceptance or an official first-place ranking.
+
+Legal sections-v2 uses **neutral/no-filenames** inputs: the actual source audit
+requires generated document-ID filenames, and true contract names are excluded
+from searchable text. Its 86.4071% recall remains below the official historical
+no-filenames profile at 87.2241%, a 0.8170 percentage-point difference. The same
+official AMB manifest also contains a different **filenames** profile at 94.9662%.
+Those input conditions must be disclosed separately; 87.2241% is not the maximum
+across all organizer profiles. The original neutral-name experimental reports
+remain unchanged.
+
+The two current official MemOS source tables disagree on LongMemEval-S
+all-evidence@20: the repository document says 96.4%, while the website source
+says 97.8%. This is recorded as an unresolved reference discrepancy. The campaign
+preserves its exact historical reference and measured configuration; it does not
+choose a display value to claim a new official rank. PrecisionMemBench requires
+the organizer to run submitted wrappers and publish results; a separate AMB
+identity score cannot establish a native PrecisionMemBench ranking.
