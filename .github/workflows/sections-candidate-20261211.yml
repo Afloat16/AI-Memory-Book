@@ -31,8 +31,8 @@ jobs:
       PYTHONOPTIMIZE: '0'
       CANDIDATE_VARIANT: ${{ inputs.variant || 'v2' }}
       PYTHONPATH: ${{ github.workspace }}/amb/src:${{ github.workspace }}/submission
-      AMB_KNOWLEDGE_CACHE: ${{ runner.temp }}/knowledge
-      EVALUATION_OUTPUT: ${{ runner.temp }}/sections-evaluation
+      AMB_KNOWLEDGE_CACHE: ${{ github.workspace }}/knowledge
+      EVALUATION_OUTPUT: ${{ github.workspace }}/sections-evaluation
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -146,6 +146,6 @@ jobs:
         if: always()
         with:
           name: sections-${{ env.CANDIDATE_VARIANT }}-${{ github.run_id }}
-          path: ${{ runner.temp }}/sections-evaluation
+          path: ${{ env.EVALUATION_OUTPUT }}
           if-no-files-found: error
           retention-days: 30
