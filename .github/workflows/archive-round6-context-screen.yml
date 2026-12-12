@@ -1,0 +1,51 @@
+name: Archive exact Round6 development screen receipts
+on:
+  push:
+    branches: ['validation/leaderboard-round6-20261212']
+    paths: ['.github/workflows/archive-round6-context-screen.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.ref == 'refs/heads/validation/leaderboard-round6-20261212'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+      - name: Download and check immutable receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=benchmarks/reports/round6-20261212/development-receipts
+          mkdir -- "$out"
+          gh api repos/Afloat16/AI-Memory-Book/actions/artifacts/16588614973/zip > "$out/round6-context-screen.zip"
+          echo "059f8011ece28d40e748f46b73e4b8d9174698c4a75ce02ddd50da8f07c4b47a  $out/round6-context-screen.zip" | sha256sum -c -
+          python3 - "$out" <<'PY'
+          import hashlib,json,sys,zipfile
+          from pathlib import Path
+          out=Path(sys.argv[1])
+          with zipfile.ZipFile(out/'round6-context-screen.zip') as z:
+              entries={n.removeprefix('./'):h for h,n in (line.split(maxsplit=1) for line in z.read('SHA256SUMS').decode().splitlines())}
+              if set(entries)|{'SHA256SUMS'}!=set(z.namelist()) or len(entries)!=10 or len(z.namelist())!=11: raise ValueError('Unexpected archive population')
+              for n,h in entries.items():
+                  if hashlib.sha256(z.read(n)).hexdigest()!=h: raise ValueError('Hash mismatch: '+n)
+              if z.read('source-commit.txt').decode().strip()!='e7244d8495e9cbfa0e6def47487e0354c82a5150': raise ValueError('Source mismatch')
+              summary=json.loads(z.read('scored/summary.json'))
+              if summary['selected']!='discount-overlapping-context' or summary['status']!='DEVELOPMENT_ONLY_PASS': raise ValueError('Unexpected outcome')
+              (out/'summary.json').write_bytes(z.read('scored/summary.json'))
+              (out/'SHA256SUMS').write_bytes(z.read('SHA256SUMS'))
+              (out/'archive-audit.json').write_text(json.dumps({'artifactId':16588614973,'runId':48911174122,'sourceCommit':'e7244d8495e9cbfa0e6def47487e0354c82a5150','zipSha256':'059f8011ece28d40e748f46b73e4b8d9174698c4a75ce02ddd50da8f07c4b47a','verifiedMembers':entries,'status':'exact downloaded zip and all ten manifest entries verified; no inference'},indent=2)+'\n')
+          PY
+      - name: Preserve on isolated branch only, without force
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- benchmarks/reports/round6-20261212/development-receipts
+          git commit -m "Archive exact verified Round6 screen and all candidate receipts"
+          git push origin HEAD:refs/heads/validation/leaderboard-round6-20261212
