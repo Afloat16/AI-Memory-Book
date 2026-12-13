@@ -1,0 +1,83 @@
+                                                                                
+ Usage: run_official.py run [OPTIONS]                                           
+                                                                                
+ Run an evaluation on a single split (optionally filtered to a category).       
+                                                                                
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ *  --split           -s      TEXT     [required]                             │
+│    --dataset                 TEXT     Dataset. Available: beam, clbench,     │
+│                                       dolphinbench, lifebench, locomo,       │
+│                                       locomo-fixed, longmemeval, personamem, │
+│                                       precisionmembench, sdebench,           │
+│                                       supportbench, triagebench,             │
+│                                       vidore-v3-markdown, vidore-v3-pdf,     │
+│                                       miracl-vision, video-retrieval,        │
+│                                       browsecomp-plus, atm-bench-retrieval,  │
+│                                       legalbench-rag                         │
+│                                       [default: tempo]                       │
+│    --memory          -m      TEXT     Memory provider. Available:            │
+│                                       ai-memory-book-tagged,                 │
+│                                       ai-memory-book-routed,                 │
+│                                       ai-memory-book-passage,                │
+│                                       ai-memory-book-sections,               │
+│                                       ai-memory-book-subject,                │
+│                                       ai-memory-book-identity,               │
+│                                       ai-memory-book,                        │
+│                                       ai-memory-book-knowledge, vanilla,     │
+│                                       hindsight-coding, claude-stock,        │
+│                                       claude-stock-hindsight,                │
+│                                       hermes-hindsight, hermes-none,         │
+│                                       hermes-rawlog, hermes-rawlog-log,      │
+│                                       hermes-default, hermes-inject,         │
+│                                       hermes-hybrid, hermes-hindsight-tuned, │
+│                                       hermes-hindsight-lookup,               │
+│                                       hermes-hindsight-syncretain,           │
+│                                       hermes-hindsight-recall2k, bm25,       │
+│                                       cognee, hindsight, hindsight-cloud,    │
+│                                       hindsight-http, hindsight-knowledge,   │
+│                                       hindsight-support-memory,              │
+│                                       hindsight-support-knowledge,           │
+│                                       hindsight-support-linked, mastra,      │
+│                                       mastra-om, mem0, mem0-cloud, ogham,    │
+│                                       qdrant, supermemory, none, hscoding,   │
+│                                       ai-memory-book-sections-guarded        │
+│                                       [default: bm25]                        │
+│    --llm                     TEXT     LLM for answer generation. Available:  │
+│                                       gemini, groq, openai                   │
+│                                       [default: gemini]                      │
+│    --category        -c      TEXT     Category filter(s), comma-separated    │
+│                                       (e.g. 'a,b,c'). With --query-limit,    │
+│                                       runs N queries per category.           │
+│    --query-limit     -q      INTEGER  Max queries to evaluate. When combined │
+│                                       with multiple --category values,       │
+│                                       applies per category.                  │
+│    --query-id                TEXT     Run a single specific query by ID      │
+│    --unit                    TEXT     Run only one isolation unit (by id)    │
+│                                       with all its questions — e.g. one      │
+│                                       conversation for beam                  │
+│    --doc-limit               INTEGER  Max number of documents to ingest      │
+│    --oracle                           Ingest only gold documents (bypasses   │
+│                                       retrieval noise)                       │
+│    --skip-ingestion                   Skip ingestion and query the existing  │
+│                                       memory state                           │
+│    --skip-ingested                    Skip units already present in a        │
+│                                       previous run's output (resume mode for │
+│                                       unit-sequential datasets)              │
+│    --skip-retrieval                   Skip retrieval and re-run answer       │
+│                                       generation using cached contexts from  │
+│                                       the previous run                       │
+│    --skip-answer                      Skip retrieval and answer generation   │
+│                                       entirely — re-judge cached answers     │
+│                                       from the previous run                  │
+│    --only-failed                      Restrict queries to those that failed  │
+│                                       in the previous run                    │
+│    --show-raw                         Print raw provider response after each │
+│                                       query                                  │
+│    --output-dir      -o      PATH     [default: outputs]                     │
+│    --name            -n      TEXT     Run name used as output directory      │
+│                                       (defaults to memory provider name)     │
+│    --description     -d      TEXT     Optional description for this run      │
+│                                       (stored in the result JSON)            │
+│    --help                             Show this message and exit.            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+

@@ -4,7 +4,7 @@ Date: 2026-12-13. This continues the existing project PR #12. It does not create
 
 ## Current decision
 
-The ConvoMem U8U8 and FP32 export candidates both failed the frozen development promotion rule. The two first-stage LegalBench-RAG allocation candidates also failed their group non-regression rule. A subsequent, separately frozen source-occurrence guard has one eligible development candidate, `guard-frontload-150`. Its complete historical regression is the next required gate; the 267-question development gain is not a new submitted score.
+The ConvoMem U8U8 and FP32 export candidates both failed the frozen development promotion rule. The two first-stage LegalBench-RAG allocation candidates also failed their group non-regression rule. A subsequent, separately frozen source-occurrence guard selected `guard-frontload-150`, which has now passed all six complete historical-regression gates: the full 776-question mean improves from 86.40706448% to 86.72520423%. Independent original-source and token audits passed. A fresh persisted-provider/store and official-CLI run is still required before this becomes a new submitted result.
 
 The previously validated and submitted configurations remain the reference until a complete candidate passes its declared gates and an independent provider/store verification. Round 6's context-overlap candidate is also rejected; its recovered full result and independent audit are retained in [the Round 6 final report](../round6-20261212/FINAL-RESULT.md).
 
@@ -12,7 +12,7 @@ The previously validated and submitted configurations remain the reference until
 
 The immutable implementation and plan were published in source commit `2a1e4716435a14b17bce87f3c7d37483e80cd46c` before new model inference. Plan SHA256 is `6ca573be12b63d3a15aad7871d7f01484151f921903667c0e6a1d01f9f54bda7`. Each of the same 105 source-hash inputs was evaluated with the original U8S8 export, U8U8 export and FP32 export of the same pretrained reranker checkpoint. Embedding model, candidate limits, context mix, budgets, protected five-item rule and official scorer were fixed.
 
-All 105 inputs were retained: 76 scoreable, 29 empty gold, 4,822 original messages. This was one paired development pass with three model exports, not three independent trials and not a full 525-input evaluation. The completion receipt records a paired duration of 669.153099 seconds, with 674.658102 seconds for the complete development process. Sequential shared work does not establish per-export end-to-end speed.
+All 105 inputs were retained: 76 scoreable, 29 empty gold, 4,822 original messages. These are repeatedly exposed historical development inputs. This was one paired development pass with three model exports, not three independent trials and not a full 525-input evaluation. The completion receipt records a paired duration of 669.153099 seconds, with 674.658102 seconds for the complete development process. Sequential shared work does not establish per-export end-to-end speed.
 
 | Export | Hit@10 | Macro evidence recall@10 | All-evidence recall@10 | Frozen decision |
 |---|---:|---:|---:|---|
@@ -62,6 +62,31 @@ Guarded frontload preserves all 14,359 protected query-term occurrences in this 
 
 This is post-diagnostic development on repeatedly used public questions, not independent validation. The complete 776 and remaining 509 questions are also exposed historical regression. The separate full phase must require exact fresh v2 parity, a strict full-mean gain, no regression in any of the four full groups, and no mean regression on the historical 509. A passing replay would still require a fresh native-store/official-provider verification before promotion. [Guard experiment and complete decisions](legal-coverage-guard/README.md).
 
+### Completed full historical regression
+
+The unique selected candidate and full plan were published in commit `4b7108b0dbcbe7a7f51d8e10c3f9cd24590a580e` before execution. Full plan SHA256 is `6faa8b6d65bdba2013b3966d059f7e0534551e1ac213ebcff4c9f276c08dc6f5`. All 776 fresh v2 rows reproduced the historical reference in every field before the candidate was unlocked. Both development subsets also reproduced all previously frozen rows exactly. Source, data and actual runtime identities matched before and after execution.
+
+| Population | Original v2 | Guarded frontload | Change | Wins / losses / ties |
+|---|---:|---:|---:|---:|
+| Complete 776 | 86.40706448% | 86.72520423% | +0.31813975 pp | 17 / 15 / 744 |
+| Development 267 | 87.78526632% | 88.07298613% | +0.28771981 pp | 6 / 8 / 253 |
+| Historical other 509 | 85.68411774% | 86.01821451% | +0.33409677 pp | 11 / 7 / 491 |
+
+| Complete group, 194 questions each | Original v2 | Guarded frontload | Change |
+|---|---:|---:|---:|
+| PrivacyQA | 88.88716158% | 88.92952545% | +0.04236387 pp |
+| ContractNLI | 89.17525773% | 89.17525773% | 0 |
+| MAUD | 81.70946686% | 81.94730145% | +0.23783459 pp |
+| CUAD | 85.85637175% | 86.84873228% | +0.99236053 pp |
+
+All six predefined comparisons pass. Complete evidence coverage increases from 534 to 538 questions; positive-overlap flags remain 703. The headline is mean marked-character recall, not the fraction of positive-overlap flags. The measured scoring loop was 207.126233 seconds for both complete policy passes, not an isolated candidate latency measurement.
+
+The independent original-source audit reconstructs all 36,616 protected occurrence records across 776 queries, verifies all original source bytes, and independently tokenizes baseline, proposed and final excerpts. Each stays within five nonoverlapping original slices and 4,096 joined tokens. There are 512 adoptions, 264 fallbacks and 238 changed span lists; no protected occurrence is omitted by the final output. There are no numeric anchors in the complete cohort, so numeric protection still has synthetic evidence only.
+
+Material losses remain: 15 questions regress, including a 47.95221843 percentage-point drop on one MAUD question. Within the historical 509, PrivacyQA decreases by 0.06900650 points. The frozen rule requires each complete 194-question group and the overall historical 509 mean to be nondecreasing; it does not impose a separate 509 subgroup gate. That rule was not changed after seeing results. Keeping query-term occurrences does not ensure every relevant character or every question's score is preserved.
+
+[Complete full results](legal-coverage-guard/full-validation/RESULTS.md) and [independent original-source audit](legal-coverage-guard/full-validation/independent-source-audit/README.md) preserve all rows and losses. This is a passed historical replay, with `promotion_authorized: false` until a separately frozen actual-provider/store and official-CLI verification succeeds. The same source commit passed all 11 jobs in [CI run 49073011233](https://github.com/Afloat16/AI-Memory-Book/actions/runs/49073011233).
+
 ## Best validated results and official submission state
 
 | Benchmark/profile | Previously validated result | Current submission |
@@ -72,7 +97,7 @@ This is post-diagnostic development on repeatedly used public questions, not ind
 | LegalBench-RAG mini, neutral filenames, 776 | Mean 86.40706448%; official CLI and store audit | [AMB PR #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112) |
 | PrecisionMemBench | Adapter submission; no native organizer result confirmed | [PR #22](https://github.com/tenurehq/precisionMemBench/pull/22) |
 
-The current three external PRs are open and unmerged in this session's check. The official repository sources inspected do not list an accepted AI-Memory-Book result or confirm first place. An open PR or a score above an old public reference is not an organizer-confirmed rank. The AMB Vercel checks request host-team deployment authorization; this is not a retrieval-test failure. MemOS's Devin review passed at the existing head, and CodeRabbit's file-count skip remains disclosed. See [the exact official checkpoint](official-results-checkpoint.json).
+The current three external PRs are open and unmerged in this session's check. The official repository sources inspected do not list an accepted AI-Memory-Book result or confirm first place. An open PR or a score above an old public reference is not an organizer-confirmed rank. The AMB Vercel checks request host-team deployment authorization; this is not a retrieval-test failure. MemOS's Devin review passed at the existing head, and CodeRabbit's file-count skip remains disclosed. See [the initial official checkpoint](official-results-checkpoint.json) and [the follow-up PR, official-main and check-status readback](official-results-followup.json).
 
 A limited review of MemoryAgentBench, THUIR MemoryBench and MemoryArena did not establish an additional immediately usable route with both a clear official outside-score intake and a complete verified free CPU protocol. This is not a claim that their organizers reject contributions. Full generation/judging protocols cannot be replaced by existing retrieval recall. [Entry review and pinned primary sources](leaderboard-entry-review.json).
 

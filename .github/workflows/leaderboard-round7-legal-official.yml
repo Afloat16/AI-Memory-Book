@@ -1,0 +1,99 @@
+name: Round7 frozen LegalBench official store validation
+
+on:
+  push:
+    branches: [validation/leaderboard-round6-20261212]
+    paths:
+      - 'benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/official-validation/execution-freeze.json'
+      - '.github/workflows/leaderboard-round7-legal-official.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  official:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.ref == 'refs/heads/validation/leaderboard-round6-20261212'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CC: gcc
+      LDSHARED: gcc -shared
+      MEMORY_BOOK_BUILD_NATIVE: '1'
+      MEMORY_BOOK_TEXT_BACKEND: native
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONOPTIMIZE: '0'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PYTHONPATH: ${{ github.workspace }}/amb/src:${{ github.workspace }}/submission
+      AMB_KNOWLEDGE_CACHE: ${{ github.workspace }}/knowledge
+      EVALUATION_OUTPUT: ${{ github.workspace }}/official-evaluation
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: submission
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Afloat16/agent-memory-benchmark
+          ref: 100c6c0725645b2a3199bf972fb0ad42ded1d0bd
+          path: amb
+          sparse-checkout: src
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12.16'
+      - name: Verify published authorization before installation
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path("submission")
+          folder=root/"benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/official-validation"
+          activation=json.loads((folder/"execution-freeze.json").read_bytes())
+          if activation.get("execution_authorized") is not True:
+              raise SystemExit("No published root execution authorization")
+          if activation.get("plan_sha256") != hashlib.sha256((folder/"plan.json").read_bytes()).hexdigest():
+              raise SystemExit("Published plan digest changed")
+          if subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()!=os.environ["GITHUB_SHA"]:
+              raise SystemExit("Checkout differs from workflow SHA")
+          PY
+      - name: Install pinned retrieval environment and exact portable provider
+        run: |
+          set -euo pipefail
+          python -m pip install -r submission/benchmarks/reports/amb-20261210/retrieval-requirements.txt -c submission/benchmarks/reports/amb-20261210/upstream-constraints.txt 2>&1 | tee "${RUNNER_TEMP}/round7-legal-install.log"
+          python -m pip install --no-deps ./submission 2>&1 | tee -a "${RUNNER_TEMP}/round7-legal-install.log"
+          git -C amb apply ../submission/benchmarks/reports/amb-20261210/optional-imports.patch
+          test ! -e amb/src/memory_bench/memory/ai_memory_book_sections_v2.py
+          test ! -e amb/src/memory_bench/memory/ai_memory_book_sections_guard_core.py
+          test ! -e amb/src/memory_bench/memory/ai_memory_book_sections_guarded.py
+          cp submission/benchmarks/amb_sections_v2_provider.py amb/src/memory_bench/memory/ai_memory_book_sections_v2.py
+          cp submission/benchmarks/amb_sections_guarded_core.py amb/src/memory_bench/memory/ai_memory_book_sections_guard_core.py
+          cp submission/benchmarks/amb_sections_guarded_provider.py amb/src/memory_bench/memory/ai_memory_book_sections_guarded.py
+          python -m pip freeze > "${RUNNER_TEMP}/round7-legal-packages.txt"
+      - name: Execute one fresh full official CLI and complete native store audit
+        working-directory: submission
+        run: |
+          unset AMB_LEGALBENCH_NAMES HINDSIGHT_EVAL_KNOWLEDGE_CACHE AI_MEMORY_BOOK_REPO
+          python -B benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/official-validation/host.py run \
+            --plan benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/official-validation/plan.json \
+            --execution-freeze benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/official-validation/execution-freeze.json \
+            --upstream "$GITHUB_WORKSPACE/amb" --cache "$AMB_KNOWLEDGE_CACHE" --output "$EVALUATION_OUTPUT"
+      - name: Preserve success or failure evidence
+        if: always()
+        working-directory: submission
+        run: |
+          mkdir -p "$EVALUATION_OUTPUT"
+          if test -f "${RUNNER_TEMP}/round7-legal-packages.txt"; then
+            cp "${RUNNER_TEMP}/round7-legal-packages.txt" "$EVALUATION_OUTPUT/packages.txt"
+          fi
+          if test -f "${RUNNER_TEMP}/round7-legal-install.log"; then
+            cp "${RUNNER_TEMP}/round7-legal-install.log" "$EVALUATION_OUTPUT/install.log"
+          fi
+          python -B benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/official-validation/host.py archive \
+            --upstream "$GITHUB_WORKSPACE/amb" --output "$EVALUATION_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-legal-official-${{ github.run_id }}
+          path: ${{ env.EVALUATION_OUTPUT }}
+          if-no-files-found: error
+          retention-days: 30

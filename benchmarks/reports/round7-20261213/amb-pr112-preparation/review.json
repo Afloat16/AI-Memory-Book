@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-13 05:55:49 UTC",
+  "status": "READ_ONLY_SAME_PR_UPDATE_PREPARATION_COMPLETE",
+  "scope": "No external writes, new PR, comments, score edits, manifest edits, model execution or new benchmark runs.",
+  "pr": {
+    "url": "https://github.com/hindsightai/agent-memory-benchmark/pull/112",
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "updated_at": "2026-12-11T04:22:04Z",
+    "base": "main",
+    "base_sha": "d0c47a0b5d84e06ffe4df0ebba1bee13d04c04b1",
+    "head_fork": "Afloat16/agent-memory-benchmark",
+    "head_branch": "submission/ai-memory-book-20261210",
+    "head_sha": "da6766dbbc19e1771b7a5bf74b9f99887e8c28a9",
+    "commits": 4,
+    "changed_files": 25
+  },
+  "contribution_exclusions": {
+    "excluded_organization": "Genesis-Embodied-AI",
+    "target_allowed": true
+  },
+  "existing_results": {
+    "manifest_git_blob_sha": "cf9c600396a3a2a891cbddb1da9ce348c3bed2fa",
+    "manifest_rows": 95,
+    "compressed_output_files": 95,
+    "ai_rows": [
+      {
+        "path": "outputs/precisionmembench/ai-memory-book-identity/retrieval/single-turn.json",
+        "dataset": "precisionmembench",
+        "run_name": "ai-memory-book-identity",
+        "memory": "ai-memory-book-identity",
+        "mode": "retrieval",
+        "split": "single-turn",
+        "total_queries": 77,
+        "correct": 77,
+        "accuracy": 1,
+        "score_type": "accuracy",
+        "ingestion_time_ms": 27.3,
+        "ingested_docs": 35,
+        "avg_retrieve_time_ms": 2.5,
+        "avg_context_tokens": 57.6,
+        "category": null,
+        "mean_precision": 1,
+        "mean_recall": 1,
+        "active_passes": 43,
+        "active_total": 43
+      },
+      {
+        "path": "outputs/legalbench-rag/ai-memory-book-sections/retrieval/mini.json",
+        "dataset": "legalbench-rag",
+        "run_name": "ai-memory-book-sections",
+        "memory": "ai-memory-book-sections",
+        "mode": "retrieval",
+        "split": "mini",
+        "total_queries": 776,
+        "correct": 698,
+        "accuracy": 0.8580086302274574,
+        "score_type": "recall@5",
+        "ingestion_time_ms": 32457.7,
+        "ingested_docs": 714,
+        "avg_retrieve_time_ms": 71,
+        "avg_context_tokens": 3435,
+        "category": null,
+        "mean_precision": null,
+        "mean_recall": null,
+        "active_passes": null,
+        "active_total": null
+      },
+      {
+        "path": "outputs/legalbench-rag/ai-memory-book-sections-v2/retrieval/mini.json",
+        "dataset": "legalbench-rag",
+        "run_name": "ai-memory-book-sections-v2",
+        "memory": "ai-memory-book-sections-v2",
+        "mode": "retrieval",
+        "split": "mini",
+        "total_queries": 776,
+        "correct": 703,
+        "accuracy": 0.8640706447935782,
+        "score_type": "recall@5",
+        "ingestion_time_ms": 44085.8,
+        "ingested_docs": 714,
+        "avg_retrieve_time_ms": 58.4,
+        "avg_context_tokens": 3434.5,
+        "category": null,
+        "mean_precision": null,
+        "mean_recall": null,
+        "active_passes": null,
+        "active_total": null
+      }
+    ],
+    "ai_artifact_blobs": [
+      {
+        "path": "outputs/legalbench-rag/ai-memory-book-sections-v2/retrieval/mini.json.gz",
+        "git_blob_sha": "9dab918da1866da671ccd50b1bef8504fea1a949",
+        "bytes": 1888182
+      },
+      {
+        "path": "outputs/legalbench-rag/ai-memory-book-sections/retrieval/mini.json.gz",
+        "git_blob_sha": "31a0581474ede7ae0aae02378e5a07744557d29b",
+        "bytes": 1893198
+      },
+      {
+        "path": "outputs/precisionmembench/ai-memory-book-identity/retrieval/single-turn.json.gz",
+        "git_blob_sha": "e243fd15746b02bb19edfaafd727fd7a1917c168",
+        "bytes": 11648
+      }
+    ],
+    "preserve_all_existing_entries_and_files": true
+  },
+  "provider_layout": {
+    "existing_v2": "src/memory_bench/memory/ai_memory_book_sections_v2.py",
+    "existing_v2_sha256": "8773283ef97feee25842b5ea3b7897a2ea866ebb1cfbdd717d728300d4092efb",
+    "registration": "src/memory_bench/memory/__init__.py",
+    "registration_api": "module import plus REGISTRY[name]=class",
+    "package_boundary": "pyproject.toml wheel contains src/memory_bench only",
+    "required_import_style": "Portable memory_bench package imports; do not depend on benchmarks/reports, sys.path surgery or dynamic report loading.",
+    "suggested_provider": "src/memory_bench/memory/ai_memory_book_sections_guarded.py",
+    "suggested_optional_core": "src/memory_bench/memory/ai_memory_book_sections_guard_core.py",
+    "provider_name": "ai-memory-book-sections-guarded",
+    "provider_family": "ai-memory-book",
+    "variant": "sections-guarded",
+    "port_identity": "Record the adaptation from frozen report guard/allocator into the new distributable canonical core. The newly frozen canonical core/provider may then be copied byte-identically to the AMB package; these are separate identity claims.",
+    "canonical_mapping_confirmed_by_provider_author": {
+      "benchmarks/amb_sections_guarded_core.py": "src/memory_bench/memory/ai_memory_book_sections_guard_core.py",
+      "benchmarks/amb_sections_guarded_provider.py": "src/memory_bench/memory/ai_memory_book_sections_guarded.py"
+    },
+    "canonical_import_names_confirmed_by_provider_author": [
+      "memory_bench.memory.ai_memory_book_sections_v2",
+      "memory_bench.memory.ai_memory_book_sections_guard_core"
+    ],
+    "new_canonical_validation_status": "Provider author is preparing contracts and explicit semantic mapping; this external-layout review does not claim those tests or official CLI validation have completed."
+  },
+  "catalog": {
+    "path": "catalog.json",
+    "new_mapping": "providers.ai-memory-book.variants.sections-guarded",
+    "new_value": {
+      "key": "ai-memory-book-sections-guarded",
+      "description": "Use the final implemented provider description.",
+      "kind": "local"
+    },
+    "existing_ai_variants": [
+      "native",
+      "tagged",
+      "subject",
+      "knowledge",
+      "routed",
+      "passage",
+      "identity"
+    ],
+    "observed_issue": "Static catalog currently omits the registered sections and sections-v2 variants. Server returns static catalog when it exists; adding REGISTRY alone does not refresh it.",
+    "required_behavior": "Add only explicitly reviewed metadata; preserve existing entries, datasets and historical results."
+  },
+  "future_publication": {
+    "condition": "Only after the separately frozen fresh persisted-provider/native-store/official-CLI validation and all required audits succeed.",
+    "raw_cli_path": "outputs/legalbench-rag/ai-memory-book-sections-guarded/retrieval/mini.json",
+    "published_path": "outputs/legalbench-rag/ai-memory-book-sections-guarded/retrieval/mini.json.gz",
+    "manifest_path_value": "outputs/legalbench-rag/ai-memory-book-sections-guarded/retrieval/mini.json",
+    "future_manifest_rows_if_exactly_one_new_result": 96,
+    "required_row_fields": [
+      "path",
+      "dataset",
+      "run_name",
+      "memory",
+      "mode",
+      "split",
+      "total_queries",
+      "correct",
+      "accuracy",
+      "score_type",
+      "ingestion_time_ms",
+      "ingested_docs",
+      "avg_retrieve_time_ms",
+      "avg_context_tokens",
+      "category",
+      "mean_precision",
+      "mean_recall",
+      "active_passes",
+      "active_total"
+    ],
+    "fixed_profile": {
+      "dataset": "legalbench-rag",
+      "memory": "ai-memory-book-sections-guarded",
+      "run_name": "ai-memory-book-sections-guarded",
+      "mode": "retrieval",
+      "split": "mini",
+      "total_queries": 776,
+      "ingested_docs": 714,
+      "score_type": "recall@5",
+      "category": null,
+      "filename_profile": "neutral; AMB_LEGALBENCH_NAMES unset; do not mix hindsight-filenames"
+    },
+    "measured_fields": "All scores, positive-overlap counts, ingestion/retrieval times and rendered context tokens must come from the new official run. No reuse of old v2 timing/token values or source-replay timing.",
+    "transformation": "Follow actual official publication semantics: remove only raw_response, recompute rounded average retrieval time and rendered context tokens from the new rows, retain every other field and all776 rows; preserve raw official evidence separately and record transformation verification.",
+    "new_evidence_files": [
+      "AI_MEMORY_BOOK_GUARDED_PORT.json",
+      "AI_MEMORY_BOOK_GUARDED_PACKAGING.json"
+    ],
+    "documentation": "Append a new section in AI_MEMORY_BOOK.md and eventually update this same PR body; preserve historical sections, V2_PORT/V2_PACKAGING and existing artifacts.",
+    "tests": "Add focused guarded-provider contracts under tests/test_ai_memory_book_sections_guarded.py and run the existing provider suite plus new contracts in the actual package; previous43 tests are historical evidence, not a claim of a new pass."
+  },
+  "concrete_risks": [
+    {
+      "kind": "manifest_loss",
+      "source": "src/memory_bench/cli.py publish_results and src/memory_bench/server.py _list_results",
+      "finding": "publish-results regenerates from every local compressed output. A sparse/partial outputs checkout can silently drop existing95 rows.",
+      "mitigation": "Bind the current95-row manifest and all existing blobs; use complete output inputs or a verified append that preserves every old row/file exactly."
+    },
+    {
+      "kind": "legacy_environment_names",
+      "source": "src/memory_bench/cli.py publish_results vs src/memory_bench/server.py globals",
+      "finding": "Publication code sets OMB_ROOT/OMB_OUTPUT_DIR while server reads AMB_ROOT/AMB_OUTPUT_DIR. Custom output-root assumptions are unsafe; ordinary default paths can still work.",
+      "mitigation": "Resolve actual root/output paths before packaging; avoid unrelated upstream edits in this result update."
+    },
+    {
+      "kind": "deployment_not_pr",
+      "source": ".vercelignore and server.py serve_file",
+      "finding": "Vercel deployment excludes outputs and resolves deployed files from Blob. A fork gzip/manifest commit or open PR does not prove live publication.",
+      "mitigation": "Do not write Blob manifests, upload to Vercel or claim a public rank. Maintainer acceptance/publication is separate."
+    },
+    {
+      "kind": "store_and_raw_evidence",
+      "source": ".gitignore; AI_MEMORY_BOOK.md; runner.py",
+      "finding": "Store databases remain local. Official result rows persist raw_response=null; actual provider responses must be independently retained/audited through the new evidence workflow.",
+      "mitigation": "Preserve immutable scientific receipts/archive, excluding private store files from the upstream submission."
+    },
+    {
+      "kind": "comparison_profile",
+      "source": "catalog.json and results-manifest.json",
+      "finding": "Legal neutral-filename reference is0.8722407028837523. Filenames reference0.949661542268739 exposes different input information.",
+      "mitigation": "Compare neutral with neutral only. The audited source-replay0.8672520422724044 is0.4988660611pp below the neutral reference and is not yet a new official-provider submitted result."
+    }
+  ],
+  "rules_observed": {
+    "main_tree_sha": "d0c47a0b5d84e06ffe4df0ebba1bee13d04c04b1",
+    "head_tree_complete": true,
+    "dedicated_CONTRIBUTING_SUBMITTING_AGENTS_files_found": false,
+    "CLI_guidance": "CLAUDE.md directs uv run amb and names an /open-memory-benchmark living-documentation skill.",
+    "referenced_skill_available": "No such skill is present in the inspected official tree or the enabled session catalog; no unobserved policy was inferred.",
+    "official_docs": "README documents reproducible datasets/models/scoring, recorded ingestion/retrieval costs and standard output path; catalog defines neutral filenames and character recall@5."
+  },
+  "sources": [
+    {
+      "path": "README.md",
+      "url": "https://github.com/hindsightai/agent-memory-benchmark/blob/d0c47a0b5d84e06ffe4df0ebba1bee13d04c04b1/README.md",
+      "git_blob_sha": "43cd673cd257e6e22ee5254cd63133a3e42875c0"
+    },
+    {
+      "path": "CLAUDE.md",
+      "url": "https://github.com/hindsightai/agent-memory-benchmark/blob/d0c47a0b5d84e06ffe4df0ebba1bee13d04c04b1/CLAUDE.md",
+      "git_blob_sha": "4007f921764b22adf2fb55e0cde5e4a611adf8e1"
+    },
+    {
+      "path": "pyproject.toml",
+      "url": "https://github.com/hindsightai/agent-memory-benchmark/blob/d0c47a0b5d84e06ffe4df0ebba1bee13d04c04b1/pyproject.toml",
+      "git_blob_sha": "9a85d22997f4f30bf4b0e0bbfef2229aa79462db"
+    },
+    {
+      "path": "AI_MEMORY_BOOK.md",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/AI_MEMORY_BOOK.md",
+      "git_blob_sha": "75a76e20aee13c57bbe1680906c84ffdd4da248a"
+    },
+    {
+      "path": "AI_MEMORY_BOOK_V2_PORT.json",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/AI_MEMORY_BOOK_V2_PORT.json",
+      "git_blob_sha": "578fdbdb5c9764cd16f8cd3f489f84162de3e6d6"
+    },
+    {
+      "path": "AI_MEMORY_BOOK_V2_PACKAGING.json",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/AI_MEMORY_BOOK_V2_PACKAGING.json",
+      "git_blob_sha": "1d2b77ba5ac55df2b3d74d90f7d63e17d9d006e4"
+    },
+    {
+      "path": "catalog.json",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/catalog.json",
+      "git_blob_sha": "48d1dd617129cf7d251fb6e58d7d56a9d0fd1be4"
+    },
+    {
+      "path": "results-manifest.json",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/results-manifest.json",
+      "git_blob_sha": "cf9c600396a3a2a891cbddb1da9ce348c3bed2fa"
+    },
+    {
+      "path": "src/memory_bench/memory/__init__.py",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/src/memory_bench/memory/__init__.py",
+      "git_blob_sha": "05918837e39204b4ecc4ff3da3bb3d4fd02c26d5"
+    },
+    {
+      "path": "src/memory_bench/memory/ai_memory_book_sections_v2.py",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/src/memory_bench/memory/ai_memory_book_sections_v2.py",
+      "git_blob_sha": "38b2a29383eb3b4eac09a35cbbd2b1fb91de7a67"
+    },
+    {
+      "path": "src/memory_bench/cli.py",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/src/memory_bench/cli.py",
+      "git_blob_sha": "fe970acc4673118bd45c5636826088fb60c8feec"
+    },
+    {
+      "path": "src/memory_bench/server.py",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/src/memory_bench/server.py",
+      "git_blob_sha": "073b71a3d3ff540e444f1a73fe92b0cbf7417973"
+    },
+    {
+      "path": "src/memory_bench/runner.py",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/src/memory_bench/runner.py",
+      "git_blob_sha": "c264ac9ecc5675d640ec7b9f95b0f04cff659318"
+    },
+    {
+      "path": "src/memory_bench/modes/retrieval.py",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/src/memory_bench/modes/retrieval.py",
+      "git_blob_sha": "416dd4df21709da7b9a04f26260f244baf20b6e7"
+    },
+    {
+      "path": "src/memory_bench/dataset/knowledge.py",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/src/memory_bench/dataset/knowledge.py",
+      "git_blob_sha": "47f03b7095cc6dbcd4ea06c1b236b919f7262abd"
+    },
+    {
+      "path": ".vercelignore",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/.vercelignore",
+      "git_blob_sha": "f1b6b40de9ee0c893253eca7f0aa793dfd23c3ae"
+    },
+    {
+      "path": ".gitignore",
+      "url": "https://github.com/Afloat16/agent-memory-benchmark/blob/da6766dbbc19e1771b7a5bf74b9f99887e8c28a9/.gitignore",
+      "git_blob_sha": "319b4e4985aa7d5f0bb5d0bc19f0c0b6217be25e"
+    }
+  ],
+  "remote_mutations": 0,
+  "score_or_manifest_mutations": 0,
+  "new_prs": 0,
+  "official_validation_complete": false
+}
