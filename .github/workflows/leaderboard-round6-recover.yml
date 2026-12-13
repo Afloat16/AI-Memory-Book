@@ -1,0 +1,173 @@
+name: Round6 receipt recovery (score only)
+on:
+  push:
+    branches: ['validation/leaderboard-round6-20261212']
+    paths: ['.github/workflows/leaderboard-round6-recover.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: leaderboard-round6-recover
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.ref == 'refs/heads/validation/leaderboard-round6-20261212'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      artifact-digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 2ead7337d2f310a9d4621dbd926d282f31ab4148
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Afloat16/AI-Memory-Book
+          ref: 33b2dd402067dbedc42658830634a81fb6a18f99
+          path: scientific
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Markgatcha/memos
+          ref: aa01c7e9efddf81a2b0ab75747315ca7431a7ebc
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            docs/artifacts
+            LICENSE
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify exact original ZIP and predeclare one-nibble receipt-pin correction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/recovery" "$RUNNER_TEMP/recovery/raw" "$RUNNER_TEMP/recovery/new"
+          curl --fail --silent --show-error --location --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/Afloat16/AI-Memory-Book/actions/artifacts/16590007816/zip -o "$RUNNER_TEMP/recovery/original.zip"
+          python - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"recovery"
+          def sha(data): return hashlib.sha256(data).hexdigest()
+          def need(ok,msg):
+              if not ok: raise ValueError(msg)
+          z=p/"original.zip"
+          need(z.stat().st_size==113222 and sha(z.read_bytes())=="a443fcc275ea461ba3b8ffe327d641e981a3070c3d39a10070c77e453248a56e","Original ZIP identity")
+          names={"SHA256SUMS","input.log","install.log","models.log","score-1.log","trial-1.log","trial-1/completion.json","trial-1/retrieval.jsonl","trial-1/runtime.json","trial-1/started.json"}
+          with zipfile.ZipFile(z) as archive:
+              need(len(archive.infolist())==10 and set(archive.namelist())==names and archive.testzip() is None,"ZIP members")
+              sums=dict((name.removeprefix("./"),digest) for digest,name in (line.split(maxsplit=1) for line in archive.read("SHA256SUMS").decode().splitlines()))
+              need(set(sums)==names-{"SHA256SUMS"},"Checksum coverage")
+              for name in names:
+                  data=archive.read(name)
+                  if name!="SHA256SUMS": need(sha(data)==sums[name],"Member digest "+name)
+                  dst=p/"raw"/name
+                  dst.parent.mkdir(parents=True,exist_ok=True)
+                  dst.write_bytes(data)
+          here=pathlib.Path("benchmarks/reports/round6-20261212")
+          freeze=(here/"full-freeze.json").read_bytes()
+          need(sha(freeze)=="8a80f4ffdc013861a1eec044142724a76a1d09ab97bd511b8a3d9db0a545460c","Frozen protocol changed")
+          expected="d9065898e189fac37a02987b1f984e4f08e4c0ec683b1190a6f869e525beb51a"
+          actual="d9065898e189fac37a02987b1f984e4f08e4c0ec683b1190a6f869e525beb51e"
+          old=pathlib.Path("benchmarks/reports/round5-20261211/convomem-quality/full-regression/summary.json").read_bytes()
+          need(json.loads(freeze)["parentSummarySha256"]==expected and sha(old)==actual,"Exact known typo only")
+          need(json.loads(old)["allTrialRankingsIdentical"] is True,"Historical parity")
+          original=(here/"full_score.mjs").read_text()
+          before='need(sha(oldSummaryRaw)===freeze.parentSummarySha256,"Historical summary changed");'
+          after='need(freeze.parentSummarySha256==="'+expected+'"&&sha(oldSummaryRaw)==="'+actual+'","Historical summary changed (explicit receipt-pin correction)");'
+          need(original.count(before)==1,"Single correction anchor")
+          corrected=original.replace(before,after)
+          (here/"recovery_score.mjs").write_text(corrected)
+          receipt={"originalRun":48911948190,"originalArtifact":16590007816,"zipSha256":sha(z.read_bytes()),"verifiedMembers":sums,"originalFreezeSha256":sha(freeze),"oldRecordedSummarySha256":expected,"actualSummarySha256":actual,"summaryGitBlob":"cdf09b3d93aff7d6f3ed32141743f8334206def1","scientificSource":"2ead7337d2f310a9d4621dbd926d282f31ab4148","originalScoringScriptSha256":sha(original.encode()),"recoveryScoringScriptSha256":sha(corrected.encode()),"newModelInference":0,"scope":"Only exact historical summary pin typo corrected; original frozen protocol, raw rankings, scoring metric and gate unchanged."}
+          (p/"new"/"correction.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          (p/"new"/"recovery_score.mjs").write_text(corrected)
+          print(json.dumps(receipt,indent=2))
+          PY
+      - name: Recreate pinned inputs and run original metric on the existing complete trial
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/recovery"
+          python scientific/benchmarks/reports/round4-20261211/convomem/prepare_inputs.py --cache "$RUNNER_TEMP/round6-recovery-cache" --memos upstream 2>&1 | tee "$p/new/input.log"
+          node --check benchmarks/reports/round6-20261212/recovery_score.mjs
+          node benchmarks/reports/round6-20261212/recovery_score.mjs "$RUNNER_TEMP/round6-recovery-cache" "$p/raw" 1 2>&1 | tee "$p/new/score.log"
+          cp "$p/raw/trial-1/audit.json" "$p/new/audit.json"
+          cp "$p/raw/trial-1/scored.json" "$p/new/scored.json"
+          if python -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1]))["gatePassed"] else 1)' "$p/new/audit.json"; then
+            echo "First gate passed; exactly two repeats remain required, not performed in this score-only recovery." | tee "$p/new/decision.txt"
+          else
+            echo "First gate failed; stop this candidate as originally frozen, no repeats." | tee "$p/new/decision.txt"
+            node benchmarks/reports/round6-20261212/recovery_score.mjs "$RUNNER_TEMP/round6-recovery-cache" "$p/raw" summary 2>&1 | tee "$p/new/summary.log"
+            cp "$p/raw/summary.json" "$p/new/summary.json"
+          fi
+      - name: Hash new receipts without modifying original ZIP
+        if: always()
+        shell: bash
+        run: |
+          if test -d "$RUNNER_TEMP/recovery/new"; then
+            cd "$RUNNER_TEMP/recovery/new"
+            find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: upload
+        if: always()
+        with:
+          name: round6-recovered-score-${{ github.run_id }}
+          path: ${{ runner.temp }}/recovery/new/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: recover
+    if: always() && github.repository == 'Afloat16/AI-Memory-Book' && github.ref == 'refs/heads/validation/leaderboard-round6-20261212'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Preserve original exact ZIP and recovery artifact, non-force push only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECOVERY_ID: ${{ needs.recover.outputs.artifact-id }}
+          RECOVERY_DIGEST: ${{ needs.recover.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest=benchmarks/reports/round6-20261212/full-recovery-20261213
+          test ! -e "$dest"
+          mkdir "$dest"
+          curl --fail --silent --show-error --location --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/Afloat16/AI-Memory-Book/actions/artifacts/16590007816/zip -o "$dest/original-48911948190.zip"
+          echo "a443fcc275ea461ba3b8ffe327d641e981a3070c3d39a10070c77e453248a56e  $dest/original-48911948190.zip" | sha256sum -c -
+          if [[ "$RECOVERY_ID" =~ ^[0-9]+$ && "$RECOVERY_DIGEST" =~ ^[a-f0-9]{64}$ ]]; then
+            curl --fail --silent --show-error --location --max-time 120 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Afloat16/AI-Memory-Book/actions/artifacts/$RECOVERY_ID/zip" -o "$dest/recovered-score.zip"
+            echo "$RECOVERY_DIGEST  $dest/recovered-score.zip" | sha256sum -c -
+            python - "$dest" <<'PY'
+          import hashlib,pathlib,sys,zipfile
+          p=pathlib.Path(sys.argv[1])
+          with zipfile.ZipFile(p/"recovered-score.zip") as z:
+              names=z.namelist()
+              allowed={"SHA256SUMS","correction.json","recovery_score.mjs","input.log","score.log","audit.json","scored.json","decision.txt","summary.log","summary.json"}
+              if len(names)!=len(set(names)) or not set(names)<=allowed or "SHA256SUMS" not in names: raise ValueError("Unexpected archive members")
+              sums=dict((name.removeprefix("./"),digest) for digest,name in (line.split(maxsplit=1) for line in z.read("SHA256SUMS").decode().splitlines()))
+              if set(sums)!=set(names)-{"SHA256SUMS"}: raise ValueError("Incomplete member hashes")
+              for name,digest in sums.items():
+                  raw=z.read(name)
+                  if hashlib.sha256(raw).hexdigest()!=digest: raise ValueError(name)
+                  if name in {"correction.json","recovery_score.mjs","audit.json","decision.txt","summary.json"}: (p/name).write_bytes(raw)
+          PY
+          fi
+          (cd "$dest"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$dest"
+          git commit -m "Archive Round6 original failed scoring attempt and exact recovery receipts"
+          git push origin HEAD:refs/heads/validation/leaderboard-round6-20261212
