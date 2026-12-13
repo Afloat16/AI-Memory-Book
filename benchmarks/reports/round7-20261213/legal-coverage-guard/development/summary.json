@@ -1,0 +1,150 @@
+{
+  "completed_at_utc": "2026-12-13T05:28:26.773146+00:00",
+  "seconds": 28.690204890000132,
+  "plan_sha256": "22509af90dad18740a8a1f653ca61a1dfdeb5eb64a58ceb3ad2b07cfdadf3ac2",
+  "baseline_all267_exact_parity_before_candidates": true,
+  "source_hashes_unchanged": true,
+  "results": {
+    "baseline": {
+      "questions": 267,
+      "score": 0.8778526631968395,
+      "groups": {
+        "privacy_qa": {
+          "questions": 72,
+          "score": 0.8063543838930447
+        },
+        "contractnli": {
+          "questions": 68,
+          "score": 1.0
+        },
+        "maud": {
+          "questions": 57,
+          "score": 0.8328789459824159
+        },
+        "cuad": {
+          "questions": 70,
+          "score": 0.8693577930322747
+        }
+      },
+      "positive_overlap": 251,
+      "complete_coverage": 171,
+      "max_tokens": 4096,
+      "paired_vs_v2": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 267,
+        "mean_delta": 0.0
+      }
+    },
+    "guard-frontload-150": {
+      "questions": 267,
+      "score": 0.8807298613177945,
+      "groups": {
+        "privacy_qa": {
+          "questions": 72,
+          "score": 0.8086651316816537
+        },
+        "contractnli": {
+          "questions": 68,
+          "score": 1.0
+        },
+        "maud": {
+          "questions": 57,
+          "score": 0.8354701917989947
+        },
+        "cuad": {
+          "questions": 70,
+          "score": 0.8758454651175626
+        }
+      },
+      "positive_overlap": 251,
+      "complete_coverage": 173,
+      "max_tokens": 4096,
+      "paired_vs_v2": {
+        "wins": 6,
+        "losses": 8,
+        "ties": 253,
+        "mean_delta": 0.0028771981209550603
+      }
+    },
+    "guard-sqrt-relevance": {
+      "questions": 267,
+      "score": 0.8812357466487704,
+      "groups": {
+        "privacy_qa": {
+          "questions": 72,
+          "score": 0.8144037946863407
+        },
+        "contractnli": {
+          "questions": 68,
+          "score": 1.0
+        },
+        "maud": {
+          "questions": 57,
+          "score": 0.8305813081220222
+        },
+        "cuad": {
+          "questions": 70,
+          "score": 0.8758533796407126
+        }
+      },
+      "positive_overlap": 251,
+      "complete_coverage": 173,
+      "max_tokens": 4096,
+      "paired_vs_v2": {
+        "wins": 7,
+        "losses": 7,
+        "ties": 253,
+        "mean_delta": 0.00338308345193085
+      }
+    }
+  },
+  "guard": {
+    "guard-frontload-150": {
+      "decisions": 267,
+      "adopted": 161,
+      "fallbacks": 106,
+      "changed_from_v2": 86,
+      "reasons": {
+        "adopt_all_baseline_query_anchors_preserved": 161,
+        "fallback_missing_baseline_query_anchors": 100,
+        "fallback_no_baseline_query_anchors": 6
+      },
+      "baseline_anchor_counts_by_kind": {
+        "query_term": 14359
+      },
+      "adaptive_omitted_anchor_counts_by_kind": {
+        "query_term": 476
+      },
+      "final_output_omitted_baseline_anchor_count": 0
+    },
+    "guard-sqrt-relevance": {
+      "decisions": 267,
+      "adopted": 168,
+      "fallbacks": 99,
+      "changed_from_v2": 93,
+      "reasons": {
+        "adopt_all_baseline_query_anchors_preserved": 168,
+        "fallback_missing_baseline_query_anchors": 93,
+        "fallback_no_baseline_query_anchors": 6
+      },
+      "baseline_anchor_counts_by_kind": {
+        "query_term": 14359
+      },
+      "adaptive_omitted_anchor_counts_by_kind": {
+        "query_term": 341
+      },
+      "final_output_omitted_baseline_anchor_count": 0
+    }
+  },
+  "eligible_policies": [
+    "guard-frontload-150"
+  ],
+  "selected_policy": "guard-frontload-150",
+  "development_gate_passed": true,
+  "promotion_authorized": false,
+  "status": "DEVELOPMENT_ONLY_PASS_WAIT_ROOT_FULL_FREEZE",
+  "exposure": "Second post-diagnostic development experiment; public267 repeatedly used. No independent/generalization validation.",
+  "execution_scope": "Source-ranker replay only; full776 must be separately frozen by root. No full evaluation or store ingestion here.",
+  "previous_allocation_failures_remain_rejected": true
+}

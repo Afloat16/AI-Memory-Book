@@ -1,0 +1,87 @@
+{
+  "created_at_utc": "2026-12-13T05:27:38.164034+00:00",
+  "base_commit": "2a1e4716435a14b17bce87f3c7d37483e80cd46c",
+  "experiment": "Second post-diagnostic development experiment: source occurrence coverage guard",
+  "hypothesis": "Adaptive allocation can delete specific source occurrences of query terms that v2 already covers while leaving the same term elsewhere. A conservative guard may retain useful adaptive allocations only when all baseline query occurrence intervals remain covered. This is not a claim that query-cue preservation guarantees gold coverage.",
+  "policies": [
+    "guard-frontload-150",
+    "guard-sqrt-relevance"
+  ],
+  "policy_formulas": {
+    "shared_guard": "Find whole word matches in the full original source using unchanged v2 Porter keyword normalization, plus exact query-number matches. Keep only complete original occurrences contained in v2 selected spans. Adopt the unchanged adaptive allocation iff at least one such baseline anchor exists and every baseline occurrence remains wholly inside at least one adaptive span; otherwise return exact v2. No term-count/set-only substitute, no local parameter tuning.",
+    "guard-frontload-150": "Shared guard around the previously frozen frontload-150 allocation; original1.5 factor unchanged.",
+    "guard-sqrt-relevance": "Shared guard around the previously frozen sqrt-relevance allocation; original sqrt/clip0.75..1.5 parameters unchanged."
+  },
+  "source_hashes": {
+    "benchmarks/reports/round7-20261213/legal/allocation_candidate.py": "dc9048b3122b146a7f9359d89054f21f881b6f105dc3a84cebb4df86cc3caf8b",
+    "benchmarks/reports/round7-20261213/legal/run_development.py": "0ab85e88120c66cc2828bf8c6639da7b089615443ed2f38ef1e46b8b3f019ac0",
+    "benchmarks/reports/round7-20261213/legal/test_allocation_contracts.py": "f4ba1c857170c5bf8de7da91abd4c808019f96673630abd8d0a8c162e53ec30b",
+    "benchmarks/amb_sections_v2_provider.py": "8773283ef97feee25842b5ea3b7897a2ea866ebb1cfbdd717d728300d4092efb",
+    "benchmarks/amb_sections_provider.py": "035bf2b0184c9ecc9d599a85ddda7e2c709264cd58add1650911a3cfb06ac4e4",
+    "benchmarks/reports/amb-20261210/optional-imports.patch": "7b2aad690e11da07f0a13922a9f42f2b48c096b2f30392bbc1f984032b611185",
+    "benchmarks/reports/round7-20261213/legal-coverage-guard/coverage_guard.py": "04a1d3816f4b246b45789a89fbf348f8dfcd0b080127819acb8fd017a5ec11da",
+    "benchmarks/reports/round7-20261213/legal-coverage-guard/run_development.py": "56ae8eceecccba0f5f130d87da4e2d0b13096c479891ad301f0b1a6d61f0be0e",
+    "benchmarks/reports/round7-20261213/legal-coverage-guard/test_guard_contracts.py": "db6b3535c4c3e429a255d76d52c1d0a75b526c2b0024d0a1fa978219f4a42cbc",
+    "benchmarks/reports/round7-20261213/legal-coverage-guard/audit_decision.py": "062246445d1b4f072aaae2fb555d7cd8f5305eea4b93c433b5b167d37331b000"
+  },
+  "evidence_hashes": {
+    "benchmarks/reports/round7-20261213/legal/plan.json": "827c7794a1eae84713645d395756407a7cff5b60ae7b2ad12c114f84698b06a6",
+    "benchmarks/reports/round7-20261213/legal/development/summary.json": "8312c18a25d3e4ca0959bc9097e70ddda1fbb58e0e324dcccbe67042d205fa10",
+    "benchmarks/reports/round7-20261213/legal/upstream-optional-imports.diff": "7b2aad690e11da07f0a13922a9f42f2b48c096b2f30392bbc1f984032b611185",
+    "benchmarks/reports/round7-20261213/legal/upstream-setup-source-changes.json": "8a3756806380f6f4e55579b35cccf4a3cf6ef144bdf70ac249617e3bdb111394",
+    "benchmarks/reports/round7-20261213/legal-coverage-guard/diagnose_source_coverage.py": "3cae2563b7a9ebd7e5f7d8e4ebac056d8c4b9f242aa830dc7530b6e3f025c9c8",
+    "benchmarks/reports/round7-20261213/legal-coverage-guard/source-loss-diagnosis.json": "05427fbac6090d4f9f0aaf5552204be8fe1bc8eb90f28d90f58b1a47028ee05b",
+    "benchmarks/reports/round7-20261213/legal-coverage-guard/contracts.json": "fd0e3f08d29ea34955766bbae4ab6a6aa7d3f1460f7a138e5f5a0093bb78dad8",
+    "benchmarks/reports/round7-20261213/legal-coverage-guard/runtime.json": "d11293f64ccb7cb74481dec6ad07cdf0c308d4d6e8a9d62676011f809f63a7cb"
+  },
+  "upstream_source_hashes": {
+    "src/memory_bench/dataset/knowledge.py": "03b703333e733ca714a6e3278eb53d4d7c17984f69399eb1f74af7c446e91adf",
+    "src/memory_bench/dataset/knowledge_data.py": "ebfdd7d60947b9425ed96374e332898cac80b6f71b4e96acb8c733da278f88bd",
+    "src/memory_bench/memory/ai_memory_book_sections.py": "035bf2b0184c9ecc9d599a85ddda7e2c709264cd58add1650911a3cfb06ac4e4",
+    "src/memory_bench/memory/ai_memory_book_passage.py": "b72933838a0d9ae9bfdb2452d497802ff5bfba70cf6432629c3b40d2b75803ea",
+    "src/memory_bench/memory/ai_memory_book_routed.py": "eba07887cab3b696ec0238df32337a8b152401d4c719820028e4ea015cf5c87d",
+    "src/memory_bench/memory/ai_memory_book.py": "ad2b03274baf6b6a4bf4c821799c3313e90b6f9dc803cc3684c052df8eaf475f",
+    "src/memory_bench/models.py": "cb4f3414f2bd20d930dde5ece8ded617d0738742335850f42e06fc0b8f028108"
+  },
+  "upstream_setup_modified_sha256": {
+    "src/memory_bench/memory/hybrid_search.py": "5cbb2f3d2c37fdd49d78e34e358388267238d9afa335deb7d8dc5fa6f6203344",
+    "src/memory_bench/memory/mem0.py": "775460a2937a6d07791ab14ae779c99a57d7b6404e609434d052f7d8b3d7ac5c"
+  },
+  "upstream_identity": "Previously recorded source revision100c6c0725645b2a3199bf972fb0ad42ded1d0bd, seven actual source SHA256 values, plus exact optional-import patch and two modified-file hashes. No current Git HEAD claimed.",
+  "benchmark_data_hashes": {
+    "legalbench_rag/benchmarks/contractnli.json": "bc60963c4880e3db3141e96f3a7b75e1dbe195cba8f10f0658872f43430fc77a",
+    "legalbench_rag/benchmarks/cuad.json": "8e0405b15fb8869c631da424372b488e274f253a81634b78803b21c72c0601f9",
+    "legalbench_rag/benchmarks/maud.json": "82ef159b87f73a9c68e7143fac88bf47ac212713b56617d7e87d6f1f0a781daf",
+    "legalbench_rag/benchmarks/privacy_qa.json": "12c7afcb0e6e84cdff59914495c3bce005d10bb4665cae12b64a9b57af8fb7b6"
+  },
+  "split_sha256": "f0d0e193eca3911785ff09beb55b9591332f29e2e508445538182a99b320eb95",
+  "corpus_archive_sha256": "27431be37db9b1db23f8ab790a42d076adb1f72d7f9e7562e36a10573405f88d",
+  "corpus_archive_bytes": 90591976,
+  "development_queries": 267,
+  "historical_check_queries": 509,
+  "full_queries": 776,
+  "original_documents": 714,
+  "k": 5,
+  "joined_cl100k_token_budget": 4096,
+  "filename_profile": "neutral: document.filename == document.id + .txt; filenames and IDs not passed to allocation",
+  "baseline_gate": "Before any guard candidate, completely rerun v2 on fixed267 in original order; every id/group/score/correct/route/spans/tokens/reason field must exactly match frozen aliases-development. Verify all714 original document hashes, four benchmark file hashes and all source/setup pins.",
+  "selection_gate": "Exactly two declared guards. Overall dev267 mean must exceed control by>1e-12 and each of the four group means must be>=control-1e-12. Highest eligible mean wins, then frozen policy order. Preserve every adoption/fallback reason and individual anchor interval. No more candidates or retuning after scores.",
+  "future_full_gate": "No full776 or509 rerun authorized here. Report passing guard to root and wait for separately frozen full regression plan. Any eventual score promotion also needs fresh official provider/store verification.",
+  "prohibited_ranker_inputs": "No query IDs, gold spans, expected answers, group labels, filenames or internal document IDs. Source-only allocator receives only original text/index, question text and caller limits.",
+  "audit": "Every candidate saves all267 source-only guard receipts: baseline/adaptive spans, query stems/numbers, original occurrence offsets, retention flags, counts bykind, reasons, and chosen output. Receipt IDs are attached only outside guard for audit joining.",
+  "synthetic_contracts": {
+    "passed": 14,
+    "sha256": "fd0e3f08d29ea34955766bbae4ab6a6aa7d3f1460f7a138e5f5a0093bb78dad8",
+    "benchmark_data_loaded": false
+  },
+  "diagnostic_basis": {
+    "existing_failed_policy_question_pairs": 14,
+    "pairs_losing_specific_query_occurrences": 8,
+    "pairs_losing_any_distinct_query_term": 1,
+    "guard_scores_seen_before_freeze": false,
+    "boundary_refinement": "Read-only initial diagnostic matched within selected slices. Actual guard deliberately matches whole original-source words first, then tests complete interval containment, preventing clipped half-words from becoming anchors. This semantics is covered by independent synthetic fixtures."
+  },
+  "runtime": "Existing isolated Python3.12.16/native memory_book/tiktoken0.12.0; unchanged official scorer; zero model inference/API/new installations. Source-ranker replay, not native-store ingestion.",
+  "exposure": "Second development experiment after observing both first-stage failures and their MAUD losses. All public267 questions have been repeatedly used. Selection evidence only, not an independent validation or new generalization result; historical776/509 are also exposed.",
+  "previous_failures": "Both earlier unguarded allocation candidates permanently remain rejected under their original preregistered gate. Original plans, source, scores and decision unchanged."
+}
