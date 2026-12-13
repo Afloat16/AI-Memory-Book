@@ -1,0 +1,52 @@
+{
+  "created_at_utc": "2026-12-13T04:55:32.986255+00:00",
+  "base_commit": "5db3cde538c1502ef8ed966885c0c3a438651174",
+  "hypothesis": "Equal-width v2 excerpts may allocate too little context to unusually relevant regions. Two variable-width policies preserve v2 source routing, source scoring and density adjustment while reallocating the same total token budget among at most five disjoint original-source excerpts. This differs from the rejected uniform passage-count reductions, distance penalties and boundary alignment.",
+  "policies": [
+    "frontload-150",
+    "sqrt-relevance"
+  ],
+  "policy_formulas": {
+    "frontload-150": "First remaining slot weight 1.5 and all later slots weight1; after first output use original equal-width allocation. Up to five slots, no new score or boundary feature.",
+    "sqrt-relevance": "At each step form up to remaining-slot-count highest-ranked feasible source centers separated by one nominal width. Merits are sqrt(nonnegative unchanged adjusted v2 scores); allocate nominal*clip(first_merit/mean_merit,0.75,1.5), reserve at least one token position per later slot, and retain exact joined-token checks. Zero merits use nominal width."
+  },
+  "source_hashes": {
+    "benchmarks/reports/round7-20261213/legal/allocation_candidate.py": "dc9048b3122b146a7f9359d89054f21f881b6f105dc3a84cebb4df86cc3caf8b",
+    "benchmarks/reports/round7-20261213/legal/run_development.py": "0ab85e88120c66cc2828bf8c6639da7b089615443ed2f38ef1e46b8b3f019ac0",
+    "benchmarks/reports/round7-20261213/legal/test_allocation_contracts.py": "f4ba1c857170c5bf8de7da91abd4c808019f96673630abd8d0a8c162e53ec30b",
+    "benchmarks/amb_sections_v2_provider.py": "8773283ef97feee25842b5ea3b7897a2ea866ebb1cfbdd717d728300d4092efb",
+    "benchmarks/amb_sections_provider.py": "035bf2b0184c9ecc9d599a85ddda7e2c709264cd58add1650911a3cfb06ac4e4",
+    "benchmarks/reports/amb-20261210/optional-imports.patch": "7b2aad690e11da07f0a13922a9f42f2b48c096b2f30392bbc1f984032b611185"
+  },
+  "upstream_source_hashes": {
+    "src/memory_bench/dataset/knowledge.py": "03b703333e733ca714a6e3278eb53d4d7c17984f69399eb1f74af7c446e91adf",
+    "src/memory_bench/dataset/knowledge_data.py": "ebfdd7d60947b9425ed96374e332898cac80b6f71b4e96acb8c733da278f88bd",
+    "src/memory_bench/memory/ai_memory_book_sections.py": "035bf2b0184c9ecc9d599a85ddda7e2c709264cd58add1650911a3cfb06ac4e4",
+    "src/memory_bench/memory/ai_memory_book_passage.py": "b72933838a0d9ae9bfdb2452d497802ff5bfba70cf6432629c3b40d2b75803ea",
+    "src/memory_bench/memory/ai_memory_book_routed.py": "eba07887cab3b696ec0238df32337a8b152401d4c719820028e4ea015cf5c87d",
+    "src/memory_bench/memory/ai_memory_book.py": "ad2b03274baf6b6a4bf4c821799c3313e90b6f9dc803cc3684c052df8eaf475f",
+    "src/memory_bench/models.py": "cb4f3414f2bd20d930dde5ece8ded617d0738742335850f42e06fc0b8f028108"
+  },
+  "upstream_commit": "100c6c0725645b2a3199bf972fb0ad42ded1d0bd",
+  "split_sha256": "f0d0e193eca3911785ff09beb55b9591332f29e2e508445538182a99b320eb95",
+  "corpus_archive_sha256": "27431be37db9b1db23f8ab790a42d076adb1f72d7f9e7562e36a10573405f88d",
+  "corpus_archive_bytes": 90591976,
+  "development_queries": 267,
+  "historical_check_queries": 509,
+  "full_queries": 776,
+  "original_documents": 714,
+  "k": 5,
+  "joined_cl100k_token_budget": 4096,
+  "filename_profile": "neutral: document.filename == document.id + .txt; filenames and IDs not passed to allocation",
+  "baseline_gate": "First replay all 267 unchanged v2 development rows. Every id/group/score/correct/route/span/token/reason field must equal archived aliases-development before any candidate is evaluated. Original full714 document content hashes and official source hashes must match.",
+  "selection_gate": "Exactly these two candidates; strict improvement in 267 mean and non-regression of each of four group means, tolerance1e-12. Highest mean wins, then declared policy order. No added policies or retuning after scores. If none passes, stop without full check.",
+  "future_full_gate": "Only a passing candidate may be separately frozen before one unchanged complete776 historical check. Require full mean strict improvement, historical509 mean non-regression, and all four complete group means non-regression. Actual fresh native provider ingestion and official CLI/source/store parity remain required before any new submitted score. No external promotion authorized by this development screen.",
+  "prohibited_ranker_inputs": "No query IDs, gold spans, expected answers, group labels, filenames or internal document IDs. Source-only allocator receives only original text/index, question text and caller limits.",
+  "runtime": "Python3.12.16, native memory_book backend, tiktoken0.12.0, frozen original official scorer; no paid services, model inference or API calls. Source-ranker replay, not fresh store ingestion.",
+  "exposure": "All public benchmark questions previously exposed. Development267 is selection; full776/509 are historical regression, not hidden or independent samples.",
+  "synthetic_contracts": {
+    "passed": 13,
+    "sha256": "88958728fa6fbebe6dd2c8ea843c67c48ec523e73ed82bcd3e908b85e16d2a0f"
+  },
+  "data_preparation": "Public original archive from official authors README matched frozen SHA and exact length. Initial request was blocked before source provenance verification; after exact official public link verification download was authorized. No private account or authentication used."
+}

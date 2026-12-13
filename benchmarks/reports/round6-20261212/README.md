@@ -20,3 +20,7 @@ The public standard runner job has a 10-minute limit and retains the full
 ranking and per-question scoring receipts (including failed candidates), but
 does not upload raw input texts or model files. The prior scientific and
 submission records are preserved without alteration.
+
+## Full result recovered on 2026-12-13
+
+The complete candidate **failed** the original first-trial gate. The score-only checksum correction is verified, the independent audit passes, and the conditional repeats are stopped. Current external best scores remain unchanged. See [FINAL-RESULT.md](FINAL-RESULT.md) for exact results, preserved losses and the cross-host prefix drift.

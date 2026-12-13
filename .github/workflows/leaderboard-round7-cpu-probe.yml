@@ -1,0 +1,79 @@
+name: Round7 fixed synthetic cross-CPU model probe
+on:
+  push:
+    branches: ['validation/leaderboard-round6-20261212']
+    paths:
+      - 'benchmarks/reports/round7-20261213/portable-model/cpu_probe.py'
+      - 'benchmarks/reports/round7-20261213/portable-model/synthetic-probe.json'
+      - '.github/workflows/leaderboard-round7-cpu-probe.yml'
+permissions:
+  contents: read
+concurrency:
+  group: leaderboard-round7-cpu-probe
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.ref == 'refs/heads/validation/leaderboard-round6-20261212'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONHASHSEED: '0'
+      ORT_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /benchmarks/reports/round7-20261213/portable-model/
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12.16'
+      - name: Install fixed numeric runtime only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -- "$RUNNER_TEMP/round7-cpu-probe"
+          git rev-parse HEAD > "$RUNNER_TEMP/round7-cpu-probe/source-commit.txt"
+          python -m pip install numpy==2.4.3 onnxruntime==1.24.3 tokenizers==0.22.2 2>&1 | tee "$RUNNER_TEMP/round7-cpu-probe/install.log"
+      - name: Download verified fixed cross-encoders without embedding or core
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/round7-probe-models" "$RUNNER_TEMP/round7-cpu-probe/download-receipt.json" <<'PYCODE' 2>&1 | tee "$RUNNER_TEMP/round7-cpu-probe/download.log"
+          import json, sys
+          from pathlib import Path
+          base=Path('benchmarks/reports/round7-20261213/portable-model').resolve()
+          sys.path.insert(0,str(base))
+          from cpu_probe import download_crossencoders
+          receipt=download_crossencoders(base/'models.json',Path(sys.argv[1]))
+          with Path(sys.argv[2]).open('x') as out:
+              json.dump(receipt,out,indent=2)
+              out.write('\n')
+          PYCODE
+      - name: Record all fixed synthetic logits and actual CPU settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B benchmarks/reports/round7-20261213/portable-model/cpu_probe.py \
+            --catalog benchmarks/reports/round7-20261213/portable-model/models.json \
+            --model-root "$RUNNER_TEMP/round7-probe-models" \
+            --output "$RUNNER_TEMP/round7-cpu-probe/observation" 2>&1 | tee "$RUNNER_TEMP/round7-cpu-probe/probe.log"
+      - name: Hash all recorded observations including failed attempts
+        if: always()
+        shell: bash
+        run: |
+          if test -d "$RUNNER_TEMP/round7-cpu-probe"; then
+            cd "$RUNNER_TEMP/round7-cpu-probe"
+            find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round7-cpu-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/round7-cpu-probe/
+          if-no-files-found: warn
+          retention-days: 30
