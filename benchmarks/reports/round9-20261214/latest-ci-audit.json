@@ -1,0 +1,204 @@
+{
+  "schema": "round9-latest-ci-audit-v1",
+  "checked_date": "2026-12-14",
+  "tested_pr_head": "704de2a6c8ac96572c593d1cd25323dfd38291cc",
+  "ci_checkout_merge": "f304d54bdb06df75eb6b124c52f9a78f0ca5cbbc",
+  "then_base": "f128f3094f839942e6755fb8c629ed5b8a6d7714",
+  "new_main_baseline": {
+    "commit": "54b9f8b5e46ddbbaf9710fc5673bf009577af4b8",
+    "merged_at": "2026-12-14T13:08:40Z",
+    "evidence_source": "Parent agent's later live PR observation, after the child audit's initial open/unmerged PR snapshot."
+  },
+  "workflows": [
+    {
+      "id": 49203398567,
+      "name": "Tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Afloat16/AI-Memory-Book/actions/runs/49203398567"
+    },
+    {
+      "id": 49203398894,
+      "name": "AMB CPU retrieval and source audit",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Afloat16/AI-Memory-Book/actions/runs/49203398894"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 151365951253,
+      "run_id": 49203398567,
+      "name": "reader-browser",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151365951511,
+      "run_id": 49203398567,
+      "name": "container",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151365951522,
+      "run_id": 49203398567,
+      "name": "installers (macos-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151365951602,
+      "run_id": 49203398567,
+      "name": "installers (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151365951685,
+      "run_id": 49203398567,
+      "name": "core (3.13)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151365951721,
+      "run_id": 49203398567,
+      "name": "mcp",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151365951734,
+      "run_id": 49203398567,
+      "name": "core (3.14)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151365951785,
+      "run_id": 49203398567,
+      "name": "installers (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151365951837,
+      "run_id": 49203398567,
+      "name": "core (3.15)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151365951853,
+      "run_id": 49203398567,
+      "name": "core (3.10)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151365951935,
+      "run_id": 49203398567,
+      "name": "core (3.12)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151365951928,
+      "run_id": 49203398894,
+      "name": "locomo",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151365952242,
+      "run_id": 49203398894,
+      "name": "replay",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "all_jobs_succeeded": true,
+  "actual_new_ci_failure": false,
+  "coverage_gap": {
+    "issue": "All seven shared-ranking native contract tests are skipped by ordinary core and MCP discovery.",
+    "skip_reason": "install AMB with guarded/optimized adapters and tokens",
+    "evidence": {
+      "151365951935": {
+        "summary": [
+          "Ran 1964 tests in 55.862s",
+          "OK (skipped=228)"
+        ],
+        "optimized_contracts": [
+          "test_actual_provider_prepare_discards_old_source_index (test_amb_sections_optimized.SharedRankingTests.test_actual_provider_prepare_discards_old_source_index) ... skipped 'install AMB with guarded/optimized adapters and tokens'",
+          "test_actual_provider_scopes_sources_and_preserves_repeated_queries (test_amb_sections_optimized.SharedRankingTests.test_actual_provider_scopes_sources_and_preserves_repeated_queries) ... skipped 'install AMB with guarded/optimized adapters and tokens'",
+          "test_exact_receipts_across_source_and_budget_edges (test_amb_sections_optimized.SharedRankingTests.test_exact_receipts_across_source_and_budget_edges) ... skipped 'install AMB with guarded/optimized adapters and tokens'",
+          "test_invalid_limits_match_frozen_failures (test_amb_sections_optimized.SharedRankingTests.test_invalid_limits_match_frozen_failures) ... skipped 'install AMB with guarded/optimized adapters and tokens'",
+          "test_near_ties_duplicates_and_density_boundaries_keep_float_order (test_amb_sections_optimized.SharedRankingTests.test_near_ties_duplicates_and_density_boundaries_keep_float_order) ... skipped 'install AMB with guarded/optimized adapters and tokens'",
+          "test_query_and_normalizer_history_do_not_change_outputs (test_amb_sections_optimized.SharedRankingTests.test_query_and_normalizer_history_do_not_change_outputs) ... skipped 'install AMB with guarded/optimized adapters and tokens'",
+          "test_ranking_runs_once_only_when_needed (test_amb_sections_optimized.SharedRankingTests.test_ranking_runs_once_only_when_needed) ... skipped 'install AMB with guarded/optimized adapters and tokens'"
+        ]
+      },
+      "151365951721": {
+        "summary": [
+          "Ran 1964 tests in 81.108s",
+          "OK (skipped=82)"
+        ],
+        "optimized_contracts": [
+          "test_actual_provider_prepare_discards_old_source_index (test_amb_sections_optimized.SharedRankingTests.test_actual_provider_prepare_discards_old_source_index) ... skipped 'install AMB with guarded/optimized adapters and tokens'",
+          "test_actual_provider_scopes_sources_and_preserves_repeated_queries (test_amb_sections_optimized.SharedRankingTests.test_actual_provider_scopes_sources_and_preserves_repeated_queries) ... skipped 'install AMB with guarded/optimized adapters and tokens'",
+          "test_exact_receipts_across_source_and_budget_edges (test_amb_sections_optimized.SharedRankingTests.test_exact_receipts_across_source_and_budget_edges) ... skipped 'install AMB with guarded/optimized adapters and tokens'",
+          "test_invalid_limits_match_frozen_failures (test_amb_sections_optimized.SharedRankingTests.test_invalid_limits_match_frozen_failures) ... skipped 'install AMB with guarded/optimized adapters and tokens'",
+          "test_near_ties_duplicates_and_density_boundaries_keep_float_order (test_amb_sections_optimized.SharedRankingTests.test_near_ties_duplicates_and_density_boundaries_keep_float_order) ... skipped 'install AMB with guarded/optimized adapters and tokens'",
+          "test_query_and_normalizer_history_do_not_change_outputs (test_amb_sections_optimized.SharedRankingTests.test_query_and_normalizer_history_do_not_change_outputs) ... skipped 'install AMB with guarded/optimized adapters and tokens'",
+          "test_ranking_runs_once_only_when_needed (test_amb_sections_optimized.SharedRankingTests.test_ranking_runs_once_only_when_needed) ... skipped 'install AMB with guarded/optimized adapters and tokens'"
+        ]
+      }
+    },
+    "qualification": "The independent Round8 seven-test native run remains valid. Thirteen green CI jobs do not mean the seven optional tests execute in those jobs."
+  },
+  "frozen_replay_scope": {
+    "locomo": {
+      "job_id": 151365951928,
+      "entrypoint": "benchmarks/replay_memos.sh",
+      "memos_commit": "2f461a23f7c9abf92f3d7d483edf39e18700ba53",
+      "memory_book_commit": "856775d4e0d7fde81fb7ccc922b9922dff2cdd7f",
+      "repetitions": 3,
+      "native": {
+        "hit": 0.6614530776992936,
+        "macro_recall": 0.6098867934075204,
+        "all_evidence": 0.565590312815338
+      },
+      "context": {
+        "hit": 0.8249243188698284,
+        "macro_recall": 0.7720012616260346,
+        "all_evidence": 0.7260343087790111
+      },
+      "ordered_repetitions_identical": true
+    },
+    "amb": {
+      "job_id": 151365952242,
+      "entrypoint": "benchmarks/replay_amb.sh",
+      "upstream_commit": "100c6c0725645b2a3199bf972fb0ad42ded1d0bd",
+      "provider_tests": 48,
+      "skips": 0,
+      "identity_assertions": {
+        "active": 43,
+        "structural": 25,
+        "trivially_empty": 9,
+        "total": 77
+      },
+      "legalbench_provider": "ai-memory-book-passage",
+      "legalbench_mean_character_recall": 0.7841957493193175,
+      "legalbench_questions": 776
+    },
+    "qualification": "These are successful frozen historical reproductions, not new guarded/shared-ranking evaluations. Their old scores must not be described as a regression of the current candidate."
+  },
+  "next_change": "Keep frozen replay scripts unchanged; add an independent current-checkout native contract gate with all 52 upstream guarded-provider tests, seven shared-ranking tests and 13 new batched-anchor tests. Every skip, missing test, import error and absent native backend must fail.",
+  "audit_execution": {
+    "new_provider_tests": 0,
+    "new_benchmarks": 0,
+    "new_scorer_calls": 0,
+    "workflow_reruns": 0
+  }
+}
