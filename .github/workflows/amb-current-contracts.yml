@@ -1,0 +1,117 @@
+name: AMB current native provider contracts
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'setup.py'
+      - 'pyproject.toml'
+      - 'benchmarks/amb_*.py'
+      - 'benchmarks/run_amb_current_contracts.py'
+      - 'benchmarks/reports/amb-20261210/retrieval-requirements.txt'
+      - 'benchmarks/reports/amb-20261210/upstream-constraints.txt'
+      - 'benchmarks/reports/amb-20261210/optional-imports.patch'
+      - 'tests/test_amb*.py'
+      - 'tests/fixtures/**'
+      - '.github/workflows/amb-current-contracts.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'setup.py'
+      - 'pyproject.toml'
+      - 'benchmarks/amb_*.py'
+      - 'benchmarks/run_amb_current_contracts.py'
+      - 'benchmarks/reports/amb-20261210/retrieval-requirements.txt'
+      - 'benchmarks/reports/amb-20261210/upstream-constraints.txt'
+      - 'benchmarks/reports/amb-20261210/optional-imports.patch'
+      - 'tests/test_amb*.py'
+      - 'tests/fixtures/**'
+      - '.github/workflows/amb-current-contracts.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amb-current-contracts-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  current-native-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MEMORY_BOOK_BUILD_NATIVE: '1'
+      MEMORY_BOOK_TEXT_BACKEND: native
+      AI_MEMORY_BOOK_REPO: ${{ github.workspace }}
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONOPTIMIZE: '0'
+      CC: gcc
+      LDSHARED: gcc -shared
+    steps:
+      - name: Initialize failure evidence
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          temporary = Path(os.environ['RUNNER_TEMP'])
+          output = temporary / 'amb-current-contracts-report'
+          with Path(os.environ['GITHUB_ENV']).open('a') as environment:
+              environment.write(f'REPORT_ROOT={output}\n')
+              environment.write(f'TIKTOKEN_CACHE_DIR={temporary / "amb-current-contracts-tokenizer"}\n')
+          output.mkdir(parents=True, exist_ok=False)
+          (output / 'workflow-started.json').write_text(json.dumps({
+              'status': 'STARTED', 'repository': os.environ['GITHUB_REPOSITORY'],
+              'event_sha': os.environ['GITHUB_SHA'], 'run_id': os.environ['GITHUB_RUN_ID'],
+              'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+          }, indent=2) + '\n', encoding='utf-8')
+          PY
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/
+            /benchmarks/amb_*.py
+            /benchmarks/run_amb_current_contracts.py
+            /benchmarks/reports/amb-20261210/retrieval-requirements.txt
+            /benchmarks/reports/amb-20261210/upstream-constraints.txt
+            /benchmarks/reports/amb-20261210/optional-imports.patch
+            /tests/test_amb*.py
+            /tests/fixtures/
+            /setup.py
+            /pyproject.toml
+            /README.md
+            /LICENSE
+            /.github/workflows/amb-current-contracts.yml
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12.16'
+      - name: Check collection and zero-skip failure gates
+        run: |
+          set -o pipefail
+          python -B -m unittest discover -s tests -p test_amb_current_contracts_runner.py -v 2>&1 | tee "$REPORT_ROOT/gate-tests.log"
+      - name: Install pinned dependencies and current native core
+        run: |
+          set -o pipefail
+          python -m pip install --no-cache-dir -r benchmarks/reports/amb-20261210/retrieval-requirements.txt -c benchmarks/reports/amb-20261210/upstream-constraints.txt setuptools==82.0.1 2>&1 | tee "$REPORT_ROOT/install-dependencies.log"
+          python -m pip install --no-cache-dir --no-deps --no-build-isolation --editable . 2>&1 | tee "$REPORT_ROOT/install-project.log"
+          python -m pip freeze --all > "$REPORT_ROOT/packages.txt"
+      - name: Prepare isolated upstream tests and current adapters
+        run: |
+          set -o pipefail
+          python -B benchmarks/amb_current_contracts_setup.py --project "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/amb-current-contracts-runtime" --receipt "$REPORT_ROOT/setup.json" 2>&1 | tee "$REPORT_ROOT/setup-console.log"
+      - name: Require all native contracts to run without skips
+        run: |
+          set -o pipefail
+          python -B benchmarks/run_amb_current_contracts.py --project "$GITHUB_WORKSPACE" --runtime "$RUNNER_TEMP/amb-current-contracts-runtime" --output "$REPORT_ROOT/contracts" --require-committed 2>&1 | tee "$REPORT_ROOT/contracts-console.log"
+      - name: Preserve successful and failed evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: amb-current-contracts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/amb-current-contracts-report
+          if-no-files-found: error
+          retention-days: 7

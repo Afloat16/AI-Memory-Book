@@ -1,0 +1,54 @@
+{
+  "schema": "ai-memory-book-round9-official-port-v1",
+  "preparation_only": true,
+  "official_runs_executed": 0,
+  "upstream_commit": "595afd0c78c6721339880a2145b8087db6081310",
+  "provider_files": [
+    {
+      "source": "benchmarks/amb_sections_optimized_core.py",
+      "target": "src/memory_bench/memory/ai_memory_book_sections_optimized_core.py",
+      "sha256": "155b6fcde24cc764c5466b3d4a4e9910666cfb522c445c819a5ce259c827e69b"
+    },
+    {
+      "source": "benchmarks/amb_sections_batched_core.py",
+      "target": "src/memory_bench/memory/ai_memory_book_sections_batched_core.py",
+      "sha256": "8c8bcba94e8b9a0ff8c4a15924dc70b302c38a5ef9771e13138cf3b5b88339e1"
+    },
+    {
+      "source": "benchmarks/amb_sections_batched_provider.py",
+      "target": "src/memory_bench/memory/ai_memory_book_sections_batched.py",
+      "sha256": "b112e708a91500706c405820464305d07ae6053e4a91da4797dd58904c2fcee4"
+    }
+  ],
+  "unchanged_auditors": [
+    {
+      "original": "benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/official-validation/audit_official.py",
+      "copy": "benchmarks/reports/round9-20261214/official-batched/audit_official.py",
+      "sha256": "764db7c1efec601cb26401879bd4fd7bb1d1ad32b9a6a388cc67637c1bd5342b"
+    },
+    {
+      "original": "benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/official-validation/audit_store.py",
+      "copy": "benchmarks/reports/round9-20261214/official-batched/audit_store.py",
+      "sha256": "fd76fccc5396f91558aa6b03977835f73726b864699484a07bee5032a4676069"
+    },
+    {
+      "original": "benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/official-validation/test_audit_contracts.py",
+      "copy": "benchmarks/reports/round9-20261214/official-batched/test_audit_contracts.py",
+      "sha256": "76ae70dde4e849b2c5bf24e7666be7d515a41718d16bb0f3e1903af101c1c9a1"
+    }
+  ],
+  "initializer_unchanged_sha256": "7c67a8d9575f330b59096625392ec82d6d96af09ff47b05ff08a3b7fbabf3cc6",
+  "registry_strategy": "Separate nine-line wrapper in candidate process; original upstream initializer remains byte-identical.",
+  "project_core_source_files": 33,
+  "upstream_tracked_source_files": 68,
+  "upstream_tests_and_fixtures": 17,
+  "scope": "New independent runtime only. Old Round7 and frozen source replay scripts, current src and existing registry are untouched.",
+  "portable_tests": {
+    "source": "tests/test_amb_sections_batched.py",
+    "source_sha256": "c2c25619ae35a4d418e31685a9a61c534ab5e329bbfa768b330278a8cb6127c0",
+    "copy": "benchmarks/reports/round9-20261214/official-batched/test_batched_portable.py",
+    "copy_sha256": "e6d3164c8076bc07c5abf6209ed68fb26e4c1d1cdd8ca948594d0e6a88c58726",
+    "adaptation": "Only two imports change from project benchmarks modules to the actual memory_bench.memory copies; all13 test methods unchanged.",
+    "executed_during_preparation": false
+  }
+}

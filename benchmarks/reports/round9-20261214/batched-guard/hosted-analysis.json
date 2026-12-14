@@ -1,0 +1,4601 @@
+{
+  "schema": "ai-memory-book-round9-hosted-readonly-numeric-analysis-v1",
+  "status": "PASS_INDEPENDENT_RAW_ARITHMETIC_AND_EVIDENCE_INTEGRITY",
+  "created_at_utc": "2026-12-14T14:02:09.288965+00:00",
+  "analysis_method": "Python standard library only; no imports or executions of benchmark, ranker, scorer, provider, tests or timing.",
+  "provenance": {
+    "repository": "Afloat16/AI-Memory-Book",
+    "source_commit": "3662e8d0f599228cc84806d5a91ad2dd4dcfa5f4",
+    "parent_commit": "110a859eaf1da61b541fc0447a6ce0429bff479a",
+    "run_id": "49301470784",
+    "job_id": "151694622110",
+    "artifact_id": "16757863380",
+    "run_attempt": 1,
+    "run_url": "https://github.com/Afloat16/AI-Memory-Book/actions/runs/49301470784",
+    "zip_bytes": 462864,
+    "zip_sha256": "3ffe425855d81af7791b3773478ad56b2b8b839665d3b933c8fa7b708f3a1d9f",
+    "manifest_payload_files": 58,
+    "zip_and_extracted_total_files": 59,
+    "synthetic_plan_sha256": "9393fb4f97b61991f0fe76cac7b1d4087325a4809fef1dafc28a53c549929248",
+    "replay_plan_sha256": "bf9caca70009bb3a59c23013671f02d2a53b81e5e0f457b5122372c2f8be368b",
+    "raw_calls_sha256": "4125d70e41b155d7bb1ccfa158ec2d29416740a599f79eef2d2e1a393b3f03d0",
+    "hosted_synthetic_results_sha256": "2f5caa6bbf89734c73d8658e90b7e7f19d0b5219614b27ea99f98dd33b08b53d",
+    "job_and_artifact_id_source": "Root verified GitHub API metadata; run ID also checked against artifact receipts."
+  },
+  "arithmetic": {
+    "unit": "milliseconds; raw journal clocks are integer nanoseconds",
+    "p50": "median of 60 samples: average of sorted samples 30 and 31 (one-based)",
+    "p95": "nearest rank ceil(0.95 * 60) = sorted sample 57 (one-based), fourth largest",
+    "ratio": "batched / shared; below 1 is faster",
+    "paired_round": "median of five repetitions per arm within one group and round, then batched/shared",
+    "paired_repetition": "one shared/batched pair at the same group, round and repetition",
+    "journal_order": "sections 16/128/512, Q1/Q2, cold/warm, round 0..11, repetition 0..4, AB on even rounds/BA on odd",
+    "selection_policy": "All 1440 records retained; no trimming, outlier exclusion, rerun or best-of selection."
+  },
+  "verification": {
+    "checks_passed": 2014,
+    "unique_check_labels": [
+      "downloaded ZIP byte length is 462864",
+      "downloaded ZIP SHA256 equals supplied API artifact digest",
+      "manifest contains exactly 58 payload files",
+      "manifest bytes and SHA256: archive-checkpoint.json",
+      "manifest bytes and SHA256: authorization-verification.json",
+      "manifest bytes and SHA256: compiler.json",
+      "manifest bytes and SHA256: contracts/module-origins-after.json",
+      "manifest bytes and SHA256: contracts/module-origins-before.json",
+      "manifest bytes and SHA256: contracts/project-sources-after.json",
+      "manifest bytes and SHA256: contracts/project-sources-before.json",
+      "manifest bytes and SHA256: contracts/summary.json",
+      "manifest bytes and SHA256: contracts/tests.log",
+      "manifest bytes and SHA256: contracts-checkpoint.json",
+      "manifest bytes and SHA256: contracts-identity-after.json",
+      "manifest bytes and SHA256: contracts-identity-before.json",
+      "manifest bytes and SHA256: contracts-receipt.json",
+      "manifest bytes and SHA256: contracts.log",
+      "manifest bytes and SHA256: corpus-download.json",
+      "manifest bytes and SHA256: full776-replay/execution-started.json",
+      "manifest bytes and SHA256: full776-replay/guard-decisions.jsonl.gz",
+      "manifest bytes and SHA256: full776-replay/inputs-after.json",
+      "manifest bytes and SHA256: full776-replay/inputs-before.json",
+      "manifest bytes and SHA256: full776-replay/plan.json",
+      "manifest bytes and SHA256: full776-replay/queries.jsonl.gz",
+      "manifest bytes and SHA256: full776-replay/runtime-after.json",
+      "manifest bytes and SHA256: full776-replay/runtime-before.json",
+      "manifest bytes and SHA256: full776-replay/sources-after.json",
+      "manifest bytes and SHA256: full776-replay/sources-before.json",
+      "manifest bytes and SHA256: full776-replay/summary.json",
+      "manifest bytes and SHA256: hosted-execution.json",
+      "manifest bytes and SHA256: install-checkpoint.json",
+      "manifest bytes and SHA256: install-command.json",
+      "manifest bytes and SHA256: install.log",
+      "manifest bytes and SHA256: packages.txt",
+      "manifest bytes and SHA256: prepare-checkpoint.json",
+      "manifest bytes and SHA256: replay-checkpoint.json",
+      "manifest bytes and SHA256: replay-identity-after.json",
+      "manifest bytes and SHA256: replay-identity-before.json",
+      "manifest bytes and SHA256: replay-plan.json",
+      "manifest bytes and SHA256: replay-receipt.json",
+      "manifest bytes and SHA256: replay.log",
+      "manifest bytes and SHA256: setup-console.log",
+      "manifest bytes and SHA256: setup.json",
+      "manifest bytes and SHA256: setup.log",
+      "manifest bytes and SHA256: synthetic/checkpoint.json",
+      "manifest bytes and SHA256: synthetic/execution.json",
+      "manifest bytes and SHA256: synthetic/identity-after.json",
+      "manifest bytes and SHA256: synthetic/identity-before.json",
+      "manifest bytes and SHA256: synthetic/plan.json",
+      "manifest bytes and SHA256: synthetic/raw-calls.jsonl",
+      "manifest bytes and SHA256: synthetic/results.json",
+      "manifest bytes and SHA256: synthetic-checkpoint.json",
+      "manifest bytes and SHA256: synthetic-identity-after.json",
+      "manifest bytes and SHA256: synthetic-identity-before.json",
+      "manifest bytes and SHA256: synthetic-plan.json",
+      "manifest bytes and SHA256: synthetic-receipt.json",
+      "manifest bytes and SHA256: synthetic.log",
+      "manifest bytes and SHA256: tokenizer-download.json",
+      "manifest bytes and SHA256: upstream-reconstruction.json",
+      "manifest bytes and SHA256: verify-checkpoint.json",
+      "manifest bytes and SHA256: workflow-started.json",
+      "extracted tree is exactly manifest plus manifest itself",
+      "ZIP contains exactly the same 59 unique evidence files",
+      "extracted bytes equal ZIP member: authorization-verification.json",
+      "extracted bytes equal ZIP member: compiler.json",
+      "extracted bytes equal ZIP member: artifact-manifest.json",
+      "extracted bytes equal ZIP member: archive-checkpoint.json",
+      "extracted bytes equal ZIP member: contracts/module-origins-after.json",
+      "extracted bytes equal ZIP member: contracts/module-origins-before.json",
+      "extracted bytes equal ZIP member: contracts/project-sources-after.json",
+      "extracted bytes equal ZIP member: contracts/project-sources-before.json",
+      "extracted bytes equal ZIP member: contracts/summary.json",
+      "extracted bytes equal ZIP member: contracts/tests.log",
+      "extracted bytes equal ZIP member: contracts-checkpoint.json",
+      "extracted bytes equal ZIP member: contracts-identity-after.json",
+      "extracted bytes equal ZIP member: contracts-identity-before.json",
+      "extracted bytes equal ZIP member: contracts-receipt.json",
+      "extracted bytes equal ZIP member: contracts.log",
+      "extracted bytes equal ZIP member: corpus-download.json",
+      "extracted bytes equal ZIP member: full776-replay/execution-started.json",
+      "extracted bytes equal ZIP member: full776-replay/guard-decisions.jsonl.gz",
+      "extracted bytes equal ZIP member: full776-replay/inputs-after.json",
+      "extracted bytes equal ZIP member: full776-replay/inputs-before.json",
+      "extracted bytes equal ZIP member: full776-replay/plan.json",
+      "extracted bytes equal ZIP member: full776-replay/queries.jsonl.gz",
+      "extracted bytes equal ZIP member: full776-replay/runtime-after.json",
+      "extracted bytes equal ZIP member: full776-replay/runtime-before.json",
+      "extracted bytes equal ZIP member: full776-replay/sources-after.json",
+      "extracted bytes equal ZIP member: full776-replay/sources-before.json",
+      "extracted bytes equal ZIP member: full776-replay/summary.json",
+      "extracted bytes equal ZIP member: hosted-execution.json",
+      "extracted bytes equal ZIP member: install-checkpoint.json",
+      "extracted bytes equal ZIP member: install-command.json",
+      "extracted bytes equal ZIP member: install.log",
+      "extracted bytes equal ZIP member: packages.txt",
+      "extracted bytes equal ZIP member: prepare-checkpoint.json",
+      "extracted bytes equal ZIP member: replay-checkpoint.json",
+      "extracted bytes equal ZIP member: replay-identity-after.json",
+      "extracted bytes equal ZIP member: replay-identity-before.json",
+      "extracted bytes equal ZIP member: replay-receipt.json",
+      "extracted bytes equal ZIP member: replay-plan.json",
+      "extracted bytes equal ZIP member: replay.log",
+      "extracted bytes equal ZIP member: setup-console.log",
+      "extracted bytes equal ZIP member: setup.json",
+      "extracted bytes equal ZIP member: setup.log",
+      "extracted bytes equal ZIP member: synthetic/checkpoint.json",
+      "extracted bytes equal ZIP member: synthetic/execution.json",
+      "extracted bytes equal ZIP member: synthetic/identity-after.json",
+      "extracted bytes equal ZIP member: synthetic/identity-before.json",
+      "extracted bytes equal ZIP member: synthetic/plan.json",
+      "extracted bytes equal ZIP member: synthetic/raw-calls.jsonl",
+      "extracted bytes equal ZIP member: synthetic/results.json",
+      "extracted bytes equal ZIP member: synthetic-checkpoint.json",
+      "extracted bytes equal ZIP member: synthetic-identity-after.json",
+      "extracted bytes equal ZIP member: synthetic-identity-before.json",
+      "extracted bytes equal ZIP member: synthetic-plan.json",
+      "extracted bytes equal ZIP member: synthetic-receipt.json",
+      "extracted bytes equal ZIP member: synthetic.log",
+      "extracted bytes equal ZIP member: tokenizer-download.json",
+      "extracted bytes equal ZIP member: upstream-reconstruction.json",
+      "extracted bytes equal ZIP member: verify-checkpoint.json",
+      "extracted bytes equal ZIP member: workflow-started.json",
+      "frozen SHA and committed bytes: synthetic-plan.json",
+      "frozen SHA and committed bytes: replay-plan.json",
+      "synthetic nested plan is byte-exact frozen plan",
+      "replay nested plan is byte-exact frozen plan",
+      "activation committed bytes",
+      "activation fixed parent and one-run maxima",
+      "published source has the single authorized parent",
+      "committed host closure: benchmarks/round9_hosted_validation.py",
+      "committed host closure: .github/workflows/leaderboard-round9-batched.yml",
+      "committed host closure: benchmarks/reports/round8-20261214/shared-ranking/hosted_runner.py",
+      "committed host closure: benchmarks/amb_current_contracts_setup.py",
+      "committed host closure: benchmarks/run_amb_current_contracts.py",
+      "committed host closure: tests/test_amb_current_contracts_runner.py",
+      "overlapping source pin agrees: benchmarks/amb_sections_optimized_core.py",
+      "overlapping source pin agrees: benchmarks/amb_sections_optimized_provider.py",
+      "overlapping source pin agrees: benchmarks/amb_sections_guarded_core.py",
+      "overlapping source pin agrees: benchmarks/amb_sections_guarded_provider.py",
+      "overlapping source pin agrees: benchmarks/amb_sections_v2_provider.py",
+      "overlapping source pin agrees: benchmarks/amb_sections_provider.py",
+      "overlapping source pin agrees: benchmarks/amb_sections_batched_core.py",
+      "overlapping source pin agrees: benchmarks/amb_sections_batched_provider.py",
+      "overlapping source pin agrees: src/memory_book/__init__.py",
+      "overlapping source pin agrees: src/memory_book/__main__.py",
+      "overlapping source pin agrees: src/memory_book/_native.c",
+      "overlapping source pin agrees: src/memory_book/_native_excerpt.h",
+      "overlapping source pin agrees: src/memory_book/_native_lexical.h",
+      "overlapping source pin agrees: src/memory_book/_native_rank.h",
+      "overlapping source pin agrees: src/memory_book/_native_segmentation.h",
+      "overlapping source pin agrees: src/memory_book/_native_source.h",
+      "overlapping source pin agrees: src/memory_book/_text_backend.py",
+      "overlapping source pin agrees: src/memory_book/aml.py",
+      "overlapping source pin agrees: src/memory_book/cli.py",
+      "overlapping source pin agrees: src/memory_book/clients.py",
+      "overlapping source pin agrees: src/memory_book/context_budget.py",
+      "overlapping source pin agrees: src/memory_book/directory.py",
+      "overlapping source pin agrees: src/memory_book/evidence_pack.py",
+      "overlapping source pin agrees: src/memory_book/evidence_pack_fast.py",
+      "overlapping source pin agrees: src/memory_book/formats.py",
+      "overlapping source pin agrees: src/memory_book/importers.py",
+      "overlapping source pin agrees: src/memory_book/integration.py",
+      "overlapping source pin agrees: src/memory_book/maintenance.py",
+      "overlapping source pin agrees: src/memory_book/mcp_server.py",
+      "overlapping source pin agrees: src/memory_book/paths.py",
+      "overlapping source pin agrees: src/memory_book/precision_recall.py",
+      "overlapping source pin agrees: src/memory_book/scope.py",
+      "overlapping source pin agrees: src/memory_book/segmentation.py",
+      "overlapping source pin agrees: src/memory_book/selective_recall.py",
+      "overlapping source pin agrees: src/memory_book/semantic.py",
+      "overlapping source pin agrees: src/memory_book/service.py",
+      "overlapping source pin agrees: src/memory_book/store.py",
+      "overlapping source pin agrees: src/memory_book/sync.py",
+      "overlapping source pin agrees: src/memory_book/text.py",
+      "overlapping source pin agrees: src/memory_book/token_budget.py",
+      "overlapping source pin agrees: src/memory_book/web.py",
+      "committed frozen source pin: benchmarks/amb_sections_batched_core.py",
+      "committed frozen source pin: benchmarks/amb_sections_batched_provider.py",
+      "committed frozen source pin: benchmarks/amb_sections_batched_benchmark.py",
+      "committed frozen source pin: tests/test_amb_sections_batched.py",
+      "committed frozen source pin: benchmarks/amb_sections_guarded_core.py",
+      "committed frozen source pin: benchmarks/amb_sections_guarded_provider.py",
+      "committed frozen source pin: benchmarks/amb_sections_optimized_core.py",
+      "committed frozen source pin: benchmarks/amb_sections_optimized_provider.py",
+      "committed frozen source pin: benchmarks/amb_sections_optimized_benchmark.py",
+      "committed frozen source pin: benchmarks/amb_sections_v2_provider.py",
+      "committed frozen source pin: benchmarks/amb_sections_provider.py",
+      "committed frozen source pin: src/memory_book/__init__.py",
+      "committed frozen source pin: src/memory_book/__main__.py",
+      "committed frozen source pin: src/memory_book/_native.c",
+      "committed frozen source pin: src/memory_book/_native_excerpt.h",
+      "committed frozen source pin: src/memory_book/_native_lexical.h",
+      "committed frozen source pin: src/memory_book/_native_rank.h",
+      "committed frozen source pin: src/memory_book/_native_segmentation.h",
+      "committed frozen source pin: src/memory_book/_native_source.h",
+      "committed frozen source pin: src/memory_book/_text_backend.py",
+      "committed frozen source pin: src/memory_book/aml.py",
+      "committed frozen source pin: src/memory_book/cli.py",
+      "committed frozen source pin: src/memory_book/clients.py",
+      "committed frozen source pin: src/memory_book/context_budget.py",
+      "committed frozen source pin: src/memory_book/directory.py",
+      "committed frozen source pin: src/memory_book/evidence_pack.py",
+      "committed frozen source pin: src/memory_book/evidence_pack_fast.py",
+      "committed frozen source pin: src/memory_book/formats.py",
+      "committed frozen source pin: src/memory_book/importers.py",
+      "committed frozen source pin: src/memory_book/integration.py",
+      "committed frozen source pin: src/memory_book/maintenance.py",
+      "committed frozen source pin: src/memory_book/mcp_server.py",
+      "committed frozen source pin: src/memory_book/paths.py",
+      "committed frozen source pin: src/memory_book/precision_recall.py",
+      "committed frozen source pin: src/memory_book/scope.py",
+      "committed frozen source pin: src/memory_book/segmentation.py",
+      "committed frozen source pin: src/memory_book/selective_recall.py",
+      "committed frozen source pin: src/memory_book/semantic.py",
+      "committed frozen source pin: src/memory_book/service.py",
+      "committed frozen source pin: src/memory_book/store.py",
+      "committed frozen source pin: src/memory_book/sync.py",
+      "committed frozen source pin: src/memory_book/text.py",
+      "committed frozen source pin: src/memory_book/token_budget.py",
+      "committed frozen source pin: src/memory_book/web.py",
+      "committed frozen source pin: benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/runtime_identity.py",
+      "committed frozen source pin: benchmarks/amb_sections_batched_replay.py",
+      "committed frozen source pin: benchmarks/amb_current_contracts_setup.py",
+      "committed historical evidence pin: benchmarks/reports/round8-20261214/official-recovery/reference/benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/results/guard-frontload-150/queries.jsonl.gz",
+      "committed historical evidence pin: benchmarks/reports/round8-20261214/official-recovery/reference/benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/results/guard-frontload-150/guard-decisions.jsonl.gz",
+      "committed historical evidence pin: benchmarks/reports/round8-20261214/official-recovery/reference/benchmarks/reports/round4-20261211/legalbench-rag/hosted-v2/store-audit/full-store-content-receipts.jsonl",
+      "committed historical evidence pin: benchmarks/reports/round8-20261214/official-recovery/reference/benchmarks/reports/round3-20261210/legalbench-rag/split.json",
+      "run id, attempt and source identity",
+      "verify phase complete and time order",
+      "install phase complete and time order",
+      "no phase overlap before install",
+      "prepare phase complete and time order",
+      "no phase overlap before prepare",
+      "contracts phase complete and time order",
+      "no phase overlap before contracts",
+      "synthetic phase complete and time order",
+      "no phase overlap before synthetic",
+      "replay phase complete and time order",
+      "no phase overlap before replay",
+      "archive phase complete and time order",
+      "no phase overlap before archive",
+      "72 current native contracts, unchanged tree",
+      "native contract group has exact execution and no skips: upstream-guarded",
+      "native contract group has exact execution and no skips: shared-ranking",
+      "native contract group has exact execution and no skips: batched-anchors",
+      "exact before/after JSON identity: contracts-identity",
+      "exact before/after JSON identity: synthetic-identity",
+      "exact before/after JSON identity: replay-identity",
+      "exact before/after JSON identity: synthetic/identity",
+      "exact before/after JSON identity: full776-replay/runtime",
+      "exact before/after JSON identity: full776-replay/sources",
+      "exact before/after JSON identity: full776-replay/inputs",
+      "exact before/after JSON identity: contracts/project-sources",
+      "all three wrapper phase identity snapshots match",
+      "replay runtime and sources equal wrapper identities",
+      "contract module origins only add three expected lazy imports",
+      "added contract import matches committed source: memory_book.context_budget",
+      "added contract import matches committed source: memory_book.segmentation",
+      "added contract import matches committed source: memory_book.store",
+      "current contract source matches commit: benchmarks/amb_current_contracts_setup.py",
+      "current contract source matches commit: benchmarks/amb_identity_provider.py",
+      "current contract source matches commit: benchmarks/amb_passage_provider.py",
+      "current contract source matches commit: benchmarks/amb_provider.py",
+      "current contract source matches commit: benchmarks/amb_routed_provider.py",
+      "current contract source matches commit: benchmarks/amb_sections_batched_core.py",
+      "current contract source matches commit: benchmarks/amb_sections_batched_provider.py",
+      "current contract source matches commit: benchmarks/amb_sections_guarded_core.py",
+      "current contract source matches commit: benchmarks/amb_sections_guarded_provider.py",
+      "current contract source matches commit: benchmarks/amb_sections_optimized_core.py",
+      "current contract source matches commit: benchmarks/amb_sections_optimized_provider.py",
+      "current contract source matches commit: benchmarks/amb_sections_provider.py",
+      "current contract source matches commit: benchmarks/amb_sections_v2_provider.py",
+      "current contract source matches commit: benchmarks/amb_sections_v3_provider.py",
+      "current contract source matches commit: benchmarks/amb_subject_provider.py",
+      "current contract source matches commit: benchmarks/amb_tagged_provider.py",
+      "current contract source matches commit: benchmarks/run_amb_current_contracts.py",
+      "current contract source matches commit: pyproject.toml",
+      "current contract source matches commit: setup.py",
+      "current contract source matches commit: src/memory_book/__init__.py",
+      "current contract source matches commit: src/memory_book/__main__.py",
+      "current contract source matches commit: src/memory_book/_native.c",
+      "current contract source matches commit: src/memory_book/_native_excerpt.h",
+      "current contract source matches commit: src/memory_book/_native_lexical.h",
+      "current contract source matches commit: src/memory_book/_native_rank.h",
+      "current contract source matches commit: src/memory_book/_native_segmentation.h",
+      "current contract source matches commit: src/memory_book/_native_source.h",
+      "current contract source matches commit: src/memory_book/_text_backend.py",
+      "current contract source matches commit: src/memory_book/aml.py",
+      "current contract source matches commit: src/memory_book/cli.py",
+      "current contract source matches commit: src/memory_book/clients.py",
+      "current contract source matches commit: src/memory_book/context_budget.py",
+      "current contract source matches commit: src/memory_book/directory.py",
+      "current contract source matches commit: src/memory_book/evidence_pack.py",
+      "current contract source matches commit: src/memory_book/evidence_pack_fast.py",
+      "current contract source matches commit: src/memory_book/formats.py",
+      "current contract source matches commit: src/memory_book/importers.py",
+      "current contract source matches commit: src/memory_book/integration.py",
+      "current contract source matches commit: src/memory_book/maintenance.py",
+      "current contract source matches commit: src/memory_book/mcp_server.py",
+      "current contract source matches commit: src/memory_book/paths.py",
+      "current contract source matches commit: src/memory_book/precision_recall.py",
+      "current contract source matches commit: src/memory_book/scope.py",
+      "current contract source matches commit: src/memory_book/segmentation.py",
+      "current contract source matches commit: src/memory_book/selective_recall.py",
+      "current contract source matches commit: src/memory_book/semantic.py",
+      "current contract source matches commit: src/memory_book/service.py",
+      "current contract source matches commit: src/memory_book/store.py",
+      "current contract source matches commit: src/memory_book/sync.py",
+      "current contract source matches commit: src/memory_book/text.py",
+      "current contract source matches commit: src/memory_book/token_budget.py",
+      "current contract source matches commit: src/memory_book/web.py",
+      "current contract source matches commit: tests/test_amb_current_contracts_runner.py",
+      "current contract source matches commit: tests/test_amb_sections_batched.py",
+      "current contract source matches commit: tests/test_amb_sections_optimized.py",
+      "synthetic runtime identifies published source",
+      "synthetic identity exactly covers 44 plan source pins",
+      "synthetic recorded source identity: benchmarks/amb_sections_batched_core.py",
+      "synthetic recorded source identity: benchmarks/amb_sections_batched_provider.py",
+      "synthetic recorded source identity: benchmarks/amb_sections_batched_benchmark.py",
+      "synthetic recorded source identity: tests/test_amb_sections_batched.py",
+      "synthetic recorded source identity: benchmarks/amb_sections_guarded_core.py",
+      "synthetic recorded source identity: benchmarks/amb_sections_guarded_provider.py",
+      "synthetic recorded source identity: benchmarks/amb_sections_optimized_core.py",
+      "synthetic recorded source identity: benchmarks/amb_sections_optimized_provider.py",
+      "synthetic recorded source identity: benchmarks/amb_sections_optimized_benchmark.py",
+      "synthetic recorded source identity: benchmarks/amb_sections_v2_provider.py",
+      "synthetic recorded source identity: benchmarks/amb_sections_provider.py",
+      "synthetic recorded source identity: src/memory_book/__init__.py",
+      "synthetic recorded source identity: src/memory_book/__main__.py",
+      "synthetic recorded source identity: src/memory_book/_native.c",
+      "synthetic recorded source identity: src/memory_book/_native_excerpt.h",
+      "synthetic recorded source identity: src/memory_book/_native_lexical.h",
+      "synthetic recorded source identity: src/memory_book/_native_rank.h",
+      "synthetic recorded source identity: src/memory_book/_native_segmentation.h",
+      "synthetic recorded source identity: src/memory_book/_native_source.h",
+      "synthetic recorded source identity: src/memory_book/_text_backend.py",
+      "synthetic recorded source identity: src/memory_book/aml.py",
+      "synthetic recorded source identity: src/memory_book/cli.py",
+      "synthetic recorded source identity: src/memory_book/clients.py",
+      "synthetic recorded source identity: src/memory_book/context_budget.py",
+      "synthetic recorded source identity: src/memory_book/directory.py",
+      "synthetic recorded source identity: src/memory_book/evidence_pack.py",
+      "synthetic recorded source identity: src/memory_book/evidence_pack_fast.py",
+      "synthetic recorded source identity: src/memory_book/formats.py",
+      "synthetic recorded source identity: src/memory_book/importers.py",
+      "synthetic recorded source identity: src/memory_book/integration.py",
+      "synthetic recorded source identity: src/memory_book/maintenance.py",
+      "synthetic recorded source identity: src/memory_book/mcp_server.py",
+      "synthetic recorded source identity: src/memory_book/paths.py",
+      "synthetic recorded source identity: src/memory_book/precision_recall.py",
+      "synthetic recorded source identity: src/memory_book/scope.py",
+      "synthetic recorded source identity: src/memory_book/segmentation.py",
+      "synthetic recorded source identity: src/memory_book/selective_recall.py",
+      "synthetic recorded source identity: src/memory_book/semantic.py",
+      "synthetic recorded source identity: src/memory_book/service.py",
+      "synthetic recorded source identity: src/memory_book/store.py",
+      "synthetic recorded source identity: src/memory_book/sync.py",
+      "synthetic recorded source identity: src/memory_book/text.py",
+      "synthetic recorded source identity: src/memory_book/token_budget.py",
+      "synthetic recorded source identity: src/memory_book/web.py",
+      "loaded synthetic module matches published source: frozen",
+      "loaded synthetic module matches published source: shared",
+      "loaded synthetic module matches published source: batched",
+      "loaded synthetic module matches published source: v2",
+      "loaded synthetic module matches published source: sections",
+      "loaded synthetic module matches published source: fixtures",
+      "loaded synthetic module matches published source: token_budget",
+      "loaded synthetic module matches published source: text_backend",
+      "native binary and memory_book module originate in current submission",
+      "same actual native runtime across contracts and synthetic",
+      "complete synthetic status, 1440 calls, result hash",
+      "raw journal SHA256 matches hosted result",
+      "recorded tokenizer exactly matches synthetic frozen plan",
+      "wrapper tokenizer fingerprint: name",
+      "wrapper tokenizer fingerprint: mergeable_token_count",
+      "wrapper tokenizer fingerprint: mergeable_ranks_sha256",
+      "wrapper tokenizer fingerprint: pattern_sha256",
+      "wrapper tokenizer fingerprint: special_tokens",
+      "all 12 authored groups in frozen order",
+      "1440 unique calls in exact prespecified AB/BA journal order",
+      "raw row schema, positive integer clocks, alternating order and complete receipt digest",
+      "exactly 60 samples per arm and exact recorded timing summary: 16/Q1/cold-normalizer",
+      "published p50/p95 ratios reproduce: 16/Q1/cold-normalizer",
+      "paired round median exactly reproduced: 16/Q1/cold-normalizer/0",
+      "paired round median exactly reproduced: 16/Q1/cold-normalizer/1",
+      "paired round median exactly reproduced: 16/Q1/cold-normalizer/2",
+      "paired round median exactly reproduced: 16/Q1/cold-normalizer/3",
+      "paired round median exactly reproduced: 16/Q1/cold-normalizer/4",
+      "paired round median exactly reproduced: 16/Q1/cold-normalizer/5",
+      "paired round median exactly reproduced: 16/Q1/cold-normalizer/6",
+      "paired round median exactly reproduced: 16/Q1/cold-normalizer/7",
+      "paired round median exactly reproduced: 16/Q1/cold-normalizer/8",
+      "paired round median exactly reproduced: 16/Q1/cold-normalizer/9",
+      "paired round median exactly reproduced: 16/Q1/cold-normalizer/10",
+      "paired round median exactly reproduced: 16/Q1/cold-normalizer/11",
+      "complete receipt success marker: 16/Q1/cold-normalizer",
+      "exactly 60 samples per arm and exact recorded timing summary: 16/Q1/warm-normalizer",
+      "published p50/p95 ratios reproduce: 16/Q1/warm-normalizer",
+      "paired round median exactly reproduced: 16/Q1/warm-normalizer/0",
+      "paired round median exactly reproduced: 16/Q1/warm-normalizer/1",
+      "paired round median exactly reproduced: 16/Q1/warm-normalizer/2",
+      "paired round median exactly reproduced: 16/Q1/warm-normalizer/3",
+      "paired round median exactly reproduced: 16/Q1/warm-normalizer/4",
+      "paired round median exactly reproduced: 16/Q1/warm-normalizer/5",
+      "paired round median exactly reproduced: 16/Q1/warm-normalizer/6",
+      "paired round median exactly reproduced: 16/Q1/warm-normalizer/7",
+      "paired round median exactly reproduced: 16/Q1/warm-normalizer/8",
+      "paired round median exactly reproduced: 16/Q1/warm-normalizer/9",
+      "paired round median exactly reproduced: 16/Q1/warm-normalizer/10",
+      "paired round median exactly reproduced: 16/Q1/warm-normalizer/11",
+      "complete receipt success marker: 16/Q1/warm-normalizer",
+      "exactly 60 samples per arm and exact recorded timing summary: 16/Q2/cold-normalizer",
+      "published p50/p95 ratios reproduce: 16/Q2/cold-normalizer",
+      "paired round median exactly reproduced: 16/Q2/cold-normalizer/0",
+      "paired round median exactly reproduced: 16/Q2/cold-normalizer/1",
+      "paired round median exactly reproduced: 16/Q2/cold-normalizer/2",
+      "paired round median exactly reproduced: 16/Q2/cold-normalizer/3",
+      "paired round median exactly reproduced: 16/Q2/cold-normalizer/4",
+      "paired round median exactly reproduced: 16/Q2/cold-normalizer/5",
+      "paired round median exactly reproduced: 16/Q2/cold-normalizer/6",
+      "paired round median exactly reproduced: 16/Q2/cold-normalizer/7",
+      "paired round median exactly reproduced: 16/Q2/cold-normalizer/8",
+      "paired round median exactly reproduced: 16/Q2/cold-normalizer/9",
+      "paired round median exactly reproduced: 16/Q2/cold-normalizer/10",
+      "paired round median exactly reproduced: 16/Q2/cold-normalizer/11",
+      "complete receipt success marker: 16/Q2/cold-normalizer",
+      "exactly 60 samples per arm and exact recorded timing summary: 16/Q2/warm-normalizer",
+      "published p50/p95 ratios reproduce: 16/Q2/warm-normalizer",
+      "paired round median exactly reproduced: 16/Q2/warm-normalizer/0",
+      "paired round median exactly reproduced: 16/Q2/warm-normalizer/1",
+      "paired round median exactly reproduced: 16/Q2/warm-normalizer/2",
+      "paired round median exactly reproduced: 16/Q2/warm-normalizer/3",
+      "paired round median exactly reproduced: 16/Q2/warm-normalizer/4",
+      "paired round median exactly reproduced: 16/Q2/warm-normalizer/5",
+      "paired round median exactly reproduced: 16/Q2/warm-normalizer/6",
+      "paired round median exactly reproduced: 16/Q2/warm-normalizer/7",
+      "paired round median exactly reproduced: 16/Q2/warm-normalizer/8",
+      "paired round median exactly reproduced: 16/Q2/warm-normalizer/9",
+      "paired round median exactly reproduced: 16/Q2/warm-normalizer/10",
+      "paired round median exactly reproduced: 16/Q2/warm-normalizer/11",
+      "complete receipt success marker: 16/Q2/warm-normalizer",
+      "exactly 60 samples per arm and exact recorded timing summary: 128/Q1/cold-normalizer",
+      "published p50/p95 ratios reproduce: 128/Q1/cold-normalizer",
+      "paired round median exactly reproduced: 128/Q1/cold-normalizer/0",
+      "paired round median exactly reproduced: 128/Q1/cold-normalizer/1",
+      "paired round median exactly reproduced: 128/Q1/cold-normalizer/2",
+      "paired round median exactly reproduced: 128/Q1/cold-normalizer/3",
+      "paired round median exactly reproduced: 128/Q1/cold-normalizer/4",
+      "paired round median exactly reproduced: 128/Q1/cold-normalizer/5",
+      "paired round median exactly reproduced: 128/Q1/cold-normalizer/6",
+      "paired round median exactly reproduced: 128/Q1/cold-normalizer/7",
+      "paired round median exactly reproduced: 128/Q1/cold-normalizer/8",
+      "paired round median exactly reproduced: 128/Q1/cold-normalizer/9",
+      "paired round median exactly reproduced: 128/Q1/cold-normalizer/10",
+      "paired round median exactly reproduced: 128/Q1/cold-normalizer/11",
+      "complete receipt success marker: 128/Q1/cold-normalizer",
+      "exactly 60 samples per arm and exact recorded timing summary: 128/Q1/warm-normalizer",
+      "published p50/p95 ratios reproduce: 128/Q1/warm-normalizer",
+      "paired round median exactly reproduced: 128/Q1/warm-normalizer/0",
+      "paired round median exactly reproduced: 128/Q1/warm-normalizer/1",
+      "paired round median exactly reproduced: 128/Q1/warm-normalizer/2",
+      "paired round median exactly reproduced: 128/Q1/warm-normalizer/3",
+      "paired round median exactly reproduced: 128/Q1/warm-normalizer/4",
+      "paired round median exactly reproduced: 128/Q1/warm-normalizer/5",
+      "paired round median exactly reproduced: 128/Q1/warm-normalizer/6",
+      "paired round median exactly reproduced: 128/Q1/warm-normalizer/7",
+      "paired round median exactly reproduced: 128/Q1/warm-normalizer/8",
+      "paired round median exactly reproduced: 128/Q1/warm-normalizer/9",
+      "paired round median exactly reproduced: 128/Q1/warm-normalizer/10",
+      "paired round median exactly reproduced: 128/Q1/warm-normalizer/11",
+      "complete receipt success marker: 128/Q1/warm-normalizer",
+      "exactly 60 samples per arm and exact recorded timing summary: 128/Q2/cold-normalizer",
+      "published p50/p95 ratios reproduce: 128/Q2/cold-normalizer",
+      "paired round median exactly reproduced: 128/Q2/cold-normalizer/0",
+      "paired round median exactly reproduced: 128/Q2/cold-normalizer/1",
+      "paired round median exactly reproduced: 128/Q2/cold-normalizer/2",
+      "paired round median exactly reproduced: 128/Q2/cold-normalizer/3",
+      "paired round median exactly reproduced: 128/Q2/cold-normalizer/4",
+      "paired round median exactly reproduced: 128/Q2/cold-normalizer/5",
+      "paired round median exactly reproduced: 128/Q2/cold-normalizer/6",
+      "paired round median exactly reproduced: 128/Q2/cold-normalizer/7",
+      "paired round median exactly reproduced: 128/Q2/cold-normalizer/8",
+      "paired round median exactly reproduced: 128/Q2/cold-normalizer/9",
+      "paired round median exactly reproduced: 128/Q2/cold-normalizer/10",
+      "paired round median exactly reproduced: 128/Q2/cold-normalizer/11",
+      "complete receipt success marker: 128/Q2/cold-normalizer",
+      "exactly 60 samples per arm and exact recorded timing summary: 128/Q2/warm-normalizer",
+      "published p50/p95 ratios reproduce: 128/Q2/warm-normalizer",
+      "paired round median exactly reproduced: 128/Q2/warm-normalizer/0",
+      "paired round median exactly reproduced: 128/Q2/warm-normalizer/1",
+      "paired round median exactly reproduced: 128/Q2/warm-normalizer/2",
+      "paired round median exactly reproduced: 128/Q2/warm-normalizer/3",
+      "paired round median exactly reproduced: 128/Q2/warm-normalizer/4",
+      "paired round median exactly reproduced: 128/Q2/warm-normalizer/5",
+      "paired round median exactly reproduced: 128/Q2/warm-normalizer/6",
+      "paired round median exactly reproduced: 128/Q2/warm-normalizer/7",
+      "paired round median exactly reproduced: 128/Q2/warm-normalizer/8",
+      "paired round median exactly reproduced: 128/Q2/warm-normalizer/9",
+      "paired round median exactly reproduced: 128/Q2/warm-normalizer/10",
+      "paired round median exactly reproduced: 128/Q2/warm-normalizer/11",
+      "complete receipt success marker: 128/Q2/warm-normalizer",
+      "exactly 60 samples per arm and exact recorded timing summary: 512/Q1/cold-normalizer",
+      "published p50/p95 ratios reproduce: 512/Q1/cold-normalizer",
+      "paired round median exactly reproduced: 512/Q1/cold-normalizer/0",
+      "paired round median exactly reproduced: 512/Q1/cold-normalizer/1",
+      "paired round median exactly reproduced: 512/Q1/cold-normalizer/2",
+      "paired round median exactly reproduced: 512/Q1/cold-normalizer/3",
+      "paired round median exactly reproduced: 512/Q1/cold-normalizer/4",
+      "paired round median exactly reproduced: 512/Q1/cold-normalizer/5",
+      "paired round median exactly reproduced: 512/Q1/cold-normalizer/6",
+      "paired round median exactly reproduced: 512/Q1/cold-normalizer/7",
+      "paired round median exactly reproduced: 512/Q1/cold-normalizer/8",
+      "paired round median exactly reproduced: 512/Q1/cold-normalizer/9",
+      "paired round median exactly reproduced: 512/Q1/cold-normalizer/10",
+      "paired round median exactly reproduced: 512/Q1/cold-normalizer/11",
+      "complete receipt success marker: 512/Q1/cold-normalizer",
+      "exactly 60 samples per arm and exact recorded timing summary: 512/Q1/warm-normalizer",
+      "published p50/p95 ratios reproduce: 512/Q1/warm-normalizer",
+      "paired round median exactly reproduced: 512/Q1/warm-normalizer/0",
+      "paired round median exactly reproduced: 512/Q1/warm-normalizer/1",
+      "paired round median exactly reproduced: 512/Q1/warm-normalizer/2",
+      "paired round median exactly reproduced: 512/Q1/warm-normalizer/3",
+      "paired round median exactly reproduced: 512/Q1/warm-normalizer/4",
+      "paired round median exactly reproduced: 512/Q1/warm-normalizer/5",
+      "paired round median exactly reproduced: 512/Q1/warm-normalizer/6",
+      "paired round median exactly reproduced: 512/Q1/warm-normalizer/7",
+      "paired round median exactly reproduced: 512/Q1/warm-normalizer/8",
+      "paired round median exactly reproduced: 512/Q1/warm-normalizer/9",
+      "paired round median exactly reproduced: 512/Q1/warm-normalizer/10",
+      "paired round median exactly reproduced: 512/Q1/warm-normalizer/11",
+      "complete receipt success marker: 512/Q1/warm-normalizer",
+      "exactly 60 samples per arm and exact recorded timing summary: 512/Q2/cold-normalizer",
+      "published p50/p95 ratios reproduce: 512/Q2/cold-normalizer",
+      "paired round median exactly reproduced: 512/Q2/cold-normalizer/0",
+      "paired round median exactly reproduced: 512/Q2/cold-normalizer/1",
+      "paired round median exactly reproduced: 512/Q2/cold-normalizer/2",
+      "paired round median exactly reproduced: 512/Q2/cold-normalizer/3",
+      "paired round median exactly reproduced: 512/Q2/cold-normalizer/4",
+      "paired round median exactly reproduced: 512/Q2/cold-normalizer/5",
+      "paired round median exactly reproduced: 512/Q2/cold-normalizer/6",
+      "paired round median exactly reproduced: 512/Q2/cold-normalizer/7",
+      "paired round median exactly reproduced: 512/Q2/cold-normalizer/8",
+      "paired round median exactly reproduced: 512/Q2/cold-normalizer/9",
+      "paired round median exactly reproduced: 512/Q2/cold-normalizer/10",
+      "paired round median exactly reproduced: 512/Q2/cold-normalizer/11",
+      "complete receipt success marker: 512/Q2/cold-normalizer",
+      "exactly 60 samples per arm and exact recorded timing summary: 512/Q2/warm-normalizer",
+      "published p50/p95 ratios reproduce: 512/Q2/warm-normalizer",
+      "paired round median exactly reproduced: 512/Q2/warm-normalizer/0",
+      "paired round median exactly reproduced: 512/Q2/warm-normalizer/1",
+      "paired round median exactly reproduced: 512/Q2/warm-normalizer/2",
+      "paired round median exactly reproduced: 512/Q2/warm-normalizer/3",
+      "paired round median exactly reproduced: 512/Q2/warm-normalizer/4",
+      "paired round median exactly reproduced: 512/Q2/warm-normalizer/5",
+      "paired round median exactly reproduced: 512/Q2/warm-normalizer/6",
+      "paired round median exactly reproduced: 512/Q2/warm-normalizer/7",
+      "paired round median exactly reproduced: 512/Q2/warm-normalizer/8",
+      "paired round median exactly reproduced: 512/Q2/warm-normalizer/9",
+      "paired round median exactly reproduced: 512/Q2/warm-normalizer/10",
+      "paired round median exactly reproduced: 512/Q2/warm-normalizer/11",
+      "complete receipt success marker: 512/Q2/warm-normalizer",
+      "identical complete receipt digest in both cache conditions: 16/Q1",
+      "identical complete receipt digest in both cache conditions: 16/Q2",
+      "identical complete receipt digest in both cache conditions: 128/Q1",
+      "identical complete receipt digest in both cache conditions: 128/Q2",
+      "identical complete receipt digest in both cache conditions: 512/Q1",
+      "identical complete receipt digest in both cache conditions: 512/Q2",
+      "exactly 144 round median pairs and 720 repetition pairs",
+      "all 776 historical full JSON rows and order exactly preserved: queries.jsonl.gz",
+      "all 776 historical full JSON rows and order exactly preserved: guard-decisions.jsonl.gz",
+      "replay serial status and exact source-only limits",
+      "stored query scores, maximum tokens and guard counters reproduce",
+      "contracts complete receipt links exact result bytes",
+      "synthetic complete receipt links exact result bytes",
+      "replay complete receipt links exact result bytes"
+    ],
+    "source_pins_checked_against_commit": 47,
+    "synthetic_plan_source_pins": 44,
+    "host_pins_checked_against_commit": 6,
+    "historical_reference_files_checked_against_commit": 4,
+    "before_after": [
+      {
+        "before": "contracts-identity-before.json",
+        "after": "contracts-identity-after.json",
+        "exact_json_equal": true
+      },
+      {
+        "before": "synthetic-identity-before.json",
+        "after": "synthetic-identity-after.json",
+        "exact_json_equal": true
+      },
+      {
+        "before": "replay-identity-before.json",
+        "after": "replay-identity-after.json",
+        "exact_json_equal": true
+      },
+      {
+        "before": "synthetic/identity-before.json",
+        "after": "synthetic/identity-after.json",
+        "exact_json_equal": true
+      },
+      {
+        "before": "full776-replay/runtime-before.json",
+        "after": "full776-replay/runtime-after.json",
+        "exact_json_equal": true
+      },
+      {
+        "before": "full776-replay/sources-before.json",
+        "after": "full776-replay/sources-after.json",
+        "exact_json_equal": true
+      },
+      {
+        "before": "full776-replay/inputs-before.json",
+        "after": "full776-replay/inputs-after.json",
+        "exact_json_equal": true
+      },
+      {
+        "before": "contracts/project-sources-before.json",
+        "after": "contracts/project-sources-after.json",
+        "exact_json_equal": true
+      }
+    ],
+    "wrapper_identities_equal_across_three_phases": true,
+    "contracts_modules": {
+      "before": 67,
+      "after": 70,
+      "removed": [],
+      "changed_common": [],
+      "added": [
+        "memory_book.context_budget",
+        "memory_book.segmentation",
+        "memory_book.store"
+      ],
+      "added_modules_match_committed_current_core": true
+    },
+    "raw_receipt_digests_verified": 1440,
+    "receipt_verification_scope": "Each journal digest matches its group/preflight digest, and all success/checkpoint/result links agree. Frozen runner checks full output equality immediately after every call before journaling. Synthetic full receipt objects are not stored in this artifact, so this arithmetic audit does not independently reconstruct them."
+  },
+  "runtime": {
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+    "logical_cpus": 4,
+    "sqlite": "3.46.1",
+    "tiktoken": "0.12.0",
+    "memory_book_version": "0.13.0",
+    "memory_book_module": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/submission/src/memory_book/__init__.py",
+    "text_backend": "native",
+    "native_extension": {
+      "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/submission/src/memory_book/_native.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "2fbe66be10589783a46b982223ac6bbd4a7661cb610d9ddc071a192d4ba2ada1"
+    }
+  },
+  "runtime_details": {
+    "runtime_fingerprint_files": 18,
+    "encoding": {
+      "name": "cl100k_base",
+      "mergeable_token_count": 100256,
+      "mergeable_ranks_sha256": "9ffba3a60b8f6c08b789518b16bd6aeaa3aa39a7c996059a5ed1d16fdeb06d28",
+      "pattern_sha256": "f021c3d976978e62ee64cdad150cc3405c2e3d6e3b40407850bb9e8d9eb65899",
+      "special_tokens": {
+        "<|endoftext|>": 100257,
+        "<|fim_prefix|>": 100258,
+        "<|fim_middle|>": 100259,
+        "<|fim_suffix|>": 100260,
+        "<|endofprompt|>": 100276
+      }
+    },
+    "loaded_modules": {
+      "frozen": {
+        "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/amb-current-r9/upstream/src/memory_bench/memory/ai_memory_book_sections_guard_core.py",
+        "bytes": 6495,
+        "sha256": "11f6121f490034918349e27f2ae679b5ef5d3dbab0d946a7c7aacb430cfba54b"
+      },
+      "shared": {
+        "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/amb-current-r9/upstream/src/memory_bench/memory/ai_memory_book_sections_optimized_core.py",
+        "bytes": 3580,
+        "sha256": "155b6fcde24cc764c5466b3d4a4e9910666cfb522c445c819a5ce259c827e69b"
+      },
+      "batched": {
+        "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/submission/benchmarks/amb_sections_batched_core.py",
+        "bytes": 5447,
+        "sha256": "8c8bcba94e8b9a0ff8c4a15924dc70b302c38a5ef9771e13138cf3b5b88339e1"
+      },
+      "v2": {
+        "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/amb-current-r9/upstream/src/memory_bench/memory/ai_memory_book_sections_v2.py",
+        "bytes": 8214,
+        "sha256": "8773283ef97feee25842b5ea3b7897a2ea866ebb1cfbdd717d728300d4092efb"
+      },
+      "sections": {
+        "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/amb-current-r9/upstream/src/memory_bench/memory/ai_memory_book_sections.py",
+        "bytes": 11119,
+        "sha256": "035bf2b0184c9ecc9d599a85ddda7e2c709264cd58add1650911a3cfb06ac4e4"
+      },
+      "fixtures": {
+        "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/submission/benchmarks/amb_sections_optimized_benchmark.py",
+        "bytes": 9218,
+        "sha256": "adc702cd9b61088c6d9dcb2873aabf82e8666d9dd0f0cb5019500c7f03a2f43a"
+      },
+      "token_budget": {
+        "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/submission/src/memory_book/token_budget.py",
+        "bytes": 33194,
+        "sha256": "910de5a73eecbf3b6ebde521c2a274f3d31ba251a90f12a46abd3e0f3d2dbfce"
+      },
+      "text_backend": {
+        "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/submission/src/memory_book/_text_backend.py",
+        "bytes": 1044,
+        "sha256": "b8268cbc11d49be34fa83e1c8d7a46b481f2caf159ab7f4425f8198e76063b45"
+      }
+    },
+    "native_binary_sha256": "2fbe66be10589783a46b982223ac6bbd4a7661cb610d9ddc071a192d4ba2ada1",
+    "identity_scope": "Verify recorded before/after snapshots and committed source binding. The remote binary is not re-executed or rebuilt by this analysis."
+  },
+  "phase_sequence": [
+    {
+      "phase": "verify",
+      "state": "COMPLETE",
+      "started_utc": "2026-12-14T13:50:08.616767+00:00",
+      "finished_utc": "2026-12-14T13:50:08.937366+00:00"
+    },
+    {
+      "phase": "install",
+      "state": "COMPLETE",
+      "started_utc": "2026-12-14T13:50:10.212070+00:00",
+      "finished_utc": "2026-12-14T13:50:26.791627+00:00"
+    },
+    {
+      "phase": "prepare",
+      "state": "COMPLETE",
+      "started_utc": "2026-12-14T13:50:26.850601+00:00",
+      "finished_utc": "2026-12-14T13:51:04.406302+00:00"
+    },
+    {
+      "phase": "contracts",
+      "state": "COMPLETE",
+      "started_utc": "2026-12-14T13:51:04.467524+00:00",
+      "finished_utc": "2026-12-14T13:51:12.796608+00:00"
+    },
+    {
+      "phase": "synthetic",
+      "state": "COMPLETE",
+      "started_utc": "2026-12-14T13:51:13.263628+00:00",
+      "finished_utc": "2026-12-14T13:51:52.545141+00:00"
+    },
+    {
+      "phase": "replay",
+      "state": "COMPLETE",
+      "started_utc": "2026-12-14T13:51:52.928866+00:00",
+      "finished_utc": "2026-12-14T13:52:46.890533+00:00"
+    },
+    {
+      "phase": "archive",
+      "state": "COMPLETE",
+      "started_utc": "2026-12-14T13:52:47.348574+00:00",
+      "finished_utc": "2026-12-14T13:52:47.349493+00:00"
+    }
+  ],
+  "contracts": [
+    {
+      "name": "upstream-guarded",
+      "collected": 52,
+      "tests_run": 52,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "name": "shared-ranking",
+      "collected": 7,
+      "tests_run": 7,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "name": "batched-anchors",
+      "collected": 13,
+      "tests_run": 13,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "synthetic": {
+    "groups": [
+      {
+        "group": "16/Q1/cold-normalizer",
+        "sections": 16,
+        "question": "What records can an auditor inspect?",
+        "mode": "cold-normalizer",
+        "budget_tokens": 384,
+        "k": 5,
+        "source_sha256": "2a82a32aabf6678f5f2f4af08b4f12b3225d1818564188dc5e4f1556ee8c12be",
+        "source_characters": 6798,
+        "source_tokens": 1258,
+        "source_blocks": 16,
+        "source_index_build_ms_untimed": 3.45504,
+        "complete_receipt_sha256": "25480586400bb026448d13a9b6a1998d415d353871b013d1c04791a2ce2cfc57",
+        "raw_receipt_digests_verified": 120,
+        "runner_exact_receipts": true,
+        "wall": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 9.14597,
+            "p95_ms": 9.899298,
+            "min_ms": 8.53726,
+            "max_ms": 91.245585
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 2.4628165,
+            "p95_ms": 2.64046,
+            "min_ms": 2.310211,
+            "max_ms": 5.511488
+          }
+        },
+        "wall_batched_to_shared_ratios": {
+          "p50_ms": 0.26927887364598835,
+          "p95_ms": 0.26673204503996145,
+          "min_ms": 0.27060333174812523,
+          "max_ms": 0.06040279099531226
+        },
+        "cpu": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 9.14918,
+            "p95_ms": 9.904076,
+            "min_ms": 8.540442,
+            "max_ms": 91.236658
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 2.4655835,
+            "p95_ms": 2.646218,
+            "min_ms": 2.312279,
+            "max_ms": 5.514868
+          }
+        },
+        "cpu_batched_to_shared_ratios": {
+          "p50_ms": 0.2694868283277846,
+          "p95_ms": 0.26718474292806316,
+          "min_ms": 0.2707446523259569,
+          "max_ms": 0.06044574758536201
+        },
+        "paired_round_ratio_summary": {
+          "count": 12,
+          "minimum": 0.264684639201171,
+          "median": 0.26710150637530783,
+          "maximum": 0.2723217299844061,
+          "batched_faster": 12,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "paired_repetition_ratio_summary": {
+          "count": 60,
+          "minimum": 0.03075919782858535,
+          "median": 0.26902990541186483,
+          "maximum": 0.40513802729437337,
+          "batched_faster": 60,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "sqlite_connections_untimed_recorded": {
+          "shared": 38,
+          "batched": 2
+        },
+        "maximum_wall_calls": {
+          "shared": {
+            "group": "16/Q1/cold-normalizer",
+            "round": 4,
+            "repetition": 3,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 91245585,
+            "process_cpu_ns": 91236658,
+            "complete_receipt_sha256": "25480586400bb026448d13a9b6a1998d415d353871b013d1c04791a2ce2cfc57"
+          },
+          "batched": {
+            "group": "16/Q1/cold-normalizer",
+            "round": 10,
+            "repetition": 4,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 5511488,
+            "process_cpu_ns": 5514868,
+            "complete_receipt_sha256": "25480586400bb026448d13a9b6a1998d415d353871b013d1c04791a2ce2cfc57"
+          }
+        }
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "sections": 16,
+        "question": "What records can an auditor inspect?",
+        "mode": "warm-normalizer",
+        "budget_tokens": 384,
+        "k": 5,
+        "source_sha256": "2a82a32aabf6678f5f2f4af08b4f12b3225d1818564188dc5e4f1556ee8c12be",
+        "source_characters": 6798,
+        "source_tokens": 1258,
+        "source_blocks": 16,
+        "source_index_build_ms_untimed": 3.45504,
+        "complete_receipt_sha256": "25480586400bb026448d13a9b6a1998d415d353871b013d1c04791a2ce2cfc57",
+        "raw_receipt_digests_verified": 120,
+        "runner_exact_receipts": true,
+        "wall": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 2.0589515,
+            "p95_ms": 2.305313,
+            "min_ms": 2.016677,
+            "max_ms": 2.621371
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 1.7681565,
+            "p95_ms": 1.864457,
+            "min_ms": 1.732388,
+            "max_ms": 2.204471
+          }
+        },
+        "wall_batched_to_shared_ratios": {
+          "p50_ms": 0.858765493019141,
+          "p95_ms": 0.8087652305782339,
+          "min_ms": 0.8590309702545326,
+          "max_ms": 0.8409610848674224
+        },
+        "cpu": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 2.0600635,
+            "p95_ms": 2.307202,
+            "min_ms": 2.01774,
+            "max_ms": 2.622943
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 1.7693145,
+            "p95_ms": 1.865613,
+            "min_ms": 1.733466,
+            "max_ms": 2.206341
+          }
+        },
+        "cpu_batched_to_shared_ratios": {
+          "p50_ms": 0.8588640592874928,
+          "p95_ms": 0.8086041014180813,
+          "min_ms": 0.8591126706116745,
+          "max_ms": 0.8411700139881043
+        },
+        "paired_round_ratio_summary": {
+          "count": 12,
+          "minimum": 0.764206175701142,
+          "median": 0.8578865966636664,
+          "maximum": 0.8661179655380039,
+          "batched_faster": 12,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "paired_repetition_ratio_summary": {
+          "count": 60,
+          "minimum": 0.6677251403843202,
+          "median": 0.8603060985337581,
+          "maximum": 0.8866883749951254,
+          "batched_faster": 60,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "sqlite_connections_untimed_recorded": {
+          "shared": 0,
+          "batched": 0
+        },
+        "maximum_wall_calls": {
+          "shared": {
+            "group": "16/Q1/warm-normalizer",
+            "round": 9,
+            "repetition": 4,
+            "order": [
+              "batched",
+              "shared"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 2621371,
+            "process_cpu_ns": 2622943,
+            "complete_receipt_sha256": "25480586400bb026448d13a9b6a1998d415d353871b013d1c04791a2ce2cfc57"
+          },
+          "batched": {
+            "group": "16/Q1/warm-normalizer",
+            "round": 9,
+            "repetition": 4,
+            "order": [
+              "batched",
+              "shared"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 2204471,
+            "process_cpu_ns": 2206341,
+            "complete_receipt_sha256": "25480586400bb026448d13a9b6a1998d415d353871b013d1c04791a2ce2cfc57"
+          }
+        }
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "sections": 16,
+        "question": "Define Register and 12.5% inspection adjustment",
+        "mode": "cold-normalizer",
+        "budget_tokens": 384,
+        "k": 5,
+        "source_sha256": "2a82a32aabf6678f5f2f4af08b4f12b3225d1818564188dc5e4f1556ee8c12be",
+        "source_characters": 6798,
+        "source_tokens": 1258,
+        "source_blocks": 16,
+        "source_index_build_ms_untimed": 3.45504,
+        "complete_receipt_sha256": "af27c4c9801a63ecb53ef30be5caf1eb94bb90d0dcce3037d4772bbfde9740e6",
+        "raw_receipt_digests_verified": 120,
+        "runner_exact_receipts": true,
+        "wall": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 9.5830455,
+            "p95_ms": 9.912127,
+            "min_ms": 9.011156,
+            "max_ms": 12.562853
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 2.541,
+            "p95_ms": 2.695002,
+            "min_ms": 2.410893,
+            "max_ms": 3.738899
+          }
+        },
+        "wall_batched_to_shared_ratios": {
+          "p50_ms": 0.26515578998346606,
+          "p95_ms": 0.27188937349168346,
+          "min_ms": 0.2675453626593525,
+          "max_ms": 0.29761543814928026
+        },
+        "cpu": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 9.5935875,
+            "p95_ms": 9.917015,
+            "min_ms": 9.013467,
+            "max_ms": 12.568281
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 2.5438455,
+            "p95_ms": 2.698245,
+            "min_ms": 2.41298,
+            "max_ms": 3.742263
+          }
+        },
+        "cpu_batched_to_shared_ratios": {
+          "p50_ms": 0.2651610255287712,
+          "p95_ms": 0.2720823755938657,
+          "min_ms": 0.2677083080239823,
+          "max_ms": 0.2977545616620125
+        },
+        "paired_round_ratio_summary": {
+          "count": 12,
+          "minimum": 0.26187248553906944,
+          "median": 0.264910505516319,
+          "maximum": 0.26731919778456836,
+          "batched_faster": 12,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "paired_repetition_ratio_summary": {
+          "count": 60,
+          "minimum": 0.2490374826745868,
+          "median": 0.26570353733925856,
+          "maximum": 0.39418731435321275,
+          "batched_faster": 60,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "sqlite_connections_untimed_recorded": {
+          "shared": 40,
+          "batched": 2
+        },
+        "maximum_wall_calls": {
+          "shared": {
+            "group": "16/Q2/cold-normalizer",
+            "round": 11,
+            "repetition": 4,
+            "order": [
+              "batched",
+              "shared"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 12562853,
+            "process_cpu_ns": 12568281,
+            "complete_receipt_sha256": "af27c4c9801a63ecb53ef30be5caf1eb94bb90d0dcce3037d4772bbfde9740e6"
+          },
+          "batched": {
+            "group": "16/Q2/cold-normalizer",
+            "round": 3,
+            "repetition": 0,
+            "order": [
+              "batched",
+              "shared"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 3738899,
+            "process_cpu_ns": 3742263,
+            "complete_receipt_sha256": "af27c4c9801a63ecb53ef30be5caf1eb94bb90d0dcce3037d4772bbfde9740e6"
+          }
+        }
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "sections": 16,
+        "question": "Define Register and 12.5% inspection adjustment",
+        "mode": "warm-normalizer",
+        "budget_tokens": 384,
+        "k": 5,
+        "source_sha256": "2a82a32aabf6678f5f2f4af08b4f12b3225d1818564188dc5e4f1556ee8c12be",
+        "source_characters": 6798,
+        "source_tokens": 1258,
+        "source_blocks": 16,
+        "source_index_build_ms_untimed": 3.45504,
+        "complete_receipt_sha256": "af27c4c9801a63ecb53ef30be5caf1eb94bb90d0dcce3037d4772bbfde9740e6",
+        "raw_receipt_digests_verified": 120,
+        "runner_exact_receipts": true,
+        "wall": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 2.0580705,
+            "p95_ms": 2.123399,
+            "min_ms": 1.985751,
+            "max_ms": 2.458916
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 1.786465,
+            "p95_ms": 1.866381,
+            "min_ms": 1.732558,
+            "max_ms": 2.242548
+          }
+        },
+        "wall_batched_to_shared_ratios": {
+          "p50_ms": 0.8680290592572023,
+          "p95_ms": 0.8789591593478192,
+          "min_ms": 0.8724950912778088,
+          "max_ms": 0.9120067541957514
+        },
+        "cpu": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 2.0591825,
+            "p95_ms": 2.125341,
+            "min_ms": 1.986985,
+            "max_ms": 2.460251
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 1.787632,
+            "p95_ms": 1.868397,
+            "min_ms": 1.733637,
+            "max_ms": 2.244208
+          }
+        },
+        "cpu_batched_to_shared_ratios": {
+          "p50_ms": 0.8681270358503922,
+          "p95_ms": 0.8791045766302913,
+          "min_ms": 0.8724962694735995,
+          "max_ms": 0.9121866020987289
+        },
+        "paired_round_ratio_summary": {
+          "count": 12,
+          "minimum": 0.8630163051788152,
+          "median": 0.8687303469647624,
+          "maximum": 0.8766752583622305,
+          "batched_faster": 12,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "paired_repetition_ratio_summary": {
+          "count": 60,
+          "minimum": 0.7353085668644231,
+          "median": 0.8676375735780358,
+          "maximum": 1.112913239289835,
+          "batched_faster": 59,
+          "equal": 0,
+          "batched_slower": 1
+        },
+        "sqlite_connections_untimed_recorded": {
+          "shared": 0,
+          "batched": 0
+        },
+        "maximum_wall_calls": {
+          "shared": {
+            "group": "16/Q2/warm-normalizer",
+            "round": 11,
+            "repetition": 0,
+            "order": [
+              "batched",
+              "shared"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 2458916,
+            "process_cpu_ns": 2460251,
+            "complete_receipt_sha256": "af27c4c9801a63ecb53ef30be5caf1eb94bb90d0dcce3037d4772bbfde9740e6"
+          },
+          "batched": {
+            "group": "16/Q2/warm-normalizer",
+            "round": 8,
+            "repetition": 2,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 2242548,
+            "process_cpu_ns": 2244208,
+            "complete_receipt_sha256": "af27c4c9801a63ecb53ef30be5caf1eb94bb90d0dcce3037d4772bbfde9740e6"
+          }
+        }
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "sections": 128,
+        "question": "What records can an auditor inspect?",
+        "mode": "cold-normalizer",
+        "budget_tokens": 4096,
+        "k": 5,
+        "source_sha256": "6c3a991b003d951e4515757364b8858a97c37490f4c5845b47e2632b0597acf4",
+        "source_characters": 54354,
+        "source_tokens": 10022,
+        "source_blocks": 126,
+        "source_index_build_ms_untimed": 18.154031,
+        "complete_receipt_sha256": "05d99c19db8aa0035bf76ac792af26edb9aa4b1a07c4e3518eee835e19eb20ca",
+        "raw_receipt_digests_verified": 120,
+        "runner_exact_receipts": true,
+        "wall": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 38.3329975,
+            "p95_ms": 41.349712,
+            "min_ms": 36.892837,
+            "max_ms": 65.052477
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 17.10435,
+            "p95_ms": 20.067874,
+            "min_ms": 16.356214,
+            "max_ms": 24.434782
+          }
+        },
+        "wall_batched_to_shared_ratios": {
+          "p50_ms": 0.44620434392066527,
+          "p95_ms": 0.48532076837681487,
+          "min_ms": 0.4433438935585247,
+          "max_ms": 0.37561647345111854
+        },
+        "cpu": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 38.3391745,
+            "p95_ms": 41.345895,
+            "min_ms": 36.887473,
+            "max_ms": 65.057271
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 17.1096265,
+            "p95_ms": 20.073257,
+            "min_ms": 16.36119,
+            "max_ms": 24.439512
+          }
+        },
+        "cpu_batched_to_shared_ratios": {
+          "p50_ms": 0.4462700807499129,
+          "p95_ms": 0.48549576687117313,
+          "min_ms": 0.44354325925226706,
+          "max_ms": 0.37566149984987846
+        },
+        "paired_round_ratio_summary": {
+          "count": 12,
+          "minimum": 0.4445535099218527,
+          "median": 0.4478132269272939,
+          "maximum": 0.4587477166605584,
+          "batched_faster": 12,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "paired_repetition_ratio_summary": {
+          "count": 60,
+          "minimum": 0.29108857761096474,
+          "median": 0.44599704096294035,
+          "maximum": 0.6287547621489704,
+          "batched_faster": 60,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "sqlite_connections_untimed_recorded": {
+          "shared": 102,
+          "batched": 2
+        },
+        "maximum_wall_calls": {
+          "shared": {
+            "group": "128/Q1/cold-normalizer",
+            "round": 5,
+            "repetition": 2,
+            "order": [
+              "batched",
+              "shared"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 65052477,
+            "process_cpu_ns": 65057271,
+            "complete_receipt_sha256": "05d99c19db8aa0035bf76ac792af26edb9aa4b1a07c4e3518eee835e19eb20ca"
+          },
+          "batched": {
+            "group": "128/Q1/cold-normalizer",
+            "round": 5,
+            "repetition": 3,
+            "order": [
+              "batched",
+              "shared"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 24434782,
+            "process_cpu_ns": 24439512,
+            "complete_receipt_sha256": "05d99c19db8aa0035bf76ac792af26edb9aa4b1a07c4e3518eee835e19eb20ca"
+          }
+        }
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "sections": 128,
+        "question": "What records can an auditor inspect?",
+        "mode": "warm-normalizer",
+        "budget_tokens": 4096,
+        "k": 5,
+        "source_sha256": "6c3a991b003d951e4515757364b8858a97c37490f4c5845b47e2632b0597acf4",
+        "source_characters": 54354,
+        "source_tokens": 10022,
+        "source_blocks": 126,
+        "source_index_build_ms_untimed": 18.154031,
+        "complete_receipt_sha256": "05d99c19db8aa0035bf76ac792af26edb9aa4b1a07c4e3518eee835e19eb20ca",
+        "raw_receipt_digests_verified": 120,
+        "runner_exact_receipts": true,
+        "wall": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 18.9450305,
+            "p95_ms": 19.445537,
+            "min_ms": 18.304043,
+            "max_ms": 33.198172
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 16.134166,
+            "p95_ms": 17.635382,
+            "min_ms": 15.326262,
+            "max_ms": 21.509266
+          }
+        },
+        "wall_batched_to_shared_ratios": {
+          "p50_ms": 0.8516305107030574,
+          "p95_ms": 0.9069115447930288,
+          "min_ms": 0.8373156684564169,
+          "max_ms": 0.6479051316439953
+        },
+        "cpu": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 18.9479735,
+            "p95_ms": 19.448836,
+            "min_ms": 18.291499,
+            "max_ms": 33.201334
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 16.1335195,
+            "p95_ms": 17.637884,
+            "min_ms": 15.331203,
+            "max_ms": 21.511694
+          }
+        },
+        "cpu_batched_to_shared_ratios": {
+          "p50_ms": 0.8514641156744281,
+          "p95_ms": 0.9068863555639011,
+          "min_ms": 0.8381600108334477,
+          "max_ms": 0.6479165566058278
+        },
+        "paired_round_ratio_summary": {
+          "count": 12,
+          "minimum": 0.8422348917485215,
+          "median": 0.8494790137018777,
+          "maximum": 0.865526983736053,
+          "batched_faster": 12,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "paired_repetition_ratio_summary": {
+          "count": 60,
+          "minimum": 0.49620518262270585,
+          "median": 0.850634527387345,
+          "maximum": 1.0231623624771418,
+          "batched_faster": 59,
+          "equal": 0,
+          "batched_slower": 1
+        },
+        "sqlite_connections_untimed_recorded": {
+          "shared": 0,
+          "batched": 0
+        },
+        "maximum_wall_calls": {
+          "shared": {
+            "group": "128/Q1/warm-normalizer",
+            "round": 8,
+            "repetition": 1,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 33198172,
+            "process_cpu_ns": 33201334,
+            "complete_receipt_sha256": "05d99c19db8aa0035bf76ac792af26edb9aa4b1a07c4e3518eee835e19eb20ca"
+          },
+          "batched": {
+            "group": "128/Q1/warm-normalizer",
+            "round": 8,
+            "repetition": 0,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 21509266,
+            "process_cpu_ns": 21511694,
+            "complete_receipt_sha256": "05d99c19db8aa0035bf76ac792af26edb9aa4b1a07c4e3518eee835e19eb20ca"
+          }
+        }
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "sections": 128,
+        "question": "Define Register and 12.5% inspection adjustment",
+        "mode": "cold-normalizer",
+        "budget_tokens": 4096,
+        "k": 5,
+        "source_sha256": "6c3a991b003d951e4515757364b8858a97c37490f4c5845b47e2632b0597acf4",
+        "source_characters": 54354,
+        "source_tokens": 10022,
+        "source_blocks": 126,
+        "source_index_build_ms_untimed": 18.154031,
+        "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c",
+        "raw_receipt_digests_verified": 120,
+        "runner_exact_receipts": true,
+        "wall": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 38.3094815,
+            "p95_ms": 39.10668,
+            "min_ms": 36.936531,
+            "max_ms": 44.212137
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 18.046889,
+            "p95_ms": 18.443924,
+            "min_ms": 17.249809,
+            "max_ms": 19.096079
+          }
+        },
+        "wall_batched_to_shared_ratios": {
+          "p50_ms": 0.47108152586194624,
+          "p95_ms": 0.4716310359253202,
+          "min_ms": 0.46701215660994255,
+          "max_ms": 0.4319193844893768
+        },
+        "cpu": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 38.3151385,
+            "p95_ms": 39.111361,
+            "min_ms": 36.942726,
+            "max_ms": 44.216798
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 18.052247,
+            "p95_ms": 18.451678,
+            "min_ms": 17.254753,
+            "max_ms": 19.092855
+          }
+        },
+        "cpu_batched_to_shared_ratios": {
+          "p50_ms": 0.47115181379286936,
+          "p95_ms": 0.47177284370134803,
+          "min_ms": 0.467067671183767,
+          "max_ms": 0.4318009413526507
+        },
+        "paired_round_ratio_summary": {
+          "count": 12,
+          "minimum": 0.4597459624634369,
+          "median": 0.4728018862373661,
+          "maximum": 0.47736792510561393,
+          "batched_faster": 12,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "paired_repetition_ratio_summary": {
+          "count": 60,
+          "minimum": 0.40102189586538195,
+          "median": 0.47179061212091733,
+          "maximum": 0.4892008513432717,
+          "batched_faster": 60,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "sqlite_connections_untimed_recorded": {
+          "shared": 95,
+          "batched": 2
+        },
+        "maximum_wall_calls": {
+          "shared": {
+            "group": "128/Q2/cold-normalizer",
+            "round": 3,
+            "repetition": 4,
+            "order": [
+              "batched",
+              "shared"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 44212137,
+            "process_cpu_ns": 44216798,
+            "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c"
+          },
+          "batched": {
+            "group": "128/Q2/cold-normalizer",
+            "round": 10,
+            "repetition": 0,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 19096079,
+            "process_cpu_ns": 19092855,
+            "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c"
+          }
+        }
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "sections": 128,
+        "question": "Define Register and 12.5% inspection adjustment",
+        "mode": "warm-normalizer",
+        "budget_tokens": 4096,
+        "k": 5,
+        "source_sha256": "6c3a991b003d951e4515757364b8858a97c37490f4c5845b47e2632b0597acf4",
+        "source_characters": 54354,
+        "source_tokens": 10022,
+        "source_blocks": 126,
+        "source_index_build_ms_untimed": 18.154031,
+        "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c",
+        "raw_receipt_digests_verified": 120,
+        "runner_exact_receipts": true,
+        "wall": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 19.772957,
+            "p95_ms": 20.132886,
+            "min_ms": 19.074867,
+            "max_ms": 20.399219
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 16.9852745,
+            "p95_ms": 17.335198,
+            "min_ms": 16.258411,
+            "max_ms": 17.615311
+          }
+        },
+        "wall_batched_to_shared_ratios": {
+          "p50_ms": 0.8590153966349089,
+          "p95_ms": 0.8610388992417679,
+          "min_ms": 0.8523472798001683,
+          "max_ms": 0.8635286968584435
+        },
+        "cpu": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 19.777777,
+            "p95_ms": 20.138656,
+            "min_ms": 19.079235,
+            "max_ms": 20.403411
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 16.990233,
+            "p95_ms": 17.33964,
+            "min_ms": 16.252647,
+            "max_ms": 17.619367
+          }
+        },
+        "cpu_batched_to_shared_ratios": {
+          "p50_ms": 0.8590567585022321,
+          "p95_ms": 0.8610127706635438,
+          "min_ms": 0.8518500348677501,
+          "max_ms": 0.8635500701328813
+        },
+        "paired_round_ratio_summary": {
+          "count": 12,
+          "minimum": 0.8489205540087018,
+          "median": 0.8604936071484863,
+          "maximum": 0.867293562200746,
+          "batched_faster": 12,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "paired_repetition_ratio_summary": {
+          "count": 60,
+          "minimum": 0.8330022948200102,
+          "median": 0.859056319693282,
+          "maximum": 0.8870361506107391,
+          "batched_faster": 60,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "sqlite_connections_untimed_recorded": {
+          "shared": 0,
+          "batched": 0
+        },
+        "maximum_wall_calls": {
+          "shared": {
+            "group": "128/Q2/warm-normalizer",
+            "round": 7,
+            "repetition": 4,
+            "order": [
+              "batched",
+              "shared"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 20399219,
+            "process_cpu_ns": 20403411,
+            "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c"
+          },
+          "batched": {
+            "group": "128/Q2/warm-normalizer",
+            "round": 10,
+            "repetition": 0,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 17615311,
+            "process_cpu_ns": 17619367,
+            "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c"
+          }
+        }
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "sections": 512,
+        "question": "What records can an auditor inspect?",
+        "mode": "cold-normalizer",
+        "budget_tokens": 4096,
+        "k": 5,
+        "source_sha256": "4cbb9a7accb14a67eda295a1956a1904a70841e9ce654179041f8efa45ea63ad",
+        "source_characters": 217990,
+        "source_tokens": 40070,
+        "source_blocks": 501,
+        "source_index_build_ms_untimed": 72.904158,
+        "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52",
+        "raw_receipt_digests_verified": 120,
+        "runner_exact_receipts": true,
+        "wall": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 59.472974,
+            "p95_ms": 62.396312,
+            "min_ms": 56.967197,
+            "max_ms": 73.045325
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 37.269045,
+            "p95_ms": 38.996311,
+            "min_ms": 35.39667,
+            "max_ms": 39.100087
+          }
+        },
+        "wall_batched_to_shared_ratios": {
+          "p50_ms": 0.6266551425526492,
+          "p95_ms": 0.6249778192018784,
+          "min_ms": 0.6213517930327518,
+          "max_ms": 0.5352852766415921
+        },
+        "cpu": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 59.478543,
+            "p95_ms": 62.40279,
+            "min_ms": 56.97313,
+            "max_ms": 72.995333
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 37.2708155,
+            "p95_ms": 38.989609,
+            "min_ms": 35.402137,
+            "max_ms": 39.105021
+          }
+        },
+        "cpu_batched_to_shared_ratios": {
+          "p50_ms": 0.626626235615758,
+          "p95_ms": 0.6248055415471007,
+          "min_ms": 0.6213830449547006,
+          "max_ms": 0.5357194685309539
+        },
+        "paired_round_ratio_summary": {
+          "count": 12,
+          "minimum": 0.6181648632186921,
+          "median": 0.6265212889727634,
+          "maximum": 0.6332519833530443,
+          "batched_faster": 12,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "paired_repetition_ratio_summary": {
+          "count": 60,
+          "minimum": 0.5156991908790878,
+          "median": 0.6270702264063174,
+          "maximum": 0.6559873746289465,
+          "batched_faster": 60,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "sqlite_connections_untimed_recorded": {
+          "shared": 115,
+          "batched": 2
+        },
+        "maximum_wall_calls": {
+          "shared": {
+            "group": "512/Q1/cold-normalizer",
+            "round": 6,
+            "repetition": 1,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 73045325,
+            "process_cpu_ns": 72995333,
+            "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52"
+          },
+          "batched": {
+            "group": "512/Q1/cold-normalizer",
+            "round": 7,
+            "repetition": 4,
+            "order": [
+              "batched",
+              "shared"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 39100087,
+            "process_cpu_ns": 39105021,
+            "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52"
+          }
+        }
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "sections": 512,
+        "question": "What records can an auditor inspect?",
+        "mode": "warm-normalizer",
+        "budget_tokens": 4096,
+        "k": 5,
+        "source_sha256": "4cbb9a7accb14a67eda295a1956a1904a70841e9ce654179041f8efa45ea63ad",
+        "source_characters": 217990,
+        "source_tokens": 40070,
+        "source_blocks": 501,
+        "source_index_build_ms_untimed": 72.904158,
+        "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52",
+        "raw_receipt_digests_verified": 120,
+        "runner_exact_receipts": true,
+        "wall": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 38.093248,
+            "p95_ms": 45.678692,
+            "min_ms": 36.658467,
+            "max_ms": 59.42426
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 36.3500785,
+            "p95_ms": 40.627315,
+            "min_ms": 34.759748,
+            "max_ms": 59.89366
+          }
+        },
+        "wall_batched_to_shared_ratios": {
+          "p50_ms": 0.9542394100917831,
+          "p95_ms": 0.889415025281372,
+          "min_ms": 0.9482051718092849,
+          "max_ms": 1.0078991307590537
+        },
+        "cpu": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 38.0980145,
+            "p95_ms": 45.675335,
+            "min_ms": 36.662167,
+            "max_ms": 59.417627
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 36.348689,
+            "p95_ms": 40.63153,
+            "min_ms": 34.764216,
+            "max_ms": 59.896931
+          }
+        },
+        "cpu_batched_to_shared_ratios": {
+          "p50_ms": 0.9540835520444249,
+          "p95_ms": 0.8895726763689856,
+          "min_ms": 0.9482313470450342,
+          "max_ms": 1.0080666971099335
+        },
+        "paired_round_ratio_summary": {
+          "count": 12,
+          "minimum": 0.9270272008151369,
+          "median": 0.9517134072037718,
+          "maximum": 0.974046170786899,
+          "batched_faster": 12,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "paired_repetition_ratio_summary": {
+          "count": 60,
+          "minimum": 0.615642584358644,
+          "median": 0.9511633040111453,
+          "maximum": 1.3111947251028993,
+          "batched_faster": 55,
+          "equal": 0,
+          "batched_slower": 5
+        },
+        "sqlite_connections_untimed_recorded": {
+          "shared": 0,
+          "batched": 0
+        },
+        "maximum_wall_calls": {
+          "shared": {
+            "group": "512/Q1/warm-normalizer",
+            "round": 0,
+            "repetition": 4,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 59424260,
+            "process_cpu_ns": 59417627,
+            "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52"
+          },
+          "batched": {
+            "group": "512/Q1/warm-normalizer",
+            "round": 10,
+            "repetition": 0,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 59893660,
+            "process_cpu_ns": 59896931,
+            "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52"
+          }
+        }
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "sections": 512,
+        "question": "Define Register and 12.5% inspection adjustment",
+        "mode": "cold-normalizer",
+        "budget_tokens": 4096,
+        "k": 5,
+        "source_sha256": "4cbb9a7accb14a67eda295a1956a1904a70841e9ce654179041f8efa45ea63ad",
+        "source_characters": 217990,
+        "source_tokens": 40070,
+        "source_blocks": 501,
+        "source_index_build_ms_untimed": 72.904158,
+        "complete_receipt_sha256": "46a91ab72367be7ce2f33862c5234fb2176c53af919548f80096de3fcaa0d08a",
+        "raw_receipt_digests_verified": 120,
+        "runner_exact_receipts": true,
+        "wall": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 55.136673,
+            "p95_ms": 57.814238,
+            "min_ms": 53.009648,
+            "max_ms": 63.629085
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 37.955511,
+            "p95_ms": 39.290028,
+            "min_ms": 35.749049,
+            "max_ms": 41.163339
+          }
+        },
+        "wall_batched_to_shared_ratios": {
+          "p50_ms": 0.6883895769336681,
+          "p95_ms": 0.6795908647970073,
+          "min_ms": 0.6743875944997786,
+          "max_ms": 0.6469264645248317
+        },
+        "cpu": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 55.1353925,
+            "p95_ms": 57.819723,
+            "min_ms": 53.015375,
+            "max_ms": 63.62282
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 37.951261,
+            "p95_ms": 39.296267,
+            "min_ms": 35.753912,
+            "max_ms": 41.16784
+          }
+        },
+        "cpu_batched_to_shared_ratios": {
+          "p50_ms": 0.6883284815647227,
+          "p95_ms": 0.67963430056557,
+          "min_ms": 0.6744064717075,
+          "max_ms": 0.6470609130497517
+        },
+        "paired_round_ratio_summary": {
+          "count": 12,
+          "minimum": 0.6652254289591782,
+          "median": 0.6883290813801575,
+          "maximum": 0.6955678419947472,
+          "batched_faster": 12,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "paired_repetition_ratio_summary": {
+          "count": 60,
+          "minimum": 0.6016523104174766,
+          "median": 0.6858539530680545,
+          "maximum": 0.7601150952835748,
+          "batched_faster": 60,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "sqlite_connections_untimed_recorded": {
+          "shared": 92,
+          "batched": 2
+        },
+        "maximum_wall_calls": {
+          "shared": {
+            "group": "512/Q2/cold-normalizer",
+            "round": 6,
+            "repetition": 1,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 63629085,
+            "process_cpu_ns": 63622820,
+            "complete_receipt_sha256": "46a91ab72367be7ce2f33862c5234fb2176c53af919548f80096de3fcaa0d08a"
+          },
+          "batched": {
+            "group": "512/Q2/cold-normalizer",
+            "round": 4,
+            "repetition": 3,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 41163339,
+            "process_cpu_ns": 41167840,
+            "complete_receipt_sha256": "46a91ab72367be7ce2f33862c5234fb2176c53af919548f80096de3fcaa0d08a"
+          }
+        }
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "sections": 512,
+        "question": "Define Register and 12.5% inspection adjustment",
+        "mode": "warm-normalizer",
+        "budget_tokens": 4096,
+        "k": 5,
+        "source_sha256": "4cbb9a7accb14a67eda295a1956a1904a70841e9ce654179041f8efa45ea63ad",
+        "source_characters": 217990,
+        "source_tokens": 40070,
+        "source_blocks": 501,
+        "source_index_build_ms_untimed": 72.904158,
+        "complete_receipt_sha256": "46a91ab72367be7ce2f33862c5234fb2176c53af919548f80096de3fcaa0d08a",
+        "raw_receipt_digests_verified": 120,
+        "runner_exact_receipts": true,
+        "wall": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 37.9460985,
+            "p95_ms": 44.653443,
+            "min_ms": 36.625623,
+            "max_ms": 56.895862
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 35.929301,
+            "p95_ms": 37.441446,
+            "min_ms": 34.608505,
+            "max_ms": 52.213788
+          }
+        },
+        "wall_batched_to_shared_ratios": {
+          "p50_ms": 0.9468509918088155,
+          "p95_ms": 0.8384895650711637,
+          "min_ms": 0.9449260426232204,
+          "max_ms": 0.9177080048457654
+        },
+        "cpu": {
+          "shared": {
+            "samples": 60,
+            "p50_ms": 37.9468145,
+            "p95_ms": 44.659359,
+            "min_ms": 36.61712,
+            "max_ms": 56.900682
+          },
+          "batched": {
+            "samples": 60,
+            "p50_ms": 35.9331495,
+            "p95_ms": 37.44134,
+            "min_ms": 34.606921,
+            "max_ms": 52.219888
+          }
+        },
+        "cpu_batched_to_shared_ratios": {
+          "p50_ms": 0.9469345444002947,
+          "p95_ms": 0.8383761173105954,
+          "min_ms": 0.9451022090213539,
+          "max_ms": 0.9177374710552677
+        },
+        "paired_round_ratio_summary": {
+          "count": 12,
+          "minimum": 0.8111829363433977,
+          "median": 0.952851423473696,
+          "maximum": 0.9654496413003206,
+          "batched_faster": 12,
+          "equal": 0,
+          "batched_slower": 0
+        },
+        "paired_repetition_ratio_summary": {
+          "count": 60,
+          "minimum": 0.6367217180047294,
+          "median": 0.9536528640604307,
+          "maximum": 1.0196284158938893,
+          "batched_faster": 59,
+          "equal": 0,
+          "batched_slower": 1
+        },
+        "sqlite_connections_untimed_recorded": {
+          "shared": 0,
+          "batched": 0
+        },
+        "maximum_wall_calls": {
+          "shared": {
+            "group": "512/Q2/warm-normalizer",
+            "round": 6,
+            "repetition": 0,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 56895862,
+            "process_cpu_ns": 56900682,
+            "complete_receipt_sha256": "46a91ab72367be7ce2f33862c5234fb2176c53af919548f80096de3fcaa0d08a"
+          },
+          "batched": {
+            "group": "512/Q2/warm-normalizer",
+            "round": 1,
+            "repetition": 4,
+            "order": [
+              "batched",
+              "shared"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 52213788,
+            "process_cpu_ns": 52219888,
+            "complete_receipt_sha256": "46a91ab72367be7ce2f33862c5234fb2176c53af919548f80096de3fcaa0d08a"
+          }
+        }
+      }
+    ],
+    "total_timed_calls": 1440,
+    "samples_per_arm_per_group": 60,
+    "mode_summaries": {
+      "cold-normalizer": {
+        "groups": 6,
+        "p50_reduction_percent_min": 31.161042306633192,
+        "p50_reduction_percent_max": 73.4844210016534,
+        "p95_reduction_percent_min": 32.04091352029928,
+        "p95_reduction_percent_max": 73.32679549600385,
+        "sqlite_shared_counts_recorded": [
+          38,
+          40,
+          102,
+          95,
+          115,
+          92
+        ],
+        "sqlite_batched_counts_recorded": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "warm-normalizer": {
+        "groups": 6,
+        "p50_reduction_percent_min": 4.576058990821686,
+        "p50_reduction_percent_max": 14.83694892969426,
+        "p95_reduction_percent_min": 9.308845520697117,
+        "p95_reduction_percent_max": 19.12347694217661,
+        "sqlite_shared_counts_recorded": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sqlite_batched_counts_recorded": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "p50_groups_faster": 12,
+    "p95_groups_faster": 12,
+    "all_144_paired_round_medians": [
+      {
+        "group": "16/Q1/cold-normalizer",
+        "round": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 9385462,
+        "batched_p50_ns": 2487699,
+        "batched_to_shared_p50_ratio": 0.265058768550765,
+        "shared_cpu_p50_ns": 9373053,
+        "batched_cpu_p50_ns": 2492078,
+        "batched_to_shared_cpu_p50_ratio": 0.26587687064182824
+      },
+      {
+        "group": "16/Q1/cold-normalizer",
+        "round": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 9305421,
+        "batched_p50_ns": 2463002,
+        "batched_to_shared_p50_ratio": 0.264684639201171,
+        "shared_cpu_p50_ns": 9309509,
+        "batched_cpu_p50_ns": 2466059,
+        "batched_to_shared_cpu_p50_ratio": 0.26489678456726345
+      },
+      {
+        "group": "16/Q1/cold-normalizer",
+        "round": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 8605303,
+        "batched_p50_ns": 2343411,
+        "batched_to_shared_p50_ratio": 0.2723217299844061,
+        "shared_cpu_p50_ns": 8608293,
+        "batched_cpu_p50_ns": 2345840,
+        "batched_to_shared_cpu_p50_ratio": 0.2725093116602792
+      },
+      {
+        "group": "16/Q1/cold-normalizer",
+        "round": 3,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 8734638,
+        "batched_p50_ns": 2343831,
+        "batched_to_shared_p50_ratio": 0.26833750866378203,
+        "shared_cpu_p50_ns": 8736895,
+        "batched_cpu_p50_ns": 2346271,
+        "batched_to_shared_cpu_p50_ratio": 0.2685474645168564
+      },
+      {
+        "group": "16/Q1/cold-normalizer",
+        "round": 4,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 9262145,
+        "batched_p50_ns": 2470013,
+        "batched_to_shared_p50_ratio": 0.2666782910438133,
+        "shared_cpu_p50_ns": 9256700,
+        "batched_cpu_p50_ns": 2472730,
+        "batched_to_shared_cpu_p50_ratio": 0.2671286743655947
+      },
+      {
+        "group": "16/Q1/cold-normalizer",
+        "round": 5,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 9302947,
+        "batched_p50_ns": 2524194,
+        "batched_to_shared_p50_ratio": 0.27133272929535124,
+        "shared_cpu_p50_ns": 9305874,
+        "batched_cpu_p50_ns": 2528673,
+        "batched_to_shared_cpu_p50_ratio": 0.2717286952305608
+      },
+      {
+        "group": "16/Q1/cold-normalizer",
+        "round": 6,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 9245110,
+        "batched_p50_ns": 2475090,
+        "batched_to_shared_p50_ratio": 0.2677188264931407,
+        "shared_cpu_p50_ns": 9249470,
+        "batched_cpu_p50_ns": 2478969,
+        "batched_to_shared_cpu_p50_ratio": 0.2680120050121791
+      },
+      {
+        "group": "16/Q1/cold-normalizer",
+        "round": 7,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 8947079,
+        "batched_p50_ns": 2386977,
+        "batched_to_shared_p50_ratio": 0.2667884121734032,
+        "shared_cpu_p50_ns": 8950043,
+        "batched_cpu_p50_ns": 2389264,
+        "batched_to_shared_cpu_p50_ratio": 0.26695558892845545
+      },
+      {
+        "group": "16/Q1/cold-normalizer",
+        "round": 8,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 8812596,
+        "batched_p50_ns": 2335669,
+        "batched_to_shared_p50_ratio": 0.2650375666829615,
+        "shared_cpu_p50_ns": 8816984,
+        "batched_cpu_p50_ns": 2338358,
+        "batched_to_shared_cpu_p50_ratio": 0.26521064345812584
+      },
+      {
+        "group": "16/Q1/cold-normalizer",
+        "round": 9,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 9560296,
+        "batched_p50_ns": 2539027,
+        "batched_to_shared_p50_ratio": 0.26558037533565904,
+        "shared_cpu_p50_ns": 9565992,
+        "batched_cpu_p50_ns": 2543905,
+        "batched_to_shared_cpu_p50_ratio": 0.265932168874906
+      },
+      {
+        "group": "16/Q1/cold-normalizer",
+        "round": 10,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 9340754,
+        "batched_p50_ns": 2497854,
+        "batched_to_shared_p50_ratio": 0.2674146005772125,
+        "shared_cpu_p50_ns": 9346284,
+        "batched_cpu_p50_ns": 2502854,
+        "batched_to_shared_cpu_p50_ratio": 0.2677913489468114
+      },
+      {
+        "group": "16/Q1/cold-normalizer",
+        "round": 11,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 8777032,
+        "batched_p50_ns": 2366225,
+        "batched_to_shared_p50_ratio": 0.26959284186271626,
+        "shared_cpu_p50_ns": 8779939,
+        "batched_cpu_p50_ns": 2368114,
+        "batched_to_shared_cpu_p50_ratio": 0.26971873039209043
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "round": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 2123919,
+        "batched_p50_ns": 1808112,
+        "batched_to_shared_p50_ratio": 0.8513093013434128,
+        "shared_cpu_p50_ns": 2114236,
+        "batched_cpu_p50_ns": 1809280,
+        "batched_to_shared_cpu_p50_ratio": 0.8557606624804421
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "round": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 2091781,
+        "batched_p50_ns": 1790856,
+        "batched_to_shared_p50_ratio": 0.8561393377222568,
+        "shared_cpu_p50_ns": 2092882,
+        "batched_cpu_p50_ns": 1791954,
+        "batched_to_shared_cpu_p50_ratio": 0.8562135849034967
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "round": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 2062376,
+        "batched_p50_ns": 1776124,
+        "batched_to_shared_p50_ratio": 0.8612028068596609,
+        "shared_cpu_p50_ns": 2063458,
+        "batched_cpu_p50_ns": 1777201,
+        "batched_to_shared_cpu_p50_ratio": 0.8612731637862268
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "round": 3,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 2058691,
+        "batched_p50_ns": 1764096,
+        "batched_to_shared_p50_ratio": 0.8569017885637038,
+        "shared_cpu_p50_ns": 2059853,
+        "batched_cpu_p50_ns": 1765294,
+        "batched_to_shared_cpu_p50_ratio": 0.8569999898050977
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "round": 4,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 2049446,
+        "batched_p50_ns": 1775062,
+        "batched_to_shared_p50_ratio": 0.8661179655380039,
+        "shared_cpu_p50_ns": 2050509,
+        "batched_cpu_p50_ns": 1776200,
+        "batched_to_shared_cpu_p50_ratio": 0.8662239473223478
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "round": 5,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 2049227,
+        "batched_p50_ns": 1764356,
+        "batched_to_shared_p50_ratio": 0.8609861181801723,
+        "shared_cpu_p50_ns": 2050339,
+        "batched_cpu_p50_ns": 1765514,
+        "batched_to_shared_cpu_p50_ratio": 0.8610839475813512
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "round": 6,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 2057248,
+        "batched_p50_ns": 1761401,
+        "batched_to_shared_p50_ratio": 0.8561928362550358,
+        "shared_cpu_p50_ns": 2058341,
+        "batched_cpu_p50_ns": 1762539,
+        "batched_to_shared_cpu_p50_ratio": 0.8562910615879488
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "round": 7,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 2021765,
+        "batched_p50_ns": 1749523,
+        "batched_to_shared_p50_ratio": 0.8653443896793148,
+        "shared_cpu_p50_ns": 2022848,
+        "batched_cpu_p50_ns": 1750662,
+        "batched_to_shared_cpu_p50_ratio": 0.8654441658493371
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "round": 8,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 2027543,
+        "batched_p50_ns": 1742603,
+        "batched_to_shared_p50_ratio": 0.8594653726209506,
+        "shared_cpu_p50_ns": 2028617,
+        "batched_cpu_p50_ns": 1743731,
+        "batched_to_shared_cpu_p50_ratio": 0.8595663942479038
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "round": 9,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 2307236,
+        "batched_p50_ns": 1763204,
+        "batched_to_shared_p50_ratio": 0.764206175701142,
+        "shared_cpu_p50_ns": 2308304,
+        "batched_cpu_p50_ns": 1764313,
+        "batched_to_shared_cpu_p50_ratio": 0.764333034123755
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "round": 10,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 2119162,
+        "batched_p50_ns": 1782414,
+        "batched_to_shared_p50_ratio": 0.8410937908475142,
+        "shared_cpu_p50_ns": 2120414,
+        "batched_cpu_p50_ns": 1783561,
+        "batched_to_shared_cpu_p50_ratio": 0.8411380985034055
+      },
+      {
+        "group": "16/Q1/warm-normalizer",
+        "round": 11,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 2057549,
+        "batched_p50_ns": 1767170,
+        "batched_to_shared_p50_ratio": 0.858871404763629,
+        "shared_cpu_p50_ns": 2058632,
+        "batched_cpu_p50_ns": 1768328,
+        "batched_to_shared_cpu_p50_ratio": 0.858982081304478
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "round": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 9396708,
+        "batched_p50_ns": 2508971,
+        "batched_to_shared_p50_ratio": 0.2670053171812937,
+        "shared_cpu_p50_ns": 9402227,
+        "batched_cpu_p50_ns": 2511097,
+        "batched_to_shared_cpu_p50_ratio": 0.26707470474814105
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "round": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 9335156,
+        "batched_p50_ns": 2472666,
+        "batched_to_shared_p50_ratio": 0.2648767733501186,
+        "shared_cpu_p50_ns": 9339173,
+        "batched_cpu_p50_ns": 2474953,
+        "batched_to_shared_cpu_p50_ratio": 0.2650077260588277
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "round": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 9619315,
+        "batched_p50_ns": 2549812,
+        "batched_to_shared_p50_ratio": 0.2650720971295773,
+        "shared_cpu_p50_ns": 9624259,
+        "batched_cpu_p50_ns": 2552107,
+        "batched_to_shared_cpu_p50_ratio": 0.2651743890101046
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "round": 3,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 9463380,
+        "batched_p50_ns": 2507268,
+        "batched_to_shared_p50_ratio": 0.26494423768251935,
+        "shared_cpu_p50_ns": 9468356,
+        "batched_cpu_p50_ns": 2509414,
+        "batched_to_shared_cpu_p50_ratio": 0.26503164857764117
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "round": 4,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 9795181,
+        "batched_p50_ns": 2593099,
+        "batched_to_shared_p50_ratio": 0.26473211674189584,
+        "shared_cpu_p50_ns": 9799711,
+        "batched_cpu_p50_ns": 2596293,
+        "batched_to_shared_cpu_p50_ratio": 0.26493567004169816
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "round": 5,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 9287804,
+        "batched_p50_ns": 2480889,
+        "batched_to_shared_p50_ratio": 0.26711254888669056,
+        "shared_cpu_p50_ns": 9290941,
+        "batched_cpu_p50_ns": 2483285,
+        "batched_to_shared_cpu_p50_ratio": 0.2672802464249854
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "round": 6,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 9385461,
+        "batched_p50_ns": 2457794,
+        "batched_to_shared_p50_ratio": 0.26187248553906944,
+        "shared_cpu_p50_ns": 9389709,
+        "batched_cpu_p50_ns": 2460010,
+        "batched_to_shared_cpu_p50_ratio": 0.26199001481302564
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "round": 7,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 9647678,
+        "batched_p50_ns": 2542182,
+        "batched_to_shared_p50_ratio": 0.26350195352705597,
+        "shared_cpu_p50_ns": 9653342,
+        "batched_cpu_p50_ns": 2545117,
+        "batched_to_shared_cpu_p50_ratio": 0.26365138622458417
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "round": 8,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 9601889,
+        "batched_p50_ns": 2528511,
+        "batched_to_shared_p50_ratio": 0.26333474590260314,
+        "shared_cpu_p50_ns": 9607624,
+        "batched_cpu_p50_ns": 2531326,
+        "batched_to_shared_cpu_p50_ratio": 0.2634705521365116
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "round": 9,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 9775131,
+        "batched_p50_ns": 2604005,
+        "batched_to_shared_p50_ratio": 0.2663908033559857,
+        "shared_cpu_p50_ns": 9780351,
+        "batched_cpu_p50_ns": 2606699,
+        "batched_to_shared_cpu_p50_ratio": 0.26652407464721867
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "round": 10,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 9606796,
+        "batched_p50_ns": 2568081,
+        "batched_to_shared_p50_ratio": 0.26731919778456836,
+        "shared_cpu_p50_ns": 9610939,
+        "batched_cpu_p50_ns": 2567661,
+        "batched_to_shared_cpu_p50_ratio": 0.2671602639450734
+      },
+      {
+        "group": "16/Q2/cold-normalizer",
+        "round": 11,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 9581248,
+        "batched_p50_ns": 2514249,
+        "batched_to_shared_p50_ratio": 0.2624135185729458,
+        "shared_cpu_p50_ns": 9598119,
+        "batched_cpu_p50_ns": 2517686,
+        "batched_to_shared_cpu_p50_ratio": 0.26231035476847075
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 2036187,
+        "batched_p50_ns": 1771567,
+        "batched_to_shared_p50_ratio": 0.8700414058237284,
+        "shared_cpu_p50_ns": 2037280,
+        "batched_cpu_p50_ns": 1772614,
+        "batched_to_shared_cpu_p50_ratio": 0.870088549438467
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 2102957,
+        "batched_p50_ns": 1819479,
+        "batched_to_shared_p50_ratio": 0.8652002870244138,
+        "shared_cpu_p50_ns": 2104089,
+        "batched_cpu_p50_ns": 1820636,
+        "batched_to_shared_cpu_p50_ratio": 0.8652846909042345
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 2116198,
+        "batched_p50_ns": 1831257,
+        "batched_to_shared_p50_ratio": 0.8653523914113896,
+        "shared_cpu_p50_ns": 2117570,
+        "batched_cpu_p50_ns": 1832554,
+        "batched_to_shared_cpu_p50_ratio": 0.8654042133199847
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 3,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 2063428,
+        "batched_p50_ns": 1795303,
+        "batched_to_shared_p50_ratio": 0.8700584658151387,
+        "shared_cpu_p50_ns": 2064530,
+        "batched_cpu_p50_ns": 1796551,
+        "batched_to_shared_cpu_p50_ratio": 0.8701985439785327
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 4,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 2046092,
+        "batched_p50_ns": 1786350,
+        "batched_to_shared_p50_ratio": 0.8730545840558489,
+        "shared_cpu_p50_ns": 2047225,
+        "batched_cpu_p50_ns": 1787507,
+        "batched_to_shared_cpu_p50_ratio": 0.8731365629083271
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 5,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 2064730,
+        "batched_p50_ns": 1782633,
+        "batched_to_shared_p50_ratio": 0.863373419284846,
+        "shared_cpu_p50_ns": 2065962,
+        "batched_cpu_p50_ns": 1783882,
+        "batched_to_shared_cpu_p50_ratio": 0.8634631227486275
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 6,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 2060143,
+        "batched_p50_ns": 1777937,
+        "batched_to_shared_p50_ratio": 0.8630163051788152,
+        "shared_cpu_p50_ns": 2061275,
+        "batched_cpu_p50_ns": 1779024,
+        "batched_to_shared_cpu_p50_ratio": 0.8630697020048271
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 7,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 2048254,
+        "batched_p50_ns": 1793200,
+        "batched_to_shared_p50_ratio": 0.8754773577886337,
+        "shared_cpu_p50_ns": 2049477,
+        "batched_cpu_p50_ns": 1794377,
+        "batched_to_shared_cpu_p50_ratio": 0.8755292203815901
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 8,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 2047454,
+        "batched_p50_ns": 1776835,
+        "batched_to_shared_p50_ratio": 0.867826578765628,
+        "shared_cpu_p50_ns": 2048637,
+        "batched_cpu_p50_ns": 1777963,
+        "batched_to_shared_cpu_p50_ratio": 0.8678760561290263
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 9,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 2027493,
+        "batched_p50_ns": 1759919,
+        "batched_to_shared_p50_ratio": 0.8680271645820725,
+        "shared_cpu_p50_ns": 2028616,
+        "batched_cpu_p50_ns": 1761237,
+        "batched_to_shared_cpu_p50_ratio": 0.8681963466718196
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 10,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 2003087,
+        "batched_p50_ns": 1741551,
+        "batched_to_shared_p50_ratio": 0.8694335293474522,
+        "shared_cpu_p50_ns": 2004210,
+        "batched_cpu_p50_ns": 1742630,
+        "batched_to_shared_cpu_p50_ratio": 0.8694847346335963
+      },
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 11,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 2044610,
+        "batched_p50_ns": 1792459,
+        "batched_to_shared_p50_ratio": 0.8766752583622305,
+        "shared_cpu_p50_ns": 2045732,
+        "batched_cpu_p50_ns": 1793706,
+        "batched_to_shared_cpu_p50_ratio": 0.8768039997419017
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "round": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38406083,
+        "batched_p50_ns": 17073559,
+        "batched_to_shared_p50_ratio": 0.4445535099218527,
+        "shared_cpu_p50_ns": 38404165,
+        "batched_cpu_p50_ns": 17077439,
+        "batched_to_shared_cpu_p50_ratio": 0.44467674274391855
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "round": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38337209,
+        "batched_p50_ns": 17096173,
+        "batched_to_shared_p50_ratio": 0.4459420350605074,
+        "shared_cpu_p50_ns": 38342444,
+        "batched_cpu_p50_ns": 17102356,
+        "batched_to_shared_cpu_p50_ratio": 0.4460424066864387
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "round": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38095684,
+        "batched_p50_ns": 17238819,
+        "batched_to_shared_p50_ratio": 0.45251370207711716,
+        "shared_cpu_p50_ns": 38100403,
+        "batched_cpu_p50_ns": 17244298,
+        "batched_to_shared_cpu_p50_ratio": 0.4526014593598918
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "round": 3,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 37979448,
+        "batched_p50_ns": 17078766,
+        "batched_to_shared_p50_ratio": 0.44968441879408044,
+        "shared_cpu_p50_ns": 37984400,
+        "batched_cpu_p50_ns": 17083918,
+        "batched_to_shared_cpu_p50_ratio": 0.4497614283758596
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "round": 4,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38335847,
+        "batched_p50_ns": 17329356,
+        "batched_to_shared_p50_ratio": 0.452040514456352,
+        "shared_cpu_p50_ns": 38342114,
+        "batched_cpu_p50_ns": 17335363,
+        "batched_to_shared_cpu_p50_ratio": 0.4521232971139776
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "round": 5,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38165159,
+        "batched_p50_ns": 17298899,
+        "batched_to_shared_p50_ratio": 0.4532641669329872,
+        "shared_cpu_p50_ns": 38169817,
+        "batched_cpu_p50_ns": 17288644,
+        "batched_to_shared_cpu_p50_ratio": 0.4529401856969867
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "round": 6,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38587076,
+        "batched_p50_ns": 17413413,
+        "batched_to_shared_p50_ratio": 0.4512757846694577,
+        "shared_cpu_p50_ns": 38596433,
+        "batched_cpu_p50_ns": 17418497,
+        "batched_to_shared_cpu_p50_ratio": 0.4512981031174565
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "round": 7,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38066049,
+        "batched_p50_ns": 16963372,
+        "batched_to_shared_p50_ratio": 0.4456299628049131,
+        "shared_cpu_p50_ns": 38071680,
+        "batched_cpu_p50_ns": 16969297,
+        "batched_to_shared_cpu_p50_ratio": 0.44571967929967893
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "round": 8,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38731155,
+        "batched_p50_ns": 17226841,
+        "batched_to_shared_p50_ratio": 0.444779945240466,
+        "shared_cpu_p50_ns": 38737573,
+        "batched_cpu_p50_ns": 17232169,
+        "batched_to_shared_cpu_p50_ratio": 0.4448437954540931
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "round": 9,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38190948,
+        "batched_p50_ns": 17012396,
+        "batched_to_shared_p50_ratio": 0.4454562374309221,
+        "shared_cpu_p50_ns": 38178600,
+        "batched_cpu_p50_ns": 17018049,
+        "batched_to_shared_cpu_p50_ratio": 0.4457483773632349
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "round": 10,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 37233842,
+        "batched_p50_ns": 17080940,
+        "batched_to_shared_p50_ratio": 0.4587477166605584,
+        "shared_cpu_p50_ns": 37238967,
+        "batched_cpu_p50_ns": 17086461,
+        "batched_to_shared_cpu_p50_ratio": 0.4588328403416776
+      },
+      {
+        "group": "128/Q1/cold-normalizer",
+        "round": 11,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38943765,
+        "batched_p50_ns": 17353993,
+        "batched_to_shared_p50_ratio": 0.44561672452573603,
+        "shared_cpu_p50_ns": 38948228,
+        "batched_cpu_p50_ns": 17359980,
+        "batched_to_shared_cpu_p50_ratio": 0.44571937906905545
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 19030105,
+        "batched_p50_ns": 16137695,
+        "batched_to_shared_p50_ratio": 0.8480087209187758,
+        "shared_cpu_p50_ns": 19034038,
+        "batched_cpu_p50_ns": 16132408,
+        "batched_to_shared_cpu_p50_ratio": 0.8475557314743198
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 19158181,
+        "batched_p50_ns": 16208856,
+        "batched_to_shared_p50_ratio": 0.8460540173412079,
+        "shared_cpu_p50_ns": 19161638,
+        "batched_cpu_p50_ns": 16212107,
+        "batched_to_shared_cpu_p50_ratio": 0.8460710404820297
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 18793232,
+        "batched_p50_ns": 15885858,
+        "batched_to_shared_p50_ratio": 0.8452967536398209,
+        "shared_cpu_p50_ns": 18797595,
+        "batched_cpu_p50_ns": 15889926,
+        "batched_to_shared_cpu_p50_ratio": 0.8453169674099267
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 3,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 19036569,
+        "batched_p50_ns": 16050707,
+        "batched_to_shared_p50_ratio": 0.8431512527283672,
+        "shared_cpu_p50_ns": 19040176,
+        "batched_cpu_p50_ns": 16053931,
+        "batched_to_shared_cpu_p50_ratio": 0.8431608510341501
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 4,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 19113565,
+        "batched_p50_ns": 16216507,
+        "batched_to_shared_p50_ratio": 0.8484292176786487,
+        "shared_cpu_p50_ns": 19107848,
+        "batched_cpu_p50_ns": 16221100,
+        "batched_to_shared_cpu_p50_ratio": 0.8489234371133788
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 5,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 18911520,
+        "batched_p50_ns": 15927942,
+        "batched_to_shared_p50_ratio": 0.8422348917485215,
+        "shared_cpu_p50_ns": 18914259,
+        "batched_cpu_p50_ns": 15930447,
+        "batched_to_shared_cpu_p50_ratio": 0.8422453663133195
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 6,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 18823598,
+        "batched_p50_ns": 16292332,
+        "batched_to_shared_p50_ratio": 0.865526983736053,
+        "shared_cpu_p50_ns": 18827599,
+        "batched_cpu_p50_ns": 16296292,
+        "batched_to_shared_cpu_p50_ratio": 0.8655533825635441
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 7,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 18859853,
+        "batched_p50_ns": 16160412,
+        "batched_to_shared_p50_ratio": 0.8568683965882449,
+        "shared_cpu_p50_ns": 18864374,
+        "batched_cpu_p50_ns": 16163645,
+        "batched_to_shared_cpu_p50_ratio": 0.8568344223879362
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 8,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 19149610,
+        "batched_p50_ns": 16287295,
+        "batched_to_shared_p50_ratio": 0.8505288097251067,
+        "shared_cpu_p50_ns": 19154868,
+        "batched_cpu_p50_ns": 16290364,
+        "batched_to_shared_cpu_p50_ratio": 0.8504555604350811
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 9,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 18899323,
+        "batched_p50_ns": 16096656,
+        "batched_to_shared_p50_ratio": 0.8517054288135083,
+        "shared_cpu_p50_ns": 18902511,
+        "batched_cpu_p50_ns": 16098748,
+        "batched_to_shared_cpu_p50_ratio": 0.8516724576962288
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 10,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 18930289,
+        "batched_p50_ns": 16142196,
+        "batched_to_shared_p50_ratio": 0.8527178850782469,
+        "shared_cpu_p50_ns": 18935059,
+        "batched_cpu_p50_ns": 16145638,
+        "batched_to_shared_cpu_p50_ratio": 0.8526848530020424
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 11,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 19028046,
+        "batched_p50_ns": 16221154,
+        "batched_to_shared_p50_ratio": 0.8524865874299442,
+        "shared_cpu_p50_ns": 19033657,
+        "batched_cpu_p50_ns": 16224746,
+        "batched_to_shared_cpu_p50_ratio": 0.8524239981838487
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "round": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38321675,
+        "batched_p50_ns": 18117721,
+        "batched_to_shared_p50_ratio": 0.4727799867829368,
+        "shared_cpu_p50_ns": 38327121,
+        "batched_cpu_p50_ns": 18122277,
+        "batched_to_shared_cpu_p50_ratio": 0.4728316796870811
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "round": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 37741017,
+        "batched_p50_ns": 17897858,
+        "batched_to_shared_p50_ratio": 0.47422829119840626,
+        "shared_cpu_p50_ns": 37745654,
+        "batched_cpu_p50_ns": 17903320,
+        "batched_to_shared_cpu_p50_ratio": 0.4743147383272257
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "round": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 37694987,
+        "batched_p50_ns": 17954053,
+        "batched_to_shared_p50_ratio": 0.47629816134437186,
+        "shared_cpu_p50_ns": 37701097,
+        "batched_cpu_p50_ns": 17958302,
+        "batched_to_shared_cpu_p50_ratio": 0.47633367273106136
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "round": 3,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38564852,
+        "batched_p50_ns": 17730035,
+        "batched_to_shared_p50_ratio": 0.4597459624634369,
+        "shared_cpu_p50_ns": 38570284,
+        "batched_cpu_p50_ns": 17736001,
+        "batched_to_shared_cpu_p50_ratio": 0.4598358933525094
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "round": 4,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38612644,
+        "batched_p50_ns": 18022827,
+        "batched_to_shared_p50_ratio": 0.46675972254062686,
+        "shared_cpu_p50_ns": 38616994,
+        "batched_cpu_p50_ns": 18028467,
+        "batched_to_shared_cpu_p50_ratio": 0.46685319421806887
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "round": 5,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 37660906,
+        "batched_p50_ns": 17927944,
+        "batched_to_shared_p50_ratio": 0.47603591905091186,
+        "shared_cpu_p50_ns": 37666445,
+        "batched_cpu_p50_ns": 17933726,
+        "batched_to_shared_cpu_p50_ratio": 0.4761194214107543
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "round": 6,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38379982,
+        "batched_p50_ns": 18063769,
+        "batched_to_shared_p50_ratio": 0.47065600499760524,
+        "shared_cpu_p50_ns": 38384277,
+        "batched_cpu_p50_ns": 18069869,
+        "batched_to_shared_cpu_p50_ratio": 0.4707622602869399
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "round": 7,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38522417,
+        "batched_p50_ns": 18052162,
+        "batched_to_shared_p50_ratio": 0.46861446933612705,
+        "shared_cpu_p50_ns": 38513980,
+        "batched_cpu_p50_ns": 18057440,
+        "batched_to_shared_cpu_p50_ratio": 0.4688541667207596
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "round": 8,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38156665,
+        "batched_p50_ns": 18214768,
+        "batched_to_shared_p50_ratio": 0.47736792510561393,
+        "shared_cpu_p50_ns": 38162886,
+        "batched_cpu_p50_ns": 18213774,
+        "batched_to_shared_cpu_p50_ratio": 0.4772640622619579
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "round": 9,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38363338,
+        "batched_p50_ns": 18054095,
+        "batched_to_shared_p50_ratio": 0.47060803207478974,
+        "shared_cpu_p50_ns": 38367862,
+        "batched_cpu_p50_ns": 18059894,
+        "batched_to_shared_cpu_p50_ratio": 0.47070368424490266
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "round": 10,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38943614,
+        "batched_p50_ns": 18413467,
+        "batched_to_shared_p50_ratio": 0.47282378569179534,
+        "shared_cpu_p50_ns": 38876761,
+        "batched_cpu_p50_ns": 18418629,
+        "batched_to_shared_cpu_p50_ratio": 0.4737696383708509
+      },
+      {
+        "group": "128/Q2/cold-normalizer",
+        "round": 11,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38381364,
+        "batched_p50_ns": 18188828,
+        "batched_to_shared_p50_ratio": 0.4738973841575823,
+        "shared_cpu_p50_ns": 38387642,
+        "batched_cpu_p50_ns": 18195306,
+        "batched_to_shared_cpu_p50_ratio": 0.47398863415471054
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "round": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 19961568,
+        "batched_p50_ns": 17166513,
+        "batched_to_shared_p50_ratio": 0.8599781840785253,
+        "shared_cpu_p50_ns": 19971075,
+        "batched_cpu_p50_ns": 17171328,
+        "batched_to_shared_cpu_p50_ratio": 0.8598099000679733
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "round": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 19365547,
+        "batched_p50_ns": 16545225,
+        "batched_to_shared_p50_ratio": 0.8543639381836207,
+        "shared_cpu_p50_ns": 19369878,
+        "batched_cpu_p50_ns": 16549781,
+        "batched_to_shared_cpu_p50_ratio": 0.8544081175937195
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "round": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 19931633,
+        "batched_p50_ns": 17161316,
+        "batched_to_shared_p50_ratio": 0.8610090302184472,
+        "shared_cpu_p50_ns": 19936424,
+        "batched_cpu_p50_ns": 17165750,
+        "batched_to_shared_cpu_p50_ratio": 0.8610245247593049
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "round": 3,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 19670667,
+        "batched_p50_ns": 16982455,
+        "batched_to_shared_p50_ratio": 0.8633390520006261,
+        "shared_cpu_p50_ns": 19674843,
+        "batched_cpu_p50_ns": 16986412,
+        "batched_to_shared_cpu_p50_ratio": 0.8633569274224958
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "round": 4,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 19840685,
+        "batched_p50_ns": 16983296,
+        "batched_to_shared_p50_ratio": 0.8559833493652059,
+        "shared_cpu_p50_ns": 19844436,
+        "batched_cpu_p50_ns": 16988345,
+        "batched_to_shared_cpu_p50_ratio": 0.8560759801891069
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "round": 5,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 19421861,
+        "batched_p50_ns": 16487617,
+        "batched_to_shared_p50_ratio": 0.8489205540087018,
+        "shared_cpu_p50_ns": 19426082,
+        "batched_cpu_p50_ns": 16490963,
+        "batched_to_shared_cpu_p50_ratio": 0.8489083387993523
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "round": 6,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 19730468,
+        "batched_p50_ns": 16779688,
+        "batched_to_shared_p50_ratio": 0.8504455140141632,
+        "shared_cpu_p50_ns": 19734562,
+        "batched_cpu_p50_ns": 16784211,
+        "batched_to_shared_cpu_p50_ratio": 0.8504982780970766
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "round": 7,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 19768495,
+        "batched_p50_ns": 17111420,
+        "batched_to_shared_p50_ratio": 0.8655904255736211,
+        "shared_cpu_p50_ns": 19773631,
+        "batched_cpu_p50_ns": 17115535,
+        "batched_to_shared_cpu_p50_ratio": 0.8655737026750423
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "round": 8,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 19844561,
+        "batched_p50_ns": 17211060,
+        "batched_to_shared_p50_ratio": 0.867293562200746,
+        "shared_cpu_p50_ns": 19849665,
+        "batched_cpu_p50_ns": 17215514,
+        "batched_to_shared_cpu_p50_ratio": 0.8672949392344909
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "round": 9,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 19801225,
+        "batched_p50_ns": 17018840,
+        "batched_to_shared_p50_ratio": 0.8594841985786232,
+        "shared_cpu_p50_ns": 19806480,
+        "batched_cpu_p50_ns": 17024890,
+        "batched_to_shared_cpu_p50_ratio": 0.8595616182178761
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "round": 10,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 19761174,
+        "batched_p50_ns": 17042566,
+        "batched_to_shared_p50_ratio": 0.8624267971123578,
+        "shared_cpu_p50_ns": 19765369,
+        "batched_cpu_p50_ns": 17047353,
+        "batched_to_shared_cpu_p50_ratio": 0.8624859470116647
+      },
+      {
+        "group": "128/Q2/warm-normalizer",
+        "round": 11,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 19785391,
+        "batched_p50_ns": 17103358,
+        "batched_to_shared_p50_ratio": 0.8644437706588665,
+        "shared_cpu_p50_ns": 19790266,
+        "batched_cpu_p50_ns": 17110618,
+        "batched_to_shared_cpu_p50_ratio": 0.8645976764536667
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "round": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 59869944,
+        "batched_p50_ns": 37212324,
+        "batched_to_shared_p50_ratio": 0.621552677583931,
+        "shared_cpu_p50_ns": 59864594,
+        "batched_cpu_p50_ns": 37218156,
+        "batched_to_shared_cpu_p50_ratio": 0.6217056445751558
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "round": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 59200713,
+        "batched_p50_ns": 36950639,
+        "batched_to_shared_p50_ratio": 0.6241586820077657,
+        "shared_cpu_p50_ns": 59207203,
+        "batched_cpu_p50_ns": 36957057,
+        "batched_to_shared_cpu_p50_ratio": 0.6241986638010919
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "round": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 59911096,
+        "batched_p50_ns": 37630777,
+        "batched_to_shared_p50_ratio": 0.6281103086480007,
+        "shared_cpu_p50_ns": 59915469,
+        "batched_cpu_p50_ns": 37636721,
+        "batched_to_shared_cpu_p50_ratio": 0.6281636717222392
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "round": 3,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 58668759,
+        "batched_p50_ns": 36918200,
+        "batched_to_shared_p50_ratio": 0.6292650574047425,
+        "shared_cpu_p50_ns": 58662991,
+        "batched_cpu_p50_ns": 36924548,
+        "batched_to_shared_cpu_p50_ratio": 0.6294351408028275
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "round": 4,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 59288105,
+        "batched_p50_ns": 37051050,
+        "batched_to_shared_p50_ratio": 0.624932269297526,
+        "shared_cpu_p50_ns": 59292810,
+        "batched_cpu_p50_ns": 37057356,
+        "batched_to_shared_cpu_p50_ratio": 0.6249890332402867
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "round": 5,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 58037204,
+        "batched_p50_ns": 36661422,
+        "batched_to_shared_p50_ratio": 0.6316882873957884,
+        "shared_cpu_p50_ns": 58042384,
+        "batched_cpu_p50_ns": 36665842,
+        "batched_to_shared_cpu_p50_ratio": 0.63170806354198
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "round": 6,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 60333003,
+        "batched_p50_ns": 37669415,
+        "batched_to_shared_p50_ratio": 0.6243583631996571,
+        "shared_cpu_p50_ns": 60339071,
+        "batched_cpu_p50_ns": 37673636,
+        "batched_to_shared_cpu_p50_ratio": 0.6243655292604687
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "round": 7,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 60347195,
+        "batched_p50_ns": 37986163,
+        "batched_to_shared_p50_ratio": 0.6294602922306497,
+        "shared_cpu_p50_ns": 60352742,
+        "batched_cpu_p50_ns": 37991921,
+        "batched_to_shared_cpu_p50_ratio": 0.6294978445221263
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "round": 8,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 60326664,
+        "batched_p50_ns": 37291824,
+        "batched_to_shared_p50_ratio": 0.6181648632186921,
+        "shared_cpu_p50_ns": 60319983,
+        "batched_cpu_p50_ns": 37295562,
+        "batched_to_shared_cpu_p50_ratio": 0.618295300249007
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "round": 9,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 59837715,
+        "batched_p50_ns": 37391925,
+        "batched_to_shared_p50_ratio": 0.6248889183017767,
+        "shared_cpu_p50_ns": 59835260,
+        "batched_cpu_p50_ns": 37396753,
+        "batched_to_shared_cpu_p50_ratio": 0.6249952452784528
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "round": 10,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 59387435,
+        "batched_p50_ns": 37607211,
+        "batched_to_shared_p50_ratio": 0.6332519833530443,
+        "shared_cpu_p50_ns": 59393421,
+        "batched_cpu_p50_ns": 37613577,
+        "batched_to_shared_cpu_p50_ratio": 0.6332953442772727
+      },
+      {
+        "group": "512/Q1/cold-normalizer",
+        "round": 11,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 59456059,
+        "batched_p50_ns": 37498247,
+        "batched_to_shared_p50_ratio": 0.6306884046922787,
+        "shared_cpu_p50_ns": 59461042,
+        "batched_cpu_p50_ns": 37503171,
+        "batched_to_shared_cpu_p50_ratio": 0.6307183617804747
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38770419,
+        "batched_p50_ns": 35941233,
+        "batched_to_shared_p50_ratio": 0.9270272008151369,
+        "shared_cpu_p50_ns": 38759976,
+        "batched_cpu_p50_ns": 35946580,
+        "batched_to_shared_cpu_p50_ratio": 0.9274149189359663
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38151133,
+        "batched_p50_ns": 36188097,
+        "batched_to_shared_p50_ratio": 0.948545800723664,
+        "shared_cpu_p50_ns": 38155365,
+        "batched_cpu_p50_ns": 36190974,
+        "batched_to_shared_cpu_p50_ratio": 0.9485159950638659
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 37553821,
+        "batched_p50_ns": 35778537,
+        "batched_to_shared_p50_ratio": 0.9527269408883853,
+        "shared_cpu_p50_ns": 37558324,
+        "batched_cpu_p50_ns": 35773101,
+        "batched_to_shared_cpu_p50_ratio": 0.9524679802006074
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 3,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 37817939,
+        "batched_p50_ns": 35726860,
+        "batched_to_shared_p50_ratio": 0.9447066906528143,
+        "shared_cpu_p50_ns": 37821907,
+        "batched_cpu_p50_ns": 35730247,
+        "batched_to_shared_cpu_p50_ratio": 0.9446971301579268
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 4,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38541633,
+        "batched_p50_ns": 36562783,
+        "batched_to_shared_p50_ratio": 0.9486568200159033,
+        "shared_cpu_p50_ns": 38545197,
+        "batched_cpu_p50_ns": 36567707,
+        "batched_to_shared_cpu_p50_ratio": 0.9486968506089098
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 5,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38734498,
+        "batched_p50_ns": 37186836,
+        "batched_to_shared_p50_ratio": 0.9600443511621087,
+        "shared_cpu_p50_ns": 38739276,
+        "batched_cpu_p50_ns": 37192218,
+        "batched_to_shared_cpu_p50_ratio": 0.9600648705979946
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 6,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38355216,
+        "batched_p50_ns": 36464299,
+        "batched_to_shared_p50_ratio": 0.9506998735191584,
+        "shared_cpu_p50_ns": 38360411,
+        "batched_cpu_p50_ns": 36468498,
+        "batched_to_shared_cpu_p50_ratio": 0.950680585773703
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 7,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38660096,
+        "batched_p50_ns": 36514915,
+        "batched_to_shared_p50_ratio": 0.9445117518590745,
+        "shared_cpu_p50_ns": 38663684,
+        "batched_cpu_p50_ns": 36519234,
+        "batched_to_shared_cpu_p50_ratio": 0.9445358078138648
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 8,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 37909512,
+        "batched_p50_ns": 36925615,
+        "batched_to_shared_p50_ratio": 0.974046170786899,
+        "shared_cpu_p50_ns": 37914846,
+        "batched_cpu_p50_ns": 36921214,
+        "batched_to_shared_cpu_p50_ratio": 0.9737930624853388
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 9,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 37581746,
+        "batched_p50_ns": 35932465,
+        "batched_to_shared_p50_ratio": 0.9561148383047451,
+        "shared_cpu_p50_ns": 37586706,
+        "batched_cpu_p50_ns": 35937156,
+        "batched_to_shared_cpu_p50_ratio": 0.9561134726730244
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 10,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 37989082,
+        "batched_p50_ns": 36319630,
+        "batched_to_shared_p50_ratio": 0.9560544263743989,
+        "shared_cpu_p50_ns": 37992351,
+        "batched_cpu_p50_ns": 36326246,
+        "batched_to_shared_cpu_p50_ratio": 0.9561463042916192
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 11,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 37386221,
+        "batched_p50_ns": 35944873,
+        "batched_to_shared_p50_ratio": 0.9614470796607124,
+        "shared_cpu_p50_ns": 37390444,
+        "batched_cpu_p50_ns": 35949664,
+        "batched_to_shared_cpu_p50_ratio": 0.961466625001832
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "round": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 57053739,
+        "batched_p50_ns": 37953598,
+        "batched_to_shared_p50_ratio": 0.6652254289591782,
+        "shared_cpu_p50_ns": 57059248,
+        "batched_cpu_p50_ns": 37949207,
+        "batched_to_shared_cpu_p50_ratio": 0.665084247167085
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "round": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 56304197,
+        "batched_p50_ns": 38704503,
+        "batched_to_shared_p50_ratio": 0.6874177248278668,
+        "shared_cpu_p50_ns": 56310311,
+        "batched_cpu_p50_ns": 38709501,
+        "batched_to_shared_cpu_p50_ratio": 0.6874318452973914
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "round": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 54808727,
+        "batched_p50_ns": 37776391,
+        "batched_to_shared_p50_ratio": 0.6892404379324483,
+        "shared_cpu_p50_ns": 54815120,
+        "batched_cpu_p50_ns": 37780786,
+        "batched_to_shared_cpu_p50_ratio": 0.6892402315273596
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "round": 3,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 56739034,
+        "batched_p50_ns": 38492372,
+        "batched_to_shared_p50_ratio": 0.6784107744943279,
+        "shared_cpu_p50_ns": 56727693,
+        "batched_cpu_p50_ns": 38498707,
+        "batched_to_shared_cpu_p50_ratio": 0.6786580762239001
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "round": 4,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 54953376,
+        "batched_p50_ns": 37878425,
+        "batched_to_shared_p50_ratio": 0.689282947784682,
+        "shared_cpu_p50_ns": 54960337,
+        "batched_cpu_p50_ns": 37884261,
+        "batched_to_shared_cpu_p50_ratio": 0.6893018323377457
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "round": 5,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 56332980,
+        "batched_p50_ns": 37981050,
+        "batched_to_shared_p50_ratio": 0.6742240513461208,
+        "shared_cpu_p50_ns": 56338823,
+        "batched_cpu_p50_ns": 37987184,
+        "batched_to_shared_cpu_p50_ratio": 0.6742630033289833
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "round": 6,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 56771042,
+        "batched_p50_ns": 38601688,
+        "batched_to_shared_p50_ratio": 0.6799538398467303,
+        "shared_cpu_p50_ns": 56761474,
+        "batched_cpu_p50_ns": 38594260,
+        "batched_to_shared_cpu_p50_ratio": 0.6799375928821016
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "round": 7,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 55215252,
+        "batched_p50_ns": 37579874,
+        "batched_to_shared_p50_ratio": 0.6806067642324625,
+        "shared_cpu_p50_ns": 55208346,
+        "batched_cpu_p50_ns": 37585946,
+        "batched_to_shared_cpu_p50_ratio": 0.680801884555643
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "round": 8,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 53585198,
+        "batched_p50_ns": 37117035,
+        "batched_to_shared_p50_ratio": 0.6926732826479431,
+        "shared_cpu_p50_ns": 53597854,
+        "batched_cpu_p50_ns": 37122854,
+        "batched_to_shared_cpu_p50_ratio": 0.6926182902770697
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "round": 9,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 54392217,
+        "batched_p50_ns": 37833477,
+        "batched_to_shared_p50_ratio": 0.6955678419947472,
+        "shared_cpu_p50_ns": 54397607,
+        "batched_cpu_p50_ns": 37837410,
+        "batched_to_shared_cpu_p50_ratio": 0.695571222462047
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "round": 10,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 55149312,
+        "batched_p50_ns": 38067191,
+        "batched_to_shared_p50_ratio": 0.6902568612279334,
+        "shared_cpu_p50_ns": 55142237,
+        "batched_cpu_p50_ns": 38072441,
+        "batched_to_shared_cpu_p50_ratio": 0.6904406326497056
+      },
+      {
+        "group": "512/Q2/cold-normalizer",
+        "round": 11,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 53890391,
+        "batched_p50_ns": 37347895,
+        "batched_to_shared_p50_ratio": 0.6930344038513285,
+        "shared_cpu_p50_ns": 53894657,
+        "batched_cpu_p50_ns": 37341802,
+        "batched_to_shared_cpu_p50_ratio": 0.6928664932406936
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 37628598,
+        "batched_p50_ns": 35647816,
+        "batched_to_shared_p50_ratio": 0.9473596651142836,
+        "shared_cpu_p50_ns": 37631454,
+        "batched_cpu_p50_ns": 35651569,
+        "batched_to_shared_cpu_p50_ratio": 0.9473874966404434
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 43039966,
+        "batched_p50_ns": 34913286,
+        "batched_to_shared_p50_ratio": 0.8111829363433977,
+        "shared_cpu_p50_ns": 43042536,
+        "batched_cpu_p50_ns": 34916603,
+        "batched_to_shared_cpu_p50_ratio": 0.811211565229335
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38539325,
+        "batched_p50_ns": 35949592,
+        "batched_to_shared_p50_ratio": 0.9328028448863596,
+        "shared_cpu_p50_ns": 38543043,
+        "batched_cpu_p50_ns": 35953510,
+        "batched_to_shared_cpu_p50_ratio": 0.9328145159685498
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 3,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38138830,
+        "batched_p50_ns": 36460844,
+        "batched_to_shared_p50_ratio": 0.9560032124740061,
+        "shared_cpu_p50_ns": 38131469,
+        "batched_cpu_p50_ns": 36452784,
+        "batched_to_shared_cpu_p50_ratio": 0.9559763879015518
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 4,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38358041,
+        "batched_p50_ns": 35784182,
+        "batched_to_shared_p50_ratio": 0.9328991019119042,
+        "shared_cpu_p50_ns": 38356374,
+        "batched_cpu_p50_ns": 35787613,
+        "batched_to_shared_cpu_p50_ratio": 0.9330290970674131
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 5,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 36921239,
+        "batched_p50_ns": 34996432,
+        "batched_to_shared_p50_ratio": 0.9478672153987032,
+        "shared_cpu_p50_ns": 36924960,
+        "batched_cpu_p50_ns": 34965446,
+        "batched_to_shared_cpu_p50_ratio": 0.9469325356073507
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 6,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 37842381,
+        "batched_p50_ns": 36372811,
+        "batched_to_shared_p50_ratio": 0.9611660270531075,
+        "shared_cpu_p50_ns": 37845122,
+        "batched_cpu_p50_ns": 36365154,
+        "batched_to_shared_cpu_p50_ratio": 0.9608940882790654
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 7,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 38252872,
+        "batched_p50_ns": 36376647,
+        "batched_to_shared_p50_ratio": 0.9509520487768867,
+        "shared_cpu_p50_ns": 38256827,
+        "batched_cpu_p50_ns": 36379916,
+        "batched_to_shared_cpu_p50_ratio": 0.950939187925857
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 8,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 38272211,
+        "batched_p50_ns": 36540424,
+        "batched_to_shared_p50_ratio": 0.9547507981705055,
+        "shared_cpu_p50_ns": 38275654,
+        "batched_cpu_p50_ns": 36545753,
+        "batched_to_shared_cpu_p50_ratio": 0.9548041426019788
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 9,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 37319381,
+        "batched_p50_ns": 36029983,
+        "batched_to_shared_p50_ratio": 0.9654496413003206,
+        "shared_cpu_p50_ns": 37322813,
+        "batched_cpu_p50_ns": 36033319,
+        "batched_to_shared_cpu_p50_ratio": 0.9654502462073263
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 10,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_p50_ns": 37364089,
+        "batched_p50_ns": 35943192,
+        "batched_to_shared_p50_ratio": 0.9619715872103827,
+        "shared_cpu_p50_ns": 37368701,
+        "batched_cpu_p50_ns": 35948172,
+        "batched_to_shared_cpu_p50_ratio": 0.9619861284447645
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 11,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_p50_ns": 37982063,
+        "batched_p50_ns": 36271678,
+        "batched_to_shared_p50_ratio": 0.9549686124210789,
+        "shared_cpu_p50_ns": 37985862,
+        "batched_cpu_p50_ns": 36276392,
+        "batched_to_shared_cpu_p50_ratio": 0.9549972039597259
+      }
+    ],
+    "paired_round_ratio_summary": {
+      "count": 144,
+      "minimum": 0.26187248553906944,
+      "median": 0.7298870088479446,
+      "maximum": 0.974046170786899,
+      "batched_faster": 144,
+      "equal": 0,
+      "batched_slower": 0
+    },
+    "paired_repetition_ratio_summary": {
+      "count": 720,
+      "minimum": 0.03075919782858535,
+      "median": 0.7020448476680516,
+      "maximum": 1.3111947251028993,
+      "batched_faster": 712,
+      "equal": 0,
+      "batched_slower": 8
+    },
+    "all_slower_repetition_pairs": [
+      {
+        "group": "16/Q2/warm-normalizer",
+        "round": 8,
+        "repetition": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_elapsed_ns": 2015025,
+        "batched_elapsed_ns": 2242548,
+        "shared_process_cpu_ns": 2016108,
+        "batched_process_cpu_ns": 2244208,
+        "wall_ratio": 1.112913239289835,
+        "cpu_ratio": 1.1131387802637558
+      },
+      {
+        "group": "128/Q1/warm-normalizer",
+        "round": 6,
+        "repetition": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_elapsed_ns": 18823598,
+        "batched_elapsed_ns": 19259597,
+        "shared_process_cpu_ns": 18827599,
+        "batched_process_cpu_ns": 19263540,
+        "wall_ratio": 1.0231623624771418,
+        "cpu_ratio": 1.023154359724785
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 0,
+        "repetition": 3,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_elapsed_ns": 38770419,
+        "batched_elapsed_ns": 40627315,
+        "shared_process_cpu_ns": 38759976,
+        "batched_process_cpu_ns": 40631530,
+        "wall_ratio": 1.047894659069844,
+        "cpu_ratio": 1.0482857368126337
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 5,
+        "repetition": 4,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_elapsed_ns": 38734498,
+        "batched_elapsed_ns": 41744878,
+        "shared_process_cpu_ns": 38739276,
+        "batched_process_cpu_ns": 41749727,
+        "wall_ratio": 1.0777183171445774,
+        "cpu_ratio": 1.077710564337857
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 10,
+        "repetition": 0,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_elapsed_ns": 45678692,
+        "batched_elapsed_ns": 59893660,
+        "shared_process_cpu_ns": 45675335,
+        "batched_process_cpu_ns": 59896931,
+        "wall_ratio": 1.3111947251028993,
+        "cpu_ratio": 1.3113627081224473
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 10,
+        "repetition": 2,
+        "order": [
+          "shared",
+          "batched"
+        ],
+        "shared_elapsed_ns": 37740747,
+        "batched_elapsed_ns": 40786178,
+        "shared_process_cpu_ns": 37735790,
+        "batched_process_cpu_ns": 40780471,
+        "wall_ratio": 1.0806934478535892,
+        "cpu_ratio": 1.0806841727707304
+      },
+      {
+        "group": "512/Q1/warm-normalizer",
+        "round": 11,
+        "repetition": 1,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_elapsed_ns": 37341214,
+        "batched_elapsed_ns": 40109446,
+        "shared_process_cpu_ns": 37345267,
+        "batched_process_cpu_ns": 40113166,
+        "wall_ratio": 1.0741334226573351,
+        "cpu_ratio": 1.07411646032682
+      },
+      {
+        "group": "512/Q2/warm-normalizer",
+        "round": 1,
+        "repetition": 2,
+        "order": [
+          "batched",
+          "shared"
+        ],
+        "shared_elapsed_ns": 37943765,
+        "batched_elapsed_ns": 38688541,
+        "shared_process_cpu_ns": 37947455,
+        "batched_process_cpu_ns": 38683693,
+        "wall_ratio": 1.0196284158938893,
+        "cpu_ratio": 1.019401511906398
+      }
+    ],
+    "all_group_maximum_regressions": [
+      {
+        "group": "512/Q1/warm-normalizer",
+        "shared_max_ms": 59.42426,
+        "batched_max_ms": 59.89366,
+        "batched_to_shared_max_ratio": 1.0078991307590537,
+        "calls": {
+          "shared": {
+            "group": "512/Q1/warm-normalizer",
+            "round": 0,
+            "repetition": 4,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "shared",
+            "elapsed_ns": 59424260,
+            "process_cpu_ns": 59417627,
+            "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52"
+          },
+          "batched": {
+            "group": "512/Q1/warm-normalizer",
+            "round": 10,
+            "repetition": 0,
+            "order": [
+              "shared",
+              "batched"
+            ],
+            "implementation": "batched",
+            "elapsed_ns": 59893660,
+            "process_cpu_ns": 59896931,
+            "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52"
+          }
+        }
+      }
+    ],
+    "all_p50_regression_groups": [],
+    "all_p95_regression_groups": [],
+    "cpu_diagnostics": {
+      "p50_groups_faster": 12,
+      "p95_groups_faster": 12,
+      "calls_with_cpu_greater_than_wall": 1234,
+      "largest_10_wall_minus_cpu_intervals": [
+        {
+          "group": "512/Q1/cold-normalizer",
+          "round": 2,
+          "repetition": 0,
+          "order": [
+            "shared",
+            "batched"
+          ],
+          "implementation": "batched",
+          "elapsed_ns": 38752292,
+          "process_cpu_ns": 38647118,
+          "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52",
+          "wall_minus_cpu_ns": 105174
+        },
+        {
+          "group": "128/Q2/cold-normalizer",
+          "round": 10,
+          "repetition": 4,
+          "order": [
+            "shared",
+            "batched"
+          ],
+          "implementation": "shared",
+          "elapsed_ns": 38943614,
+          "process_cpu_ns": 38876761,
+          "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c",
+          "wall_minus_cpu_ns": 66853
+        },
+        {
+          "group": "512/Q1/cold-normalizer",
+          "round": 6,
+          "repetition": 1,
+          "order": [
+            "shared",
+            "batched"
+          ],
+          "implementation": "shared",
+          "elapsed_ns": 73045325,
+          "process_cpu_ns": 72995333,
+          "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52",
+          "wall_minus_cpu_ns": 49992
+        },
+        {
+          "group": "512/Q2/warm-normalizer",
+          "round": 2,
+          "repetition": 1,
+          "order": [
+            "shared",
+            "batched"
+          ],
+          "implementation": "batched",
+          "elapsed_ns": 37183927,
+          "process_cpu_ns": 37137045,
+          "complete_receipt_sha256": "46a91ab72367be7ce2f33862c5234fb2176c53af919548f80096de3fcaa0d08a",
+          "wall_minus_cpu_ns": 46882
+        },
+        {
+          "group": "512/Q1/cold-normalizer",
+          "round": 4,
+          "repetition": 0,
+          "order": [
+            "shared",
+            "batched"
+          ],
+          "implementation": "batched",
+          "elapsed_ns": 36428741,
+          "process_cpu_ns": 36391302,
+          "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52",
+          "wall_minus_cpu_ns": 37439
+        },
+        {
+          "group": "512/Q2/warm-normalizer",
+          "round": 5,
+          "repetition": 0,
+          "order": [
+            "batched",
+            "shared"
+          ],
+          "implementation": "batched",
+          "elapsed_ns": 34996432,
+          "process_cpu_ns": 34965446,
+          "complete_receipt_sha256": "46a91ab72367be7ce2f33862c5234fb2176c53af919548f80096de3fcaa0d08a",
+          "wall_minus_cpu_ns": 30986
+        },
+        {
+          "group": "512/Q1/cold-normalizer",
+          "round": 4,
+          "repetition": 4,
+          "order": [
+            "shared",
+            "batched"
+          ],
+          "implementation": "shared",
+          "elapsed_ns": 59193181,
+          "process_cpu_ns": 59175025,
+          "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52",
+          "wall_minus_cpu_ns": 18156
+        },
+        {
+          "group": "128/Q2/cold-normalizer",
+          "round": 3,
+          "repetition": 3,
+          "order": [
+            "batched",
+            "shared"
+          ],
+          "implementation": "batched",
+          "elapsed_ns": 18039653,
+          "process_cpu_ns": 18023550,
+          "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c",
+          "wall_minus_cpu_ns": 16103
+        },
+        {
+          "group": "16/Q2/cold-normalizer",
+          "round": 5,
+          "repetition": 3,
+          "order": [
+            "batched",
+            "shared"
+          ],
+          "implementation": "shared",
+          "elapsed_ns": 9571693,
+          "process_cpu_ns": 9555726,
+          "complete_receipt_sha256": "af27c4c9801a63ecb53ef30be5caf1eb94bb90d0dcce3037d4772bbfde9740e6",
+          "wall_minus_cpu_ns": 15967
+        },
+        {
+          "group": "128/Q2/warm-normalizer",
+          "round": 2,
+          "repetition": 2,
+          "order": [
+            "shared",
+            "batched"
+          ],
+          "implementation": "shared",
+          "elapsed_ns": 20018694,
+          "process_cpu_ns": 20003154,
+          "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c",
+          "wall_minus_cpu_ns": 15540
+        }
+      ],
+      "note": "CPU interval includes the adjacent clock calls and can exceed wall interval slightly. No interval is dropped; values alone do not establish the cause of a latency spike."
+    },
+    "sqlite_diagnostic_scope": "Counts copied from the manifest-bound hosted results, one separate real untimed call per arm/group. They cannot be independently recounted from the timing journal; no diagnostic call is run in this analysis.",
+    "timed_boundary": "Prepared source index -> both unchanged allocations -> complete occurrence guard, including every request-local batching step.",
+    "excluded": [
+      "Source index construction (reported separately)",
+      "Native provider ingestion",
+      "Routing",
+      "Persisted source reads",
+      "Official CLI",
+      "LLM inference",
+      "End-to-end latency"
+    ]
+  },
+  "historical_source_replay": {
+    "status": "PASS_ALL776_EXACT_SOURCE_REPLAY",
+    "rows": {
+      "queries.jsonl.gz": {
+        "rows": 776,
+        "exact_json_equal_to_committed_reference": true,
+        "current_gzip_sha256": "6363adb93e5750042e95ed0b05cf0721df732f64507b7035983acd690f146a58",
+        "reference_gzip_sha256": "e4a14a4116f34ae48324ce56b9f2cdb14d389f3d5d7262b1a30b85b20e18c163"
+      },
+      "guard-decisions.jsonl.gz": {
+        "rows": 776,
+        "exact_json_equal_to_committed_reference": true,
+        "current_gzip_sha256": "c312b1dbf1961cade7ef661b3a70287d3c055ec23d66b7b02816fb339007125d",
+        "reference_gzip_sha256": "4ac40b6a561e3443a67e208d925224aa9d378f981caba4d11fa74c1fd82b78b1"
+      }
+    },
+    "stored_score_mean_recomputed": 0.8672520422724045,
+    "joined_token_max_recomputed": 4096,
+    "adopted_recomputed": 512,
+    "fallback_recomputed": 264,
+    "protected_occurrences_recomputed": 36616,
+    "input_snapshot": {
+      "documents": 714,
+      "queries": 776,
+      "groups": {
+        "privacy_qa": 194,
+        "contractnli": 194,
+        "maud": 194,
+        "cuad": 194
+      },
+      "corpus_content_receipt_sha256": "ccb5a1db29081a3a73abe826667eb6d7883294d94c8a639c117132e384e1abf7",
+      "original_queries_and_gold_sha256": "6f8deeb0dbe48fa4ea2bffb208fd924c8f2c32445067cb67893d9ad6cd087ca0",
+      "neutral_filenames": true,
+      "original_document_receipts_exact": true
+    },
+    "scope": "All776 repeatedly exposed historical questions; exact source-layer output and official-scoring parity only. No new quality, hidden-holdout, official CLI, persisted-store, latency-comparison or organizer-rank claim."
+  },
+  "limitations": [
+    "This is one fixed synthetic allocation/guard run with six source/query fixtures and two dictionary states; it is not a general production workload.",
+    "The comparison is against the existing shared-ranking implementation, not the original frozen double-ranking implementation.",
+    "Sixty samples per arm/group support descriptive sample p95 only; no confidence interval or population-tail guarantee is claimed.",
+    "Repeated pairs are not assumed statistically independent; paired counts are descriptive, not significance tests.",
+    "Source-index build, provider ingestion, routing, persisted-store reads, official CLI, LLM inference and end-to-end latency are excluded.",
+    "Operating-system caches were not reset. Cold/warm refers only to the Porter normalization dictionary.",
+    "Eight slower repetition pairs and one slower group maximum are retained and disclosed; all group p50/p95 improvements are not a universal no-regression guarantee.",
+    "776 query/guard rows equal already exposed historical references. This establishes parity, not improved retrieval quality, unseen holdout generalization or an organizer-confirmed rank.",
+    "No new benchmark, scorer, ranker, model or test execution was performed by this audit."
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## Latest audited retrieval results — 14 December 2026
 
-The [current campaign report](../benchmarks/reports/round8-20261214/README.md)
+The [current campaign report](../benchmarks/reports/round9-20261214/README.md)
 retains development attempts, frozen source identities, complete hosted
 results, failed candidates and independent rescoring. External submissions
 remain subject to the corresponding maintainer's reproduction and acceptance;
@@ -13,6 +13,8 @@ these measurements do not establish an accepted first-place ranking.
 | MemOS LoCoMo retrieval, 1,986 inputs / 1,982 scoreable, `k=10` | Three frozen hybrid trials: **88.7319% Hit**, **83.3361% macro evidence recall**, **78.3216% all-evidence recall**. Sample SDs are 0.0771, 0.0715 and 0.0771 percentage points. | [Three-trial report](../benchmarks/reports/round4-20261211/dialogue/FINAL-THREE-TRIALS.md); [submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
 | MemOS ConvoMem public sample, 525 inputs / 387 scoreable, `k<=10` | Three frozen ConvoMem-specific trials: **91.7313% Hit**, **90.6977% macro evidence recall**, **89.6641% all-evidence recall**; all full rankings identical and all three primary sample SDs zero. Gains over the prior hybrid: **+2.0672 / +2.7132 / +3.3592 pp**. | [Complete three-trial result](../benchmarks/reports/round5-20261211/convomem-quality/FULL-RESULTS.md); [independent audit](../benchmarks/reports/round5-20261211/convomem-quality-full-independent-audit.json); [separate portable replay](../benchmarks/reports/round5-20261211/convomem-quality/portable-validation/README.md) matches every ordered result and quality field; [new three-trial manifest](https://github.com/Afloat16/memos/blob/96e32e1849d6d5c3723cc2aa750e77e90d66d91a/benchmarks/leaderboard/ai-memory-book-convomem-retrieval.json) is submitted through [existing PR #129](https://github.com/Markgatcha/memos/pull/129). |
 | Agent Memory Benchmark LegalBench-RAG mini, 776 questions | Frozen guarded-frontload mean character recall **86.7252%**, up from sections-v2 **86.4071%** under the same source and context constraints. The completed official CLI and all 714 native stored documents passed the original audits; recovered results match every frozen row and guard receipt. | [Recovered official result and independent receipt audit](../benchmarks/reports/round8-20261214/official-recovery/README.md); [existing submission PR #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112). |
+| Agent Memory Benchmark LegalBench-RAG mini, opt-in batched implementation | All **714 fresh native ingestions / 776 queries** preserve guarded quality at **86.72520423%**. Observed mean retrieval **69.0 ms**; ingestion **22,907.3 ms**. No controlled comparison against earlier official-run latency. | [Complete original official artifact and independent review](../benchmarks/reports/round9-20261214/official-batched/official-analysis.md); [official CLI run 49304640228](https://github.com/Afloat16/AI-Memory-Book/actions/runs/49304640228); additive update to [existing PR #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112). |
+| ADEBench public Core diagnostic | Quick **37.9/55**, public2 **38.8/55**, each reproduced in three fresh stores. **129 PASS / 69 FAIL**, zero ERROR/SKIP over 198 scored checks. Each run also fails both unscored writeback checks. | [Submission PR #8](https://github.com/adecubed/adebench/pull/8) retains actual native adapter, complete public reports, interrupted cohort and separate recovery. This is public Core 55/100 coverage, a community diagnostic, and no accepted ranking. |
 | MemOS LongMemEval-S retrieval, original 500 inputs, `k=20` | Existing three-run native result: **99.8% Hit**, **97.97% macro evidence recall**, **95.6% all-evidence recall**. This round does not change that measured system. | [Preserved submission](https://github.com/Afloat16/memos/blob/a6cfc585172da8eb6a1c2226826fa65814ed7c4c/benchmarks/leaderboard/ai-memory-book-longmemeval-s-retrieval.json); [submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
 
 The hybrid candidate passes the frozen overall non-regression rule in all
@@ -79,6 +81,23 @@ It remains opt-in and does not replace the submitted guarded score or imply
 end-to-end acceleration. See the [complete hosted result](../benchmarks/reports/round8-20261214/shared-ranking/hosted-run-49200232525/timing-analysis/RESULTS.md)
 and [independent artifact audit](../benchmarks/reports/round8-20261214/shared-ranking/hosted-run-49200232525/audit/audit.json).
 
+Round9 additionally batches request-local SQLite Porter normalization while
+retaining each protected occurrence and its original offset. In the same-host
+1,440-call experiment against shared-ranking, all 12 groups improve p50 and
+p95. Cold-dictionary p50 reductions are 31.16%–73.48%; warm-dictionary reductions
+are 4.58%–14.84%. All 144 paired round medians improve, but eight of 720
+repetition pairs are slower and one group maximum is 0.7899% higher. Every
+observation is retained. With 60 samples per arm/group, p95 is the 57th sorted
+observation. These authored-workload timings cover prepared-index allocation
+and the complete occurrence guard, not full-product or official CLI speedup.
+The [raw arithmetic audit](../benchmarks/reports/round9-20261214/batched-guard/hosted-analysis.md)
+contains every group and slow pair. The separate full official CLI run passes
+65 zero-skip native contracts and actual-store/source audits; all recorded
+scores and full guards match the previous guarded implementation. It establishes
+no new quality gain or hidden-set performance. Current-source CI now requires
+all 52 upstream, seven shared and 13 batched contracts; skipped optional tests
+can no longer masquerade as coverage of these implementations.
+
 The LegalBench-RAG v3 packing experiment improved development scores but
 regressed relative to v2 on the full corpus and was rejected. Earlier legal
 results and the separate identity-provider result remain in the
@@ -97,8 +116,10 @@ The core's default retrieval policy and existing v0.13 claims remain unchanged.
 ## Targets and official requirements
 
 Formal LongMemEval-V2 submission requirements, AML's current admission status,
-and the three existing submission PRs were rechecked on **2026-12-14**; see the
-[current entry checkpoint](../benchmarks/reports/round8-20261214/entry-checkpoint.json).
+and four submission PRs were checked on **2026-12-14**; see the
+[current entry checkpoint](../benchmarks/reports/round9-20261214/submission-status.json).
+The [preceding checkpoint](../benchmarks/reports/round8-20261214/entry-checkpoint.json)
+retains the earlier three-submission state.
 The [earlier entry audit](../benchmarks/reports/round4-20261211/entry-audit/README.md)
 retains pinned official sources, timing and retrieval limits.
 

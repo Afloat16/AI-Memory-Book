@@ -1,0 +1,148 @@
+name: Round9 frozen batched guard validation and source replay
+
+on:
+  push:
+    branches: [optimization/leaderboard-round9-20261214]
+    paths:
+      - '.github/workflows/leaderboard-round9-batched.yml'
+      - 'benchmarks/reports/round9-20261214/batched-guard/hosted-execution.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: round9-frozen-batched-guard-once
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.event_name == 'push' && github.ref == 'refs/heads/optimization/leaderboard-round9-20261214' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CC: gcc
+      LDSHARED: gcc -shared
+      MEMORY_BOOK_BUILD_NATIVE: '1'
+      MEMORY_BOOK_TEXT_BACKEND: native
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      PYTHONOPTIMIZE: '0'
+      PYTHONHASHSEED: '0'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      SUBMISSION_ROOT: ${{ github.workspace }}/submission
+      ROUND9_RUNTIME: ${{ github.workspace }}/amb-current-r9
+      ROUND9_PRISTINE: ${{ github.workspace }}/amb-pristine
+      PYTHONPATH: ${{ github.workspace }}/amb-current-r9/upstream/src:${{ github.workspace }}/submission:${{ github.workspace }}/submission/src
+      AMB_KNOWLEDGE_CACHE: ${{ github.workspace }}/knowledge-r9
+      TIKTOKEN_CACHE_DIR: ${{ github.workspace }}/tiktoken-cache-r9
+    steps:
+      - name: Preserve workflow start before checkout or installation
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os
+          from pathlib import Path
+          folder = Path(os.environ['RUNNER_TEMP']) / 'round9-bootstrap'
+          with Path(os.environ['GITHUB_ENV']).open('a', encoding='utf-8') as environment:
+              environment.write(f'ROUND9_BOOTSTRAP={folder}\n')
+              environment.flush()
+              os.fsync(environment.fileno())
+          folder.mkdir(parents=True, exist_ok=False)
+          with (folder / 'workflow-started.json').open('x') as stream:
+              json.dump({'state': 'STARTED_NO_TEST_OR_BENCHMARK_EXECUTED',
+                  'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                  'source_sha': os.environ['GITHUB_SHA'],
+                  'started_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()}, stream, indent=2)
+              stream.flush()
+              os.fsync(stream.fileno())
+          PY
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: submission
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /README.md
+            /LICENSE
+            /setup.py
+            /pyproject.toml
+            /src/
+            /benchmarks/*.py
+            /benchmarks/reports/round9-20261214/batched-guard/
+            /benchmarks/reports/round8-20261214/official-recovery/reference/
+            /benchmarks/reports/round8-20261214/shared-ranking/hosted_runner.py
+            /benchmarks/reports/amb-20261210/retrieval-requirements.txt
+            /benchmarks/reports/amb-20261210/upstream-constraints.txt
+            /benchmarks/reports/amb-20261210/optional-imports.patch
+            /benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/runtime_identity.py
+            /tests/test_amb*.py
+            /tests/fixtures/
+            /.github/workflows/leaderboard-round9-batched.yml
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12.16'
+      - name: Verify the sole committed activation and complete source freeze
+        run: python -B "$SUBMISSION_ROOT/benchmarks/round9_hosted_validation.py" verify
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Afloat16/agent-memory-benchmark
+          ref: 595afd0c78c6721339880a2145b8087db6081310
+          path: amb-pristine
+          sparse-checkout: |
+            src
+            tests
+          persist-credentials: false
+      - name: Install pinned dependencies and build the current native core with gcc
+        run: python -B "$SUBMISSION_ROOT/benchmarks/round9_hosted_validation.py" install
+      - name: Prepare isolated source tests and verify original public archives
+        run: python -B "$SUBMISSION_ROOT/benchmarks/round9_hosted_validation.py" prepare
+      - name: Require all 72 current native contracts without skips
+        run: |
+          unset AMB_LEGALBENCH_NAMES HINDSIGHT_EVAL_KNOWLEDGE_CACHE AI_MEMORY_BOOK_REPO
+          python -B "$SUBMISSION_ROOT/benchmarks/round9_hosted_validation.py" contracts
+      - name: Execute the single complete 1440-call paired synthetic plan
+        run: |
+          unset AMB_LEGALBENCH_NAMES HINDSIGHT_EVAL_KNOWLEDGE_CACHE AI_MEMORY_BOOK_REPO
+          python -B "$SUBMISSION_ROOT/benchmarks/round9_hosted_validation.py" synthetic
+      - name: Execute the single all776 exact historical source replay
+        run: |
+          unset AMB_LEGALBENCH_NAMES HINDSIGHT_EVAL_KNOWLEDGE_CACHE AI_MEMORY_BOOK_REPO
+          python -B "$SUBMISSION_ROOT/benchmarks/round9_hosted_validation.py" replay
+      - name: Sync and hash complete or partial original evidence
+        if: always()
+        run: |
+          if test -f "$SUBMISSION_ROOT/benchmarks/round9_hosted_validation.py"; then
+            python3 -B "$SUBMISSION_ROOT/benchmarks/round9_hosted_validation.py" archive
+          else
+            python3 - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          folder = Path(os.environ['SUBMISSION_ROOT']) / '.artifacts/round9-validation'
+          folder.mkdir(parents=True, exist_ok=True)
+          original = Path(os.environ['ROUND9_BOOTSTRAP']) / 'workflow-started.json'
+          if original.is_file():
+              shutil.copyfile(original, folder / original.name)
+          failure = folder / 'checkout-failure.json'
+          with failure.open('x') as stream:
+              json.dump({'state': 'FAILED_BEFORE_HELPER_AVAILABLE', 'test_or_benchmark_calls': 0}, stream)
+              stream.flush()
+              os.fsync(stream.fileno())
+          files = {str(path.relative_to(folder)): {'bytes': path.stat().st_size,
+                   'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+                   for path in folder.rglob('*') if path.is_file()}
+          with (folder / 'artifact-manifest.json').open('x') as stream:
+              json.dump({'files': files, 'scope': 'Bootstrap failure only; no success claim'}, stream, indent=2)
+              stream.flush()
+              os.fsync(stream.fileno())
+          PY
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: evidence
+        if: always()
+        with:
+          name: round9-batched-${{ github.run_id }}
+          path: ${{ github.workspace }}/submission/.artifacts/round9-validation
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
