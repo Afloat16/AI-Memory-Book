@@ -52,8 +52,8 @@ The [13-test receipt](batched-unit-attempt1/result.json) and
 [72-test result](current-contracts-local-attempt1/summary.json) retain exact
 source/runtime identities. Test execution times are not performance evidence.
 These local checks occurred before the final publication freeze; the captured
-source hashes identify the actual tested files. The hosted gate will require
-every source byte to match its committed revision.
+source hashes identify the actual tested files. The hosted gate subsequently
+passed all 72 contracts on committed source `3662e8d0f599228cc84806d5a91ad2dd4dcfa5f4`.
 
 ## Frozen hosted measurement scope
 
@@ -71,11 +71,44 @@ reproduce every complete scored row and guard receipt. This replay is not a
 new official CLI or native-store ingestion run and cannot establish a new
 quality score or hidden-set improvement.
 
-At this publication checkpoint, **the 1,440-call measurement and the new
-776-query replay have not executed**. There is no new latency claim yet.
-The single bounded hosted execution will run the current native contracts,
-synthetic timings and full replay serially, and preserve partial evidence on
-failure.
+[Hosted run 49301470784](https://github.com/Afloat16/AI-Memory-Book/actions/runs/49301470784)
+passed **72 native contracts, all 1,440 timing calls and all 776 exact source
+replays** on source `3662e8d0f599228cc84806d5a91ad2dd4dcfa5f4`. The original
+[complete artifact](batched-guard/hosted-artifact/) and its
+[download/integrity receipt](batched-guard/hosted-artifact-receipt.json) are
+preserved. All 58 manifest entries match their original sizes and hashes.
+
+The independent [raw-data analysis](batched-guard/hosted-analysis.md) rechecked
+all 1,440 calls using arithmetic only, without repeating any ranker, scorer or
+measurement. All 12 groups improve both p50 and p95; all 144 paired round
+medians improve. Cold-normalizer p50 falls **31.16%–73.48%** and warm-normalizer
+p50 falls **4.58%–14.84%**. Cold p95 falls **32.04%–73.33%** and warm p95 falls
+**9.31%–19.12%**. With 60 samples per arm/group, nearest-rank p95 is the 57th
+sorted sample, not the maximum.
+
+All slow observations remain included: **8 of 720 repetition pairs are slower**
+for the batched candidate. One group's maximum is **0.7899% higher**; the
+slowest paired repetition is **31.1195% higher**, with a similar CPU increase.
+No noise-only explanation or universal per-call improvement is claimed.
+These timings cover prepared-index allocation plus the complete occurrence
+guard on authored workloads. They do not measure ingestion, an end-to-end
+application, model inference, or official CLI speedup. The all776 replay
+matches every historical full scored row and guard receipt and makes no new
+quality/generalization claim.
+
+## Separate full official CLI activation
+
+The reviewed [official plan](official-batched/plan.json) authorizes one later
+fresh native-store run of all **714 documents and 776 queries**, using the
+unchanged official loader/CLI/scorer and the same frozen candidate. The
+[activation](official-batched/execution-freeze.json) binds the passing source,
+seven prior evidence records, a single child commit and one workflow attempt.
+At this activation checkpoint, **the new full official run has not executed**.
+The old guarded results remain unchanged. The independent run must pass 65
+zero-skip portable/native contracts, complete actual-response parity, and a
+full read-only audit of all 714 ingested original bodies before publication.
+The official mean latency will be a current-run observation, not a controlled
+comparison to the old 90.2 ms result.
 
 The initial public freeze `110a859eaf1da61b541fc0447a6ce0429bff479a`
 exposed a workflow deployment error: GitHub does not allow the `runner`
@@ -108,6 +141,13 @@ Existing AMB, MemOS and PrecisionMemBench submissions are still awaiting
 upstream acceptance. Formal LongMemEval-V2 requires its prescribed reader,
 judge and both complete domains; neither `READER_BASE_URL` nor `OPENAI_API_KEY`
 is configured in the current evaluation environment. No paid model request
-has been made. A newly prepared ADEBench adapter is a community-scale public
-memory diagnostic and must not be represented as an authoritative academic
-first-place result.
+has been made. The ADEBench adapter and complete repeated public baseline were submitted as
+[upstream PR #8](https://github.com/adecubed/adebench/pull/8), source
+`3007a22471555872ffdbbf8f755466cee3742f15`. Quick is **37.9/55** and public2 is
+**38.8/55**, each reproduced in three independent fresh stores. All 198 scored
+checks, including 69 failures, are retained; all six runs also
+fail both unscored writeback checks (2/2). The interrupted disk-full cohort and complete unchanged-source
+recovery remain separate. This covers the public Core 55 points, not a complete
+100-point benchmark or private holdout. The upstream workflow awaits maintainer
+approval. This community-scale diagnostic has no accepted ranking here; see
+[submission receipt](adebench-submission.json).

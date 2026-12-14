@@ -1,0 +1,101 @@
+name: Round9 frozen batched LegalBench official validation
+
+on:
+  push:
+    branches: [optimization/leaderboard-round9-20261214]
+    paths:
+      - 'benchmarks/reports/round9-20261214/official-batched/execution-freeze.json'
+
+permissions:
+  contents: read
+
+jobs:
+  official:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.ref == 'refs/heads/optimization/leaderboard-round9-20261214'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CC: gcc
+      LDSHARED: gcc -shared
+      MEMORY_BOOK_BUILD_NATIVE: '1'
+      MEMORY_BOOK_TEXT_BACKEND: native
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONOPTIMIZE: '0'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PYTHONPATH: ${{ github.workspace }}/amb/src:${{ github.workspace }}/submission
+      ROUND9_OFFICIAL_UPSTREAM: ${{ github.workspace }}/amb
+      EVALUATION_OUTPUT: ${{ github.workspace }}/official-batched-evidence
+    steps:
+      - name: Preserve workflow start before checkout
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          import json, os
+          from pathlib import Path
+          temporary = Path(os.environ['RUNNER_TEMP'])
+          paths = {
+              'ROUND9_OFFICIAL_BOOTSTRAP': temporary / 'round9-official-bootstrap',
+              'AMB_KNOWLEDGE_CACHE': temporary / 'round9-official-knowledge',
+              'TIKTOKEN_CACHE_DIR': temporary / 'round9-official-tiktoken',
+          }
+          paths['ROUND9_OFFICIAL_BOOTSTRAP'].mkdir(exist_ok=False)
+          with open(os.environ['GITHUB_ENV'], 'a') as environment:
+              for key, path in paths.items():
+                  environment.write(f'{key}={path}\n')
+          (paths['ROUND9_OFFICIAL_BOOTSTRAP'] / 'workflow-started.json').write_text(json.dumps({
+              'state': 'STARTED_NO_EVALUATION_YET',
+              'source_commit': os.environ['GITHUB_SHA'],
+              'workflow_run': os.environ['GITHUB_RUN_ID'],
+              'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'started_at': datetime.now(timezone.utc).isoformat(),
+          }, indent=2) + '\n')
+          PY
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: submission
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            src
+            tests
+            benchmarks
+          sparse-checkout-cone-mode: true
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Afloat16/agent-memory-benchmark
+          ref: 595afd0c78c6721339880a2145b8087db6081310
+          path: amb
+          sparse-checkout: |
+            src
+            tests
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12.16'
+      - name: Verify separate activation and all prior hosted gates
+        run: python -B submission/benchmarks/reports/round9-20261214/official-batched/host.py verify
+      - name: Install pinned dependencies and current native project
+        run: python -B submission/benchmarks/reports/round9-20261214/official-batched/host.py install
+      - name: Prepare independent three-file portable runtime
+        run: python -B submission/benchmarks/reports/round9-20261214/official-batched/host.py prepare
+      - name: Execute one fresh full official CLI and complete audits
+        run: python -B submission/benchmarks/reports/round9-20261214/official-batched/host.py run
+      - name: Preserve complete or failed official evidence
+        if: always()
+        run: |
+          mkdir -p "$EVALUATION_OUTPUT"
+          if test -d "${ROUND9_OFFICIAL_BOOTSTRAP:-}"; then
+            cp -a "$ROUND9_OFFICIAL_BOOTSTRAP/." "$EVALUATION_OUTPUT/"
+          fi
+          if test -f submission/benchmarks/reports/round9-20261214/official-batched/host.py; then
+            python -B submission/benchmarks/reports/round9-20261214/official-batched/host.py archive
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round9-batched-legal-official-${{ github.run_id }}
+          path: ${{ env.EVALUATION_OUTPUT }}
+          if-no-files-found: error
+          retention-days: 7
