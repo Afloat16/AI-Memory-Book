@@ -71,7 +71,13 @@ regression questions, not a hidden holdout or answer-generation accuracy.
 The hosted mean retrieval time is 90.2 ms and includes provider receipt
 logging. Its original environment differs from previous runs, so no speed
 ratio against old v2 is established. The new shared-ranking implementation
-has a separate validation protocol and does not replace this frozen score.
+passed a separate complete 776-query source replay with exactly the same
+per-query scores, spans and guard receipts. Its 12 synthetic timing groups
+have 1.2356%–13.1206% lower p50, while three small-source p95 observations are
+slower; with 18 samples per arm those p95 values are the observed maxima.
+It remains opt-in and does not replace the submitted guarded score or imply
+end-to-end acceleration. See the [complete hosted result](../benchmarks/reports/round8-20261214/shared-ranking/hosted-run-49200232525/timing-analysis/RESULTS.md)
+and [independent artifact audit](../benchmarks/reports/round8-20261214/shared-ranking/hosted-run-49200232525/audit/audit.json).
 
 The LegalBench-RAG v3 packing experiment improved development scores but
 regressed relative to v2 on the full corpus and was rejected. Earlier legal
@@ -90,8 +96,11 @@ The core's default retrieval policy and existing v0.13 claims remain unchanged.
 
 ## Targets and official requirements
 
-Rechecked on **2026-12-11**; see the [current entry audit](../benchmarks/reports/round4-20261211/entry-audit/README.md)
-for pinned official sources, timing and retrieval limits.
+Formal LongMemEval-V2 submission requirements, AML's current admission status,
+and the three existing submission PRs were rechecked on **2026-12-14**; see the
+[current entry checkpoint](../benchmarks/reports/round8-20261214/entry-checkpoint.json).
+The [earlier entry audit](../benchmarks/reports/round4-20261211/entry-audit/README.md)
+retains pinned official sources, timing and retrieval limits.
 
 | Target | Available route | What is still required for an accepted score |
 |---|---|---|

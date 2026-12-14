@@ -1,0 +1,54 @@
+{
+  "schema": "shared-ranking-storage-diagnosis-v1",
+  "observed_utc": "2026-12-14T02:29:42.207Z",
+  "scope": "read-only inspection of the authorized current workspace",
+  "failure_snapshot": {
+    "filesystem": "/dev/vdb",
+    "units": "KiB",
+    "blocks": 20466256,
+    "used": 19401216,
+    "available": 80,
+    "capacity_percent": 100,
+    "results_bytes": 0,
+    "benchmark_log_bytes": 0,
+    "receipt_bytes": 2945
+  },
+  "first_followup_before_any_cleanup": {
+    "units": "KiB",
+    "blocks": 20466256,
+    "used": 18291092,
+    "available": 1110204,
+    "capacity_percent": 95
+  },
+  "second_read_only_followup": {
+    "units": "KiB",
+    "blocks": 20466256,
+    "used": 18287032,
+    "available": 1114264,
+    "capacity_percent": 95
+  },
+  "workspace_inventory_kib": {
+    "workspace_total": 549784,
+    "AI-Memory-Book": 347812,
+    "AI-Memory-Book/.venv": 300196,
+    "AI-Memory-Book/.git": 13944,
+    "AI-Memory-Book/.artifacts": 16,
+    "AI-Memory-Book/benchmarks": 17812,
+    "AI-Memory-Book/data-gym-cache": 1648,
+    "round8-data": 178300,
+    "round8-data/knowledge/legalbench_rag": 89820,
+    "round8-runtime": 3340,
+    "round8-tokenizer-cache": 1648,
+    "agent-memory-benchmark": 7532,
+    "round7-official-audit": 10964
+  },
+  "pip_temporary_directories_found": [],
+  "deleted_paths": [],
+  "deleted_bytes": 0,
+  "cleanup_decision": "No pip unpack/build/metadata directories remained in the project root. The largest authorized directories are the required virtual environment and actual source data; neither was deleted. The small tokenizer caches are retained for deterministic offline runs. No deletion was attempted, so no active process reference was disturbed.",
+  "free_space_attribution": "Available space recovered before this agent deleted anything and changed again during read-only inspection. This agent reclaimed no space. Most filesystem usage is outside the inspected workspace; its cause was not investigated or attributed.",
+  "inference": "The contemporaneous full filesystem, exit code 120, and empty output files are consistent with an artifact write/flush failure. The stderr file was also empty; no original ENOSPC traceback was recovered.",
+  "valid_result": false,
+  "performance_claim_allowed": false,
+  "local_retry_started": false
+}

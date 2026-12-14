@@ -65,11 +65,53 @@ under [shared-ranking](shared-ranking/RECOVERY-POLICY.md). The whole authorized
 workspace occupied only about 537 MiB; free space later returned without any
 deletion. No out-of-workspace files were inspected or removed.
 
-Recovery uses the unchanged frozen implementation and synthetic plan on a
-clean standard hosted runner, followed by the separately frozen complete
-776-query source replay. No new native ingestion or official CLI run is part
-of that source replay. This checkpoint records preparation; recovered timing
-and complete equivalence remain pending until their raw artifacts exist.
+Recovery completed on a clean standard hosted runner using the unchanged
+implementation and plans. [Run 49200232525](https://github.com/Afloat16/AI-Memory-Book/actions/runs/49200232525)
+completed both serial stages and uploaded the complete artifact from source
+`0291ddbd022fb0b4819f845d4f27449b11a1db28`. The exact 386,633-byte ZIP is
+preserved with SHA256
+`66f7d42607efd1d4528b7fa61285023c876b8a3b94a8d595060424a78faa6d72`.
+
+## Completed hosted verification
+
+| Verification | Observed result |
+|---|---|
+| Complete original-source replay | **776/776 scored query objects and complete guard objects exactly match frozen history** |
+| Original inputs and budgets | 714 document identities, 776 question/gold identities, all 36,616 protected occurrences and maximum 4,096 joined tokens verified |
+| Dedicated optimized-provider unit tests | **7 passed, zero skips** |
+| Submitted guarded-provider unit tests | **52 passed, zero failures/errors/skips** |
+| Hosted source CI | **All 11 project jobs and both CPU retrieval/audit jobs passed** |
+| Independent complete artifact audit | **7,092 data assertions passed**; no unit tests, retriever, scorer or benchmark rerun by the auditor |
+| Complete synthetic timings | **12 groups, 432 calls, 216 repetition pairs and 72 group-round pairs** |
+
+The complete source replay retains **86.7252%** mean marked-character recall.
+Every per-question score is identical. `statistics.mean` and the original
+`sum(scores)/776` aggregate differ by one floating-point ULP
+(`0.8672520422724044` versus `0.8672520422724045`); this is rounding of the same
+scores, not a quality change. No new native ingestion or official CLI run is
+part of this source replay. The [independent audit](shared-ranking/hosted-run-49200232525/audit/audit.json)
+states its exact evidence scope and limits.
+
+All 12 synthetic groups have lower median (p50) allocation/guard time, with
+reductions of **1.2356%–13.1206%**. Across the six paired rounds per group,
+70 round medians are lower and two are higher. For the largest authored
+source with the warm normalization dictionary and auditor query, p50 changes
+from **63.9525 ms to 55.5616 ms**. The full
+[timing report](shared-ranking/hosted-run-49200232525/timing-analysis/RESULTS.md)
+retains every group, call, min/max and paired ratio.
+
+Tail observations are mixed: p95 is lower in nine groups and higher in three
+small-source groups. The worst is the 16-section auditor query with a cold
+normalization dictionary: **16.5086 ms to 61.1895 ms**, a **3.7065x** ratio.
+Each arm has only 18 samples, so this nearest-rank p95 is the observed maximum.
+The cause of that slow call was not measured and it was not removed. These
+single-host, prepared-index synthetic results do not establish an end-to-end
+or production tail improvement. The optimized provider remains **opt-in**;
+the core default and submitted guarded implementation are unchanged.
+
+The [complete hosted evidence](shared-ranking/hosted-run-49200232525/), its
+[CI checkpoint](shared-ranking/hosted-run-49200232525/ci-checkpoint.json),
+the artifact auditor and timing analyzer are preserved for reproduction.
 
 ## Submission and ranking boundary
 
@@ -104,5 +146,7 @@ the prescribed Qwen3.5-9B reader and GPT-5.2 judge, both complete domains and
 an official validated package; the existing retrieval scores cannot replace
 those runs. No such model service credentials are configured in this
 environment. AML's current published Cycle 2 has closed; a new admission
-window was not established. All computation in this round is local/free
-retrieval work, with no paid model requests.
+window was not established. This round used local retrieval work and a
+standard public-repository hosted runner, with no paid model requests. The
+latest source requirements and external PR states are in the
+[entry checkpoint](entry-checkpoint.json).

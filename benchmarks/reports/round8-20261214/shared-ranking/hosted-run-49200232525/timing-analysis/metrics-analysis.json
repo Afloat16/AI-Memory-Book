@@ -1,0 +1,1019 @@
+{
+  "schema": "amb-shared-ranking-timing-analysis-v1",
+  "status": "PASS",
+  "audited_inputs": {
+    "synthetic-attempt2/results.json": {
+      "sha256": "cf1c4c7174d821056a403bef50241d617b8084c1b08a4f64758e0db4b531a6b4",
+      "bytes": 140138
+    },
+    "synthetic-plan.json": {
+      "sha256": "c04b426a5ec9acef22e78c8f2fd36393ee80b7640f1f334aceff8e3f3b31b835",
+      "bytes": 1562
+    },
+    "synthetic-receipt.json": {
+      "sha256": "c30ebf273c4eb40f986b40f8f721b2f0659485b413d841923e0d6510eca4019f",
+      "bytes": 1050
+    },
+    "synthetic-checkpoint.json": {
+      "sha256": "07853584c93a34dc1771762f68e37b6e0771b21beb79257a42621c427a1b172b",
+      "bytes": 149
+    },
+    "synthetic-identity-before.json": {
+      "sha256": "55ee7c3d6910b2cb21ca1db38408b0cce96ae304bc217de8730359ffa9a4c30e",
+      "bytes": 21509
+    },
+    "synthetic-identity-after.json": {
+      "sha256": "55ee7c3d6910b2cb21ca1db38408b0cce96ae304bc217de8730359ffa9a4c30e",
+      "bytes": 21509
+    },
+    "hosted-execution.json": {
+      "sha256": "63b72664665730098ec4c796b5569fa594b53d1132153c54fbeef83e736f5e81",
+      "bytes": 2864
+    },
+    "authorization-verification.json": {
+      "sha256": "7302b3ee369e31cd216e452aa6c1b1e08326608791bf5650a3f07cf4bb2b56a4",
+      "bytes": 434
+    },
+    "synthetic-attempt1/receipt.json": {
+      "sha256": "6c037e2cfa1f7b6efb6aae558a8058e800115e4b00936e15157f102018cc4161",
+      "bytes": 2945
+    },
+    "synthetic-attempt1/results.json": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "synthetic-attempt1/benchmark.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "provenance": {
+    "run_id": "49200232525",
+    "run_attempt": 1,
+    "source_commit": "0291ddbd022fb0b4819f845d4f27449b11a1db28",
+    "results_sha256": "cf1c4c7174d821056a403bef50241d617b8084c1b08a4f64758e0db4b531a6b4",
+    "synthetic_plan_sha256": "c04b426a5ec9acef22e78c8f2fd36393ee80b7640f1f334aceff8e3f3b31b835"
+  },
+  "validated": [
+    "manifest hashes and sizes for all timing/provenance inputs",
+    "complete successful hosted receipt and checkpoint",
+    "unchanged before/after source and native runtime identities",
+    "original failed attempt retained with its empty outputs",
+    "12 exact ordered source/query/cache groups",
+    "432 unique calls in the frozen alternating AB/BA order",
+    "216 exact repetition pairs; 72 complete three-repetition round pairs",
+    "all reported arm summaries and p50/p95 ratios recomputed from raw calls",
+    "source identities, budgets, index dimensions and cross-mode receipt digests"
+  ],
+  "exact_output_gate": {
+    "runner_checks": "Frozen runner compares the complete spans/guard receipt after every timed call before saving a completed result.",
+    "independent_analysis_scope": "This audit independently recomputes timing and record integrity; raw_calls contain durations, not each full span/guard body.",
+    "independent_spans_recomputed": false,
+    "public_full776_scope": "Separate historical source replay and independent audit; no official CLI, native-store throughput or accepted leaderboard rank is inferred."
+  },
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 4,
+    "sqlite": "3.46.1",
+    "tiktoken": "0.12.0",
+    "memory_book_version": "0.13.0",
+    "memory_book_module": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/memory_book/__init__.py",
+    "text_backend": "native",
+    "native_extension": {
+      "path": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/memory_book/_native.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "2fbe66be10589783a46b982223ac6bbd4a7661cb610d9ddc071a192d4ba2ada1"
+    }
+  },
+  "initialization": {
+    "tokenizer_initialization_ms": 121.040885,
+    "unique_source_index_builds": {
+      "16": {
+        "source_characters": 6798,
+        "source_sha256": "2a82a32aabf6678f5f2f4af08b4f12b3225d1818564188dc5e4f1556ee8c12be",
+        "source_tokens": 1258,
+        "source_blocks": 16,
+        "source_index_build_ms": 5.115951
+      },
+      "128": {
+        "source_characters": 54354,
+        "source_sha256": "6c3a991b003d951e4515757364b8858a97c37490f4c5845b47e2632b0597acf4",
+        "source_tokens": 10022,
+        "source_blocks": 126,
+        "source_index_build_ms": 26.355479
+      },
+      "512": {
+        "source_characters": 217990,
+        "source_sha256": "4cbb9a7accb14a67eda295a1956a1904a70841e9ce654179041f8efa45ea63ad",
+        "source_tokens": 40070,
+        "source_blocks": 501,
+        "source_index_build_ms": 101.439849
+      }
+    },
+    "hosted_process_seconds_including_identity_checks": 21.884847383000007
+  },
+  "boundaries": {
+    "timed": "prepared source index -> both allocations and complete occurrence guard",
+    "excluded": [
+      "source index construction (reported separately)",
+      "ingestion",
+      "routing",
+      "provider source reads",
+      "official benchmark execution",
+      "LLM inference",
+      "end-to-end task latency"
+    ],
+    "cache_protocol": {
+      "cold-normalizer": "Porter dictionary cleared outside each timed call",
+      "warm-normalizer": "identical saved Porter dictionary restored outside each timed call",
+      "result_cache": "none",
+      "operating_system_cache": "not cleared"
+    },
+    "p95": "Nearest-rank p95 of 18 samples per arm equals that arm's maximum; no precise tail-distribution or confidence claim.",
+    "host": "One hosted machine and synthetic workload; host scheduling was not experimentally controlled.",
+    "failed_attempt": "The failed local attempt has no timing samples and is not compared to hosted wall time."
+  },
+  "summary": {
+    "groups": 12,
+    "timed_calls": 432,
+    "matched_call_pairs": 216,
+    "group_round_pairs": 72,
+    "p50_shared_faster_groups": 12,
+    "p50_shared_slower_groups": 0,
+    "p95_shared_faster_groups": 9,
+    "p95_shared_slower_groups": 3,
+    "paired_rounds_shared_faster": 70,
+    "paired_rounds_shared_slower": 2,
+    "paired_rounds_tied": 0,
+    "p50_reduction_percent_min": 1.2355528927171067,
+    "p50_reduction_percent_max": 13.120583281412667,
+    "equal_weight_group_p50_ratio_geometric_mean": 0.9321069069206286,
+    "geometric_mean_limit": "Each of the 12 synthetic groups has equal weight; not a traffic-weighted or end-to-end speedup.",
+    "worst_p50_group": "16 / Q1 / cold-normalizer",
+    "worst_p95_group": "16 / Q1 / cold-normalizer",
+    "worst_p95_ratio": 3.706525971445657,
+    "worst_p95_shared_call": {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 61.189525
+    },
+    "slow_p95_groups": [
+      "16 / Q1 / cold-normalizer",
+      "16 / Q2 / cold-normalizer",
+      "16 / Q2 / warm-normalizer"
+    ]
+  },
+  "groups": [
+    {
+      "label": "16 / Q1 / cold-normalizer",
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 15.535636,
+          "p95_ms": 16.508592,
+          "min_ms": 14.265435,
+          "max_ms": 16.508592
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 15.343685,
+          "p95_ms": 61.189525,
+          "min_ms": 14.478358,
+          "max_ms": 61.189525
+        }
+      },
+      "p50_ratio": 0.9876444710728289,
+      "p95_ratio": 3.706525971445657,
+      "p50_reduction_percent": 1.2355528927171067,
+      "paired_rounds": [
+        {
+          "round": 0,
+          "frozen_median_ms": 15.650183,
+          "shared_median_ms": 15.822375,
+          "ratio": 1.0110025550499953
+        },
+        {
+          "round": 1,
+          "frozen_median_ms": 15.310022,
+          "shared_median_ms": 15.102511,
+          "ratio": 0.9864460678110064
+        },
+        {
+          "round": 2,
+          "frozen_median_ms": 15.528692,
+          "shared_median_ms": 15.259003,
+          "ratio": 0.9826328579380672
+        },
+        {
+          "round": 3,
+          "frozen_median_ms": 15.939034,
+          "shared_median_ms": 15.150316,
+          "ratio": 0.9505165745929145
+        },
+        {
+          "round": 4,
+          "frozen_median_ms": 15.54258,
+          "shared_median_ms": 15.376397,
+          "ratio": 0.9893078883943336
+        },
+        {
+          "round": 5,
+          "frozen_median_ms": 15.490849,
+          "shared_median_ms": 15.592417,
+          "ratio": 1.0065566451522443
+        }
+      ],
+      "paired_round_ratio_min": 0.9505165745929145,
+      "paired_round_ratio_median": 0.98787697810267,
+      "paired_round_ratio_max": 1.0110025550499953,
+      "paired_rounds_shared_faster": 4,
+      "paired_rounds_shared_slower": 2,
+      "paired_rounds_tied": 0,
+      "complete_receipt_sha256": "25480586400bb026448d13a9b6a1998d415d353871b013d1c04791a2ce2cfc57"
+    },
+    {
+      "label": "16 / Q1 / warm-normalizer",
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 3.21435,
+          "p95_ms": 3.389639,
+          "min_ms": 3.18,
+          "max_ms": 3.389639
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 3.002924,
+          "p95_ms": 3.095963,
+          "min_ms": 2.975815,
+          "max_ms": 3.095963
+        }
+      },
+      "p50_ratio": 0.9342243377354675,
+      "p95_ratio": 0.9133606853119167,
+      "p50_reduction_percent": 6.577566226453246,
+      "paired_rounds": [
+        {
+          "round": 0,
+          "frozen_median_ms": 3.31833,
+          "shared_median_ms": 3.021146,
+          "ratio": 0.9104416980830718
+        },
+        {
+          "round": 1,
+          "frozen_median_ms": 3.213292,
+          "shared_median_ms": 2.993193,
+          "ratio": 0.9315035795066244
+        },
+        {
+          "round": 2,
+          "frozen_median_ms": 3.240905,
+          "shared_median_ms": 3.067858,
+          "ratio": 0.9466053463461594
+        },
+        {
+          "round": 3,
+          "frozen_median_ms": 3.211085,
+          "shared_median_ms": 3.000641,
+          "ratio": 0.9344632733172743
+        },
+        {
+          "round": 4,
+          "frozen_median_ms": 3.193695,
+          "shared_median_ms": 3.001932,
+          "ratio": 0.9399557565766299
+        },
+        {
+          "round": 5,
+          "frozen_median_ms": 3.235141,
+          "shared_median_ms": 2.987038,
+          "ratio": 0.9233099886527357
+        }
+      ],
+      "paired_round_ratio_min": 0.9104416980830718,
+      "paired_round_ratio_median": 0.9329834264119494,
+      "paired_round_ratio_max": 0.9466053463461594,
+      "paired_rounds_shared_faster": 6,
+      "paired_rounds_shared_slower": 0,
+      "paired_rounds_tied": 0,
+      "complete_receipt_sha256": "25480586400bb026448d13a9b6a1998d415d353871b013d1c04791a2ce2cfc57"
+    },
+    {
+      "label": "16 / Q2 / cold-normalizer",
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 16.032729,
+          "p95_ms": 16.532928,
+          "min_ms": 15.758829,
+          "max_ms": 16.532928
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 15.7318915,
+          "p95_ms": 17.083653,
+          "min_ms": 15.476638,
+          "max_ms": 17.083653
+        }
+      },
+      "p50_ratio": 0.9812360391047588,
+      "p95_ratio": 1.0333107964904948,
+      "p50_reduction_percent": 1.8763960895241238,
+      "paired_rounds": [
+        {
+          "round": 0,
+          "frozen_median_ms": 16.153135,
+          "shared_median_ms": 16.034013,
+          "ratio": 0.9926254562968738
+        },
+        {
+          "round": 1,
+          "frozen_median_ms": 16.420792,
+          "shared_median_ms": 15.621428,
+          "ratio": 0.9513200094124572
+        },
+        {
+          "round": 2,
+          "frozen_median_ms": 16.064322,
+          "shared_median_ms": 15.548005,
+          "ratio": 0.9678593967426699
+        },
+        {
+          "round": 3,
+          "frozen_median_ms": 16.026183,
+          "shared_median_ms": 15.736507,
+          "ratio": 0.9819248288878268
+        },
+        {
+          "round": 4,
+          "frozen_median_ms": 15.882811,
+          "shared_median_ms": 15.727276,
+          "ratio": 0.990207337983182
+        },
+        {
+          "round": 5,
+          "frozen_median_ms": 15.955167,
+          "shared_median_ms": 15.640449,
+          "ratio": 0.9802748539078282
+        }
+      ],
+      "paired_round_ratio_min": 0.9513200094124572,
+      "paired_round_ratio_median": 0.9810998413978276,
+      "paired_round_ratio_max": 0.9926254562968738,
+      "paired_rounds_shared_faster": 6,
+      "paired_rounds_shared_slower": 0,
+      "paired_rounds_tied": 0,
+      "complete_receipt_sha256": "af27c4c9801a63ecb53ef30be5caf1eb94bb90d0dcce3037d4772bbfde9740e6"
+    },
+    {
+      "label": "16 / Q2 / warm-normalizer",
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 3.2919454999999997,
+          "p95_ms": 3.412937,
+          "min_ms": 3.249624,
+          "max_ms": 3.412937
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 3.0518945,
+          "p95_ms": 3.63536,
+          "min_ms": 3.000749,
+          "max_ms": 3.63536
+        }
+      },
+      "p50_ratio": 0.9270792909542397,
+      "p95_ratio": 1.065170555448284,
+      "p50_reduction_percent": 7.292070904576031,
+      "paired_rounds": [
+        {
+          "round": 0,
+          "frozen_median_ms": 3.310403,
+          "shared_median_ms": 3.055579,
+          "ratio": 0.9230232693723393
+        },
+        {
+          "round": 1,
+          "frozen_median_ms": 3.299258,
+          "shared_median_ms": 3.114046,
+          "ratio": 0.9438625290898741
+        },
+        {
+          "round": 2,
+          "frozen_median_ms": 3.26038,
+          "shared_median_ms": 3.045375,
+          "ratio": 0.9340552328256215
+        },
+        {
+          "round": 3,
+          "frozen_median_ms": 3.308636,
+          "shared_median_ms": 3.114925,
+          "ratio": 0.9414529129224248
+        },
+        {
+          "round": 4,
+          "frozen_median_ms": 3.270388,
+          "shared_median_ms": 3.013781,
+          "ratio": 0.9215362213902447
+        },
+        {
+          "round": 5,
+          "frozen_median_ms": 3.288767,
+          "shared_median_ms": 3.016914,
+          "ratio": 0.9173389297569575
+        }
+      ],
+      "paired_round_ratio_min": 0.9173389297569575,
+      "paired_round_ratio_median": 0.9285392510989804,
+      "paired_round_ratio_max": 0.9438625290898741,
+      "paired_rounds_shared_faster": 6,
+      "paired_rounds_shared_slower": 0,
+      "paired_rounds_tied": 0,
+      "complete_receipt_sha256": "af27c4c9801a63ecb53ef30be5caf1eb94bb90d0dcce3037d4772bbfde9740e6"
+    },
+    {
+      "label": "128 / Q1 / cold-normalizer",
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 61.969841,
+          "p95_ms": 63.316867,
+          "min_ms": 61.114877,
+          "max_ms": 63.316867
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 60.043892,
+          "p95_ms": 62.18379,
+          "min_ms": 59.220048,
+          "max_ms": 62.18379
+        }
+      },
+      "p50_ratio": 0.9689211886149587,
+      "p95_ratio": 0.982104657831538,
+      "p50_reduction_percent": 3.1078811385041316,
+      "paired_rounds": [
+        {
+          "round": 0,
+          "frozen_median_ms": 62.190637,
+          "shared_median_ms": 60.729257,
+          "ratio": 0.9765016074686611
+        },
+        {
+          "round": 1,
+          "frozen_median_ms": 61.981767,
+          "shared_median_ms": 59.979891,
+          "ratio": 0.967702179255393
+        },
+        {
+          "round": 2,
+          "frozen_median_ms": 62.010524,
+          "shared_median_ms": 60.228242,
+          "ratio": 0.9712583947847305
+        },
+        {
+          "round": 3,
+          "frozen_median_ms": 62.085959,
+          "shared_median_ms": 59.676955,
+          "ratio": 0.9611988920071284
+        },
+        {
+          "round": 4,
+          "frozen_median_ms": 61.458208,
+          "shared_median_ms": 60.063888,
+          "ratio": 0.9773127130553497
+        },
+        {
+          "round": 5,
+          "frozen_median_ms": 61.957915,
+          "shared_median_ms": 60.238302,
+          "ratio": 0.9722454669431662
+        }
+      ],
+      "paired_round_ratio_min": 0.9611988920071284,
+      "paired_round_ratio_median": 0.9717519308639484,
+      "paired_round_ratio_max": 0.9773127130553497,
+      "paired_rounds_shared_faster": 6,
+      "paired_rounds_shared_slower": 0,
+      "paired_rounds_tied": 0,
+      "complete_receipt_sha256": "05d99c19db8aa0035bf76ac792af26edb9aa4b1a07c4e3518eee835e19eb20ca"
+    },
+    {
+      "label": "128 / Q1 / warm-normalizer",
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 29.0687055,
+          "p95_ms": 30.627612,
+          "min_ms": 28.782994,
+          "max_ms": 30.627612
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 26.925199499999998,
+          "p95_ms": 27.300584,
+          "min_ms": 26.746384,
+          "max_ms": 27.300584
+        }
+      },
+      "p50_ratio": 0.9262606998443738,
+      "p95_ratio": 0.8913716159131179,
+      "p50_reduction_percent": 7.373930015562625,
+      "paired_rounds": [
+        {
+          "round": 0,
+          "frozen_median_ms": 28.935646,
+          "shared_median_ms": 26.808279,
+          "ratio": 0.9264793673519506
+        },
+        {
+          "round": 1,
+          "frozen_median_ms": 29.109798,
+          "shared_median_ms": 26.789964,
+          "ratio": 0.9203074511200662
+        },
+        {
+          "round": 2,
+          "frozen_median_ms": 29.035306,
+          "shared_median_ms": 26.849459,
+          "ratio": 0.9247176179235033
+        },
+        {
+          "round": 3,
+          "frozen_median_ms": 29.0794,
+          "shared_median_ms": 27.161778,
+          "ratio": 0.9340556545183188
+        },
+        {
+          "round": 4,
+          "frozen_median_ms": 29.293416,
+          "shared_median_ms": 27.043432,
+          "ratio": 0.9231914775661534
+        },
+        {
+          "round": 5,
+          "frozen_median_ms": 28.949051,
+          "shared_median_ms": 26.933684,
+          "ratio": 0.9303822774708573
+        }
+      ],
+      "paired_round_ratio_min": 0.9203074511200662,
+      "paired_round_ratio_median": 0.925598492637727,
+      "paired_round_ratio_max": 0.9340556545183188,
+      "paired_rounds_shared_faster": 6,
+      "paired_rounds_shared_slower": 0,
+      "paired_rounds_tied": 0,
+      "complete_receipt_sha256": "05d99c19db8aa0035bf76ac792af26edb9aa4b1a07c4e3518eee835e19eb20ca"
+    },
+    {
+      "label": "128 / Q2 / cold-normalizer",
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 60.923187,
+          "p95_ms": 61.661207,
+          "min_ms": 60.112544,
+          "max_ms": 61.661207
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 58.830639000000005,
+          "p95_ms": 59.599449,
+          "min_ms": 58.163555,
+          "max_ms": 59.599449
+        }
+      },
+      "p50_ratio": 0.9656526832714777,
+      "p95_ratio": 0.9665631261483416,
+      "p50_reduction_percent": 3.4347316728522315,
+      "paired_rounds": [
+        {
+          "round": 0,
+          "frozen_median_ms": 61.520901,
+          "shared_median_ms": 59.025619,
+          "ratio": 0.9594400933757455
+        },
+        {
+          "round": 1,
+          "frozen_median_ms": 60.898822,
+          "shared_median_ms": 59.012912,
+          "ratio": 0.9690320775006124
+        },
+        {
+          "round": 2,
+          "frozen_median_ms": 60.947552,
+          "shared_median_ms": 59.106193,
+          "ratio": 0.9697878103455245
+        },
+        {
+          "round": 3,
+          "frozen_median_ms": 60.869137,
+          "shared_median_ms": 58.42742,
+          "ratio": 0.9598857956537152
+        },
+        {
+          "round": 4,
+          "frozen_median_ms": 60.988401,
+          "shared_median_ms": 58.170751,
+          "ratio": 0.9538002316210914
+        },
+        {
+          "round": 5,
+          "frozen_median_ms": 60.387483,
+          "shared_median_ms": 58.856257,
+          "ratio": 0.9746433213651245
+        }
+      ],
+      "paired_round_ratio_min": 0.9538002316210914,
+      "paired_round_ratio_median": 0.9644589365771639,
+      "paired_round_ratio_max": 0.9746433213651245,
+      "paired_rounds_shared_faster": 6,
+      "paired_rounds_shared_slower": 0,
+      "paired_rounds_tied": 0,
+      "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c"
+    },
+    {
+      "label": "128 / Q2 / warm-normalizer",
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 30.106635500000003,
+          "p95_ms": 33.379404,
+          "min_ms": 29.926178,
+          "max_ms": 33.379404
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 28.124267,
+          "p95_ms": 28.595079,
+          "min_ms": 27.899625,
+          "max_ms": 28.595079
+        }
+      },
+      "p50_ratio": 0.9341550968058187,
+      "p95_ratio": 0.8566683515379723,
+      "p50_reduction_percent": 6.584490319418135,
+      "paired_rounds": [
+        {
+          "round": 0,
+          "frozen_median_ms": 30.228545,
+          "shared_median_ms": 28.129253,
+          "ratio": 0.9305526614000111
+        },
+        {
+          "round": 1,
+          "frozen_median_ms": 30.085187,
+          "shared_median_ms": 28.031346,
+          "ratio": 0.9317324834976096
+        },
+        {
+          "round": 2,
+          "frozen_median_ms": 30.023708,
+          "shared_median_ms": 28.278489,
+          "ratio": 0.9418719699778588
+        },
+        {
+          "round": 3,
+          "frozen_median_ms": 30.130145,
+          "shared_median_ms": 28.044433,
+          "ratio": 0.9307765694456499
+        },
+        {
+          "round": 4,
+          "frozen_median_ms": 29.996823,
+          "shared_median_ms": 28.055687,
+          "ratio": 0.9352886137308608
+        },
+        {
+          "round": 5,
+          "frozen_median_ms": 30.173766,
+          "shared_median_ms": 28.19455,
+          "ratio": 0.9344060665148659
+        }
+      ],
+      "paired_round_ratio_min": 0.9305526614000111,
+      "paired_round_ratio_median": 0.9330692750062377,
+      "paired_round_ratio_max": 0.9418719699778588,
+      "paired_rounds_shared_faster": 6,
+      "paired_rounds_shared_slower": 0,
+      "paired_rounds_tied": 0,
+      "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c"
+    },
+    {
+      "label": "512 / Q1 / cold-normalizer",
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 102.405145,
+          "p95_ms": 111.64783,
+          "min_ms": 101.547908,
+          "max_ms": 111.64783
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 93.260064,
+          "p95_ms": 96.623756,
+          "min_ms": 92.516625,
+          "max_ms": 96.623756
+        }
+      },
+      "p50_ratio": 0.9106970553090863,
+      "p95_ratio": 0.8654333541457994,
+      "p50_reduction_percent": 8.930294469091372,
+      "paired_rounds": [
+        {
+          "round": 0,
+          "frozen_median_ms": 102.143922,
+          "shared_median_ms": 93.129198,
+          "ratio": 0.9117448809142065
+        },
+        {
+          "round": 1,
+          "frozen_median_ms": 105.721139,
+          "shared_median_ms": 93.95003,
+          "ratio": 0.8886588896852502
+        },
+        {
+          "round": 2,
+          "frozen_median_ms": 102.848576,
+          "shared_median_ms": 93.526057,
+          "ratio": 0.9093568490437826
+        },
+        {
+          "round": 3,
+          "frozen_median_ms": 102.376049,
+          "shared_median_ms": 93.028963,
+          "ratio": 0.908698508183296
+        },
+        {
+          "round": 4,
+          "frozen_median_ms": 101.876712,
+          "shared_median_ms": 93.186081,
+          "ratio": 0.9146946261869936
+        },
+        {
+          "round": 5,
+          "frozen_median_ms": 102.779816,
+          "shared_median_ms": 93.905709,
+          "ratio": 0.9136590495550216
+        }
+      ],
+      "paired_round_ratio_min": 0.8886588896852502,
+      "paired_round_ratio_median": 0.9105508649789945,
+      "paired_round_ratio_max": 0.9146946261869936,
+      "paired_rounds_shared_faster": 6,
+      "paired_rounds_shared_slower": 0,
+      "paired_rounds_tied": 0,
+      "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52"
+    },
+    {
+      "label": "512 / Q1 / warm-normalizer",
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 63.952526500000005,
+          "p95_ms": 64.511918,
+          "min_ms": 63.446833,
+          "max_ms": 64.511918
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 55.561582,
+          "p95_ms": 58.608856,
+          "min_ms": 55.289421,
+          "max_ms": 58.608856
+        }
+      },
+      "p50_ratio": 0.8687941671858733,
+      "p95_ratio": 0.9084965664793908,
+      "p50_reduction_percent": 13.120583281412667,
+      "paired_rounds": [
+        {
+          "round": 0,
+          "frozen_median_ms": 64.257497,
+          "shared_median_ms": 55.522482,
+          "ratio": 0.8640623210082397
+        },
+        {
+          "round": 1,
+          "frozen_median_ms": 64.14979,
+          "shared_median_ms": 55.61675,
+          "ratio": 0.8669825731307929
+        },
+        {
+          "round": 2,
+          "frozen_median_ms": 64.274406,
+          "shared_median_ms": 55.420234,
+          "ratio": 0.8622442033925604
+        },
+        {
+          "round": 3,
+          "frozen_median_ms": 63.946119,
+          "shared_median_ms": 55.544063,
+          "ratio": 0.8686072566812069
+        },
+        {
+          "round": 4,
+          "frozen_median_ms": 63.997352,
+          "shared_median_ms": 56.054762,
+          "ratio": 0.8758918962772084
+        },
+        {
+          "round": 5,
+          "frozen_median_ms": 63.785637,
+          "shared_median_ms": 55.497762,
+          "ratio": 0.8700667518613948
+        }
+      ],
+      "paired_round_ratio_min": 0.8622442033925604,
+      "paired_round_ratio_median": 0.8677949149059998,
+      "paired_round_ratio_max": 0.8758918962772084,
+      "paired_rounds_shared_faster": 6,
+      "paired_rounds_shared_slower": 0,
+      "paired_rounds_tied": 0,
+      "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52"
+    },
+    {
+      "label": "512 / Q2 / cold-normalizer",
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 95.46240800000001,
+          "p95_ms": 99.598522,
+          "min_ms": 94.378934,
+          "max_ms": 99.598522
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 87.0087595,
+          "p95_ms": 90.131528,
+          "min_ms": 86.111334,
+          "max_ms": 90.131528
+        }
+      },
+      "p50_ratio": 0.9114452623068128,
+      "p95_ratio": 0.9049484489338104,
+      "p50_reduction_percent": 8.855473769318722,
+      "paired_rounds": [
+        {
+          "round": 0,
+          "frozen_median_ms": 95.714842,
+          "shared_median_ms": 87.161104,
+          "ratio": 0.9106331074547456
+        },
+        {
+          "round": 1,
+          "frozen_median_ms": 99.544435,
+          "shared_median_ms": 89.187101,
+          "ratio": 0.8959526567205892
+        },
+        {
+          "round": 2,
+          "frozen_median_ms": 96.096587,
+          "shared_median_ms": 86.498021,
+          "ratio": 0.90011543281969
+        },
+        {
+          "round": 3,
+          "frozen_median_ms": 95.097017,
+          "shared_median_ms": 87.064952,
+          "ratio": 0.9155382024233212
+        },
+        {
+          "round": 4,
+          "frozen_median_ms": 94.876428,
+          "shared_median_ms": 86.973111,
+          "ratio": 0.9166988348254426
+        },
+        {
+          "round": 5,
+          "frozen_median_ms": 95.020533,
+          "shared_median_ms": 86.715218,
+          "ratio": 0.9125945231227023
+        }
+      ],
+      "paired_round_ratio_min": 0.8959526567205892,
+      "paired_round_ratio_median": 0.9116138152887239,
+      "paired_round_ratio_max": 0.9166988348254426,
+      "paired_rounds_shared_faster": 6,
+      "paired_rounds_shared_slower": 0,
+      "paired_rounds_tied": 0,
+      "complete_receipt_sha256": "46a91ab72367be7ce2f33862c5234fb2176c53af919548f80096de3fcaa0d08a"
+    },
+    {
+      "label": "512 / Q2 / warm-normalizer",
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 63.8456175,
+          "p95_ms": 67.496907,
+          "min_ms": 63.506158,
+          "max_ms": 67.496907
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 56.039541,
+          "p95_ms": 57.458112,
+          "min_ms": 55.775178,
+          "max_ms": 57.458112
+        }
+      },
+      "p50_ratio": 0.8777351241062081,
+      "p95_ratio": 0.8512702959855628,
+      "p50_reduction_percent": 12.226487589379186,
+      "paired_rounds": [
+        {
+          "round": 0,
+          "frozen_median_ms": 63.85367,
+          "shared_median_ms": 55.802205,
+          "ratio": 0.8739075608340131
+        },
+        {
+          "round": 1,
+          "frozen_median_ms": 63.837565,
+          "shared_median_ms": 56.037823,
+          "ratio": 0.8778189299670187
+        },
+        {
+          "round": 2,
+          "frozen_median_ms": 63.931544,
+          "shared_median_ms": 56.034934,
+          "ratio": 0.8764833522556564
+        },
+        {
+          "round": 3,
+          "frozen_median_ms": 63.964246,
+          "shared_median_ms": 56.009486,
+          "ratio": 0.8756373990557162
+        },
+        {
+          "round": 4,
+          "frozen_median_ms": 63.764332,
+          "shared_median_ms": 56.064274,
+          "ratio": 0.8792419247801418
+        },
+        {
+          "round": 5,
+          "frozen_median_ms": 63.81817,
+          "shared_median_ms": 56.213232,
+          "ratio": 0.8808342827755794
+        }
+      ],
+      "paired_round_ratio_min": 0.8739075608340131,
+      "paired_round_ratio_median": 0.8771511411113375,
+      "paired_round_ratio_max": 0.8808342827755794,
+      "paired_rounds_shared_faster": 6,
+      "paired_rounds_shared_slower": 0,
+      "paired_rounds_tied": 0,
+      "complete_receipt_sha256": "46a91ab72367be7ce2f33862c5234fb2176c53af919548f80096de3fcaa0d08a"
+    }
+  ],
+  "analyzer_sha256": "8920ab044dec2862d9d4a3ee773fab94ad77035a9ddeab9a3bacd3b308c2d29b"
+}

@@ -1,0 +1,6061 @@
+{
+  "schema": "amb-shared-ranking-synthetic-v1",
+  "quality_claim": "exact frozen synthetic spans/receipts only",
+  "timed_boundary": "prepared source index -> both allocations and complete occurrence guard",
+  "excluded": [
+    "source index construction (reported separately)",
+    "ingestion",
+    "routing",
+    "provider source reads",
+    "official benchmark execution",
+    "LLM inference",
+    "end-to-end task latency"
+  ],
+  "cache_protocol": {
+    "cold-normalizer": "Porter dictionary cleared outside each timed call",
+    "warm-normalizer": "identical saved Porter dictionary restored outside each timed call",
+    "result_cache": "none",
+    "operating_system_cache": "not cleared"
+  },
+  "rounds": 6,
+  "repetitions_per_round_per_arm": 3,
+  "tokenizer_initialization_ms": 121.040885,
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 4,
+    "sqlite": "3.46.1",
+    "tiktoken": "0.12.0",
+    "memory_book_version": "0.13.0",
+    "memory_book_module": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/memory_book/__init__.py",
+    "text_backend": "native",
+    "native_extension": {
+      "path": "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/memory_book/_native.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "2fbe66be10589783a46b982223ac6bbd4a7661cb610d9ddc071a192d4ba2ada1"
+    }
+  },
+  "source_files": {
+    "frozen_guard": {
+      "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/amb/src/memory_bench/memory/ai_memory_book_sections_guard_core.py",
+      "sha256": "11f6121f490034918349e27f2ae679b5ef5d3dbab0d946a7c7aacb430cfba54b"
+    },
+    "shared_guard": {
+      "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/submission/benchmarks/amb_sections_optimized_core.py",
+      "sha256": "155b6fcde24cc764c5466b3d4a4e9910666cfb522c445c819a5ce259c827e69b"
+    },
+    "v2": {
+      "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/amb/src/memory_bench/memory/ai_memory_book_sections_v2.py",
+      "sha256": "8773283ef97feee25842b5ea3b7897a2ea866ebb1cfbdd717d728300d4092efb"
+    },
+    "sections": {
+      "path": "/home/runner/work/AI-Memory-Book/AI-Memory-Book/amb/src/memory_bench/memory/ai_memory_book_sections.py",
+      "sha256": "035bf2b0184c9ecc9d599a85ddda7e2c709264cd58add1650911a3cfb06ac4e4"
+    }
+  },
+  "groups": [
+    {
+      "sections": 16,
+      "source_sha256": "2a82a32aabf6678f5f2f4af08b4f12b3225d1818564188dc5e4f1556ee8c12be",
+      "source_characters": 6798,
+      "source_tokens": 1258,
+      "source_blocks": 16,
+      "question": "What records can an auditor inspect?",
+      "k": 5,
+      "budget_tokens": 384,
+      "mode": "cold-normalizer",
+      "source_index_build_ms": 5.115951,
+      "complete_receipt_sha256": "25480586400bb026448d13a9b6a1998d415d353871b013d1c04791a2ce2cfc57",
+      "exact_receipts": true,
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 15.535636,
+          "p95_ms": 16.508592,
+          "min_ms": 14.265435,
+          "max_ms": 16.508592
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 15.343685,
+          "p95_ms": 61.189525,
+          "min_ms": 14.478358,
+          "max_ms": 61.189525
+        }
+      },
+      "shared_to_frozen_p50_ratio": 0.9876444710728289,
+      "shared_to_frozen_p95_ratio": 3.706525971445657
+    },
+    {
+      "sections": 16,
+      "source_sha256": "2a82a32aabf6678f5f2f4af08b4f12b3225d1818564188dc5e4f1556ee8c12be",
+      "source_characters": 6798,
+      "source_tokens": 1258,
+      "source_blocks": 16,
+      "question": "What records can an auditor inspect?",
+      "k": 5,
+      "budget_tokens": 384,
+      "mode": "warm-normalizer",
+      "source_index_build_ms": 5.115951,
+      "complete_receipt_sha256": "25480586400bb026448d13a9b6a1998d415d353871b013d1c04791a2ce2cfc57",
+      "exact_receipts": true,
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 3.21435,
+          "p95_ms": 3.389639,
+          "min_ms": 3.18,
+          "max_ms": 3.389639
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 3.002924,
+          "p95_ms": 3.095963,
+          "min_ms": 2.975815,
+          "max_ms": 3.095963
+        }
+      },
+      "shared_to_frozen_p50_ratio": 0.9342243377354675,
+      "shared_to_frozen_p95_ratio": 0.9133606853119167
+    },
+    {
+      "sections": 16,
+      "source_sha256": "2a82a32aabf6678f5f2f4af08b4f12b3225d1818564188dc5e4f1556ee8c12be",
+      "source_characters": 6798,
+      "source_tokens": 1258,
+      "source_blocks": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "k": 5,
+      "budget_tokens": 384,
+      "mode": "cold-normalizer",
+      "source_index_build_ms": 5.115951,
+      "complete_receipt_sha256": "af27c4c9801a63ecb53ef30be5caf1eb94bb90d0dcce3037d4772bbfde9740e6",
+      "exact_receipts": true,
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 16.032729,
+          "p95_ms": 16.532928,
+          "min_ms": 15.758829,
+          "max_ms": 16.532928
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 15.7318915,
+          "p95_ms": 17.083653,
+          "min_ms": 15.476638,
+          "max_ms": 17.083653
+        }
+      },
+      "shared_to_frozen_p50_ratio": 0.9812360391047588,
+      "shared_to_frozen_p95_ratio": 1.0333107964904948
+    },
+    {
+      "sections": 16,
+      "source_sha256": "2a82a32aabf6678f5f2f4af08b4f12b3225d1818564188dc5e4f1556ee8c12be",
+      "source_characters": 6798,
+      "source_tokens": 1258,
+      "source_blocks": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "k": 5,
+      "budget_tokens": 384,
+      "mode": "warm-normalizer",
+      "source_index_build_ms": 5.115951,
+      "complete_receipt_sha256": "af27c4c9801a63ecb53ef30be5caf1eb94bb90d0dcce3037d4772bbfde9740e6",
+      "exact_receipts": true,
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 3.2919454999999997,
+          "p95_ms": 3.412937,
+          "min_ms": 3.249624,
+          "max_ms": 3.412937
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 3.0518945,
+          "p95_ms": 3.63536,
+          "min_ms": 3.000749,
+          "max_ms": 3.63536
+        }
+      },
+      "shared_to_frozen_p50_ratio": 0.9270792909542397,
+      "shared_to_frozen_p95_ratio": 1.065170555448284
+    },
+    {
+      "sections": 128,
+      "source_sha256": "6c3a991b003d951e4515757364b8858a97c37490f4c5845b47e2632b0597acf4",
+      "source_characters": 54354,
+      "source_tokens": 10022,
+      "source_blocks": 126,
+      "question": "What records can an auditor inspect?",
+      "k": 5,
+      "budget_tokens": 4096,
+      "mode": "cold-normalizer",
+      "source_index_build_ms": 26.355479,
+      "complete_receipt_sha256": "05d99c19db8aa0035bf76ac792af26edb9aa4b1a07c4e3518eee835e19eb20ca",
+      "exact_receipts": true,
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 61.969841,
+          "p95_ms": 63.316867,
+          "min_ms": 61.114877,
+          "max_ms": 63.316867
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 60.043892,
+          "p95_ms": 62.18379,
+          "min_ms": 59.220048,
+          "max_ms": 62.18379
+        }
+      },
+      "shared_to_frozen_p50_ratio": 0.9689211886149587,
+      "shared_to_frozen_p95_ratio": 0.982104657831538
+    },
+    {
+      "sections": 128,
+      "source_sha256": "6c3a991b003d951e4515757364b8858a97c37490f4c5845b47e2632b0597acf4",
+      "source_characters": 54354,
+      "source_tokens": 10022,
+      "source_blocks": 126,
+      "question": "What records can an auditor inspect?",
+      "k": 5,
+      "budget_tokens": 4096,
+      "mode": "warm-normalizer",
+      "source_index_build_ms": 26.355479,
+      "complete_receipt_sha256": "05d99c19db8aa0035bf76ac792af26edb9aa4b1a07c4e3518eee835e19eb20ca",
+      "exact_receipts": true,
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 29.0687055,
+          "p95_ms": 30.627612,
+          "min_ms": 28.782994,
+          "max_ms": 30.627612
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 26.925199499999998,
+          "p95_ms": 27.300584,
+          "min_ms": 26.746384,
+          "max_ms": 27.300584
+        }
+      },
+      "shared_to_frozen_p50_ratio": 0.9262606998443738,
+      "shared_to_frozen_p95_ratio": 0.8913716159131179
+    },
+    {
+      "sections": 128,
+      "source_sha256": "6c3a991b003d951e4515757364b8858a97c37490f4c5845b47e2632b0597acf4",
+      "source_characters": 54354,
+      "source_tokens": 10022,
+      "source_blocks": 126,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "k": 5,
+      "budget_tokens": 4096,
+      "mode": "cold-normalizer",
+      "source_index_build_ms": 26.355479,
+      "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c",
+      "exact_receipts": true,
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 60.923187,
+          "p95_ms": 61.661207,
+          "min_ms": 60.112544,
+          "max_ms": 61.661207
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 58.830639000000005,
+          "p95_ms": 59.599449,
+          "min_ms": 58.163555,
+          "max_ms": 59.599449
+        }
+      },
+      "shared_to_frozen_p50_ratio": 0.9656526832714777,
+      "shared_to_frozen_p95_ratio": 0.9665631261483416
+    },
+    {
+      "sections": 128,
+      "source_sha256": "6c3a991b003d951e4515757364b8858a97c37490f4c5845b47e2632b0597acf4",
+      "source_characters": 54354,
+      "source_tokens": 10022,
+      "source_blocks": 126,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "k": 5,
+      "budget_tokens": 4096,
+      "mode": "warm-normalizer",
+      "source_index_build_ms": 26.355479,
+      "complete_receipt_sha256": "022fb1de76177d05ac50102f6b026f2145c7889d6018855bb67a08946ee7a40c",
+      "exact_receipts": true,
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 30.106635500000003,
+          "p95_ms": 33.379404,
+          "min_ms": 29.926178,
+          "max_ms": 33.379404
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 28.124267,
+          "p95_ms": 28.595079,
+          "min_ms": 27.899625,
+          "max_ms": 28.595079
+        }
+      },
+      "shared_to_frozen_p50_ratio": 0.9341550968058187,
+      "shared_to_frozen_p95_ratio": 0.8566683515379723
+    },
+    {
+      "sections": 512,
+      "source_sha256": "4cbb9a7accb14a67eda295a1956a1904a70841e9ce654179041f8efa45ea63ad",
+      "source_characters": 217990,
+      "source_tokens": 40070,
+      "source_blocks": 501,
+      "question": "What records can an auditor inspect?",
+      "k": 5,
+      "budget_tokens": 4096,
+      "mode": "cold-normalizer",
+      "source_index_build_ms": 101.439849,
+      "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52",
+      "exact_receipts": true,
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 102.405145,
+          "p95_ms": 111.64783,
+          "min_ms": 101.547908,
+          "max_ms": 111.64783
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 93.260064,
+          "p95_ms": 96.623756,
+          "min_ms": 92.516625,
+          "max_ms": 96.623756
+        }
+      },
+      "shared_to_frozen_p50_ratio": 0.9106970553090863,
+      "shared_to_frozen_p95_ratio": 0.8654333541457994
+    },
+    {
+      "sections": 512,
+      "source_sha256": "4cbb9a7accb14a67eda295a1956a1904a70841e9ce654179041f8efa45ea63ad",
+      "source_characters": 217990,
+      "source_tokens": 40070,
+      "source_blocks": 501,
+      "question": "What records can an auditor inspect?",
+      "k": 5,
+      "budget_tokens": 4096,
+      "mode": "warm-normalizer",
+      "source_index_build_ms": 101.439849,
+      "complete_receipt_sha256": "dd10bc474d0046654eb718a9cb43d4b27708fa8ba2fffda8cd6f6c8051c28c52",
+      "exact_receipts": true,
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 63.952526500000005,
+          "p95_ms": 64.511918,
+          "min_ms": 63.446833,
+          "max_ms": 64.511918
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 55.561582,
+          "p95_ms": 58.608856,
+          "min_ms": 55.289421,
+          "max_ms": 58.608856
+        }
+      },
+      "shared_to_frozen_p50_ratio": 0.8687941671858733,
+      "shared_to_frozen_p95_ratio": 0.9084965664793908
+    },
+    {
+      "sections": 512,
+      "source_sha256": "4cbb9a7accb14a67eda295a1956a1904a70841e9ce654179041f8efa45ea63ad",
+      "source_characters": 217990,
+      "source_tokens": 40070,
+      "source_blocks": 501,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "k": 5,
+      "budget_tokens": 4096,
+      "mode": "cold-normalizer",
+      "source_index_build_ms": 101.439849,
+      "complete_receipt_sha256": "46a91ab72367be7ce2f33862c5234fb2176c53af919548f80096de3fcaa0d08a",
+      "exact_receipts": true,
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 95.46240800000001,
+          "p95_ms": 99.598522,
+          "min_ms": 94.378934,
+          "max_ms": 99.598522
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 87.0087595,
+          "p95_ms": 90.131528,
+          "min_ms": 86.111334,
+          "max_ms": 90.131528
+        }
+      },
+      "shared_to_frozen_p50_ratio": 0.9114452623068128,
+      "shared_to_frozen_p95_ratio": 0.9049484489338104
+    },
+    {
+      "sections": 512,
+      "source_sha256": "4cbb9a7accb14a67eda295a1956a1904a70841e9ce654179041f8efa45ea63ad",
+      "source_characters": 217990,
+      "source_tokens": 40070,
+      "source_blocks": 501,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "k": 5,
+      "budget_tokens": 4096,
+      "mode": "warm-normalizer",
+      "source_index_build_ms": 101.439849,
+      "complete_receipt_sha256": "46a91ab72367be7ce2f33862c5234fb2176c53af919548f80096de3fcaa0d08a",
+      "exact_receipts": true,
+      "timings": {
+        "frozen": {
+          "samples": 18,
+          "p50_ms": 63.8456175,
+          "p95_ms": 67.496907,
+          "min_ms": 63.506158,
+          "max_ms": 67.496907
+        },
+        "shared": {
+          "samples": 18,
+          "p50_ms": 56.039541,
+          "p95_ms": 57.458112,
+          "min_ms": 55.775178,
+          "max_ms": 57.458112
+        }
+      },
+      "shared_to_frozen_p50_ratio": 0.8777351241062081,
+      "shared_to_frozen_p95_ratio": 0.8512702959855628
+    }
+  ],
+  "raw_calls": [
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 16.508592
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.822375
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 15.650183
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.985288
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 15.628563
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.276707
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 14.478358
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 15.310022
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.102511
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 15.290523
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.42566
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 15.520575
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 15.528692
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.259003
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 15.420719
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.05652
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 15.674648
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.310973
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.150316
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 14.265435
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.07128
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 15.939034
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.417734
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 16.373761
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 15.54258
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.229612
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 15.658394
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.477844
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 15.388991
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.376397
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 61.189525
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 15.402213
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.592417
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 15.745305
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.575416
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 15.490849
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.389639
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.014666
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.31833
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.021146
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.275457
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.035353
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 2.993193
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.213292
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 2.996667
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.214435
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 2.98506
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.190635
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.203608
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.067858
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.280508
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.095963
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.240905
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.003916
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 3.030368
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.216733
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 2.991511
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.211085
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 3.000641
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.199451
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.18
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.012991
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.202183
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 2.976512
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.193695
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.001932
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 2.975815
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.258755
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 2.987038
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.214265
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 3.017451
+    },
+    {
+      "sections": 16,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.235141
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 16.532928
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 16.116139
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 16.153135
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.74127
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 16.039275
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 16.034013
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 16.627278
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 16.472405
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.621428
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 15.913425
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.551207
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 16.420792
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 15.758829
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.476638
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 16.064322
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 17.083653
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 16.124184
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.548005
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.857563
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 16.026183
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.696523
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 16.435784
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.736507
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 15.942387
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 15.866429
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.660925
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 15.882811
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.870334
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 16.171136
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 15.727276
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 16.148397
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 15.953248
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.635087
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 15.955538
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 15.640449
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 15.955167
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.410413
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.055579
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.27864
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.04821
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.310403
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.194164
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 3.114046
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.291358
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 3.121693
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.299258
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 3.058838
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.403015
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.305078
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.045375
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.249624
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.036106
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.26038
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.07177
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 3.027802
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.308636
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 3.63536
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.412937
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 3.114925
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.291075
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.270388
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.076189
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.292533
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.013582
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 3.250883
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 3.013781
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 3.023454
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.288767
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 3.000749
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.316235
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 3.016914
+    },
+    {
+      "sections": 16,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 3.257596
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 62.190637
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 60.729257
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 62.433134
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 59.360335
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 61.451985
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 61.042393
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 60.210483
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 61.671141
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 59.697323
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 62.064373
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 59.979891
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 61.981767
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 62.010524
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 62.18379
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 63.316867
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 60.012451
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 61.91255
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 60.228242
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 59.903073
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 61.114877
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 59.220048
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 62.371446
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 59.676955
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 62.085959
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 61.318708
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 60.612776
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 61.458208
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 59.752439
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 61.680668
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 60.063888
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 60.500953
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 61.621064
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 60.023896
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 62.222174
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 60.238302
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 61.957915
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 28.920498
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 26.808279
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 29.082551
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 27.174451
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 28.935646
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 26.746384
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 26.789964
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 29.419057
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 26.754518
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 28.782994
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 26.843107
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 29.109798
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 29.035306
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 26.972606
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 28.871073
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 26.761614
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 29.058011
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 26.849459
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 27.300584
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 29.040358
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 27.136694
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 29.0794
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 27.161778
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 29.509231
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 29.273873
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 26.880048
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 30.627612
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 27.201188
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 29.293416
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 27.043432
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 27.138677
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 29.163756
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 26.933684
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 28.949051
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 26.916715
+    },
+    {
+      "sections": 128,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 28.935486
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 61.520901
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 59.025619
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 61.661207
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 59.552603
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 60.863489
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 58.445547
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 59.012912
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 60.341356
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 58.597321
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 60.898822
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 59.599449
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 61.012784
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 61.033415
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 59.152073
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 60.112544
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 58.391602
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 60.947552
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 59.106193
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 58.800738
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 61.446155
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 58.42742
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 60.869137
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 58.375331
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 60.472718
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 60.634095
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 59.199826
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 61.191697
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 58.170751
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 60.988401
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 58.163555
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 59.127331
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 60.323582
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 58.805021
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 61.04965
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 58.856257
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 60.387483
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 33.379404
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 28.08734
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 30.167987
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 28.129253
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 30.228545
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 28.265581
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 28.031346
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 30.085187
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 27.899625
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 30.128084
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 28.189581
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 29.977603
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 30.023708
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 28.278489
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 29.926178
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 28.580943
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 30.051714
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 28.119281
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 28.044433
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 30.202204
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 28.043795
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 30.130145
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 28.270242
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 29.966294
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 29.932581
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 28.055687
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 30.04805
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 28.187886
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 29.996823
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 27.948407
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 28.19455
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 30.318436
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 27.986201
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 30.173766
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 28.595079
+    },
+    {
+      "sections": 128,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 30.137081
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 102.067465
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 93.129198
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 102.143922
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 93.200067
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 102.41365
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 92.516625
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 92.963475
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 105.721139
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 93.95003
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 104.508278
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 96.623756
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 111.64783
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 103.04221
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 93.526057
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 102.848576
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 95.16344
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 102.747818
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 93.320061
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 93.631577
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 102.39664
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 93.028963
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 102.376049
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 92.617959
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 102.338596
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 101.876712
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 93.186081
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 101.547908
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 92.855055
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 102.318274
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 93.579271
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 92.979552
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 101.816574
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 95.333024
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 102.779816
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 93.905709
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 102.94384
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 64.46008
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 55.453712
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 63.863622
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 56.023826
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 64.257497
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 55.522482
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 55.579101
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 64.49585
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 55.61675
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.904849
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 56.289984
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 64.14979
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 64.274406
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 55.680304
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 63.735387
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 55.420234
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 64.511918
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 55.419526
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 55.443225
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.731333
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 55.645078
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.958934
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 55.544063
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.946119
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 63.997352
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 55.519506
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 63.918091
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 56.054762
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 64.207077
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 58.608856
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 55.780975
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.785637
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 55.289421
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.866456
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 55.497762
+    },
+    {
+      "sections": 512,
+      "question": "What records can an auditor inspect?",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.446833
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 95.834925
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 87.161104
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 95.714842
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 87.315278
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 95.457891
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 87.037689
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 86.782909
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 94.804433
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 90.131528
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 99.598522
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 89.187101
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 99.544435
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 95.47867
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 86.498021
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 99.092301
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 86.97983
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 96.096587
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 86.449798
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 87.064952
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 94.822461
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 87.208471
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 95.922783
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 86.234521
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 95.097017
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 95.466925
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 87.085533
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 94.876428
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 86.973111
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 94.81331
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 86.111334
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 86.125618
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 94.378934
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 89.597539
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 95.020533
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 86.715218
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "cold-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 95.302962
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 64.354579
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 57.458112
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 63.85367
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 55.802205
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 63.814004
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 0,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 55.775178
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 55.820604
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.837565
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 56.068802
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.671674
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 56.037823
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 1,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.900729
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 63.931544
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 55.822102
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 63.735513
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 56.034934
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 64.140126
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 2,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 56.55869
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 56.009486
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 64.53797
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 56.174497
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.964246
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 55.809041
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 3,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.613133
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 63.506158
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 0,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 56.098574
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 63.764332
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 1,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 56.064274
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "frozen",
+      "ms": 67.496907
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 4,
+      "repetition": 2,
+      "order": [
+        "frozen",
+        "shared"
+      ],
+      "implementation": "shared",
+      "ms": 56.041259
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 56.442244
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 0,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 64.09188
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 56.213232
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 1,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.571886
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "shared",
+      "ms": 55.947789
+    },
+    {
+      "sections": 512,
+      "question": "Define Register and 12.5% inspection adjustment",
+      "mode": "warm-normalizer",
+      "round": 5,
+      "repetition": 2,
+      "order": [
+        "shared",
+        "frozen"
+      ],
+      "implementation": "frozen",
+      "ms": 63.81817
+    }
+  ]
+}
