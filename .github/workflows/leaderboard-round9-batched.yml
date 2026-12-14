@@ -32,7 +32,6 @@ jobs:
       SUBMISSION_ROOT: ${{ github.workspace }}/submission
       ROUND9_RUNTIME: ${{ github.workspace }}/amb-current-r9
       ROUND9_PRISTINE: ${{ github.workspace }}/amb-pristine
-      ROUND9_BOOTSTRAP: ${{ runner.temp }}/round9-bootstrap
       PYTHONPATH: ${{ github.workspace }}/amb-current-r9/upstream/src:${{ github.workspace }}/submission:${{ github.workspace }}/submission/src
       AMB_KNOWLEDGE_CACHE: ${{ github.workspace }}/knowledge-r9
       TIKTOKEN_CACHE_DIR: ${{ github.workspace }}/tiktoken-cache-r9
@@ -42,7 +41,11 @@ jobs:
           python3 - <<'PY'
           import datetime, json, os
           from pathlib import Path
-          folder = Path(os.environ['ROUND9_BOOTSTRAP'])
+          folder = Path(os.environ['RUNNER_TEMP']) / 'round9-bootstrap'
+          with Path(os.environ['GITHUB_ENV']).open('a', encoding='utf-8') as environment:
+              environment.write(f'ROUND9_BOOTSTRAP={folder}\n')
+              environment.flush()
+              os.fsync(environment.fileno())
           folder.mkdir(parents=True, exist_ok=False)
           with (folder / 'workflow-started.json').open('x') as stream:
               json.dump({'state': 'STARTED_NO_TEST_OR_BENCHMARK_EXECUTED',

@@ -77,6 +77,16 @@ The single bounded hosted execution will run the current native contracts,
 synthetic timings and full replay serially, and preserve partial evidence on
 failure.
 
+The initial public freeze `110a859eaf1da61b541fc0447a6ce0429bff479a`
+exposed a workflow deployment error: GitHub does not allow the `runner`
+context in job-level `env`. Both new workflows failed validation before
+creating any jobs, so no hosted contracts, timing or replay calls occurred.
+The [original failure record](batched-guard/bootstrap-validation-failure/failure.json)
+and original activation/plans remain intact. Temporary paths are now derived
+in the first step using `RUNNER_TEMP` and exported through `GITHUB_ENV`.
+This explicit bootstrap correction activates the first actual experiment on
+the same byte-identical algorithm and workload plans; it does not retry scores.
+
 ## Local infrastructure incident
 
 The shared execution volume temporarily reported ENOSPC before any new timing

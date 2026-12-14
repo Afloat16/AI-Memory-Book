@@ -45,20 +45,22 @@ jobs:
       MEMORY_BOOK_BUILD_NATIVE: '1'
       MEMORY_BOOK_TEXT_BACKEND: native
       AI_MEMORY_BOOK_REPO: ${{ github.workspace }}
-      TIKTOKEN_CACHE_DIR: ${{ runner.temp }}/amb-current-contracts-tokenizer
       PYTHONUTF8: '1'
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONOPTIMIZE: '0'
       CC: gcc
       LDSHARED: gcc -shared
-      REPORT_ROOT: ${{ runner.temp }}/amb-current-contracts-report
     steps:
       - name: Initialize failure evidence
         run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
-          output = Path(os.environ['REPORT_ROOT'])
+          temporary = Path(os.environ['RUNNER_TEMP'])
+          output = temporary / 'amb-current-contracts-report'
+          with Path(os.environ['GITHUB_ENV']).open('a') as environment:
+              environment.write(f'REPORT_ROOT={output}\n')
+              environment.write(f'TIKTOKEN_CACHE_DIR={temporary / "amb-current-contracts-tokenizer"}\n')
           output.mkdir(parents=True, exist_ok=False)
           (output / 'workflow-started.json').write_text(json.dumps({
               'status': 'STARTED', 'repository': os.environ['GITHUB_REPOSITORY'],
