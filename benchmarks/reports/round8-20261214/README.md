@@ -49,17 +49,47 @@ The synthetic timing boundary starts after source-index construction; it
 does not measure ingestion, routing, source reads, official CLI overhead or
 answer generation. A complete replay must match every frozen source span,
 guard receipt, score and token count before this optimization is considered
-equivalent on the existing benchmark. Results are recorded after execution;
-this preparation snapshot does not claim they have already passed.
+equivalent on the existing benchmark.
+
+The dedicated optimized-provider native suite passed **7 tests with zero
+failures or skips**. The published frozen tree passed all **11 project CI
+jobs and both CPU retrieval/audit jobs**; their exact source and job identities
+are in [publication-and-ci.json](publication-and-ci.json).
+
+The first local synthetic execution ended with **exit 120 after 833.869
+seconds** and empty result/log files. The immediate filesystem observation
+was 100% usage with 80 KiB available. No raw timing result survived, so this
+attempt proves neither a speed gain nor a completed 432-call parity gate.
+Its receipt, empty files, storage diagnosis and recovery policy are preserved
+under [shared-ranking](shared-ranking/RECOVERY-POLICY.md). The whole authorized
+workspace occupied only about 537 MiB; free space later returned without any
+deletion. No out-of-workspace files were inspected or removed.
+
+Recovery uses the unchanged frozen implementation and synthetic plan on a
+clean standard hosted runner, followed by the separately frozen complete
+776-query source replay. No new native ingestion or official CLI run is part
+of that source replay. This checkpoint records preparation; recovered timing
+and complete equivalence remain pending until their raw artifacts exist.
 
 ## Submission and ranking boundary
 
-The completed official guarded result is being packaged for the existing
-[AMB PR #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112).
-The previous 95 result-manifest rows and original result blobs must remain
-unchanged. Only the already officially executed guarded provider is eligible
-for this score update; a source-layer optimization replay does not create a
-new official measured runtime result.
+The completed official guarded result was published to the existing
+[AMB PR #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112),
+at submission commit `595afd0c78c6721339880a2145b8087db6081310`. The title and
+description were updated and verified in the signed-in GitHub page after the
+connector denied that upstream metadata operation. The code/result branch
+update itself succeeded through the authenticated GitHub connector.
+
+The full submitted provider suite passed **52 native tests, zero failures,
+errors or skips**. All previous 95 result-manifest rows and 116 output Git
+blobs/modes are preserved; the manifest now has 96 rows. Publication removes
+only 776 null `raw_response` fields, preserving every other official result
+field. Only the already officially executed guarded provider is included;
+the shared-ranking implementation is not substituted into the submitted score.
+
+PR #112 remains open and unmerged. Its two optional Vercel preview checks
+state **Authorization required to deploy**; deployment requires the upstream
+team. This is separate from the passed provider contracts and source audits.
 
 The official neutral-filename Hindsight reference was rechecked on
 14 December: **87.22407029%**, still **0.49886606 points above** the guarded
