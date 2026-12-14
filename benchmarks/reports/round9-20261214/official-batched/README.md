@@ -7,8 +7,15 @@ hashes. The separate executable `plan.json` and `execution-freeze.json` now
 permit one official run after publication as a single child of passing source
 `3662e8d0f599228cc84806d5a91ad2dd4dcfa5f4` (hosted run `49301470784`).
 See `root-preactivation-review.json` for the metadata-only review. At this
-checkpoint the new official CLI has not executed. The workflow watches only
-the activation file; later report-only changes cannot trigger a second run.
+activation checkpoint the new official CLI had not executed. The independently
+activated [run 49304640228](https://github.com/Afloat16/AI-Memory-Book/actions/runs/49304640228)
+has since passed on source `945a7163d7584654447f8ca8ada486b2775cda2c`:
+65 native contracts, actual fresh714 ingestion, full776 official retrieval,
+complete response parity and the actual read-only SQLite content audit.
+The unmodified artifact is retained in `hosted-artifact/`; see
+`hosted-artifact-receipt.json` and `official-analysis.md` for subsequent reviews.
+The workflow watches only the activation file; later report-only changes cannot
+trigger a second run. The executable plan and activation are not changed.
 
 ## What one later activation permits
 

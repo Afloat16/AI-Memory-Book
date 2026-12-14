@@ -103,12 +103,32 @@ fresh native-store run of all **714 documents and 776 queries**, using the
 unchanged official loader/CLI/scorer and the same frozen candidate. The
 [activation](official-batched/execution-freeze.json) binds the passing source,
 seven prior evidence records, a single child commit and one workflow attempt.
-At this activation checkpoint, **the new full official run has not executed**.
-The old guarded results remain unchanged. The independent run must pass 65
-zero-skip portable/native contracts, complete actual-response parity, and a
-full read-only audit of all 714 ingested original bodies before publication.
-The official mean latency will be a current-run observation, not a controlled
-comparison to the old 90.2 ms result.
+[Official run 49304640228](https://github.com/Afloat16/AI-Memory-Book/actions/runs/49304640228)
+completed successfully on source `945a7163d7584654447f8ca8ada486b2775cda2c`,
+attempt 1. It ran **65 native contracts without skips**, ingested all **714**
+original documents into a fresh store and retrieved all **776** queries through
+the unchanged official CLI. The original response audit and actual SQLite/store
+audit both passed. All source/runtime before-after snapshots are identical.
+
+The [complete official artifact](official-batched/hosted-artifact/) and
+[integrity receipt](official-batched/hosted-artifact-receipt.json) retain all 48
+original files. The 47 payload hashes/sizes match the uploaded inventory; the
+original downloaded ZIP digest was also verified. The actual 862,617,600-byte
+native SQLite and 109,015,040-byte directory SQLite were audited read-only on
+the hosted runner, then represented by file hashes and all714 full-content
+receipts. Those databases are not bundled, so subsequent artifact review does
+not claim a second native-store read.
+
+The mean marked-character recall@5 remains **86.72520423%**, identical to the
+old guarded quality. The original CLI serializes accuracy as
+`0.8672520422724045`; the independent mean is `0.8672520422724044`, a one-ULP
+floating-point aggregation difference. Original values are preserved.
+Current-run cost is **69.0 ms mean retrieval**, **22,907.3 ms ingestion**, and
+**3,435.6 mean rendered context tokens**. This official latency is a current-run
+observation, not a controlled comparison to the old 90.2 ms result. The maximum
+joined original excerpts remain 4,096 tokens; original rendering headers make
+the maximum rendered context 4,172 tokens. No answer, judge or embedding model
+was called. The old guarded results remain unchanged.
 
 The initial public freeze `110a859eaf1da61b541fc0447a6ce0429bff479a`
 exposed a workflow deployment error: GitHub does not allow the `runner`
@@ -119,6 +139,23 @@ and original activation/plans remain intact. Temporary paths are now derived
 in the first step using `RUNNER_TEMP` and exported through `GITHUB_ENV`.
 This explicit bootstrap correction activates the first actual experiment on
 the same byte-identical algorithm and workload plans; it does not retry scores.
+
+## Published AMB increment
+
+The independently reviewed batched port and actual result are now part of
+[existing upstream PR #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112),
+head `91eaaeac7491f194ca0288bdae0d327ec28ccd43`. The public tree exactly matches
+the reviewed local tree. The increment adds one catalog variant and one result,
+preserving all **96 prior manifest rows and 117 prior output blobs**. The final
+manifest has 97 rows and the fork has 118 output files. Only 776 present/null
+`raw_response` fields are removed for publication; every other actual result
+field, all 776 rows and all costs are unchanged.
+
+See [publication receipt](amb-batched-submission.json) and
+[root packaging review](amb-publication-review.json). The normal registry import
+and one unprepared provider instance also passed in an isolated source copy;
+this was not a repeated provider suite or benchmark. Upstream acceptance and
+website publication remain pending; the fork result is not an accepted rank.
 
 ## Local infrastructure incident
 
