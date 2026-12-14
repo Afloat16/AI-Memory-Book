@@ -1,0 +1,664 @@
+{
+  "status": "PASS_INDEPENDENT_AUDIT_ALL_DEVELOPMENT_CANDIDATES_REJECTED",
+  "scientificDecision": "STOP_BOTH_NEW_EXPORTS_NO_FULL_TRIALS",
+  "sourceCommit": "2a1e4716435a14b17bce87f3c7d37483e80cd46c",
+  "planSha256": "6ca573be12b63d3a15aad7871d7f01484151f921903667c0e6a1d01f9f54bda7",
+  "executionId": "d254fe75-ce1d-44b0-af4e-4e7f33c35163",
+  "checks": {
+    "provenance": 292,
+    "archive": 16,
+    "runtime": 1378,
+    "execution": 19,
+    "source": 37782,
+    "score": 25481
+  },
+  "totalChecks": 64968,
+  "population": {
+    "inputs": 105,
+    "scoreable": 76,
+    "emptyGold": 29,
+    "messages": 4822,
+    "categories": {
+      "abstention_evidence": {
+        "inputs": 23,
+        "scoreable": 16,
+        "emptyGold": 7,
+        "messages": 1039
+      },
+      "assistant_facts_evidence": {
+        "inputs": 21,
+        "scoreable": 19,
+        "emptyGold": 2,
+        "messages": 796
+      },
+      "changing_evidence": {
+        "inputs": 13,
+        "scoreable": 11,
+        "emptyGold": 2,
+        "messages": 789
+      },
+      "implicit_connection_evidence": {
+        "inputs": 10,
+        "scoreable": 3,
+        "emptyGold": 7,
+        "messages": 300
+      },
+      "preference_evidence": {
+        "inputs": 15,
+        "scoreable": 14,
+        "emptyGold": 1,
+        "messages": 825
+      },
+      "user_evidence": {
+        "inputs": 23,
+        "scoreable": 13,
+        "emptyGold": 10,
+        "messages": 1073
+      }
+    }
+  },
+  "allGates": {
+    "control": {
+      "checks": {
+        "at10VsFresh": true,
+        "at10VsHistorical": true,
+        "at5VsFresh": true,
+        "at5VsHistorical": true,
+        "strictAt10GainVsFresh": false
+      },
+      "passed": false
+    },
+    "u8u8": {
+      "checks": {
+        "at10VsFresh": false,
+        "at10VsHistorical": false,
+        "at5VsFresh": true,
+        "at5VsHistorical": true,
+        "strictAt10GainVsFresh": false
+      },
+      "passed": false
+    },
+    "fp32": {
+      "checks": {
+        "at10VsFresh": true,
+        "at10VsHistorical": true,
+        "at5VsFresh": true,
+        "at5VsHistorical": true,
+        "strictAt10GainVsFresh": false
+      },
+      "passed": false
+    }
+  },
+  "performance": {
+    "pairedRunDurationMs": 669153.0986860002,
+    "finalProgressElapsedSeconds": 669.1407488770005,
+    "developmentProcessWallSeconds": 674.658102,
+    "sourceIndexingMsSum": 107710.09841700106,
+    "sharedFeatureCollectionMsSum": 560892.2112830015,
+    "sequentialPredictObservationsMsSum": {
+      "control": 160408.92074500563,
+      "u8u8": 196133.42054100303,
+      "fp32": 202395.79092700433
+    },
+    "perModelEndToEndLatencyMeasured": false,
+    "modelFileBytes": {
+      "control": 23200716,
+      "u8u8": 23200716,
+      "fp32": 91011230
+    },
+    "order": [
+      "control",
+      "u8u8",
+      "fp32"
+    ],
+    "scope": "One paired run; fixed sequential model order and shared geometry. Timings are observations, not isolated end-to-end export benchmarks."
+  },
+  "scope": {
+    "developmentExecutions": 1,
+    "pairedExports": 3,
+    "independentTrials": 0,
+    "full525Trials": 0,
+    "newHiddenQuestions": 0,
+    "newModelInferencesByAudit": 0,
+    "scoreTolerance": 1e-12,
+    "originalOfficialOutputsExact": true
+  },
+  "limitations": [
+    "The 105 development questions and the historical 525-source cache are exposed/public; no hidden or independent validation is claimed.",
+    "Three exports share one fresh feature/candidate geometry run. They are not three independent trials.",
+    "Source coverage and model sessions are audited from immutable code, receipts, actual hashes and saved logits, without rerunning model inference or recreating the temporary per-query database.",
+    "Independent ranking is recomputed from saved raw logits. Upstream embedding/candidate/logit numerical correctness beyond their provenance is not a fresh inference reproduction.",
+    "Round6 remains failed under its original exact-prefix gate. This new export experiment has a separately frozen gate and does not amend Round6.",
+    "No export passes; no full freeze, additional full inference, independent validation, or score promotion is justified.",
+    "Two-host synthetic portability findings are separate from development quality and do not establish single-factor hardware causation or broad benchmark generalization."
+  ],
+  "fullReport": {
+    "compressedPath": "audit.json.gz",
+    "uncompressed": {
+      "path": "audit.json",
+      "bytes": 554060,
+      "sha256": "3612f8fa21646466deabb3b0a79f4336d3cef4bab916db9b5ca5f275da4716a4"
+    }
+  },
+  "provenance": {
+    "sourcePinsVerified": 76,
+    "actualModelFiles": 11,
+    "actualRuntimeFilesRehashed": 1330,
+    "installedCoreSources": 32
+  },
+  "rankingReconstruction": {
+    "freshRows": 315,
+    "historicalRows": 105,
+    "allExact": true
+  },
+  "featureCounts": {
+    "queries": 105,
+    "messages": 4822,
+    "sharedPredictCalls": 378,
+    "predictCallsPerExport": 378,
+    "onnxBatchesPerExport": 702,
+    "logitsPerExport": 8178,
+    "candidatePositions": 4089,
+    "historicalFeatureFieldExactQueries": {
+      "positions": 105,
+      "lexical": 105,
+      "own": 105,
+      "context": 105,
+      "lexical_ranks": 105,
+      "dense_ranks": 105,
+      "baseline_count": 105
+    },
+    "totalPredictCallsAcrossThreeExports": 1134,
+    "totalOnnxBatchesAcrossThreeExports": 2106,
+    "totalLogitsAcrossThreeExports": 24534
+  },
+  "metrics": {
+    "control": {
+      "at5": {
+        "hitRate": 0.9342105263157895,
+        "evidenceRecall": 0.9078947368421053,
+        "evidenceRecallMicro": 0.8928571428571429,
+        "allEvidenceRecall": 0.881578947368421,
+        "precision": 0.19736842105263133,
+        "precisionMicro": 0.19736842105263158,
+        "mrr": 0.8048245614035089,
+        "ndcg": 0.8236764058989476,
+        "questionCount": 76
+      },
+      "at10": {
+        "hitRate": 0.9605263157894737,
+        "evidenceRecall": 0.9539473684210527,
+        "evidenceRecallMicro": 0.9523809523809523,
+        "allEvidenceRecall": 0.9473684210526315,
+        "precision": 0.10570175438596481,
+        "precisionMicro": 0.10568031704095113,
+        "mrr": 0.8088972431077694,
+        "ndcg": 0.8405002696839586,
+        "questionCount": 76
+      }
+    },
+    "u8u8": {
+      "at5": {
+        "hitRate": 0.9342105263157895,
+        "evidenceRecall": 0.9078947368421053,
+        "evidenceRecallMicro": 0.8928571428571429,
+        "allEvidenceRecall": 0.881578947368421,
+        "precision": 0.19736842105263133,
+        "precisionMicro": 0.19736842105263158,
+        "mrr": 0.8048245614035089,
+        "ndcg": 0.8236764058989476,
+        "questionCount": 76
+      },
+      "at10": {
+        "hitRate": 0.9605263157894737,
+        "evidenceRecall": 0.9473684210526315,
+        "evidenceRecallMicro": 0.9404761904761905,
+        "allEvidenceRecall": 0.9342105263157895,
+        "precision": 0.10438596491228058,
+        "precisionMicro": 0.10435931307793923,
+        "mrr": 0.8092105263157895,
+        "ndcg": 0.8383526888964973,
+        "questionCount": 76
+      }
+    },
+    "fp32": {
+      "at5": {
+        "hitRate": 0.9342105263157895,
+        "evidenceRecall": 0.9078947368421053,
+        "evidenceRecallMicro": 0.8928571428571429,
+        "allEvidenceRecall": 0.881578947368421,
+        "precision": 0.19736842105263133,
+        "precisionMicro": 0.19736842105263158,
+        "mrr": 0.8048245614035089,
+        "ndcg": 0.8236764058989476,
+        "questionCount": 76
+      },
+      "at10": {
+        "hitRate": 0.9605263157894737,
+        "evidenceRecall": 0.9539473684210527,
+        "evidenceRecallMicro": 0.9523809523809523,
+        "allEvidenceRecall": 0.9473684210526315,
+        "precision": 0.10570175438596481,
+        "precisionMicro": 0.10568031704095113,
+        "mrr": 0.8088972431077694,
+        "ndcg": 0.8405002696839586,
+        "questionCount": 76
+      }
+    },
+    "historical": {
+      "at5": {
+        "hitRate": 0.9342105263157895,
+        "evidenceRecall": 0.9078947368421053,
+        "evidenceRecallMicro": 0.8928571428571429,
+        "allEvidenceRecall": 0.881578947368421,
+        "precision": 0.19736842105263133,
+        "precisionMicro": 0.19736842105263158,
+        "mrr": 0.8048245614035089,
+        "ndcg": 0.8236764058989476,
+        "questionCount": 76
+      },
+      "at10": {
+        "hitRate": 0.9605263157894737,
+        "evidenceRecall": 0.9539473684210527,
+        "evidenceRecallMicro": 0.9523809523809523,
+        "allEvidenceRecall": 0.9473684210526315,
+        "precision": 0.10570175438596481,
+        "precisionMicro": 0.10568031704095113,
+        "mrr": 0.8088972431077694,
+        "ndcg": 0.8405002696839586,
+        "questionCount": 76
+      }
+    }
+  },
+  "comparisons": {
+    "control_vs_control": {
+      "paired": {
+        "at5": {
+          "hitRate": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "evidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "allEvidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          }
+        },
+        "at10": {
+          "hitRate": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "evidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "allEvidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          }
+        }
+      },
+      "wins": 0,
+      "losses": 0,
+      "rankingRelevance": {
+        "at5": {
+          "orderedChanged": 0,
+          "membershipChanged": 0,
+          "orderOnlyChanged": 0,
+          "goldMembershipChanged": 0,
+          "goldRankChanged": 0,
+          "relevancePatternChanged": 0,
+          "changedWithEmptyGold": 0,
+          "changedWithScoreableGold": 0,
+          "changedOnlyIrrelevantItems": 0
+        },
+        "at10": {
+          "orderedChanged": 0,
+          "membershipChanged": 0,
+          "orderOnlyChanged": 0,
+          "goldMembershipChanged": 0,
+          "goldRankChanged": 0,
+          "relevancePatternChanged": 0,
+          "changedWithEmptyGold": 0,
+          "changedWithScoreableGold": 0,
+          "changedOnlyIrrelevantItems": 0
+        }
+      }
+    },
+    "control_vs_historical": {
+      "paired": {
+        "at5": {
+          "hitRate": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "evidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "allEvidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          }
+        },
+        "at10": {
+          "hitRate": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "evidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "allEvidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          }
+        }
+      },
+      "wins": 0,
+      "losses": 0,
+      "rankingRelevance": {
+        "at5": {
+          "orderedChanged": 0,
+          "membershipChanged": 0,
+          "orderOnlyChanged": 0,
+          "goldMembershipChanged": 0,
+          "goldRankChanged": 0,
+          "relevancePatternChanged": 0,
+          "changedWithEmptyGold": 0,
+          "changedWithScoreableGold": 0,
+          "changedOnlyIrrelevantItems": 0
+        },
+        "at10": {
+          "orderedChanged": 0,
+          "membershipChanged": 0,
+          "orderOnlyChanged": 0,
+          "goldMembershipChanged": 0,
+          "goldRankChanged": 0,
+          "relevancePatternChanged": 0,
+          "changedWithEmptyGold": 0,
+          "changedWithScoreableGold": 0,
+          "changedOnlyIrrelevantItems": 0
+        }
+      }
+    },
+    "u8u8_vs_control": {
+      "paired": {
+        "at5": {
+          "hitRate": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "evidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "allEvidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          }
+        },
+        "at10": {
+          "hitRate": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "evidenceRecall": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 75
+          },
+          "allEvidenceRecall": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 75
+          }
+        }
+      },
+      "wins": 0,
+      "losses": 1,
+      "rankingRelevance": {
+        "at5": {
+          "orderedChanged": 17,
+          "membershipChanged": 6,
+          "orderOnlyChanged": 11,
+          "goldMembershipChanged": 0,
+          "goldRankChanged": 2,
+          "relevancePatternChanged": 2,
+          "changedWithEmptyGold": 6,
+          "changedWithScoreableGold": 11,
+          "changedOnlyIrrelevantItems": 15
+        },
+        "at10": {
+          "orderedChanged": 58,
+          "membershipChanged": 29,
+          "orderOnlyChanged": 29,
+          "goldMembershipChanged": 1,
+          "goldRankChanged": 5,
+          "relevancePatternChanged": 5,
+          "changedWithEmptyGold": 20,
+          "changedWithScoreableGold": 38,
+          "changedOnlyIrrelevantItems": 53
+        }
+      }
+    },
+    "u8u8_vs_historical": {
+      "paired": {
+        "at5": {
+          "hitRate": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "evidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "allEvidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          }
+        },
+        "at10": {
+          "hitRate": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "evidenceRecall": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 75
+          },
+          "allEvidenceRecall": {
+            "wins": 0,
+            "losses": 1,
+            "ties": 75
+          }
+        }
+      },
+      "wins": 0,
+      "losses": 1,
+      "rankingRelevance": {
+        "at5": {
+          "orderedChanged": 17,
+          "membershipChanged": 6,
+          "orderOnlyChanged": 11,
+          "goldMembershipChanged": 0,
+          "goldRankChanged": 2,
+          "relevancePatternChanged": 2,
+          "changedWithEmptyGold": 6,
+          "changedWithScoreableGold": 11,
+          "changedOnlyIrrelevantItems": 15
+        },
+        "at10": {
+          "orderedChanged": 58,
+          "membershipChanged": 29,
+          "orderOnlyChanged": 29,
+          "goldMembershipChanged": 1,
+          "goldRankChanged": 5,
+          "relevancePatternChanged": 5,
+          "changedWithEmptyGold": 20,
+          "changedWithScoreableGold": 38,
+          "changedOnlyIrrelevantItems": 53
+        }
+      }
+    },
+    "fp32_vs_control": {
+      "paired": {
+        "at5": {
+          "hitRate": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "evidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "allEvidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          }
+        },
+        "at10": {
+          "hitRate": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "evidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "allEvidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          }
+        }
+      },
+      "wins": 0,
+      "losses": 0,
+      "rankingRelevance": {
+        "at5": {
+          "orderedChanged": 15,
+          "membershipChanged": 8,
+          "orderOnlyChanged": 7,
+          "goldMembershipChanged": 0,
+          "goldRankChanged": 0,
+          "relevancePatternChanged": 0,
+          "changedWithEmptyGold": 6,
+          "changedWithScoreableGold": 9,
+          "changedOnlyIrrelevantItems": 15
+        },
+        "at10": {
+          "orderedChanged": 56,
+          "membershipChanged": 23,
+          "orderOnlyChanged": 33,
+          "goldMembershipChanged": 0,
+          "goldRankChanged": 0,
+          "relevancePatternChanged": 0,
+          "changedWithEmptyGold": 21,
+          "changedWithScoreableGold": 35,
+          "changedOnlyIrrelevantItems": 56
+        }
+      }
+    },
+    "fp32_vs_historical": {
+      "paired": {
+        "at5": {
+          "hitRate": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "evidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "allEvidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          }
+        },
+        "at10": {
+          "hitRate": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "evidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          },
+          "allEvidenceRecall": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 76
+          }
+        }
+      },
+      "wins": 0,
+      "losses": 0,
+      "rankingRelevance": {
+        "at5": {
+          "orderedChanged": 15,
+          "membershipChanged": 8,
+          "orderOnlyChanged": 7,
+          "goldMembershipChanged": 0,
+          "goldRankChanged": 0,
+          "relevancePatternChanged": 0,
+          "changedWithEmptyGold": 6,
+          "changedWithScoreableGold": 9,
+          "changedOnlyIrrelevantItems": 15
+        },
+        "at10": {
+          "orderedChanged": 56,
+          "membershipChanged": 23,
+          "orderOnlyChanged": 33,
+          "goldMembershipChanged": 0,
+          "goldRankChanged": 0,
+          "relevancePatternChanged": 0,
+          "changedWithEmptyGold": 21,
+          "changedWithScoreableGold": 35,
+          "changedOnlyIrrelevantItems": 56
+        }
+      }
+    }
+  },
+  "archive": {
+    "path": "original-observation.zip",
+    "bytes": 446852,
+    "sha256": "683a0625f0491355db275bf742f30e555c18d6f095aab001d815c9d0763e270d"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "phase": "pre-freeze official harness preparation",
+  "official_cli_invocations": 0,
+  "real_benchmark_ingestions": 0,
+  "model_inference_calls": 0,
+  "old_frozen_scientific_files_modified": false,
+  "findings": [
+    {
+      "id": "authorization-path",
+      "found_by": "independent Legal implementation peer review",
+      "problem": "The workflow authorization Python block retained legal-coverage-guard/official-validation after the harnesses were unified under full-validation/official-validation.",
+      "effect_if_unfixed": "Published activation could not be found; the workflow would stop before installation or evaluation.",
+      "correction": "Use the single nested full-validation/official-validation path everywhere.",
+      "verification": "Read-only inventory of every workflow path plus Python/YAML/embedded-shell syntax checks."
+    },
+    {
+      "id": "known-empty-zip-root-marker",
+      "found_by": "independent Legal peer review of the already verified original ZIP central directory",
+      "problem": "The fixed original public ZIP contains a member with filename '/' that is a directory and has file_size0. General absolute-path rejection would stop before corpus extraction.",
+      "effect_if_unfixed": "The original fixed corpus could not be prepared, without any scoring or dataset modification.",
+      "correction": "Only filename=='/' with is_dir() and file_size==0 is skipped and recorded. All other members retain complete path validation and extraction uses the validated member list. Original ZIP bytes and content files are unchanged.",
+      "verification": "Independent small ZIP contract for the known empty root marker, and a separate path-escape rejection contract."
+    }
+  ]
+}

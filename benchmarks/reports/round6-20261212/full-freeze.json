@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "scope": "Full public historical regression only; independent evaluation separate",
+  "selected": "discount-overlapping-context",
+  "developmentSourceCommit": "e7244d8495e9cbfa0e6def47487e0354c82a5150",
+  "developmentArchiveCommit": "cf188170cf2b07954e6a7514c1b5f15cc6e2ac91",
+  "developmentSummarySha256": "8c873daddb5abfbd793c93fe935f9fd8625e5d1e2de2afc80e1147ba96b0fee2",
+  "planSha256": "240e4034841a29f82107b4b94afaad7f0a722f5dd9b0fa90c8e24ea87c946a46",
+  "parentSourceCommit": "33b2dd402067dbedc42658830634a81fb6a18f99",
+  "parentFreezeSha256": "5bb2a941570d6f6a914fc8b663205eebd62b43c501c1069d8350282bb201384c",
+  "portableLoaderSha256": "c06d4f68f75b442ac72fbc38075f4c729455873c9382a8fc4be68953b7e2169b",
+  "parentReferenceSha256": "b8d1ff48021e10f47fc4d43d5bd4b14a49e7249b9578a41b7f133800781a0f17",
+  "parentSummarySha256": "d9065898e189fac37a02987b1f984e4f08e4c0ec683b1190a6f869e525beb51a",
+  "sourceOnlySha256": "1a4292d7e4a419d84c4b3f3a5c120f7320e5efe5889024b1d2f70410cbfc31c8",
+  "evaluationOnlySha256": "f8a884610c9d66920c411449b8a12a25b2728972a350331bf2e9a83041bac421",
+  "scorerSha256": "b057679e1e1b1376605f3ee3dd01b4881f134869fc70c4534469680546581dd8",
+  "sourceManifestSha256": "95652a12670bbf16e3f5518981406529d7ad0327d58fde4efba693156f3f1ec6",
+  "expected": {
+    "inputs": 525,
+    "scoreable": 387,
+    "messages": 24696
+  },
+  "priorAt10": {
+    "hitRate": 0.917312661499,
+    "evidenceRecall": 0.906976744186,
+    "allEvidenceRecall": 0.896640826873
+  },
+  "budget": {
+    "candidateMaximum": 80,
+    "cap": "min(10,max(0,N-1))",
+    "modelThreads": [
+      2,
+      1,
+      1,
+      1
+    ],
+    "maxTrials": 3,
+    "runner": "public standard ubuntu-latest, CPU only",
+    "trialTimeoutMinutes": 30,
+    "jobTimeoutMinutes": 100
+  },
+  "gate": "All three primary metrics nondecreasing and >=1 strict improvement against exact frozen Round5 reference, all three nondecreasing against same-runtime paired control, candidate prefix identical to fresh control and historical reference for all 525. Tolerance 1e-12. If first full gate fails, stop. If passes, exactly two fresh repeats regardless of later outcome. Mean and sample SD, all losses. No external promotion before independent evaluation.",
+  "runtime": "Use unchanged portable loader and numerical versions; record actual new host/native/package fingerprints and separate timing. Fresh source-only feature generation once per query/trial; control and candidate share only within-trial features. No cross-trial cache. Feature/index and selector timing only, not directly comparable end-to-end latency. Published commit binds full wrapper scripts; no old freeze overwritten."
+}

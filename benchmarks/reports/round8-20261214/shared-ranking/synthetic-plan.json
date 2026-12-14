@@ -1,0 +1,38 @@
+{
+  "schema": "amb-shared-ranking-synthetic-plan-v1",
+  "created_date": "2026-12-14",
+  "candidate": "shared-ranking-v1",
+  "purpose": "Share duplicate frozen lexical/density ranking; preserve exact outputs.",
+  "source_hashes": {
+    "benchmarks/amb_sections_optimized_core.py": "155b6fcde24cc764c5466b3d4a4e9910666cfb522c445c819a5ce259c827e69b",
+    "benchmarks/amb_sections_optimized_provider.py": "35e0ee0915330aaab2025d1fcd77534999fb3cd3f9f277c7d34e0aca3c53f06b",
+    "benchmarks/amb_sections_optimized_benchmark.py": "adc702cd9b61088c6d9dcb2873aabf82e8666d9dd0f0cb5019500c7f03a2f43a",
+    "tests/test_amb_sections_optimized.py": "4c3d67fc087db55819b6313aeb11b74d1e5de0342857405f58e7966e7b4b0267"
+  },
+  "rounds": 6,
+  "repetitions_per_round_per_arm": 3,
+  "sections": [
+    16,
+    128,
+    512
+  ],
+  "modes": [
+    "cold-normalizer",
+    "warm-normalizer"
+  ],
+  "groups": 12,
+  "timed_calls": 432,
+  "selection_rule": "No tuning or best-of selection; report every measured group and any slowdown.",
+  "quality_gate": "Every timed full spans/receipt output equals frozen output; separate full776 original-source replay required.",
+  "timed_boundary": "Prepared source index through both allocations and complete occurrence guard. Index construction and tokenizer initialization reported separately.",
+  "excluded": [
+    "native provider ingestion",
+    "routing",
+    "persisted source reads",
+    "official CLI execution",
+    "LLM inference",
+    "end-to-end task latency"
+  ],
+  "paid_model_calls": 0,
+  "execution_state": "prepared_before_timing"
+}

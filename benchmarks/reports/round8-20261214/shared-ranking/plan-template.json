@@ -1,0 +1,156 @@
+{
+  "schema": "ai-memory-book-shared-ranking-replay-v1",
+  "draft": true,
+  "execution_authorized": false,
+  "protocol": {
+    "dataset": "legalbench-rag",
+    "split": "mini",
+    "documents": 714,
+    "queries": 776,
+    "k": 5,
+    "joined_token_budget": 4096,
+    "filename_profile": "neutral",
+    "mode": "source-layer-historical-replay"
+  },
+  "limits": {
+    "model_inference_calls": 0,
+    "paid_model_calls": 0,
+    "official_cli_invocations": 0,
+    "native_store_ingestions": 0,
+    "maximum_replays": 1
+  },
+  "require_committed_freeze": true,
+  "reference_source_commit": "fee80a8d0cc390a18d81fb9b25e6bb345bb0da32",
+  "upstream_base_commit": "100c6c0725645b2a3199bf972fb0ad42ded1d0bd",
+  "source_hashes": {
+    "benchmarks/amb_sections_optimized_replay.py": "c1a4d8797b5e252aa8d7870c324f4e362d553844ef2a88474123f3375a08565f",
+    "benchmarks/amb_sections_optimized_core.py": "155b6fcde24cc764c5466b3d4a4e9910666cfb522c445c819a5ce259c827e69b",
+    "benchmarks/amb_sections_optimized_provider.py": "35e0ee0915330aaab2025d1fcd77534999fb3cd3f9f277c7d34e0aca3c53f06b",
+    "benchmarks/amb_sections_guarded_core.py": "11f6121f490034918349e27f2ae679b5ef5d3dbab0d946a7c7aacb430cfba54b",
+    "benchmarks/amb_sections_guarded_provider.py": "755130e0e398a16510c656935fd5e4dd4fe163dd38d52dcf72603c18d47182b7",
+    "benchmarks/amb_sections_v2_provider.py": "8773283ef97feee25842b5ea3b7897a2ea866ebb1cfbdd717d728300d4092efb",
+    "benchmarks/amb_sections_provider.py": "035bf2b0184c9ecc9d599a85ddda7e2c709264cd58add1650911a3cfb06ac4e4",
+    "benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/runtime_identity.py": "bbcbe22cbcf8148b1efa5ebadab07f3ccf1679dd5c53305db471a7d4e329612c"
+  },
+  "evidence_hashes": {
+    "benchmarks/reports/round8-20261214/official-recovery/reference/benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/results/guard-frontload-150/queries.jsonl.gz": "e4a14a4116f34ae48324ce56b9f2cdb14d389f3d5d7262b1a30b85b20e18c163",
+    "benchmarks/reports/round8-20261214/official-recovery/reference/benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/results/guard-frontload-150/guard-decisions.jsonl.gz": "4ac40b6a561e3443a67e208d925224aa9d378f981caba4d11fa74c1fd82b78b1",
+    "benchmarks/reports/round8-20261214/official-recovery/reference/benchmarks/reports/round4-20261211/legalbench-rag/hosted-v2/store-audit/full-store-content-receipts.jsonl": "4114dad7fdedff203766fa28427d29a618afb25ead9082a9895aa3480f650732",
+    "benchmarks/reports/round8-20261214/official-recovery/reference/benchmarks/reports/round3-20261210/legalbench-rag/split.json": "f0d0e193eca3911785ff09beb55b9591332f29e2e508445538182a99b320eb95"
+  },
+  "upstream_source_hashes": {
+    "src/memory_bench/models.py": "cb4f3414f2bd20d930dde5ece8ded617d0738742335850f42e06fc0b8f028108",
+    "src/memory_bench/utils.py": "3f935a893cbd260ec498f3b5a945cd48ce8dc3b57d75a47c8b0120eddd142ca9",
+    "src/memory_bench/dataset/base.py": "39c1dbd4a358c7925e16fcb6855863625bffc5e94de2db5f9dabb0b8fc263856",
+    "src/memory_bench/dataset/knowledge.py": "03b703333e733ca714a6e3278eb53d4d7c17984f69399eb1f74af7c446e91adf",
+    "src/memory_bench/dataset/knowledge_data.py": "ebfdd7d60947b9425ed96374e332898cac80b6f71b4e96acb8c733da278f88bd",
+    "src/memory_bench/memory/base.py": null,
+    "src/memory_bench/memory/ai_memory_book.py": "ad2b03274baf6b6a4bf4c821799c3313e90b6f9dc803cc3684c052df8eaf475f",
+    "src/memory_bench/memory/ai_memory_book_routed.py": "eba07887cab3b696ec0238df32337a8b152401d4c719820028e4ea015cf5c87d",
+    "src/memory_bench/memory/ai_memory_book_passage.py": "b72933838a0d9ae9bfdb2452d497802ff5bfba70cf6432629c3b40d2b75803ea",
+    "src/memory_bench/memory/ai_memory_book_sections.py": "035bf2b0184c9ecc9d599a85ddda7e2c709264cd58add1650911a3cfb06ac4e4",
+    "src/memory_bench/memory/ai_memory_book_sections_v2.py": "8773283ef97feee25842b5ea3b7897a2ea866ebb1cfbdd717d728300d4092efb",
+    "src/memory_bench/memory/ai_memory_book_sections_guard_core.py": "11f6121f490034918349e27f2ae679b5ef5d3dbab0d946a7c7aacb430cfba54b",
+    "src/memory_bench/memory/ai_memory_book_sections_optimized_core.py": "155b6fcde24cc764c5466b3d4a4e9910666cfb522c445c819a5ce259c827e69b",
+    "src/memory_bench/memory/ai_memory_book_sections_guarded.py": "755130e0e398a16510c656935fd5e4dd4fe163dd38d52dcf72603c18d47182b7",
+    "src/memory_bench/memory/ai_memory_book_sections_optimized.py": "35e0ee0915330aaab2025d1fcd77534999fb3cd3f9f277c7d34e0aca3c53f06b"
+  },
+  "upstream_setup_hashes": {
+    "src/memory_bench/__init__.py": null,
+    "src/memory_bench/dataset/__init__.py": null,
+    "src/memory_bench/memory/__init__.py": null
+  },
+  "core_source_hashes": {
+    "__init__.py": "aa31fe48ed04c8878e13536813d1f3332a0e07203c2568f90ffaefea7ba14738",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "_native.c": "e0189243908da1035181911244301083877f44502064f8435ff3ce6363f88aad",
+    "_native_excerpt.h": "973e1c0490b2287e117c9b67b2b27f39105996b27e11317085226e1da0d5dab2",
+    "_native_lexical.h": "9e97f50d818cbdd8db61462e1f5d5b73ba82a871815d92a1403a64855d62913f",
+    "_native_rank.h": "6f21ef972190dc65545e0b9109ab6b529881fbe1e8be3acb198441c95a1f320c",
+    "_native_segmentation.h": "c0360b03583067e53509b822c34ec544d4dd4c218e9d1a2638df7a1803c503e6",
+    "_native_source.h": "ff0fba96f09dfe103887b564e68f987b3840431c2d569558f204e29ec1c1bc5e",
+    "_text_backend.py": "b8268cbc11d49be34fa83e1c8d7a46b481f2caf159ab7f4425f8198e76063b45",
+    "aml.py": "15b8be5df14904be80772cc2825f57dc7732bb77437ff375ce7235b6fe83c8af",
+    "cli.py": "5c7e8d571d0fd641d142dec00f73ed8fd7d2e224515e673beecfc018b8f53947",
+    "clients.py": "b1329fb564acc79a14e2d281bae0687224d63323ac129aa602899a4d0f0b576c",
+    "context_budget.py": "cab5bb22c729a56ab7a0b8464beabe0f619bbcc9219c22246c47367a2b2014d9",
+    "directory.py": "019d1b06482c2287cc5f192d44d2a379753f83910a1945dd3ad77834bbfb9e6d",
+    "evidence_pack.py": "bed65c5356196e980765f6fc5ed3a69bffd05c089a3134bdce1efdde5f6f6fdf",
+    "evidence_pack_fast.py": "73787438f1e7956903b26acc6e3e33d82c3422056b24a1491df205b49d1bb3df",
+    "formats.py": "9b03524f6ae77aa1f0b73b4b74266da506421919135a6975ea692cac30eb48d1",
+    "importers.py": "aa5c0ab87f4727762f9e69af7cf2ea539f0c1ab73bf8f524714a2935356ffcc8",
+    "integration.py": "ea0447b2e04c266b3a269315f1c11c4b2d9fba14eb9e2702cd7368413df301ff",
+    "maintenance.py": "a9fb2d53b2afc7fcf8347750118b6f581dbdd80dbb270f1808daa14af73ba7ba",
+    "mcp_server.py": "e438d4769fda40a993580324ff695cdddade2c881a5cb1db05b17687e6ced8c4",
+    "paths.py": "d7865c48e2c09eca14c00b20efd306f591d3876fa5c19ba39c2716eb09be7137",
+    "precision_recall.py": "3a4851fb2f6a2b6f005ca0584966b0299c479f2b62ef62e8f347299d88af2209",
+    "scope.py": "58eeaf7257b65275550507582ee25a62aaf19734bceb6f6cc253cf4febb60f2c",
+    "segmentation.py": "4eb0eb70fc3a0751a511811fcf54a147e78a427d93a719cda060cc01c0aa6f8b",
+    "selective_recall.py": "a5eeb92fc36121ed1c4a094f645cfe7b048c36917e2563257cfb3bad587332eb",
+    "semantic.py": "76aaaf40144146c5b3e6c542c1a3dedcad1a19f78d654da613dc085586bec6fd",
+    "service.py": "2ab8da2433fb3573547f8c16fb0fccaa0493da5ba001d18d74b5da3622cc0c3a",
+    "store.py": "7e8157f651204fcbad01e28fb968d8bb22957b8c578189bb36ce4ac981aba8a1",
+    "sync.py": "bd149afe6bb93594cfb64bcfd908eb358fb31b3e2c0ca741edac72d705b64372",
+    "text.py": "b27b2a4992d1530736b502f00d80b6c442ccaca534b16c1eb6a750e31436b6c7",
+    "token_budget.py": "910de5a73eecbf3b6ebde521c2a274f3d31ba251a90f12a46abd3e0f3d2dbfce",
+    "web.py": "dc3be1b8dda2f46c6dc8312e64e4b7f9c1a1cc2fca15bbba639c71c8d04f34d1"
+  },
+  "provider_copies": {
+    "benchmarks/amb_sections_provider.py": "src/memory_bench/memory/ai_memory_book_sections.py",
+    "benchmarks/amb_sections_v2_provider.py": "src/memory_bench/memory/ai_memory_book_sections_v2.py",
+    "benchmarks/amb_sections_guarded_core.py": "src/memory_bench/memory/ai_memory_book_sections_guard_core.py",
+    "benchmarks/amb_sections_guarded_provider.py": "src/memory_bench/memory/ai_memory_book_sections_guarded.py",
+    "benchmarks/amb_sections_optimized_core.py": "src/memory_bench/memory/ai_memory_book_sections_optimized_core.py",
+    "benchmarks/amb_sections_optimized_provider.py": "src/memory_bench/memory/ai_memory_book_sections_optimized.py"
+  },
+  "reference_rows": "benchmarks/reports/round8-20261214/official-recovery/reference/benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/results/guard-frontload-150/queries.jsonl.gz",
+  "guard_reference_rows": "benchmarks/reports/round8-20261214/official-recovery/reference/benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/results/guard-frontload-150/guard-decisions.jsonl.gz",
+  "document_receipts": "benchmarks/reports/round8-20261214/official-recovery/reference/benchmarks/reports/round4-20261211/legalbench-rag/hosted-v2/store-audit/full-store-content-receipts.jsonl",
+  "split_path": "benchmarks/reports/round8-20261214/official-recovery/reference/benchmarks/reports/round3-20261210/legalbench-rag/split.json",
+  "corpus_content_receipt_sha256": "ccb5a1db29081a3a73abe826667eb6d7883294d94c8a639c117132e384e1abf7",
+  "original_queries_and_gold_sha256": "6f8deeb0dbe48fa4ea2bffb208fd924c8f2c32445067cb67893d9ad6cd087ca0",
+  "benchmark_data_hashes": {
+    "legalbench_rag/benchmarks/contractnli.json": "bc60963c4880e3db3141e96f3a7b75e1dbe195cba8f10f0658872f43430fc77a",
+    "legalbench_rag/benchmarks/cuad.json": "8e0405b15fb8869c631da424372b488e274f253a81634b78803b21c72c0601f9",
+    "legalbench_rag/benchmarks/maud.json": "82ef159b87f73a9c68e7143fac88bf47ac212713b56617d7e87d6f1f0a781daf",
+    "legalbench_rag/benchmarks/privacy_qa.json": "12c7afcb0e6e84cdff59914495c3bce005d10bb4665cae12b64a9b57af8fb7b6"
+  },
+  "public_corpus": {
+    "url": "https://www.dropbox.com/scl/fo/r7xfa5i3hdsbxex1w6amw/AID389Olvtm-ZLTKAPrw6k4?rlkey=5n8zrbk4c08lbit3iiexofmwg&st=0hu354cq&dl=1",
+    "bytes": 90591976,
+    "sha256": "27431be37db9b1db23f8ab790a42d076adb1f72d7f9e7562e36a10573405f88d",
+    "public_provenance": "Pinned original AMB loader URL and previously verified official LegalBench-RAG README download; not a private Dropbox account/source."
+  },
+  "runtime_policy": {
+    "backend": "native",
+    "tiktoken_version": "0.12.0",
+    "encoding": {
+      "name": "cl100k_base",
+      "mergeable_token_count": 100256,
+      "mergeable_ranks_sha256": "9ffba3a60b8f6c08b789518b16bd6aeaa3aa39a7c996059a5ed1d16fdeb06d28",
+      "mergeable_ranks_hash_format": "Sort by token bytes; append big-endian uint32 byte-length, token bytes, big-endian uint32 rank",
+      "pattern_sha256": "f021c3d976978e62ee64cdad150cc3405c2e3d6e3b40407850bb9e8d9eb65899",
+      "special_tokens": {
+        "<|endofprompt|>": 100276,
+        "<|endoftext|>": 100257,
+        "<|fim_middle|>": 100259,
+        "<|fim_prefix|>": 100258,
+        "<|fim_suffix|>": 100260
+      }
+    },
+    "binding": "Actual interpreter/native/SQLite/tokenizer/scorer and source bytes are captured before and after this new replay and must remain identical. No cross-host binary identity is presumed."
+  },
+  "index_cache": "One source document, matching original provider; no question or answer cache.",
+  "stop_rule": "On any mismatch stop immediately, close/save completed gzip journals, preserve failed query and failure receipt; no parameter tuning, gate relaxation or automatic retry.",
+  "exposure": "All776 questions are previously exposed historical regression. This verifies semantic equivalence, not independent generalization or an increase in quality.",
+  "execution_scope": "Original official dataset loader/scorer, source routing, two fixed pure window functions, exact source/token/guard checks. No persisted-store ingestion or official CLI execution.",
+  "required_root_freeze_steps": [
+    "Review this runner and refresh all source hashes after edits.",
+    "Pin the exact independent-runtime module bytes, replacing every null SHA256, including the three explicit initializer setup files.",
+    "Record any runtime initializer adaptation; original knowledge.py, knowledge_data.py, models.py and utils.py remain unchanged.",
+    "Verify actual core source and tokenizer/runtime identities.",
+    "Copy this to plan.json; set draft=false and execution_authorized=true only under the current user authorization.",
+    "Commit the complete plan and source closure before one execution; CLI verifies exact HEAD plan/source bytes."
+  ],
+  "preparation_only": true
+}

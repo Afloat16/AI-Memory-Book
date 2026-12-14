@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "frozenBeforeInferenceAt": "2026-12-13T05:08:16.534414+00:00",
+  "baseCommit": "5db3cde538c1502ef8ed966885c0c3a438651174",
+  "experiment": "portable-cross-encoder-exports",
+  "hypothesis": "The legacy U8S8 cross-encoder may follow different saturation-sensitive arithmetic on AVX2 versus VNNI. Compare the same checkpoint fixed U8U8 and FP32 exports without changing source inputs, tokenizer, candidate geometry, embedding, selection weights or output cap. This is a new model-export experiment; the failed Round6 novelty policy remains stopped.",
+  "mechanismReference": "https://onnxruntime.ai/docs/performance/quantization.html",
+  "causalityLimit": "Different model exports change quantization and may change scores. Cross-host outputs and CPU fingerprints will be observations, not proof of one isolated cause or unseen-data generalization.",
+  "inputs": {
+    "scientificCommit": "33b2dd402067dbedc42658830634a81fb6a18f99",
+    "featureFreezeSha256": "179e58fac1bf923f43a551a532e8aaa392612a29aaddf67e8ec649231ed3cec1",
+    "featureSha256": "530b4dc2449d34fa3e3fd26bcac54826ddaa572692a7553ef357a4352e209f61",
+    "sourceOnlySha256": "1a4292d7e4a419d84c4b3f3a5c120f7320e5efe5889024b1d2f70410cbfc31c8",
+    "evaluationOnlySha256": "f8a884610c9d66920c411449b8a12a25b2728972a350331bf2e9a83041bac421",
+    "sourceManifestSha256": "95652a12670bbf16e3f5518981406529d7ad0327d58fde4efba693156f3f1ec6",
+    "scorerCommit": "aa01c7e9efddf81a2b0ab75747315ca7431a7ebc",
+    "scorerSha256": "b057679e1e1b1376605f3ee3dd01b4881f134869fc70c4534469680546581dd8",
+    "datasetRevision": "e3e9b39115b02346824c70d349350de738f8be41",
+    "development": 105,
+    "developmentScoreable": 76,
+    "developmentMessages": 4822,
+    "full": 525,
+    "fullScoreable": 387,
+    "fullMessages": 24696,
+    "historicalScoreSha256": "8dcbaa8fb392a52d9700270e25453fef85ae8a0a824c1bcb908c2c5c2219d26c"
+  },
+  "selection": {
+    "dense_candidates": 40,
+    "context_mix": 0.25,
+    "fusion_weight": 0,
+    "protected": 5,
+    "neighbor_penalty": 0
+  },
+  "models": [
+    {
+      "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "files": {
+        "rerank.onnx": {
+          "source": "onnx/model_qint8_avx512.onnx",
+          "bytes": 23200716,
+          "sha256": "3573b6b9593cb2f75987a31815d409ca3dd8808629118fd20451bb1a5d90cec7"
+        },
+        "tokenizer.json": {
+          "source": "tokenizer.json",
+          "bytes": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        },
+        "config.json": {
+          "source": "config.json",
+          "bytes": 794,
+          "sha256": "380e02c93f431831be65d99a4e7e5f67c133985bf2e77d9d4eba46847190bacc"
+        }
+      },
+      "name": "control",
+      "directory": "reranker"
+    },
+    {
+      "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "files": {
+        "rerank.onnx": {
+          "source": "onnx/model_quint8_avx2.onnx",
+          "bytes": 23200716,
+          "sha256": "c80a8b34256ea453093d612e3ac48d3d965a0c0a48c7906709af8b8e28461bf9"
+        },
+        "tokenizer.json": {
+          "source": "tokenizer.json",
+          "bytes": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        },
+        "config.json": {
+          "source": "config.json",
+          "bytes": 794,
+          "sha256": "380e02c93f431831be65d99a4e7e5f67c133985bf2e77d9d4eba46847190bacc"
+        }
+      },
+      "name": "u8u8",
+      "directory": "u8u8"
+    },
+    {
+      "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "files": {
+        "rerank.onnx": {
+          "source": "onnx/model.onnx",
+          "bytes": 91011230,
+          "sha256": "5d3e70fd0c9ff14b9b5169a51e957b7a9c74897afd0a35ce4bd318150c1d4d4a"
+        },
+        "tokenizer.json": {
+          "source": "tokenizer.json",
+          "bytes": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        },
+        "config.json": {
+          "source": "config.json",
+          "bytes": 794,
+          "sha256": "380e02c93f431831be65d99a4e7e5f67c133985bf2e77d9d4eba46847190bacc"
+        }
+      },
+      "name": "fp32",
+      "directory": "fp32"
+    }
+  ],
+  "embedding": {
+    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "files": [
+      {
+        "path": "onnx/model_quint8_avx2.onnx",
+        "bytes": 118453870,
+        "sha256": "98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f"
+      },
+      {
+        "path": "tokenizer.json",
+        "bytes": 9081518,
+        "sha256": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8"
+      }
+    ],
+    "dimensions": 384,
+    "max_sequence_tokens": 128,
+    "overlap_tokens": 32,
+    "pooling": "attention-mask mean pooling followed by L2 normalization",
+    "semantic_version": 1
+  },
+  "sourceHashes": {
+    "benchmarks/dialogue_multihop.py": "0385c06c754f4e2adc8ebee5b3e8c3c2ae60d228f3cffcdce0ef24eb8ff427cf",
+    "benchmarks/dialogue_retrieval.py": "eb10b22c96365ff8d3b52481e1ab78955ea598e355aa5072cb581458d5fc3cda",
+    "benchmarks/reports/round3-20261210/dialogue-neural/baseline.py": "eb10b22c96365ff8d3b52481e1ab78955ea598e355aa5072cb581458d5fc3cda",
+    "benchmarks/reports/round3-20261210/dialogue-neural/neural_dialogue.py": "399f515d60da01aa63e82671a2e0088847ba7fee3860b2f74a52e5b279ef8939",
+    "benchmarks/reports/round3-20261210/dialogue-neural/rerank.py": "9313d79dfe10fef5f42882874d5ae5d9a2a761c2cc2bec1890bb9abcbf3d1718",
+    "benchmarks/reports/round4-20261211/dialogue/search_worker.py": "3a553f57b9730b3649431b610adf6678cee0177f013563caf579946e838c81bb",
+    "benchmarks/reports/round4-20261211/dialogue/replay_hybrid.mjs": "9d080e9cf02f46bdaf56be0a9ef058e74baf9bbce7b9dc153eb36601de9103d5",
+    "benchmarks/reports/round4-20261211/dialogue/aggregate_hybrid.mjs": "b5297fea72cc7bed98238d8cf0dd40e48b77c4376d1c122184ef3279242bee54",
+    "benchmarks/reports/round4-20261211/convomem/native_worker.py": "2004e5ea48b2d160b267dee4e19885db5a1d180b0d6fefb28b1999dae8064b2c",
+    "benchmarks/reports/round4-20261211/convomem/prepare_inputs.mjs": "3672631e2edadf495fd2fa375f0d1d594f5ea8670f7fafb04c9241d253eaed4e",
+    "benchmarks/reports/round4-20261211/convomem/prepare_inputs.py": "fca2e3c8c31daed7b9a718dde883a64477221c98859e923121098578112ca15a",
+    "benchmarks/reports/round4-20261211/convomem/protocol.json": "f5c57ee731cc25bab08d779e1bc39d1a586d11f26d537335aa4ebb0648665505",
+    "benchmarks/reports/round4-20261211/convomem/score_runs.mjs": "f914c83510de6ec37db186216684cfce8874ec410019a8b785a00fdcec85118a",
+    "benchmarks/reports/round4-20261211/convomem/test_native_contract.py": "bd6c4a5f8de4bf404ea90609f6464674e33dce7c60e2c9a601ba1395d822408a",
+    "benchmarks/reports/round4-20261211/convomem/hybrid-transfer/transfer_worker.py": "8197188902bce96397cf46ad52ded894f715b610176a523b4a47d879243db76e",
+    "benchmarks/reports/round4-20261211/convomem/hybrid-transfer/test_transfer_contract.py": "c378732e3746dd810b237adcd0eebce6e3d57043372e3c7ed4ac8cc24e54459b",
+    "benchmarks/reports/round4-20261211/convomem/hybrid-transfer/audit_and_score.mjs": "f9a1acc6f666b4211b22c4c9260832f7aaf432ff3d9249e7b06c845344d7075d",
+    "benchmarks/reports/round4-20261211/convomem/hybrid-transfer/protocol.json": "e02517c680e185b7fc2ec90bedbe78f153574cc90e39efa822b22ec197c67c32",
+    "tests/test_dialogue_multihop.py": "a0a5880760733a029ba115dcfd6693642499896f4546c173573bf71cb32cdb6f",
+    "benchmarks/reports/round5-20261211/convomem-quality/plan.json": "35c55c0a424d3c92da191db1120e83d4f31bb022c511a1c906ec6328d1370a2b",
+    "benchmarks/reports/round5-20261211/convomem-quality/split.json": "c058b6e9ab11314b9170777442adfc9fe94e1d1f92ac6bacd4cffde38ba2005a",
+    "benchmarks/reports/round5-20261211/convomem-quality/collect_features.py": "e3a3678168e7ecdf73e1563b110805a6e3ce0c053f3404cf0a53ccddc32e5def",
+    "benchmarks/reports/round5-20261211/convomem-quality/select_rankings.py": "585633920ac3d51afb91ee070b8389648516f068d4b5fb5ac3cde07699555041",
+    "benchmarks/reports/round5-20261211/convomem-quality/score_development.mjs": "eb614cc27443b8d184f21170072b7bb730cd5e0b1ec3b14bc1daf00ad8ccb440",
+    "benchmarks/reports/round5-20261211/convomem-quality/freeze_experiment.py": "712e484a70161127b5c5af1773cf2c3bae58a6cf53a84b0ffed3ab82ba57edcc",
+    "benchmarks/reports/round5-20261211/convomem-quality/full_worker.py": "a7d3a084228113739e96752e65633abce3ba370bbe6e12e13fb26d8af822eb14",
+    "benchmarks/reports/round5-20261211/convomem-quality/full_audit_and_score.mjs": "b0216a794584b93b8038b1ee26cfff39f09b5537f5258e6769d8df89d4e570d6",
+    "benchmarks/reports/round5-20261211/convomem-quality/freeze_full.py": "f1a1daf0edc985673cd87d5ed6880f0f17856805a5739c400df32db4b7d75da2",
+    "benchmarks/reports/round5-20261211/convomem-quality/test_full_contract.py": "66234c851bd9261ed2d53951abd497dd9a6a9c23e5e42e9187c30d7d7a85d76a",
+    "benchmarks/reports/round5-20261211/convomem-quality/README.md": "be04106000503fd780c86d63c98f7bbdd9af50984ac797a0330987f981676bf6",
+    "setup.py": "37dceaec5a013a4ed8edc1f1c11dd2c8ee9ff14d3095157c4706ddfbe39cf2f4",
+    "pyproject.toml": "6fc7e3d3a1e1afbfd5230e6a319070fae4e5fa70baa2a808fc9536645d1eaa11",
+    "benchmarks/reports/round5-20261211/convomem-quality/portable/replay.py": "c06d4f68f75b442ac72fbc38075f4c729455873c9382a8fc4be68953b7e2169b",
+    "src/memory_book/__init__.py": "aa31fe48ed04c8878e13536813d1f3332a0e07203c2568f90ffaefea7ba14738",
+    "src/memory_book/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/memory_book/_native.c": "e0189243908da1035181911244301083877f44502064f8435ff3ce6363f88aad",
+    "src/memory_book/_native_excerpt.h": "973e1c0490b2287e117c9b67b2b27f39105996b27e11317085226e1da0d5dab2",
+    "src/memory_book/_native_lexical.h": "9e97f50d818cbdd8db61462e1f5d5b73ba82a871815d92a1403a64855d62913f",
+    "src/memory_book/_native_rank.h": "6f21ef972190dc65545e0b9109ab6b529881fbe1e8be3acb198441c95a1f320c",
+    "src/memory_book/_native_segmentation.h": "c0360b03583067e53509b822c34ec544d4dd4c218e9d1a2638df7a1803c503e6",
+    "src/memory_book/_native_source.h": "ff0fba96f09dfe103887b564e68f987b3840431c2d569558f204e29ec1c1bc5e",
+    "src/memory_book/_text_backend.py": "b8268cbc11d49be34fa83e1c8d7a46b481f2caf159ab7f4425f8198e76063b45",
+    "src/memory_book/aml.py": "15b8be5df14904be80772cc2825f57dc7732bb77437ff375ce7235b6fe83c8af",
+    "src/memory_book/cli.py": "5c7e8d571d0fd641d142dec00f73ed8fd7d2e224515e673beecfc018b8f53947",
+    "src/memory_book/clients.py": "b1329fb564acc79a14e2d281bae0687224d63323ac129aa602899a4d0f0b576c",
+    "src/memory_book/context_budget.py": "cab5bb22c729a56ab7a0b8464beabe0f619bbcc9219c22246c47367a2b2014d9",
+    "src/memory_book/directory.py": "019d1b06482c2287cc5f192d44d2a379753f83910a1945dd3ad77834bbfb9e6d",
+    "src/memory_book/evidence_pack.py": "bed65c5356196e980765f6fc5ed3a69bffd05c089a3134bdce1efdde5f6f6fdf",
+    "src/memory_book/evidence_pack_fast.py": "73787438f1e7956903b26acc6e3e33d82c3422056b24a1491df205b49d1bb3df",
+    "src/memory_book/formats.py": "9b03524f6ae77aa1f0b73b4b74266da506421919135a6975ea692cac30eb48d1",
+    "src/memory_book/importers.py": "aa5c0ab87f4727762f9e69af7cf2ea539f0c1ab73bf8f524714a2935356ffcc8",
+    "src/memory_book/integration.py": "ea0447b2e04c266b3a269315f1c11c4b2d9fba14eb9e2702cd7368413df301ff",
+    "src/memory_book/maintenance.py": "a9fb2d53b2afc7fcf8347750118b6f581dbdd80dbb270f1808daa14af73ba7ba",
+    "src/memory_book/mcp_server.py": "e438d4769fda40a993580324ff695cdddade2c881a5cb1db05b17687e6ced8c4",
+    "src/memory_book/paths.py": "d7865c48e2c09eca14c00b20efd306f591d3876fa5c19ba39c2716eb09be7137",
+    "src/memory_book/precision_recall.py": "3a4851fb2f6a2b6f005ca0584966b0299c479f2b62ef62e8f347299d88af2209",
+    "src/memory_book/scope.py": "58eeaf7257b65275550507582ee25a62aaf19734bceb6f6cc253cf4febb60f2c",
+    "src/memory_book/segmentation.py": "4eb0eb70fc3a0751a511811fcf54a147e78a427d93a719cda060cc01c0aa6f8b",
+    "src/memory_book/selective_recall.py": "a5eeb92fc36121ed1c4a094f645cfe7b048c36917e2563257cfb3bad587332eb",
+    "src/memory_book/semantic.py": "76aaaf40144146c5b3e6c542c1a3dedcad1a19f78d654da613dc085586bec6fd",
+    "src/memory_book/service.py": "2ab8da2433fb3573547f8c16fb0fccaa0493da5ba001d18d74b5da3622cc0c3a",
+    "src/memory_book/static/index.html": "4d8b699a28d9d4868754da598a483a6b6cf1174840adfa5d218580e475900a45",
+    "src/memory_book/store.py": "7e8157f651204fcbad01e28fb968d8bb22957b8c578189bb36ce4ac981aba8a1",
+    "src/memory_book/sync.py": "bd149afe6bb93594cfb64bcfd908eb358fb31b3e2c0ca741edac72d705b64372",
+    "src/memory_book/text.py": "b27b2a4992d1530736b502f00d80b6c442ccaca534b16c1eb6a750e31436b6c7",
+    "src/memory_book/token_budget.py": "910de5a73eecbf3b6ebde521c2a274f3d31ba251a90f12a46abd3e0f3d2dbfce",
+    "src/memory_book/web.py": "dc3be1b8dda2f46c6dc8312e64e4b7f9c1a1cc2fca15bbba639c71c8d04f34d1",
+    "benchmarks/reports/round7-20261213/portable-model/acquire_models.py": "eb0b7588e88036171875ad7eb7932b1e933faa05dfb717594d386c239df3fe4a",
+    "benchmarks/reports/round7-20261213/portable-model/cpu_probe.py": "e54b91474fc0992b8fb4ab5a4f4b7472bbfdb04c39f6a18356334e99988d70cf",
+    "benchmarks/reports/round7-20261213/portable-model/models.json": "0acb0100e3958db389366d7aea53decdd3af0b9fc571b782af9595a9d1e5017f",
+    "benchmarks/reports/round7-20261213/portable-model/runner.py": "6cb0b1efb07db56251be4bfecd552a97132b05d1fdbdde86c8945b6be801c8e1",
+    "benchmarks/reports/round7-20261213/portable-model/score.mjs": "b23cfd400ad9a9ba24f78ff7c64506063f2b5a9ddb0576bf4e8cb4a688dacc17",
+    "benchmarks/reports/round7-20261213/portable-model/test_contracts.py": "0b4d163c8b884cefa0cf7dde8039cfb238e94e56af51e5475f3701b557c06dcd",
+    "benchmarks/reports/round7-20261213/portable-model/test_score_contracts.mjs": "9c25f18fc84b2da0a799240a8e2347fafdff6d06afaad4877871cf73f5131e66",
+    "benchmarks/reports/round7-20261213/portable-model/synthetic-probe.json": "12c84a401b8c4adb88626385096e33ba0126f8b516dad6a0e475b26af7b37565",
+    ".github/workflows/leaderboard-round7-cpu-probe.yml": "e3a2d09c14a512b11eff899f18d80ab28f2b15098bfebc96bc977398e1b41e59"
+  },
+  "coreSourceHashes": {
+    "__init__.py": "aa31fe48ed04c8878e13536813d1f3332a0e07203c2568f90ffaefea7ba14738",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "_native.c": "e0189243908da1035181911244301083877f44502064f8435ff3ce6363f88aad",
+    "_native_excerpt.h": "973e1c0490b2287e117c9b67b2b27f39105996b27e11317085226e1da0d5dab2",
+    "_native_lexical.h": "9e97f50d818cbdd8db61462e1f5d5b73ba82a871815d92a1403a64855d62913f",
+    "_native_rank.h": "6f21ef972190dc65545e0b9109ab6b529881fbe1e8be3acb198441c95a1f320c",
+    "_native_segmentation.h": "c0360b03583067e53509b822c34ec544d4dd4c218e9d1a2638df7a1803c503e6",
+    "_native_source.h": "ff0fba96f09dfe103887b564e68f987b3840431c2d569558f204e29ec1c1bc5e",
+    "_text_backend.py": "b8268cbc11d49be34fa83e1c8d7a46b481f2caf159ab7f4425f8198e76063b45",
+    "aml.py": "15b8be5df14904be80772cc2825f57dc7732bb77437ff375ce7235b6fe83c8af",
+    "cli.py": "5c7e8d571d0fd641d142dec00f73ed8fd7d2e224515e673beecfc018b8f53947",
+    "clients.py": "b1329fb564acc79a14e2d281bae0687224d63323ac129aa602899a4d0f0b576c",
+    "context_budget.py": "cab5bb22c729a56ab7a0b8464beabe0f619bbcc9219c22246c47367a2b2014d9",
+    "directory.py": "019d1b06482c2287cc5f192d44d2a379753f83910a1945dd3ad77834bbfb9e6d",
+    "evidence_pack.py": "bed65c5356196e980765f6fc5ed3a69bffd05c089a3134bdce1efdde5f6f6fdf",
+    "evidence_pack_fast.py": "73787438f1e7956903b26acc6e3e33d82c3422056b24a1491df205b49d1bb3df",
+    "formats.py": "9b03524f6ae77aa1f0b73b4b74266da506421919135a6975ea692cac30eb48d1",
+    "importers.py": "aa5c0ab87f4727762f9e69af7cf2ea539f0c1ab73bf8f524714a2935356ffcc8",
+    "integration.py": "ea0447b2e04c266b3a269315f1c11c4b2d9fba14eb9e2702cd7368413df301ff",
+    "maintenance.py": "a9fb2d53b2afc7fcf8347750118b6f581dbdd80dbb270f1808daa14af73ba7ba",
+    "mcp_server.py": "e438d4769fda40a993580324ff695cdddade2c881a5cb1db05b17687e6ced8c4",
+    "paths.py": "d7865c48e2c09eca14c00b20efd306f591d3876fa5c19ba39c2716eb09be7137",
+    "precision_recall.py": "3a4851fb2f6a2b6f005ca0584966b0299c479f2b62ef62e8f347299d88af2209",
+    "scope.py": "58eeaf7257b65275550507582ee25a62aaf19734bceb6f6cc253cf4febb60f2c",
+    "segmentation.py": "4eb0eb70fc3a0751a511811fcf54a147e78a427d93a719cda060cc01c0aa6f8b",
+    "semantic.py": "76aaaf40144146c5b3e6c542c1a3dedcad1a19f78d654da613dc085586bec6fd",
+    "service.py": "2ab8da2433fb3573547f8c16fb0fccaa0493da5ba001d18d74b5da3622cc0c3a",
+    "store.py": "7e8157f651204fcbad01e28fb968d8bb22957b8c578189bb36ce4ac981aba8a1",
+    "sync.py": "bd149afe6bb93594cfb64bcfd908eb358fb31b3e2c0ca741edac72d705b64372",
+    "text.py": "b27b2a4992d1530736b502f00d80b6c442ccaca534b16c1eb6a750e31436b6c7",
+    "token_budget.py": "910de5a73eecbf3b6ebde521c2a274f3d31ba251a90f12a46abd3e0f3d2dbfce",
+    "web.py": "dc3be1b8dda2f46c6dc8312e64e4b7f9c1a1cc2fca15bbba639c71c8d04f34d1"
+  },
+  "runtime": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "nativeBinarySha256": "6516c2c3532dd25e74977fef1e769bd6b091a85f281bc827afee4f1e74aeea91",
+    "numpy": "2.4.3",
+    "onnxruntime": "1.24.3",
+    "tokenizers": "0.22.2"
+  },
+  "runtimeFingerprint": {
+    "availableProviders": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "cpu": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "firstProcessor": {
+        "cpu family": "6",
+        "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 arat avx512vbmi umip waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid cldemote movdiri movdir64b fsrm serialize tsxldtrk avx512_fp16 arch_capabilities",
+        "microcode": "0x1",
+        "model": "207",
+        "model name": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "stepping": "2",
+        "vendor_id": "GenuineIntel"
+      },
+      "logicalCpuCount": 9,
+      "machine": "x86_64",
+      "processor": ""
+    },
+    "nativeBinarySha256": "6516c2c3532dd25e74977fef1e769bd6b091a85f281bc827afee4f1e74aeea91",
+    "numericVersions": {
+      "numpy": "2.4.3",
+      "onnxruntime": "1.24.3",
+      "tokenizers": "0.22.2"
+    },
+    "onnxBuildInfo": "ORT Build Info: git-branch=HEAD, git-commit-id=3a728b7506, build type=Release",
+    "packageFingerprints": {
+      "ai-memory-book": {
+        "bytes": 1414354,
+        "files": 43,
+        "installedFilesSha256": "d28163cc181e49bd48e423eb5d77a54fa6b224cdb73abd37779dfa3dfc555ec3",
+        "version": "0.13.0"
+      },
+      "numpy": {
+        "bytes": 56518647,
+        "files": 917,
+        "installedFilesSha256": "e82d9c13c09c4bbc6e18275f116fae2fcc0fc0591ea5e5b2947dba0b5d9bfc7d",
+        "version": "2.4.3"
+      },
+      "onnxruntime": {
+        "bytes": 49763814,
+        "files": 323,
+        "installedFilesSha256": "2f99a62de177c2156dde11c2fffc4e784fe71442b8d75f2bdd769292865534a4",
+        "version": "1.24.3"
+      },
+      "tiktoken": {
+        "bytes": 3579510,
+        "files": 16,
+        "installedFilesSha256": "7e6bc08cc474dd0f9674ec203c3f0426a1953bc1599ff2a33589c0531f930d85",
+        "version": "0.12.0"
+      },
+      "tokenizers": {
+        "bytes": 10323313,
+        "files": 31,
+        "installedFilesSha256": "82ffcb2fc3c4261149d1ed3288ffa6c8f4d322f094b2f47ab04e6c1e675b8320",
+        "version": "0.22.2"
+      }
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "pythonCacheTag": "cpython-312",
+    "pythonExecutableSha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+    "pythonImplementation": "CPython",
+    "sqliteVersion": "3.53.1"
+  },
+  "preflightRuntimeSha256": "e8a2b55b28f1561d77175c1f8a0b8b9579ab53ca1887af0d333cbdceae6ed72b",
+  "modelCatalogSha256": "0acb0100e3958db389366d7aea53decdd3af0b9fc571b782af9595a9d1e5017f",
+  "gates": {
+    "stage": "105 exposed historical development inputs, 76 scoreable, 29 empty gold, 4822 original messages",
+    "tolerance": 1e-12,
+    "requirements": [
+      "All three primary recalls at10 nondecreasing versus fresh paired control and archived Round5 development best.",
+      "At least one primary recall at10 strictly improves versus fresh paired control.",
+      "All three primary recalls at5 nondecreasing versus both references.",
+      "All source, model, runtime, feature, original coordinate, denominator and min(10,max(0,N-1)) budget checks pass."
+    ],
+    "tieOrder": [
+      "allEvidenceRecall",
+      "evidenceRecall",
+      "hitRate",
+      "smaller model bytes",
+      "declared model order"
+    ],
+    "firstFive": "New model exports may change first-five rankings; all changes and paired losses are reported. This does not change the failed Round6 exact-prefix gate.",
+    "ifNonePass": "Stop these two export candidates; retain every result; do not tune them or continue full trials."
+  },
+  "continuation": {
+    "full": "Only a passing fixed export may receive a separately frozen complete525 first trial, with the unchanged official score. Require all at10 primary metrics nondecreasing versus historical Round5 best and fresh same-runtime legacy control, at least one strict gain versus each, and all at5 primary metrics nondecreasing versus both. If first full gate passes, run exactly two fresh repeats with the same export and implementation, regardless of later outcomes; retain all trial metrics and sample SD, all losses. Otherwise stop.",
+    "independent": "Before inspecting its answers or inference, pin the lexicographically first unused ConvoMem persona with all six category files at the same revision; verify no source-hash overlap with the exposed archive. Use all original rows and unchanged official helper/metric, paired baseline, no tuning. Require all at10 and at5 primary recalls nondecreasing versus the paired legacy baseline, and at least one strict at10 improvement before external score promotion. If access/provenance is unavailable, report this and do not promote.",
+    "portability": "Collect a separately published fixed synthetic output probe on the current host and a free GitHub-hosted CPU. Preserve model hashes, CPU features, actual settings, all logits and exact inputs. It diagnoses numerical stability, not benchmark quality."
+  },
+  "budget": {
+    "candidatesMaximum": 80,
+    "denseCandidates": 40,
+    "cap": "min(10,max(0,N-1))",
+    "rerankerBatch": 16,
+    "rerankerThreads": [
+      2,
+      1
+    ],
+    "embeddingThreads": [
+      1,
+      1
+    ],
+    "embeddingShared": "Within query/trial only, to pair exports; no across-query/trial cache.",
+    "maximumDevelopmentRuns": 1,
+    "maximumDevelopmentMinutes": 30,
+    "freeCPUOnly": true,
+    "timingDisclosure": "Per-export predict observations share feature/indexing and fixed sequential order; not end-to-end speed estimates. FP32 model is larger and any quality gain must disclose that cost."
+  },
+  "sourceIsolation": "Ranker receives only source-only question/session data and frozen source-only development indices; evaluation-only answers, IDs, gold and categories stay in a separate scoring process. No label, ID or source-index-dependent policy routing.",
+  "prepublicationCorrection": {
+    "draftSha256": "1237f0bbdd5c74768cf50ac51f66577bd906cf6b46c332d641562dd13523e165",
+    "draftArchiveSha256": "335fc4e4c5b5916fdbaee4d9b16f297a52561efb890f47145ca2ee195a58ec28",
+    "reason": "The initial unpublished plan captured cpu_probe.py while its author was still completing it. Before any model inference, final source verification detected the stale helper hash. Finalize that pin and bind the completed fixture/workflow as well; model choices, population, gates, runtime and selector are unchanged.",
+    "modelInferenceCallsBeforeCorrection": 0
+  }
+}

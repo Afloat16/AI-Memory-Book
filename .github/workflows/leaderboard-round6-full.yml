@@ -1,0 +1,90 @@
+name: Round6 frozen full historical regression
+on:
+  push:
+    branches: ['validation/leaderboard-round6-20261212']
+    paths: ['.github/workflows/leaderboard-round6-full.yml']
+permissions:
+  contents: read
+concurrency:
+  group: leaderboard-round6-full
+  cancel-in-progress: false
+jobs:
+  full:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.ref == 'refs/heads/validation/leaderboard-round6-20261212'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONOPTIMIZE: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Afloat16/AI-Memory-Book
+          ref: 33b2dd402067dbedc42658830634a81fb6a18f99
+          path: scientific
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Markgatcha/memos
+          ref: aa01c7e9efddf81a2b0ab75747315ca7431a7ebc
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            docs/artifacts
+            LICENSE
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Prepare exact inputs and pinned CPU models
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OUT="$RUNNER_TEMP/round6-full-receipts"
+          mkdir -- "$OUT"
+          python -m venv "$RUNNER_TEMP/round6-venv"
+          source "$RUNNER_TEMP/round6-venv/bin/activate"
+          python -m pip install ./scientific numpy==2.4.3 onnxruntime==1.24.3 tokenizers==0.22.2 tiktoken==0.12.0 2>&1 | tee "$OUT/install.log"
+          python scientific/benchmarks/reports/round4-20261211/convomem/prepare_inputs.py --cache "$RUNNER_TEMP/round6-full-cache" --memos upstream 2>&1 | tee "$OUT/input.log"
+          python benchmarks/reports/round6-20261212/download_models.py scientific/benchmarks/reports/round5-20261211/convomem-quality/full-freeze.json "$RUNNER_TEMP/round6-models" 2>&1 | tee "$OUT/models.log"
+          node --check benchmarks/reports/round6-20261212/full_score.mjs
+      - name: One full fresh trial; exactly two repeats only if gate passes
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/round6-venv/bin/activate"
+          out="$RUNNER_TEMP/round6-full-receipts"
+          script=benchmarks/reports/round6-20261212
+          trial() {
+            timeout 30m python "$script/full_worker.py" --parent scientific --source "$RUNNER_TEMP/round6-full-cache/source-only.json" --models "$RUNNER_TEMP/round6-models" --out "$out/trial-$1" --trial "$1" --commit "$GITHUB_SHA" 2>&1 | tee "$out/trial-$1.log"
+            node "$script/full_score.mjs" "$RUNNER_TEMP/round6-full-cache" "$out" "$1" 2>&1 | tee "$out/score-$1.log"
+          }
+          trial 1
+          if python -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1]))["gatePassed"] else 1)' "$out/trial-1/audit.json"; then
+            trial 2
+            trial 3
+          fi
+          node "$script/full_score.mjs" "$RUNNER_TEMP/round6-full-cache" "$out" summary | tee "$out/summary.log"
+      - name: Hash all actual receipts, including failed attempts
+        if: always()
+        run: |
+          if test -d "$RUNNER_TEMP/round6-full-receipts"; then
+            cd "$RUNNER_TEMP/round6-full-receipts"
+            find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: round6-full-${{ github.run_id }}
+          path: ${{ runner.temp }}/round6-full-receipts/
+          if-no-files-found: warn
+          retention-days: 30

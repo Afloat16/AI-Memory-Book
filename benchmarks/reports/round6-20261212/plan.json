@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "date": "2026-12-12",
+  "baseCommit": "f128f3094f839942e6755fb8c629ed5b8a6d7714",
+  "hypothesis": "A three-turn context logit can borrow relevance from a neighboring turn that is already selected. Only positive context-minus-own signal is reweighted according to overlap with selected source coordinates, leaving the first five results, candidates, input text, models, and source budget unchanged. This tests complementary contextual evidence rather than unconditional neighbor penalties or native anchors.",
+  "inputs": {
+    "scientificCommit": "33b2dd402067dbedc42658830634a81fb6a18f99",
+    "featureFreezeSha256": "179e58fac1bf923f43a551a532e8aaa392612a29aaddf67e8ec649231ed3cec1",
+    "featureSha256": "530b4dc2449d34fa3e3fd26bcac54826ddaa572692a7553ef357a4352e209f61",
+    "sourceOnlySha256": "1a4292d7e4a419d84c4b3f3a5c120f7320e5efe5889024b1d2f70410cbfc31c8",
+    "evaluationOnlySha256": "f8a884610c9d66920c411449b8a12a25b2728972a350331bf2e9a83041bac421",
+    "sourceManifestSha256": "95652a12670bbf16e3f5518981406529d7ad0327d58fde4efba693156f3f1ec6",
+    "scorerCommit": "aa01c7e9efddf81a2b0ab75747315ca7431a7ebc",
+    "scorerSha256": "b057679e1e1b1376605f3ee3dd01b4881f134869fc70c4534469680546581dd8",
+    "datasetRevision": "e3e9b39115b02346824c70d349350de738f8be41",
+    "development": 105,
+    "developmentScoreable": 76,
+    "developmentMessages": 4822,
+    "full": 525,
+    "fullScoreable": 387,
+    "fullMessages": 24696
+  },
+  "control": {
+    "dense_candidates": 40,
+    "context_mix": 0.25,
+    "fusion_weight": 0,
+    "protected": 5,
+    "neighbor_penalty": 0
+  },
+  "policies": [
+    "control",
+    "discount-overlapping-context",
+    "boost-isolated-context",
+    "combined-context-novelty"
+  ],
+  "formula": "base=.75*own+.25*context; gain=max(0,context-own); overlap=max(0,1-|turnDistance|/3) over selected turns in the same session, default 0. Discount: base-.25*gain*overlap. Boost: base+.25*gain*(1-overlap). Combined: both. Deterministic coordinate tie break. Protected prefix copied from unchanged control. Every source remains an original distinct turn; cap=min(10,max(0,N-1)).",
+  "separation": "Ranker receives only frozen source-only features, question text for unchanged control and original coordinates. It does not open evaluator data; IDs, gold, categories and answers remain in the scorer. The archived development population is already exposed, not an independent holdout. No new inference in this screening stage.",
+  "gates": "Control must exactly match all 105 archived mix025-protected5 ordered coordinate lists and original official score object. Every candidate must keep the first five and return no more than the identical cap. Require nondecreasing hitRate/evidenceRecall/allEvidenceRecall within 1e-12 and strict improvement in at least one. Choose by allEvidenceRecall then evidenceRecall then hitRate then declared policy order. If none passes, stop and preserve all results. No added candidates or retuning based on this screen.",
+  "continuation": "For any passing candidate, freeze exact scientific source and models before any new inference. Run one complete525 regression with original scoring and input/candidate/thread/cap budgets. Require all three recalls nondecreasing against Round5 best, at least one strictly improved and exact first-five parity before exactly two unchanged full repeats; retain all attempts and report means/sample SD and all losses. New independent evaluation: before inspecting answers or inference, pin the lexicographically first unused ConvoMem persona with all six category files at the same revision, verify source hashes do not overlap archived development/validation sources, and use all its original rows with identical official message-ID helper and metric. No independent data-based tuning. If independent data access or provenance is unavailable, do not claim generalization or promote on that basis. This stage alone does not authorize any score submission.",
+  "budget": "One cached 105-input selector screen (4 policies, <=80 candidates and <=10 selected per input), no models loaded, no paid services. Public repository standard GitHub-hosted Ubuntu runner; max 10 minutes; no artifacts containing raw benchmark texts. Full model runs only after gate and separate freeze."
+}

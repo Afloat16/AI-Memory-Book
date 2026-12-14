@@ -1,0 +1,178 @@
+{
+  "schema": "round8-independent-artifact-audit-v1",
+  "status": "PASS_INDEPENDENT_HOSTED_ARTIFACT_AUDIT",
+  "source_commit": "0291ddbd022fb0b4819f845d4f27449b11a1db28",
+  "source_tree": "462c1bf47b6114f3c006e113ef0b299f047d8df4",
+  "run_id": 49200232525,
+  "unit_tests_executed": 0,
+  "benchmark_executions": 0,
+  "scorer_calls": 0,
+  "ranker_calls": 0,
+  "scope": "Read-only archive, receipt, source-pin and arithmetic audit",
+  "archive": {
+    "sha256": "66f7d42607efd1d4528b7fa61285023c876b8a3b94a8d595060424a78faa6d72",
+    "bytes": 386633,
+    "members": 43,
+    "manifest_files": 42,
+    "crc_and_extraction_exact": true
+  },
+  "prior_failure": {
+    "preserved_exactly": true,
+    "exit_code": 120,
+    "process_seconds": 833.8690390419997,
+    "result_bytes": 0,
+    "log_bytes": 0
+  },
+  "identities": {
+    "project_pins": 8,
+    "frozen_evidence_pins": 4,
+    "upstream_pins": 20,
+    "installed_core_pins": 33,
+    "loaded_module_origins": 16,
+    "runtime_file_records": 18,
+    "all_before_after_equal": true,
+    "native_binary": {
+      "sha256": "2fbe66be10589783a46b982223ac6bbd4a7661cb610d9ddc071a192d4ba2ada1",
+      "bytes": 669024
+    },
+    "python": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+    "sqlite": "3.46.1",
+    "tiktoken": "0.12.0",
+    "inputs": {
+      "documents": 714,
+      "queries": 776,
+      "groups": {
+        "privacy_qa": 194,
+        "contractnli": 194,
+        "maud": 194,
+        "cuad": 194
+      },
+      "corpus_content_receipt_sha256": "ccb5a1db29081a3a73abe826667eb6d7883294d94c8a639c117132e384e1abf7",
+      "original_queries_and_gold_sha256": "6f8deeb0dbe48fa4ea2bffb208fd924c8f2c32445067cb67893d9ad6cd087ca0",
+      "neutral_filenames": true,
+      "original_document_receipts_exact": true
+    }
+  },
+  "synthetic_integrity": {
+    "groups": 12,
+    "timed_calls": 432,
+    "rounds": 6,
+    "repetitions": 3,
+    "exact_receipts": true,
+    "timing_statistics_scope": "Separate independent timing review; not recomputed or selected here"
+  },
+  "all776": {
+    "exact_historical_scored_rows": 776,
+    "exact_historical_guards": 776,
+    "partition_arithmetic": {
+      "all776": {
+        "questions": 776,
+        "score": 0.8672520422724044,
+        "positive_overlap": 703,
+        "complete_coverage": 538,
+        "groups": {
+          "contractnli": {
+            "questions": 194,
+            "score": 0.8917525773195877
+          },
+          "cuad": {
+            "questions": 194,
+            "score": 0.8684873228113982
+          },
+          "maud": {
+            "questions": 194,
+            "score": 0.8194730144635988
+          },
+          "privacy_qa": {
+            "questions": 194,
+            "score": 0.8892952544950332
+          }
+        }
+      },
+      "development267": {
+        "questions": 267,
+        "score": 0.8807298613177945,
+        "positive_overlap": 251,
+        "complete_coverage": 173,
+        "groups": {
+          "contractnli": {
+            "questions": 68,
+            "score": 1.0
+          },
+          "cuad": {
+            "questions": 70,
+            "score": 0.8758454651175626
+          },
+          "maud": {
+            "questions": 57,
+            "score": 0.8354701917989947
+          },
+          "privacy_qa": {
+            "questions": 72,
+            "score": 0.8086651316816537
+          }
+        }
+      },
+      "historical509": {
+        "questions": 509,
+        "score": 0.860182145052131,
+        "positive_overlap": 452,
+        "complete_coverage": 365,
+        "groups": {
+          "contractnli": {
+            "questions": 126,
+            "score": 0.8333333333333334
+          },
+          "cuad": {
+            "questions": 124,
+            "score": 0.8643335327998537
+          },
+          "maud": {
+            "questions": 137,
+            "score": 0.8128172545503318
+          },
+          "privacy_qa": {
+            "questions": 122,
+            "score": 0.9368802450078473
+          }
+        }
+      }
+    },
+    "source_replay_seconds": 72.89233197,
+    "joined_token_max": 4096,
+    "protected_occurrences": 36616,
+    "unguarded_adaptive_omissions": 1083,
+    "changed_from_v2": 238,
+    "guard_decisions": {
+      "adopted": 512,
+      "fallback": 264
+    },
+    "quality_change_from_frozen": 0,
+    "mean_reconciliation": {
+      "statistics_mean": 0.8672520422724044,
+      "legacy_sum_divide": 0.8672520422724045,
+      "math_fsum_divide": 0.8672520422724045,
+      "absolute_difference": 1.1102230246251565e-16,
+      "ulp": 1.1102230246251565e-16,
+      "reason": "Same exact per-query scores; different floating-point aggregation rounding"
+    }
+  },
+  "verification_limits": [
+    "This audit rechecks archived recorded identities and committed source bytes. Host binary/corpus bytes are not bundled in the artifact; it does not reconstruct the remote host.",
+    "The full714-source and776-question/gold ordered digests are checked against the frozen plan and before/after receipts; original corpus loading/tokenization/scoring is not repeated.",
+    "Source-layer historical parity is established. No new official CLI, persisted-store, hidden-holdout, organizer acceptance, ranking or end-to-end speed result is claimed.",
+    "Data assertions below are audit checks, not unit tests. No benchmark, scorer or ranker was executed by this auditor."
+  ],
+  "data_assertions": 7092,
+  "data_assertions_by_category": {
+    "archive_and_api_provenance": 140,
+    "activation_and_frozen_sources": 70,
+    "runtime_sources_and_inputs": 183,
+    "completion_and_serial_execution": 30,
+    "synthetic_completeness_only": 449,
+    "all776_exact_rows_and_guards": 6217,
+    "independent_score_arithmetic": 3
+  },
+  "auditor_sha256": "2f4839127dd157b551ad17ab4188f3ba8e6255bdec8d0e415c24ef7c6cc488fe",
+  "completed_at_utc": "2026-12-14T02:55:07.685477+00:00"
+}

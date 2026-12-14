@@ -1,0 +1,92 @@
+{
+  "created_at_utc": "2026-12-13T06:00:44.102532+00:00",
+  "kind": "Explicit portable adaptation, not byte identity with the original report implementations",
+  "selected_policy": "guard-frontload-150",
+  "source_references": {
+    "frozen_allocator": {
+      "path": "benchmarks/reports/round7-20261213/legal/allocation_candidate.py",
+      "sha256": "dc9048b3122b146a7f9359d89054f21f881b6f105dc3a84cebb4df86cc3caf8b"
+    },
+    "frozen_guard": {
+      "path": "benchmarks/reports/round7-20261213/legal-coverage-guard/coverage_guard.py",
+      "sha256": "04a1d3816f4b246b45789a89fbf348f8dfcd0b080127819acb8fd017a5ec11da"
+    },
+    "v2": {
+      "path": "benchmarks/amb_sections_v2_provider.py",
+      "sha256": "8773283ef97feee25842b5ea3b7897a2ea866ebb1cfbdd717d728300d4092efb"
+    }
+  },
+  "portable_files": [
+    {
+      "canonical_project_source": "benchmarks/amb_sections_v2_provider.py",
+      "portable_upstream_path": "src/memory_bench/memory/ai_memory_book_sections_v2.py",
+      "sha256": "8773283ef97feee25842b5ea3b7897a2ea866ebb1cfbdd717d728300d4092efb",
+      "bytes": 8214,
+      "byte_identical": true,
+      "new_runtime_file_created": true
+    },
+    {
+      "canonical_project_source": "benchmarks/amb_sections_guarded_core.py",
+      "portable_upstream_path": "src/memory_bench/memory/ai_memory_book_sections_guard_core.py",
+      "sha256": "11f6121f490034918349e27f2ae679b5ef5d3dbab0d946a7c7aacb430cfba54b",
+      "bytes": 6495,
+      "byte_identical": true,
+      "new_runtime_file_created": true
+    },
+    {
+      "canonical_project_source": "benchmarks/amb_sections_guarded_provider.py",
+      "portable_upstream_path": "src/memory_bench/memory/ai_memory_book_sections_guarded.py",
+      "sha256": "755130e0e398a16510c656935fd5e4dd4fe163dd38d52dcf72603c18d47182b7",
+      "bytes": 4943,
+      "byte_identical": true,
+      "new_runtime_file_created": true
+    }
+  ],
+  "adaptations": [
+    {
+      "from": "allocation_candidate.adjusted_scores",
+      "to": "amb_sections_guarded_core._adjusted_scores",
+      "change": "Same numerical operations and sort order; v2 imported from the existing standard memory_bench package."
+    },
+    {
+      "from": "allocation_candidate.windows(policy=frontload-150) and allocation(frontload-150)",
+      "to": "amb_sections_guarded_core._adaptive_windows",
+      "change": "Inline the selected frontload branch with unchanged1.5 factor and equal later-slot widths. Remove unused sqrt/unknown-policy branches and the runtime policy switch; no score, allocation bound or token check changes."
+    },
+    {
+      "from": "coverage_guard.contained/anchors/choose",
+      "to": "amb_sections_guarded_core.contained/anchors/choose",
+      "change": "Same complete-original-text occurrence matching, exact numeric regex, containment, sorted receipt fields and zero-anchor/missing-anchor fallback; imports no report module."
+    },
+    {
+      "from": "coverage_guard.windows(policy=guard-frontload-150)",
+      "to": "amb_sections_guarded_core.windows",
+      "change": "Fix the sole selected policy, call unchanged v2 baseline and portable fixed adaptive branch, then same source-only choose. No policy parameter is exposed."
+    },
+    {
+      "from": "AIMemoryBookSectionsV2Provider.retrieve",
+      "to": "AIMemoryBookSectionsGuardedProvider.retrieve",
+      "change": "New opt-in class with original prepare/native-store read/cache/source-identity check/route/scope behavior. Explicitly invoke core.windows, add complete raw guard receipt and validate final source-span bounds/nonoverlap/joined budget. Validate caller user_id schema. Do not patch v2 or any global function."
+    }
+  ],
+  "runtime_layout": "Canonical new project files are copied byte-for-byte into the standard memory_bench.memory package under the portable_upstream_path values. Existing v2 source is already supplied by AMB PR112; the local pinned upstream tree receives an identical additive copy. Core/provider import only standard memory_bench modules, never benchmarks/reports or dynamic paths.",
+  "registration": "run_official.py imports the portable installed class, adds only its key to the in-memory REGISTRY, then invokes the unchanged official CLI app. No on-disk upstream registry, catalog, runner or scorer source is modified. External PR112 registry/catalog packaging is a separate root-controlled step preserving all existing records.",
+  "synthetic_evidence": {
+    "contracts_path": "benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/official-validation/contracts.json",
+    "sha256": "53abf19265848e71268413ba67fc8e348c5733d7b880e5516ea3b9d35ca3b28a",
+    "passed": 9,
+    "window_equivalence_cases": 9,
+    "guard_equivalence_cases": 6,
+    "real_native_store_integration": true,
+    "benchmark_data_loaded": false
+  },
+  "official_cli_import_check": {
+    "path": "benchmarks/reports/round7-20261213/legal-coverage-guard/full-validation/official-validation/cli-help.json",
+    "sha256": "b9baf1629745daae37209d32545856c45c4992ab142397cb4ab8210de7cc996f",
+    "exit_code": 0,
+    "scope": "run --help only; no ingestion/retrieval/scoring"
+  },
+  "official_full_validation_pending": true,
+  "semantic_equivalence_limit": "Synthetic equivalence and source review are not a formal proof over all possible inputs. The actual portable provider must still match all776 frozen replay rows and full guard receipts through fresh native ingestion and unchanged official CLI, plus store/original-source audits, before promotion.",
+  "original_freezes_unchanged": true
+}

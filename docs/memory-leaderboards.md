@@ -1,8 +1,8 @@
 # External memory evaluations and leaderboard submissions
 
-## Latest audited retrieval results — 11 December 2026
+## Latest audited retrieval results — 14 December 2026
 
-The [current campaign report](../benchmarks/reports/round5-20261211/README.md)
+The [current campaign report](../benchmarks/reports/round8-20261214/README.md)
 retains development attempts, frozen source identities, complete hosted
 results, failed candidates and independent rescoring. External submissions
 remain subject to the corresponding maintainer's reproduction and acceptance;
@@ -12,7 +12,7 @@ these measurements do not establish an accepted first-place ranking.
 | --- | --- | --- |
 | MemOS LoCoMo retrieval, 1,986 inputs / 1,982 scoreable, `k=10` | Three frozen hybrid trials: **88.7319% Hit**, **83.3361% macro evidence recall**, **78.3216% all-evidence recall**. Sample SDs are 0.0771, 0.0715 and 0.0771 percentage points. | [Three-trial report](../benchmarks/reports/round4-20261211/dialogue/FINAL-THREE-TRIALS.md); [submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
 | MemOS ConvoMem public sample, 525 inputs / 387 scoreable, `k<=10` | Three frozen ConvoMem-specific trials: **91.7313% Hit**, **90.6977% macro evidence recall**, **89.6641% all-evidence recall**; all full rankings identical and all three primary sample SDs zero. Gains over the prior hybrid: **+2.0672 / +2.7132 / +3.3592 pp**. | [Complete three-trial result](../benchmarks/reports/round5-20261211/convomem-quality/FULL-RESULTS.md); [independent audit](../benchmarks/reports/round5-20261211/convomem-quality-full-independent-audit.json); [separate portable replay](../benchmarks/reports/round5-20261211/convomem-quality/portable-validation/README.md) matches every ordered result and quality field; [new three-trial manifest](https://github.com/Afloat16/memos/blob/96e32e1849d6d5c3723cc2aa750e77e90d66d91a/benchmarks/leaderboard/ai-memory-book-convomem-retrieval.json) is submitted through [existing PR #129](https://github.com/Markgatcha/memos/pull/129). |
-| Agent Memory Benchmark LegalBench-RAG mini, 776 questions | Frozen sections-v2 mean character recall **86.4071%**, up from 85.8009% under the same source and context constraints. The official hosted replay matches the frozen result. | [Source audit and full result](../benchmarks/reports/round4-20261211/legalbench-rag/README.md); [submission PR #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112). |
+| Agent Memory Benchmark LegalBench-RAG mini, 776 questions | Frozen guarded-frontload mean character recall **86.7252%**, up from sections-v2 **86.4071%** under the same source and context constraints. The completed official CLI and all 714 native stored documents passed the original audits; recovered results match every frozen row and guard receipt. | [Recovered official result and independent receipt audit](../benchmarks/reports/round8-20261214/official-recovery/README.md); [existing submission PR #112](https://github.com/hindsightai/agent-memory-benchmark/pull/112). |
 | MemOS LongMemEval-S retrieval, original 500 inputs, `k=20` | Existing three-run native result: **99.8% Hit**, **97.97% macro evidence recall**, **95.6% all-evidence recall**. This round does not change that measured system. | [Preserved submission](https://github.com/Afloat16/memos/blob/a6cfc585172da8eb6a1c2226826fa65814ed7c4c/benchmarks/leaderboard/ai-memory-book-longmemeval-s-retrieval.json); [submission PR #129](https://github.com/Markgatcha/memos/pull/129). |
 
 The hybrid candidate passes the frozen overall non-regression rule in all
@@ -53,13 +53,31 @@ the same host and public inputs; cross-host or unseen-input equivalence is not
 established.
 
 The current organizer-source check distinguishes LegalBench-RAG profiles.
-Our measured sections-v2 uses neutral filenames, with no real contract names
-in the searchable input. The official neutral/no-filenames reference is
-87.2241%; a separate filenames profile is 94.9662%. These are different input
+The guarded provider and sections-v2 use neutral filenames, with no real
+contract names in the searchable input. The official neutral/no-filenames
+reference is **87.2241%**, still **0.4989 percentage points above** the guarded
+result; a separate filenames profile is 94.9662%. These are different input
 conditions. Official MemOS repository and website tables also disagree on the
 LongMemEval-S all-evidence reference (96.4% versus 97.8%). The
 [organizer checkpoint](../benchmarks/reports/round5-20261211/official-results-checkpoint.json)
 records both values and the inspected sources; no official rank is inferred.
+
+The guarded result has 17 per-question improvements, 15 regressions and 744
+ties relative to v2. All four complete 194-question group means are
+nondecreasing, but the historical509 PrivacyQA subgroup declines by 0.0690
+percentage points. Complete marked-character coverage increases from 534 to
+538 questions; positive overlap remains 703. These are exposed historical
+regression questions, not a hidden holdout or answer-generation accuracy.
+The hosted mean retrieval time is 90.2 ms and includes provider receipt
+logging. Its original environment differs from previous runs, so no speed
+ratio against old v2 is established. The new shared-ranking implementation
+passed a separate complete 776-query source replay with exactly the same
+per-query scores, spans and guard receipts. Its 12 synthetic timing groups
+have 1.2356%–13.1206% lower p50, while three small-source p95 observations are
+slower; with 18 samples per arm those p95 values are the observed maxima.
+It remains opt-in and does not replace the submitted guarded score or imply
+end-to-end acceleration. See the [complete hosted result](../benchmarks/reports/round8-20261214/shared-ranking/hosted-run-49200232525/timing-analysis/RESULTS.md)
+and [independent artifact audit](../benchmarks/reports/round8-20261214/shared-ranking/hosted-run-49200232525/audit/audit.json).
 
 The LegalBench-RAG v3 packing experiment improved development scores but
 regressed relative to v2 on the full corpus and was rejected. Earlier legal
@@ -78,8 +96,11 @@ The core's default retrieval policy and existing v0.13 claims remain unchanged.
 
 ## Targets and official requirements
 
-Rechecked on **2026-12-11**; see the [current entry audit](../benchmarks/reports/round4-20261211/entry-audit/README.md)
-for pinned official sources, timing and retrieval limits.
+Formal LongMemEval-V2 submission requirements, AML's current admission status,
+and the three existing submission PRs were rechecked on **2026-12-14**; see the
+[current entry checkpoint](../benchmarks/reports/round8-20261214/entry-checkpoint.json).
+The [earlier entry audit](../benchmarks/reports/round4-20261211/entry-audit/README.md)
+retains pinned official sources, timing and retrieval limits.
 
 | Target | Available route | What is still required for an accepted score |
 |---|---|---|
