@@ -74,6 +74,18 @@ replaced with ingestion dates in the external response. Back up the core, journa
 and sidecar consistently or stop the service before copying them. The operator
 handles evaluation-data retention; this adapter has no automatic deletion job.
 
+## Repeated evidence
+
+All packing modes fetch timestamps in one user-scoped ledger query for a
+nonempty result. By default, repeated hits remain separate. Enable
+`--distinct-evidence` or `AMLAdapter(path, distinct_evidence=True)` to request
+up to three times top_k candidates (maximum 50, same character budget).
+Within that response only, keep the first hit for each exact returned text
+and source timestamp pair. Missing timestamps compare equal to one another.
+Distinct events with identical snippets and no dates can therefore collapse.
+Keep the default for counting tasks. No stored history is removed. The
+result can contain fewer than top_k items.
+
 ## Explicit experimental packing
 
 Default `--packing native` calls `MemoryBook.recall`. All modes use lexical
