@@ -1,0 +1,159 @@
+diff --git a/benchmarks/memory-arena/adapters/__init__.py b/benchmarks/memory-arena/adapters/__init__.py
+--- a/benchmarks/memory-arena/adapters/__init__.py
++++ b/benchmarks/memory-arena/adapters/__init__.py
+@@ -72,6 +72,8 @@
+         from .coldmemory_live import ColdMemory as cls
+     elif name == "markdown-dump":
+         from .markdown_dump import MarkdownDump as cls
++    elif name == "ai-memory-book":
++        from .ai_memory_book import BookAdapter as cls
+     elif name == "bm25":
+         from .bm25_baseline import NaiveBm25 as cls
+     else:
+@@ -79,4 +81,4 @@
+     return cls
+ 
+ 
+-SYSTEMS = ("coldmemory", "markdown-dump", "bm25")
++SYSTEMS = ("coldmemory", "markdown-dump", "bm25", "ai-memory-book")
+diff --git a/benchmarks/memory-arena/adapters/ai_memory_book.py b/benchmarks/memory-arena/adapters/ai_memory_book.py
+new file mode 100644
+--- /dev/null
++++ b/benchmarks/memory-arena/adapters/ai_memory_book.py
+@@ -0,0 +1,49 @@
++"""Run with AI-Memory-Book root and its src directory on PYTHONPATH."""
++from pathlib import Path
++
++import memory_book
++from benchmarks import current_evidence
++
++from . import Adapter, run_fresh
++
++FRESH = """
++import json, sys
++sys.path[:0] = sys.argv[2:4]
++from benchmarks.current_evidence import CurrentEvidence
++index = CurrentEvidence(sys.argv[4])
++try:
++    print(json.dumps(index.search(*sys.argv[5:7])))
++finally:
++    index.close()
++"""
++
++
++class BookAdapter(Adapter):
++    name = "AI-Memory-Book"
++
++    def __init__(self, work):
++        super().__init__(work)
++        self.index = current_evidence.CurrentEvidence(self.work)
++
++    def rule(self, event):
++        value = None if event["kind"] == "rule_retract" else event["text"]
++        self.index.decision(event["key"], value)
++
++    def apply(self, event):
++        note = event["kind"] in {"note_write", "note_delete"}
++        if note:
++            self.index.note_path(event["path"])
++        super().apply(event)
++        if note:
++            self.index.sync_note(event["path"])
++
++    def query(self, prompt, kind):
++        return self.index.search(prompt, kind)
++
++    def cold_query(self, prompt, kind):
++        return run_fresh(FRESH, Path(current_evidence.__file__).resolve().parents[1],
++                         Path(memory_book.__file__).resolve().parents[1],
++                         self.work.resolve(), prompt, kind)
++
++    def close(self):
++        self.index.close()
+diff --git a/benchmarks/memory-arena/results/ai-memory-book/LEADERBOARD.md b/benchmarks/memory-arena/results/ai-memory-book/LEADERBOARD.md
+new file mode 100644
+--- /dev/null
++++ b/benchmarks/memory-arena/results/ai-memory-book/LEADERBOARD.md
+@@ -0,0 +1,82 @@
++# Memory Arena v1 leaderboard
++
++Measured on this machine on 2026-12-15T03:52:05+00:00 (Python 3.12.16, Linux x86_64, 9 CPUs). Every number below came from running the systems here. No model was called and no money was spent.
++
++## 1. Past chat and note recall
++
++| Measure | AI-Memory-Book |
++| --- | --- |
++| Facts found (%) | 100 |
++| Current rule kept after a context compaction (%) | 100 |
++| All after-compaction rule questions passed (%) | 100 |
++
++## 2. Decisions and dropped rules
++
++| Measure | AI-Memory-Book |
++| --- | --- |
++| Current rule shown, warm (%) | 100 |
++| Any old or dropped rule shown, warm (%) | 0 |
++| Any old or dropped rule shown after a compaction (%) | 0 |
++| Dropped rule kept out after a compaction (%) | 100 |
++
++## 3. Source trail and zero made-up sources
++
++| Measure | AI-Memory-Book |
++| --- | --- |
++| file:line sources that match the disk (%) | 100 |
++| Deleted file gone on the next turn (%) | 100 |
++| No look-alike fact from another project (%) | 100 |
++| Made-up sources for never-written facts | 0 |
++
++## 4. Speed, size and cost
++
++| Measure | AI-Memory-Book |
++| --- | --- |
++| Tool list tokens loaded once | 0 |
++| Tokens added per turn, mean | 16.6 |
++| Tokens added per turn, max | 73 |
++| Token growth, last 50 compactions vs first 50 | 0.95 |
++| Warm answer time p50 (ms) | 2.44 |
++| Warm answer time p95 (ms) | 4.98 |
++| Warm answer time p99 (ms) | 6.86 |
++| Cold answer time p50 (ms) | 75.53 |
++| Cold answer time p95 (ms) | 150.25 |
++| Cold answer time p99 (ms) | 174 |
++| After-compaction answer time drift, last 50 vs first 50 | 1.01 |
++| New rule findable after (ms), p50 | 2.21 |
++| New rule findable after (ms), max | 2.62 |
++| Money spent on this run ($) | 0 |
++| Model input cost of added tokens per 10,000 turns ($) | 0.67 |
++
++## Run notes
++
++- AI-Memory-Book: new rules never found within 20 tries: 0. Cold and warm answers scored the same on 50/50 cold runs.
++
++## How it works
++
++- The test is the `memory-arena-v1` spec: 484 events over 180 days. 25 rules (18 replacements, 5 dropped), 436 Markdown note writes across 432 files, including stale pages that still quote old rules and look-alike facts from other projects, and 500 context compactions.
++- Each probe is scored on the text a memory system puts in front of the model. A probe passes when the current fact is there and no old, dropped, deleted or look-alike fact is. For rule questions, showing any rule that was replaced or dropped by then counts, not only the one asked about.
++- Warm rule questions go to a system already loaded. After-compaction questions get what the model would see on its first question after a context compaction.
++- ColdMemory runs live: rules go into its decision ledger, its watcher pass builds live cards and the cold archive, and its card router answers rule questions. Note questions get its memory_ask tool answer, which reads the disk on every call and includes the rule packet. Each compaction is one session run through the real hooks, each its own `coldmemory hook` process sharing one session state: an earlier prompt, then PreCompact, PostCompact and SessionStart(compact), then the probe prompt. The answer is what the last three inject. Capture is off, so no prompt or transcript is saved and PreCompact has nothing to keep; there is no real chat transcript. Cold answers run the real hook too.
++- After-compaction rule questions are reported three ways: current rule kept (the probes whose rule is still live), dropped rule kept out (the probes whose rule was dropped), and all questions passed. Cold and warm answers are scored with the same list of old and dropped rules.
++- Plain Markdown full dump keeps rules in an append-only `decisions.md` and puts every Markdown file into every turn.
++- Naive BM25 RAG is the bench v1 baseline: 1,024-character chunks, best matches packed to 4,000 tokens. It re-indexes once per simulated day and does not re-check the disk when it answers.
++- Warm time is one answer from a system already loaded. Cold time is one answer from a new process. After-compaction time drift times only the system's answer, not the scoring.
++- New rule findable time counts the write, any sync or index step and the first query that finds it. ColdMemory's background watcher checks for changes every 5 seconds in normal use; that wait is not included here.
++- Cost per 10,000 turns uses an example input price of $4 per million tokens. Change it with `--input-price`.
++- Systems whose adapter says `requires_external_llm_api` are never run or scored here.
++
++## Reproduce
++
++```sh
++python3 benchmarks/memory-arena/run_arena.py --out arena-results
++```
++
++## Checksums (SHA-256)
++
++- corpus.json: `6a61bf48862c0239f8a5dc86c7553d93c9f4f107ca468f0cd8179d26c0b5e0bb`
++- tasks.json: `5c8e0dce812aa27171c972c64cfbb1f42095ba93f8684895cf6cb13ea7ac325a`
++- runner code: `5db62cc22cc9900243c1f6964872aab2f5401522d2d78d55d91b0011b61e7a0c`
++- results: `c825cd741977be0f716b4418b041eb523ac8aa35e568754e14f6db22b3599012`
++
++The results checksum covers every field of leaderboard.json except itself, including the environment, the time it was made and the example input price.

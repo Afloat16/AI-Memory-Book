@@ -1,6 +1,6 @@
 import unittest
 
-from benchmarks.session_fusion import fuse, rerank, retrieve
+from benchmarks.session_fusion import backfill, fuse, rerank, retrieve
 
 
 class SessionFusionTests(unittest.TestCase):
@@ -23,6 +23,14 @@ class SessionFusionTests(unittest.TestCase):
         for limit in (-1, 1.5, True):
             with self.assertRaises(ValueError):
                 rerank([], [], limit=limit)
+
+    def test_backfill_only_unused_slots(self):
+        self.assertEqual(backfill([4, 2], iter([3, 3, 2, 1]), limit=3), [4, 2, 3])
+        self.assertEqual(backfill([], [4, 4, 3]), [4, 3])
+        self.assertEqual(backfill([1], [3], limit=0), [])
+        self.assertEqual(backfill([2, 3], [1, 3], limit=2), [2, 3])
+        with self.assertRaises(ValueError):
+            backfill([], [], limit=False)
 
     def test_session_memory(self):
         from benchmarks.session_retrieval import SessionMemory

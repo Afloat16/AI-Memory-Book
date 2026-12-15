@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from benchmarks.session_fusion import fuse, rerank
+from benchmarks.session_fusion import backfill, fuse, rerank
 
 PINS = {
     "bench-metrics.ts": "b057679e1e1b1376605f3ee3dd01b4881f134869fc70c4534469680546581dd8",
@@ -29,7 +29,7 @@ def summarize(rows, reports):
                       for name, report in reports.items()}}
     for k in (1, 5, 10, 20):
         stats = {}
-        for name in ("personal", "rerank"):
+        for name in ("personal", "rerank", "backfill"):
             pairs = [(set(row["relevantIds"]), row["retrievedIds"][name][:k])
                      for row in rows]
             stats[name] = {
@@ -44,7 +44,7 @@ def summarize(rows, reports):
                            "worse": sum(x < 0 for x in delta), "same": delta.count(0)}
     result["categories"] = {
         category: {m: reports[m]["categories"][category]["mrr"]
-                   for m in ("personal", "rerank")}
+                   for m in ("personal", "rerank", "backfill")}
         for category in reports["personal"]["categories"]
     }
     return result
@@ -65,6 +65,9 @@ def main(source, output):
                 ranked = row["retrievedIds"]
                 ranked["fusion"] = fuse(ranked["personal"], ranked["native"])
                 ranked["rerank"] = rerank(ranked["personal"], ranked["native"])
+                ranked["backfill"] = backfill(ranked["personal"], ranked["native"])
+                if ranked["backfill"][:len(ranked["rerank"])] != ranked["rerank"]:
+                    raise ValueError("Backfill changed the primary prefix")
                 if set(ranked["rerank"]) != set(ranked["personal"]):
                     raise ValueError("Primary evidence changed")
                 rows.append({k: row[k] for k in ("ordinal", "questionId", "category",

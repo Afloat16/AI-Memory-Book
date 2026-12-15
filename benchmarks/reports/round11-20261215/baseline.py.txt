@@ -1,0 +1,82 @@
+"""Local AI-Memory-Book adapter. Requires memory_book on the Python path."""
+from pathlib import Path
+
+import memory_book
+from memory_book import MemoryBook
+from . import Adapter, run_fresh
+
+
+def search(book, root, prompt, kind):
+    hits = book.recall(prompt, project=kind, temporal="relevance",
+                       limit=5, use_cache=False)["results"]
+    parts, cites = [], []
+    for hit in hits:
+        key = hit["source_refs"][0]["session_id"]
+        if kind == "rule":
+            parts.append(hit["text"].removeprefix("USER: "))
+            continue
+        path = (root / key).resolve()
+        if not path.is_relative_to(root.resolve()) or not path.is_file():
+            continue
+        body = path.read_text(encoding="utf8").strip()
+        if not body:
+            continue
+        last = len(body.splitlines())
+        parts.append(f"{key}:1-{last}\n{body}")
+        cites.append((key, 1, last, body))
+    return "\n\n".join(parts), cites
+
+
+FRESH = """
+import json, sys
+from pathlib import Path
+sys.path[:0] = sys.argv[2:4]
+from adapters.ai_memory_book import MemoryBook, search
+root = Path(sys.argv[4])
+with MemoryBook(root / 'book.db', segmentation='session') as book:
+    print(json.dumps(search(book, root, *sys.argv[5:7])))
+"""
+
+
+class BookAdapter(Adapter):
+    name = "AI-Memory-Book"
+
+    def __init__(self, work):
+        super().__init__(work)
+        self.book = MemoryBook(self.work / "book.db", segmentation="session")
+
+    def put(self, project, key, text):
+        if not text.strip():
+            self.book.delete_session(project, key)
+            return
+        self.book.ingest(dict(project=project, session_id=key,
+                              messages=[dict(role="user", content=text)]))
+
+    def rule(self, event):
+        key = event["key"]
+        if event["kind"] == "rule_retract":
+            self.book.delete_session("rule", key)
+        else:
+            self.put("rule", key, key.replace("-", " ") + ": " + event["text"])
+
+    def apply(self, event):
+        if event["kind"] in {"note_write", "note_delete"}:
+            path = (self.work / event["path"]).resolve()
+            if not path.is_relative_to(self.work.resolve()) or path.suffix != ".md":
+                raise ValueError("expected local Markdown path")
+        super().apply(event)
+        if event["kind"] == "note_write":
+            self.put("note", event["path"], event["text"])
+        elif event["kind"] == "note_delete":
+            self.book.delete_session("note", event["path"])
+
+    def query(self, prompt, kind):
+        return search(self.book, self.work, prompt, kind)
+
+    def cold_query(self, prompt, kind):
+        return run_fresh(FRESH, Path(__file__).resolve().parents[1],
+                         Path(memory_book.__file__).resolve().parents[1],
+                         self.work.resolve(), prompt, kind)
+
+    def close(self):
+        self.book.close()
