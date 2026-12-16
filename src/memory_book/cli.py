@@ -63,6 +63,10 @@ def parser() -> argparse.ArgumentParser:
     recall_mode = recall.add_mutually_exclusive_group()
     recall_mode.add_argument("--flat", action="store_true", help="Disable directory ranking signal (evaluation baseline)")
     recall_mode.add_argument("--coverage", action="store_true", help="Opt in to experimental explicit-clause coverage; adds search work and can reduce small-budget completeness")
+    recall_mode.add_argument("--current-snapshot", action="store_true",
+                             help="Experimental lexical filter for one project's single-valued settings. "
+                                  "Prefers newer declarations by session date and requires literal names. "
+                                  "May omit aliases and valid history. See --json for exclusions.")
     recall.add_argument("--no-cache", action="store_true")
     recall.add_argument("--json", action="store_true")
     recall.add_argument("--semantic", action="store_true", help="Opt in to local semantic candidates; requires an explicitly built, current semantic index")
@@ -265,6 +269,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     import sqlite3
     try:
+        if args.command == "recall" and args.current_snapshot:
+            if not args.project or not args.project.strip():
+                raise ValueError("--current-snapshot requires --project")
+            if args.semantic or args.budget_tokens is not None or args.temporal == "relevance":
+                raise ValueError("--current-snapshot is incompatible with --semantic, "
+                                 "--budget-tokens and --temporal relevance")
         # Environment/explicit --db wins; a saved shared configuration then wins
         # over the platform default. No current-working-directory dependence.
         database_override = args.db or os.environ.get("MEMORY_BOOK_DB")
@@ -406,7 +416,16 @@ def main(argv: list[str] | None = None) -> int:
                 # still leave earlier sessions committed; replay is idempotent.
                 _print([book.ingest(session) for session in sessions])
             elif args.command == "recall":
-                result = book.recall(args.query, project=args.project, chapter=args.chapter, session=args.session, budget_chars=args.budget, limit=args.limit, strategy="flat" if args.flat else "book", use_cache=not args.no_cache, coverage=args.coverage, budget_tokens=args.budget_tokens, tokenizer=args.tokenizer, semantic=args.semantic, temporal=args.temporal)
+                options = dict(project=args.project, chapter=args.chapter, session=args.session,
+                               budget_chars=args.budget, limit=args.limit,
+                               strategy="flat" if args.flat else "book", use_cache=not args.no_cache,
+                               coverage=args.coverage, budget_tokens=args.budget_tokens,
+                               tokenizer=args.tokenizer, semantic=args.semantic, temporal=args.temporal)
+                if args.current_snapshot:
+                    from .current_snapshot import recall
+                    result = recall(book, args.query, **options)
+                else:
+                    result = book.recall(args.query, **options)
                 if args.json:
                     _print(result)
                 else:

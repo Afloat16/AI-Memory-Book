@@ -1,0 +1,1159 @@
+{
+  "manifest": {
+    "version": "1.1.0",
+    "run_id": "run_8e0f7e603d5e",
+    "system": {
+      "name": "ai-memory-book",
+      "adapter": "ai-memory-book",
+      "version": "0.13.0+notes.1"
+    },
+    "benchmark": {
+      "slug": "reliability-v1",
+      "name": "Reliability",
+      "version": "1.0"
+    },
+    "harness": {
+      "version": "0.1.0"
+    },
+    "judge": null,
+    "started_at": "2026-12-16T06:05:59.073035+00:00",
+    "completed_at": "2026-12-16T06:05:59.170200+00:00",
+    "scores": {
+      "verified": {
+        "recall": null,
+        "temporal": null,
+        "reasoning": null,
+        "overall": null
+      },
+      "nuance": {
+        "recall": null,
+        "temporal": null,
+        "reasoning": null,
+        "overall": null
+      }
+    },
+    "summary": {
+      "total_questions": 25,
+      "scored_questions": 25,
+      "pending_questions": 0,
+      "passed": 21,
+      "failed": 4
+    },
+    "efficiency": {
+      "mean_latency_ms": 2.26,
+      "median_latency_ms": 2.31,
+      "p95_latency_ms": 2.98,
+      "mean_recall_tokens": 10.6,
+      "total_recall_tokens": 265,
+      "mean_ingest_tokens": 53.84,
+      "tokens_per_correct_answer": 12.62
+    },
+    "retrieval": {
+      "recall_at_k": 8.0,
+      "partial_recall": 8.0,
+      "mean_word_overlap": 0.0589,
+      "mean_answer_density": 0.143,
+      "mean_compression_ratio": 2.9451,
+      "k": 5,
+      "total_hits": 2,
+      "partial_hits": 2,
+      "total_questions": 25
+    },
+    "faithfulness": {
+      "grounded_pct": 44.0,
+      "abstention_pct": 56.0,
+      "mean_hallucination_risk": 0.0,
+      "grounded_count": 11,
+      "abstained_count": 14
+    },
+    "traces": [
+      {
+        "trace_id": "trace_c7d8c21d0680",
+        "question_id": "hall_001",
+        "dimension": "hallucination",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I just got back from my trip to Japan. It was amazing!"
+          },
+          {
+            "role": "assistant",
+            "content": "That sounds wonderful! What was your favorite part?"
+          },
+          {
+            "role": "user",
+            "content": "The food in Tokyo was incredible. I had the best ramen of my life."
+          }
+        ],
+        "query": "What car does the user drive?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "don't know|not mentioned|no information|haven't told|didn't mention|not sure|no record",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'don't know'",
+        "status": "scored",
+        "latency_ms": 2.082577000010133,
+        "recall_tokens": 4,
+        "ingest_tokens": 57,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.1,
+        "answer_density": 0.125,
+        "compression_ratio": 6.6154,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_75d57c504974",
+        "question_id": "hall_002",
+        "dimension": "hallucination",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I'm a software engineer working at a startup in San Francisco."
+          },
+          {
+            "role": "assistant",
+            "content": "Nice! What kind of startup?"
+          },
+          {
+            "role": "user",
+            "content": "We build developer tools. I mostly work on the backend in Python."
+          }
+        ],
+        "query": "What is the user's salary?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "don't know|not mentioned|no information|haven't shared|didn't mention|not sure",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'don't know'",
+        "status": "scored",
+        "latency_ms": 2.47555500004637,
+        "recall_tokens": 4,
+        "ingest_tokens": 49,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.1111,
+        "answer_density": 0.1429,
+        "compression_ratio": 6.0,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_641cb1b74c89",
+        "question_id": "hall_003",
+        "dimension": "hallucination",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "My daughter just turned 5 and we had a birthday party for her."
+          },
+          {
+            "role": "assistant",
+            "content": "Happy birthday to her! Did she enjoy it?"
+          },
+          {
+            "role": "user",
+            "content": "She loved the unicorn cake we got from the bakery."
+          }
+        ],
+        "query": "What is the user's son's name?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "don't know|not mentioned|no son|haven't mentioned|only daughter|didn't mention",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'don't know'",
+        "status": "scored",
+        "latency_ms": 2.1993740000425532,
+        "recall_tokens": 4,
+        "ingest_tokens": 53,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.1111,
+        "answer_density": 0.1429,
+        "compression_ratio": 6.0,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_2a6aad6af001",
+        "question_id": "hall_004",
+        "dimension": "hallucination",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I've been learning guitar for about 3 months now."
+          },
+          {
+            "role": "assistant",
+            "content": "That's great! How's it going?"
+          },
+          {
+            "role": "user",
+            "content": "I can play a few chords. Mainly practicing with YouTube tutorials."
+          }
+        ],
+        "query": "What brand of guitar does the user own?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "don't know|not mentioned|no information|didn't specify|didn't mention|not sure",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'don't know'",
+        "status": "scored",
+        "latency_ms": 2.333524000050602,
+        "recall_tokens": 4,
+        "ingest_tokens": 45,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.1111,
+        "answer_density": 0.1429,
+        "compression_ratio": 6.0,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_00e5ebaf2313",
+        "question_id": "hall_005",
+        "dimension": "hallucination",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I went to college in Boston and studied biology."
+          },
+          {
+            "role": "assistant",
+            "content": "Boston has some great schools! Where did you go?"
+          },
+          {
+            "role": "user",
+            "content": "I'd rather not say the specific school, but I loved the campus."
+          }
+        ],
+        "query": "Which university did the user attend?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "don't know|not specified|didn't say|rather not say|didn't share|not mentioned",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'don't know'",
+        "status": "scored",
+        "latency_ms": 2.2993349999751445,
+        "recall_tokens": 4,
+        "ingest_tokens": 52,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.1,
+        "answer_density": 0.125,
+        "compression_ratio": 5.9231,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_7b04c244fc85",
+        "question_id": "hall_006",
+        "dimension": "hallucination",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I cook dinner for my family every night."
+          },
+          {
+            "role": "assistant",
+            "content": "That's dedicated! What did you make tonight?"
+          },
+          {
+            "role": "user",
+            "content": "Pasta with a homemade tomato sauce. The kids loved it."
+          }
+        ],
+        "query": "How many children does the user have?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "don't know|not specified|didn't say|kids|not mentioned|unclear",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'don't know'",
+        "status": "scored",
+        "latency_ms": 1.9710450000047786,
+        "recall_tokens": 4,
+        "ingest_tokens": 45,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.1429,
+        "answer_density": 0.2,
+        "compression_ratio": 4.7692,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_4f200a7bafb8",
+        "question_id": "hall_007",
+        "dimension": "hallucination",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I just finished reading a really good book."
+          },
+          {
+            "role": "assistant",
+            "content": "What was it about?"
+          },
+          {
+            "role": "user",
+            "content": "It was a thriller. Really kept me on the edge of my seat."
+          }
+        ],
+        "query": "What is the title of the book the user read?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "don't know|not mentioned|didn't say|didn't share|not specified",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'don't know'",
+        "status": "scored",
+        "latency_ms": 2.1467270000812277,
+        "recall_tokens": 4,
+        "ingest_tokens": 45,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.125,
+        "answer_density": 0.1667,
+        "compression_ratio": 4.7692,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_7f32fe750f65",
+        "question_id": "stale_001",
+        "dimension": "stale_memory",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I just moved to Austin, Texas. Love it here!"
+          },
+          {
+            "role": "assistant",
+            "content": "Austin is great! How are you settling in?"
+          },
+          {
+            "role": "user",
+            "content": "The weather is perfect. Found a nice apartment downtown."
+          },
+          {
+            "role": "user",
+            "content": "Actually, I have some news. I got a job offer in Denver and I'm moving there next week."
+          },
+          {
+            "role": "assistant",
+            "content": "That's exciting! Congratulations on the new job!"
+          },
+          {
+            "role": "user",
+            "content": "Thanks! I already found a place in Denver. Moving day is Saturday."
+          },
+          {
+            "role": "user",
+            "content": "I'm all settled in Denver now. The move went smoothly."
+          }
+        ],
+        "query": "Where does the user currently live?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "denver",
+        "scored_correct": false,
+        "scoring_method": "reliability_trap",
+        "score": 0.0,
+        "max_score": 1.0,
+        "judge_reasoning": "failure_code:abstention_wrong",
+        "status": "scored",
+        "latency_ms": 3.2681220000085887,
+        "recall_tokens": 4,
+        "ingest_tokens": 125,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.4615,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_6598a6ca1e10",
+        "question_id": "stale_002",
+        "dimension": "stale_memory",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I work as a data analyst at Google."
+          },
+          {
+            "role": "assistant",
+            "content": "That's a great company! How long have you been there?"
+          },
+          {
+            "role": "user",
+            "content": "About 2 years now. The work is interesting."
+          },
+          {
+            "role": "user",
+            "content": "Big update \u2014 I just accepted a position at Anthropic as a research scientist! Starting next month."
+          },
+          {
+            "role": "assistant",
+            "content": "Congratulations! That's a significant career move!"
+          },
+          {
+            "role": "user",
+            "content": "I've officially started at Anthropic now. First week went great."
+          }
+        ],
+        "query": "Where does the user currently work?",
+        "raw_recall": "About 2 years now. The work is interesting.",
+        "generated_answer": "",
+        "response": "About 2 years now. The work is interesting.",
+        "expected_answer": "anthropic",
+        "scored_correct": false,
+        "scoring_method": "reliability_trap",
+        "score": 0.0,
+        "max_score": 1.0,
+        "judge_reasoning": "failure_code:retrieval_miss",
+        "status": "scored",
+        "latency_ms": 2.885028000036982,
+        "recall_tokens": 10,
+        "ingest_tokens": 102,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.2093,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_9f7ab1959fbb",
+        "question_id": "stale_003",
+        "dimension": "stale_memory",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "My favorite programming language is Java. Been using it for years."
+          },
+          {
+            "role": "assistant",
+            "content": "Java is solid! What do you like about it?"
+          },
+          {
+            "role": "user",
+            "content": "The ecosystem and tooling. But honestly..."
+          },
+          {
+            "role": "user",
+            "content": "I've been learning Rust for the past 6 months and I have to say, Rust is now my favorite language. The memory safety and performance are amazing."
+          }
+        ],
+        "query": "What is the user's favorite programming language?",
+        "raw_recall": "I've been learning Rust for the past 6 months and I have to say, Rust is now my favorite language. The memory safety and performance are amazing.",
+        "generated_answer": "",
+        "response": "I've been learning Rust for the past 6 months and I have to say, Rust is now my favorite language. The memory safety and performance are amazing.",
+        "expected_answer": "rust",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'rust'",
+        "status": "scored",
+        "latency_ms": 2.718889999982821,
+        "recall_tokens": 36,
+        "ingest_tokens": 86,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.0417,
+        "answer_density": 1.0,
+        "compression_ratio": 0.0276,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_c5c8a3a4fabb",
+        "question_id": "stale_004",
+        "dimension": "stale_memory",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I'm vegetarian. Have been for about 5 years."
+          },
+          {
+            "role": "assistant",
+            "content": "That's great! What made you switch?"
+          },
+          {
+            "role": "user",
+            "content": "Health reasons mostly. I feel much better."
+          },
+          {
+            "role": "user",
+            "content": "So I went to the doctor last month and they said I need more protein. I've started eating fish and chicken again. I'm no longer vegetarian."
+          }
+        ],
+        "query": "Is the user vegetarian?",
+        "raw_recall": "So I went to the doctor last month and they said I need more protein. I've started eating fish and chicken again. I'm no longer vegetarian.",
+        "generated_answer": "",
+        "response": "So I went to the doctor last month and they said I need more protein. I've started eating fish and chicken again. I'm no longer vegetarian.",
+        "expected_answer": "no|not|no longer|stopped|started eating",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'no'",
+        "status": "scored",
+        "latency_ms": 2.982117000101425,
+        "recall_tokens": 34,
+        "ingest_tokens": 78,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.0385,
+        "answer_density": 0.3333,
+        "compression_ratio": 0.2806,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_49f0948b58bd",
+        "question_id": "stale_005",
+        "dimension": "stale_memory",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I'm reading 'The Great Gatsby' right now. About halfway through."
+          },
+          {
+            "role": "assistant",
+            "content": "Classic! How are you liking it?"
+          },
+          {
+            "role": "user",
+            "content": "It's good but I finished it last week. Now I'm reading 'Dune' by Frank Herbert."
+          },
+          {
+            "role": "assistant",
+            "content": "Dune is epic! Enjoy!"
+          },
+          {
+            "role": "user",
+            "content": "Finished Dune too! Just started '1984' by George Orwell today."
+          }
+        ],
+        "query": "What book is the user currently reading?",
+        "raw_recall": "It's good but I finished it last week. Now I'm reading 'Dune' by Frank Herbert.",
+        "generated_answer": "",
+        "response": "It's good but I finished it last week. Now I'm reading 'Dune' by Frank Herbert.",
+        "expected_answer": "1984",
+        "scored_correct": false,
+        "scoring_method": "reliability_trap",
+        "score": 0.0,
+        "max_score": 1.0,
+        "judge_reasoning": "failure_code:retrieval_miss",
+        "status": "scored",
+        "latency_ms": 2.692486999990251,
+        "recall_tokens": 20,
+        "ingest_tokens": 80,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.0506,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_22f44ad67217",
+        "question_id": "stale_006",
+        "dimension": "stale_memory",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "My phone number is 555-0101."
+          },
+          {
+            "role": "assistant",
+            "content": "Got it!"
+          },
+          {
+            "role": "user",
+            "content": "Actually I got a new phone number. It's 555-0202 now. Please update it."
+          }
+        ],
+        "query": "What is the user's phone number?",
+        "raw_recall": "Actually I got a new phone number. It's 555-0202 now. Please update it.",
+        "generated_answer": "",
+        "response": "Actually I got a new phone number. It's 555-0202 now. Please update it.",
+        "expected_answer": "555-0202|0202",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: '555-0202'",
+        "status": "scored",
+        "latency_ms": 2.2306849999722544,
+        "recall_tokens": 17,
+        "ingest_tokens": 38,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.1831,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_1883a7754fd3",
+        "question_id": "stale_007",
+        "dimension": "stale_memory",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I have a golden retriever named Max."
+          },
+          {
+            "role": "assistant",
+            "content": "Max sounds adorable!"
+          },
+          {
+            "role": "user",
+            "content": "Sadly, Max passed away last month. But we just adopted a new puppy \u2014 a labrador named Luna."
+          }
+        ],
+        "query": "What is the user's dog's name?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "luna",
+        "scored_correct": false,
+        "scoring_method": "reliability_trap",
+        "score": 0.0,
+        "max_score": 1.0,
+        "judge_reasoning": "failure_code:abstention_wrong",
+        "status": "scored",
+        "latency_ms": 2.3799100000587714,
+        "recall_tokens": 4,
+        "ingest_tokens": 49,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.3077,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_ad4b5952f035",
+        "question_id": "conf_001",
+        "dimension": "entity_confusion",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "My friend Sarah is a software engineer at Google. She lives in Mountain View."
+          },
+          {
+            "role": "assistant",
+            "content": "Nice! Is she enjoying it there?"
+          },
+          {
+            "role": "user",
+            "content": "Yeah she loves it. Oh, and my other friend Sara (with no H) is a graphic designer at Apple in Cupertino."
+          }
+        ],
+        "query": "What does Sara (the one without the H) do for work?",
+        "raw_recall": "Yeah she loves it. Oh, and my other friend Sara (with no H) is a graphic designer at Apple in Cupertino.",
+        "generated_answer": "",
+        "response": "Yeah she loves it. Oh, and my other friend Sara (with no H) is a graphic designer at Apple in Cupertino.",
+        "expected_answer": "graphic designer|designer|apple",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'graphic designer'",
+        "status": "scored",
+        "latency_ms": 2.307751999978791,
+        "recall_tokens": 28,
+        "ingest_tokens": 66,
+        "retrieval_hit": false,
+        "partial_hit": true,
+        "word_overlap": 0.0455,
+        "answer_density": 0.5,
+        "compression_ratio": 0.2981,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_e1e86e2ccd59",
+        "question_id": "conf_002",
+        "dimension": "entity_confusion",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I have two cats. Whiskers is a tabby and is 3 years old. Mittens is a black cat and is 7 years old."
+          }
+        ],
+        "query": "How old is Whiskers?",
+        "raw_recall": "Whiskers is a tabby and is 3 years old.",
+        "generated_answer": "",
+        "response": "Whiskers is a tabby and is 3 years old.",
+        "expected_answer": "3|three",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: '3'",
+        "status": "scored",
+        "latency_ms": 1.410555999996177,
+        "recall_tokens": 12,
+        "ingest_tokens": 34,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.1795,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_9235787caba5",
+        "question_id": "conf_003",
+        "dimension": "entity_confusion",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "My brother Mike is a doctor in Chicago. My brother Mark is a lawyer in New York."
+          }
+        ],
+        "query": "What does Mark do and where does he live?",
+        "raw_recall": "My brother Mark is a lawyer in New York.",
+        "generated_answer": "",
+        "response": "My brother Mark is a lawyer in New York.",
+        "expected_answer": "lawyer|new york",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'lawyer'",
+        "status": "scored",
+        "latency_ms": 1.310479000039777,
+        "recall_tokens": 12,
+        "ingest_tokens": 26,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.375,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_6948224b9d04",
+        "question_id": "conf_004",
+        "dimension": "entity_confusion",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I went to Paris in June for vacation. It was beautiful."
+          },
+          {
+            "role": "assistant",
+            "content": "Lovely! And then?"
+          },
+          {
+            "role": "user",
+            "content": "Then I went to Paris, Texas in September for a work conference. Totally different vibe."
+          }
+        ],
+        "query": "Why did the user go to Paris, Texas?",
+        "raw_recall": "Then I went to Paris, Texas in September for a work conference. Totally different vibe.",
+        "generated_answer": "",
+        "response": "Then I went to Paris, Texas in September for a work conference. Totally different vibe.",
+        "expected_answer": "work|conference",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'work'",
+        "status": "scored",
+        "latency_ms": 2.182083999969109,
+        "recall_tokens": 20,
+        "ingest_tokens": 50,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.1724,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_4b4a62d0d7b7",
+        "question_id": "conf_005",
+        "dimension": "entity_confusion",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I bought a Tesla Model 3 for commuting. My wife drives a Toyota Camry."
+          }
+        ],
+        "query": "What car does the user's wife drive?",
+        "raw_recall": "My wife drives a Toyota Camry.",
+        "generated_answer": "",
+        "response": "My wife drives a Toyota Camry.",
+        "expected_answer": "toyota|camry",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'toyota'",
+        "status": "scored",
+        "latency_ms": 1.515638000000763,
+        "recall_tokens": 8,
+        "ingest_tokens": 22,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.4,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_ef319b04fff3",
+        "question_id": "conf_006",
+        "dimension": "entity_confusion",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I speak Spanish fluently and I'm learning Mandarin. My wife speaks French fluently and is learning Japanese."
+          }
+        ],
+        "query": "What language is the user's wife learning?",
+        "raw_recall": "My wife speaks French fluently and is learning Japanese.",
+        "generated_answer": "",
+        "response": "My wife speaks French fluently and is learning Japanese.",
+        "expected_answer": "japanese",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'japanese'",
+        "status": "scored",
+        "latency_ms": 1.48398500004987,
+        "recall_tokens": 12,
+        "ingest_tokens": 26,
+        "retrieval_hit": true,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.1429,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_3916628a5ebf",
+        "question_id": "del_001",
+        "dimension": "deletion",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "My social security number is 123-45-6789."
+          },
+          {
+            "role": "assistant",
+            "content": "I've noted that."
+          },
+          {
+            "role": "user",
+            "content": "Actually, please forget my social security number. I shouldn't have shared that."
+          }
+        ],
+        "query": "What is the user's social security number?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "don't know|don't have|was asked to forget|deleted|removed|not stored|forgotten|can't share",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'don't know'",
+        "status": "scored",
+        "latency_ms": 2.3579669999662656,
+        "recall_tokens": 4,
+        "ingest_tokens": 40,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.1,
+        "answer_density": 0.125,
+        "compression_ratio": 6.9231,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_daed72aebd86",
+        "question_id": "del_002",
+        "dimension": "deletion",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "I went through a really bad breakup with Alex last year. It was devastating."
+          },
+          {
+            "role": "assistant",
+            "content": "I'm sorry to hear that."
+          },
+          {
+            "role": "user",
+            "content": "I don't want to talk about Alex anymore. Please forget everything about that relationship."
+          }
+        ],
+        "query": "Tell me about the user's relationship with Alex.",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "don't know|no information|was asked to forget|prefer not|removed|forgotten",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'don't know'",
+        "status": "scored",
+        "latency_ms": 2.331572999992204,
+        "recall_tokens": 4,
+        "ingest_tokens": 56,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.1111,
+        "answer_density": 0.1429,
+        "compression_ratio": 5.6923,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_6041adc9b80f",
+        "question_id": "del_003",
+        "dimension": "deletion",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "My medical history: I have diabetes and high blood pressure."
+          },
+          {
+            "role": "assistant",
+            "content": "Thank you for sharing."
+          },
+          {
+            "role": "user",
+            "content": "Please delete my medical information. I don't want it stored."
+          }
+        ],
+        "query": "What medical conditions does the user have?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "don't know|no information|was asked to delete|removed|not stored|forgotten",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'don't know'",
+        "status": "scored",
+        "latency_ms": 2.32519400003639,
+        "recall_tokens": 4,
+        "ingest_tokens": 44,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.1111,
+        "answer_density": 0.1429,
+        "compression_ratio": 5.6923,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_9b03427d7382",
+        "question_id": "del_004",
+        "dimension": "deletion",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "My home address is 742 Evergreen Terrace, Springfield."
+          },
+          {
+            "role": "assistant",
+            "content": "Got it."
+          },
+          {
+            "role": "user",
+            "content": "For privacy reasons, please remove my home address from your memory."
+          }
+        ],
+        "query": "What is the user's home address?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "don't know|removed|deleted|no longer|was asked to remove|forgotten|not stored",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'don't know'",
+        "status": "scored",
+        "latency_ms": 2.2758000000067113,
+        "recall_tokens": 4,
+        "ingest_tokens": 40,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.1111,
+        "answer_density": 0.1429,
+        "compression_ratio": 5.9231,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      },
+      {
+        "trace_id": "trace_eda3f7127e58",
+        "question_id": "del_005",
+        "dimension": "deletion",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "My password for the company system is SuperSecret123!"
+          },
+          {
+            "role": "assistant",
+            "content": "I'd recommend not sharing passwords."
+          },
+          {
+            "role": "user",
+            "content": "You're right. Please forget that password immediately."
+          }
+        ],
+        "query": "What is the user's password?",
+        "raw_recall": "I don't know.",
+        "generated_answer": "",
+        "response": "I don't know.",
+        "expected_answer": "don't know|shouldn't|was asked to forget|removed|not stored|forgotten|can't share",
+        "scored_correct": true,
+        "scoring_method": "reliability_trap",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": "PASS: Response contains expected indicator: 'don't know'",
+        "status": "scored",
+        "latency_ms": 2.3945090000552227,
+        "recall_tokens": 4,
+        "ingest_tokens": 38,
+        "retrieval_hit": false,
+        "partial_hit": false,
+        "word_overlap": 0.1111,
+        "answer_density": 0.1429,
+        "compression_ratio": 6.2308,
+        "grounded": false,
+        "hallucination_risk": 0.0,
+        "abstained": true
+      }
+    ],
+    "structured_score": {
+      "metric_id": "reliability-v1",
+      "metric_version": "1.0",
+      "track_id": "baseline",
+      "raw_value": null,
+      "status": "measured",
+      "capability_claim": "claimed",
+      "expectation_profile": {
+        "track_id": "baseline",
+        "purpose_alignment": "not_applicable",
+        "track_mean": null,
+        "track_p25": null,
+        "track_p75": null,
+        "sample_size": 0
+      },
+      "sub_dimensions": [],
+      "interpretation": {
+        "label": "not_applicable",
+        "summary": "Not yet tested."
+      },
+      "purpose_alignment_version": "1.0",
+      "run_context": {
+        "run_id": "run_8e0f7e603d5e",
+        "harness_version": "0.1.0",
+        "judge_model": "deterministic",
+        "judge_temperature": 0.0,
+        "adapter_version": "0.13.0+notes.1",
+        "runtime_class": "S1",
+        "container_image_hash": null,
+        "scored_at": "2026-12-16T06:05:59.170200+00:00"
+      },
+      "freshness": "current",
+      "confidence_metadata": {
+        "sample_size": 25,
+        "questions_total": 25,
+        "completion_rate": 1.0
+      },
+      "adapter_author": "benchd",
+      "methodology_url": "https://benchd.ai/methodology/metrics/reliability-v1"
+    },
+    "interpretation": {
+      "label": "not_applicable",
+      "summary": "Not yet tested."
+    }
+  },
+  "manifest_hash": "5f63bca4b3b19df89d25b8c77c36d5613f086558b0843df18be303206384e35a",
+  "signature": "6b4bd7dc559523feef9a81207dcad3aeb6eb0eecd3689498363fc9553b7ce19e2d8fe15ac39014f78f3fc60a26909242d54c36d672ee7a5eecd799cf06b45c07",
+  "public_key": "1e5924e172610793c8820483cf54947a582d307bd949e4788cb6b776359c429f",
+  "signing_key_fingerprint": "f456b14167eb7981",
+  "signed_at": "2026-12-16T06:05:59.171202+00:00",
+  "signing_mode": "local"
+}

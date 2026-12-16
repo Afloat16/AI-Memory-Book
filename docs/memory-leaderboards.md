@@ -1,6 +1,14 @@
 # External memory evaluations and leaderboard submissions
 
-## Latest audited retrieval results — 14 December 2026
+## Public retrieval experiments and submissions — 16 December 2026
+
+[Round 13](../benchmarks/reports/round13-20261216/README.md) compares the
+new opt-in snapshot with ordinary recall on ADEBench and reports separate
+model-free Bench’d, LMEB and ATM-Bench experiments. The [status review](../benchmarks/reports/round13-20261216/STATUS.zh-CN.md)
+counts independent projects separately from configurations, reference methods
+and pending listings. No organizer-confirmed rank is claimed.
+
+## Audited retrieval results — 14 December 2026
 
 The [current campaign report](../benchmarks/reports/round9-20261214/README.md)
 retains development attempts, frozen source identities, complete hosted
