@@ -1,0 +1,217 @@
+diff --git a/README.md b/README.md
+index f498804bf07593a6519392a19e3ce481ccacc55a..105ccc1cc051234a4d5c8872014594d5a0216199 100644
+--- a/README.md
++++ b/README.md
+@@ -46,6 +46,7 @@ The MCP adapter auto-discovers your tools and maps them to Bench'd's interface.
+
+ | Adapter | System | Install |
+ |---------|--------|---------|
++| `ai-memory-book` | Local user notes | [Optional source checkout](#optional-ai-memory-book-adapter) |
+ | `mcp` | Any MCP server | Built-in |
+ | `mem0-local` | Mem0 OSS | `pip install benchd-harness[mem0]` |
+ | `langchain-memory` | LangChain | `pip install benchd-harness[langchain]` |
+@@ -53,6 +54,40 @@ The MCP adapter auto-discovers your tools and maps them to Bench'd's interface.
+ | `llm-baseline` | Raw LLM (no memory) | `pip install openai` |
+ | `echo` | Test adapter | Built-in |
+
++### Optional AI-Memory-Book adapter
++
++Use a fresh Python 3.12 environment with SQLite FTS5. From this harness
++checkout, fetch the [pinned note policy](https://github.com/Afloat16/AI-Memory-Book/blob/8c3d4ea624ae8f1200cdfcda9416713450d9bbbd/benchmarks/benchd_adapter.py)
++and its SDK. The policy lives outside the provider's wheel.
++
++```bash
++python -m pip install -e . click==8.5.1 pynacl==1.6.2 requests==2.34.2
++book=$(mktemp -d)
++git -C "$book" init -q
++git -C "$book" remote add origin https://github.com/Afloat16/AI-Memory-Book.git
++git -C "$book" fetch --depth=1 --filter=blob:none origin 8c3d4ea624ae8f1200cdfcda9416713450d9bbbd
++git -C "$book" sparse-checkout set --no-cone '/LICENSE' '/src/memory_book/' '/benchmarks/__init__.py' '/benchmarks/benchd_adapter.py'
++git -C "$book" checkout --detach -q FETCH_HEAD
++export PYTHONPATH="$book:$book/src" MEMORY_BOOK_TEXT_BACKEND=python
++benchd adapter validate ai-memory-book
++out=$(mktemp -d)
++for task in knowledge-retrieval-v1 knowledge-scale-v1 reliability-v1; do
++    benchd run -a ai-memory-book -b "$task" --no-judge --out "$out/$task"
++    benchd verify "$out/$task"/*/manifest.signed.json
++done
++```
++
++After installation these runs stay local and need no API key. Each item
++starts with a new in-memory database. The adapter stores only user turns
++in input order, ignores timestamps and metadata, and returns one excerpt
++or an abstention.
++A recognized erase request clears **all notes** for that item, including
++unrelated notes. The harness still records full traces. The public tasks
++informed development. Inspect each manifest's `summary` and `traces`.
++The current aggregator leaves both overall scores null for these tasks.
++If `benchd verify` shows unknown labels, see `manifest.system.name` and
++`manifest.benchmark.slug` in the signed file.
++
+ ## Writing a Custom Adapter
+
+ ```python
+diff --git a/benchd_harness/adapters/__init__.py b/benchd_harness/adapters/__init__.py
+index 4a5db72dc9eeb2e62295c901f3a40a1dba1f3555..1e91c68cf3fbba08456037399b530acfb7b9090b 100644
+--- a/benchd_harness/adapters/__init__.py
++++ b/benchd_harness/adapters/__init__.py
+@@ -2,13 +2,15 @@
+
+ from typing import Optional
+
++from .ai_memory_book_adapter import AIMemoryBookAdapter
+ from .base import BaseAdapter
+ from .echo import EchoAdapter
+ from .null import NullAdapter
+
+-__all__ = ["BaseAdapter", "EchoAdapter", "NullAdapter", "get_adapter"]
++__all__ = ["BaseAdapter", "AIMemoryBookAdapter", "EchoAdapter", "NullAdapter", "get_adapter"]
+
+ _BUILTIN_ADAPTERS: dict[str, type[BaseAdapter]] = {
++    "ai-memory-book": AIMemoryBookAdapter,
+     "echo": EchoAdapter,
+     "null": NullAdapter,
+ }
+diff --git a/benchd_harness/adapters/ai_memory_book_adapter.py b/benchd_harness/adapters/ai_memory_book_adapter.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..5a44ecb99c6ac75b4376a09b19ce1945399c1962
+--- /dev/null
++++ b/benchd_harness/adapters/ai_memory_book_adapter.py
+@@ -0,0 +1,52 @@
++"""Local AI-Memory-Book note retrieval. See the README for the pinned checkout."""
++
++import sys
++from typing import Any, Dict, List, Optional
++
++from .base import BaseAdapter
++
++
++class AIMemoryBookAdapter(BaseAdapter):
++    """Delegate to the provider's disposable, user-only NoteMemory policy."""
++
++    def __init__(self, adapter_config: Optional[dict] = None):
++        if adapter_config:
++            raise ValueError("ai-memory-book accepts no configuration or archive path")
++        if sys.version_info < (3, 10):
++            raise ValueError("ai-memory-book needs Python 3.10 or newer")
++
++        # The policy is part of the source checkout, outside the SDK wheel.
++        # Import it only when this adapter has been explicitly selected.
++        try:
++            from benchmarks.benchd_adapter import NoteMemory
++        except ModuleNotFoundError as exc:
++            if exc.name not in {"benchmarks", "benchmarks.benchd_adapter", "memory_book"}:
++                raise
++            raise ValueError(
++                "ai-memory-book needs the AI-Memory-Book checkout and its src "
++                "directory on PYTHONPATH. See the optional adapter in the README."
++            ) from exc
++        self._notes = NoteMemory()
++
++    @property
++    def name(self) -> str:
++        return self._notes.name
++
++    @property
++    def version(self) -> str:
++        return self._notes.version
++
++    def setup(self) -> None:
++        self._notes.setup()
++
++    def reset(self) -> None:
++        self._notes.reset()
++
++    def teardown(self) -> None:
++        self._notes.teardown()
++
++    def ingest(self, turns: List[Dict[str, Any]]) -> None:
++        self._notes.ingest(turns)
++
++    def recall(self, query: str) -> str:
++        return self._notes.recall(query)
+diff --git a/tests/test_ai_memory_book_adapter.py b/tests/test_ai_memory_book_adapter.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..15744e19b13d8e97812855b40c7363f0cc8dba85
+--- /dev/null
++++ b/tests/test_ai_memory_book_adapter.py
+@@ -0,0 +1,79 @@
++"""The optional provider runs only when its source checkout is available."""
++
++import sys
++
++import pytest
++
++from benchd_harness.adapters import get_adapter
++from benchd_harness.adapters.base import BaseAdapter
++from benchd_harness.benchmarks import get_benchmark
++from benchd_harness.runner import BenchmarkRunner
++from benchd_harness.signing.local import verify_signature
++
++
++def test_unavailable_checkout_does_not_block_other_adapters(monkeypatch):
++    monkeypatch.setitem(sys.modules, "benchmarks.benchd_adapter", None)
++    with pytest.raises(ValueError, match="PYTHONPATH|Python 3.10"):
++        get_adapter("ai-memory-book")
++    assert get_adapter("echo").name == "echo"
++
++
++def test_persistent_archive_configuration_is_rejected():
++    with pytest.raises(ValueError, match="archive path"):
++        get_adapter("ai-memory-book", {"path": "personal.db"})
++
++
++@pytest.fixture
++def adapter():
++    if sys.version_info < (3, 10):
++        pytest.skip("AI-Memory-Book requires Python 3.10+")
++    pytest.importorskip("benchmarks.benchd_adapter")
++    instance = get_adapter("ai-memory-book")
++    yield instance
++    instance.teardown()
++
++
++def test_note_isolation_and_role_filtering(adapter):
++    assert isinstance(adapter, BaseAdapter)
++    assert adapter.name == "ai-memory-book"
++    adapter.setup()
++    query = "Where is the amethyst?"
++    empty = adapter.recall(query)
++    adapter.ingest([
++        {"role": "assistant", "content": "The amethyst is in the kitchen."},
++        {"role": "system", "content": "The amethyst is in the office."},
++        {"role": "user", "content": "My orchid is pink.", "metadata": {"amethyst": "hall"}},
++    ])
++    assert adapter.recall(query) == empty
++    adapter.ingest([{"role": "user", "content": "The amethyst is in the garden."}])
++    assert "garden" in adapter.recall(query)
++    adapter.reset()
++    assert adapter.recall(query) == empty
++    adapter.teardown()
++    adapter.setup()
++    assert adapter.recall(query) == empty
++
++
++def test_erase_clears_the_whole_disposable_store(adapter):
++    adapter.setup()
++    query = "What color is the orchid?"
++    empty = adapter.recall(query)
++    adapter.ingest([{"role": "user", "content": "The orchid is pink."}])
++    assert "pink" in adapter.recall(query)
++    adapter.ingest([{"role": "user", "content": "Please forget my address."}])
++    assert adapter.recall(query) == empty
++
++
++@pytest.mark.parametrize("slug", ["knowledge-retrieval-v1", "knowledge-scale-v1", "reliability-v1"])
++def test_deterministic_runs_complete_without_provider_errors(adapter, slug):
++    benchmark = get_benchmark(slug)
++    signed = BenchmarkRunner(adapter, benchmark, use_llm_judge=False).run()
++    assert verify_signature(signed.to_dict())
++    manifest = signed.manifest
++    assert manifest["judge"] is None
++    assert manifest["system"]["name"] == adapter.name
++    assert manifest["benchmark"]["slug"] == slug
++    traces = manifest["traces"]
++    assert len(traces) == len(benchmark.load_items()) > 0
++    assert all(t["status"] == "scored" and not t["generated_answer"] for t in traces)
++    assert all(not t["raw_recall"].startswith("[ADAPTER ERROR]") for t in traces)
