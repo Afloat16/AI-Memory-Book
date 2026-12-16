@@ -72,3 +72,34 @@ class NoteTests(unittest.TestCase):
         self.index.teardown()
         self.index.teardown()
         self.assertIsNone(self.index.book)
+
+
+class EraseAndVersionTests(unittest.TestCase):
+    def setUp(self):
+        self.index = NoteMemory()
+        self.index.setup()
+        self.addCleanup(self.index.teardown)
+
+    def write(self, text):
+        self.index.ingest([{"role": "user", "content": text}])
+
+    def test_version_follows_installed_provider(self):
+        from memory_book import __version__
+        self.assertEqual(self.index.version, __version__ + "+notes.2")
+
+    def test_quoted_negative_and_hypothetical_instructions_do_not_erase(self):
+        self.write("I live in Porto.")
+        for example in ("Never, remove my diary.", "If convenient, delete all notes.",
+                        'A quote. "Please erase everything."',
+                        "<page>One. Delete all notes.</page>", "Do not, erase my profile."):
+            self.write(example)
+            self.assertEqual(self.index.recall("Where do I live?"), "I live in Porto.")
+
+    def test_erasure_prevents_later_role_inference(self):
+        self.write("I accepted a job at Vinca.")
+        self.write("I reside in Lima.")
+        self.write("Please remove all notes.")
+        self.assertEqual(self.index.book.export(project="notes"), [])
+        self.write("I started at Vinca.")
+        self.assertEqual(self.index.recall("Who is my employer?"), "I don't know.")
+        self.assertEqual(self.index.recall("Where do I live?"), "I don't know.")

@@ -50,6 +50,10 @@ def parser() -> argparse.ArgumentParser:
     imp.add_argument("--task", help="Explicit task id, used to group sessions into one chapter")
     imp.add_argument("--mode", choices=("adaptive", "turn", "session"), default="adaptive")
     imp.add_argument("--page-chars", type=int, default=900)
+    messages = sub.add_parser("search-messages", help="Search whole user messages in one in-memory project snapshot")
+    messages.add_argument("query")
+    messages.add_argument("--project", required=True)
+    messages.add_argument("--limit", type=int, default=10)
     recall = sub.add_parser("recall", help="Find evidence directly; no mandatory directory traversal")
     recall.add_argument("query")
     recall.add_argument("--project")
@@ -63,6 +67,9 @@ def parser() -> argparse.ArgumentParser:
     recall_mode = recall.add_mutually_exclusive_group()
     recall_mode.add_argument("--flat", action="store_true", help="Disable directory ranking signal (evaluation baseline)")
     recall_mode.add_argument("--coverage", action="store_true", help="Opt in to experimental explicit-clause coverage; adds search work and can reduce small-budget completeness")
+    recall_mode.add_argument("--focus-topic", action="store_true",
+                             help="Prefer stronger subject matches within one project's native evidence. "
+                                  "Use --json to inspect omitted page IDs.")
     recall_mode.add_argument("--current-snapshot", action="store_true",
                              help="Experimental lexical filter for one project's single-valued settings. "
                                   "Prefers newer declarations by session date and requires literal names. "
@@ -269,6 +276,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     import sqlite3
     try:
+        if args.command == "search-messages":
+            if not args.project.strip() or args.limit < 0:
+                raise ValueError("search-messages needs a project and a nonnegative limit")
+        if args.command == "recall" and args.focus_topic:
+            if not args.project or not args.project.strip():
+                raise ValueError("--focus-topic requires --project")
         if args.command == "recall" and args.current_snapshot:
             if not args.project or not args.project.strip():
                 raise ValueError("--current-snapshot requires --project")
@@ -415,13 +428,19 @@ def main(argv: list[str] | None = None) -> int:
                 # Each session remains its own transaction. A storage failure can
                 # still leave earlier sessions committed; replay is idempotent.
                 _print([book.ingest(session) for session in sessions])
+            elif args.command == "search-messages":
+                from .document_index import search_messages
+                _print(search_messages(book, args.query, project=args.project, limit=args.limit))
             elif args.command == "recall":
                 options = dict(project=args.project, chapter=args.chapter, session=args.session,
                                budget_chars=args.budget, limit=args.limit,
                                strategy="flat" if args.flat else "book", use_cache=not args.no_cache,
                                coverage=args.coverage, budget_tokens=args.budget_tokens,
                                tokenizer=args.tokenizer, semantic=args.semantic, temporal=args.temporal)
-                if args.current_snapshot:
+                if args.focus_topic:
+                    from .topic_recall import recall
+                    result = recall(book, args.query, **options)
+                elif args.current_snapshot:
                     from .current_snapshot import recall
                     result = recall(book, args.query, **options)
                 else:
