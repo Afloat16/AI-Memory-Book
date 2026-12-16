@@ -126,7 +126,7 @@ class AMLAdapter:
     """
 
     def __init__(self, db_path: str | Path, *, budget_chars: int = 100_000, page_chars: int = 900,
-                 packing: str = "native"):
+                 packing: str = "native", distinct_evidence: bool = False):
         if str(db_path) == ":memory:":
             raise ValueError("AML requires a persistent database path")
         if isinstance(budget_chars, bool) or not isinstance(budget_chars, int) or not 256 <= budget_chars <= 100_000:
@@ -139,6 +139,9 @@ class AMLAdapter:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.ledger_path = self.path.with_name(self.path.name + ".aml-state.sqlite3")
         self.budget_chars, self.page_chars = budget_chars, page_chars
+        if not isinstance(distinct_evidence, bool):
+            raise ValueError("distinct_evidence must be boolean")
+        self.distinct_evidence = distinct_evidence
         self.packing = packing
         with self._book():
             pass
@@ -236,7 +239,9 @@ class AMLAdapter:
             project = user["project_id"]
             with self._book() as book:
                 limit = min(request["top_k"], 50)
-                options = dict(project=project, limit=limit, budget_chars=self.budget_chars,
+                # Overfetch only within the existing page and character caps.
+                candidates = min(50, 3 * limit) if self.distinct_evidence else limit
+                options = dict(project=project, limit=candidates, budget_chars=self.budget_chars,
                                temporal="relevance", use_cache=False)
                 if self.packing in ("complete_turn", "complete_turn_fast"):
                     if self.packing == "complete_turn_fast":
@@ -244,22 +249,38 @@ class AMLAdapter:
                     else:
                         from .evidence_pack import recall as recall_complete_turns
                     recalled = recall_complete_turns(book, request["query"],
-                                                     candidate_limit=max(20, limit), **options)
+                                                     candidate_limit=max(20, candidates), **options)
                 else:
                     recalled = book.recall(request["query"], **options)
-            data = []
-            for result in recalled["results"]:
-                refs = result["source_refs"]
+            hits = recalled["results"]
+            if not hits:
+                return {"data": []}
+            # Validate every candidate, including pages that may be dropped.
+            for hit in hits:
+                refs = hit["source_refs"]
                 if not refs or any(ref["project"] != project for ref in refs):
                     raise RuntimeError("MemoryBook returned evidence outside its requested scope")
-                item = {"id": result["id"], "content": result["text"]}
-                # Missing source time stays missing; the core's ingestion time
-                # must not be represented as the time of the original event.
-                known = ledger.execute("SELECT source_created_at FROM requests WHERE user_id=? AND memory_session_id=?",
-                                       (request["user_id"], refs[0]["session_id"])).fetchone()
-                if known is not None and known["source_created_at"] is not None:
-                    item["created_at"] = known["source_created_at"]
+            sessions = list(dict.fromkeys(hit["source_refs"][0]["session_id"] for hit in hits))
+            placeholders = ",".join("?" for _ in sessions)
+            timestamps = dict(ledger.execute(
+                "SELECT memory_session_id, source_created_at FROM requests "
+                f"WHERE user_id=? AND memory_session_id IN ({placeholders})",
+                (request["user_id"], *sessions)))
+            data = []
+            seen = set()
+            for hit in hits:
+                stamp = timestamps.get(hit["source_refs"][0]["session_id"])
+                if self.distinct_evidence:
+                    identity = (hit["text"], stamp)
+                    if identity in seen:
+                        continue
+                    seen.add(identity)
+                item = {"id": hit["id"], "content": hit["text"]}
+                if stamp is not None:
+                    item["created_at"] = stamp
                 data.append(item)
+                if len(data) == limit:
+                    break
             return {"data": data}
         finally:
             ledger.close()
@@ -299,7 +320,7 @@ class _AMLServer(ThreadingHTTPServer):
 def make_server(db_path: str | Path, host: str = "127.0.0.1", port: int = 8000, *,
                 api_key: str | None = None, allow_unauthenticated_smoke: bool = False,
                 budget_chars: int = 100_000, page_chars: int = 900,
-                packing: str = "native") -> ThreadingHTTPServer:
+                packing: str = "native", distinct_evidence: bool = False) -> ThreadingHTTPServer:
     """Create an unstarted server. Terminate HTTPS and rate limits at a proxy.
 
     Unauthenticated operation is explicitly limited to local smoke tests.
@@ -313,7 +334,8 @@ def make_server(db_path: str | Path, host: str = "127.0.0.1", port: int = 8000, 
         raise ValueError("set an API key; unauthenticated smoke is allowed only on loopback")
     if isinstance(port, bool) or not isinstance(port, int) or not 0 <= port <= 65535:
         raise ValueError("port must be an integer between 0 and 65535")
-    adapter = AMLAdapter(db_path, budget_chars=budget_chars, page_chars=page_chars, packing=packing)
+    adapter = AMLAdapter(db_path, budget_chars=budget_chars, page_chars=page_chars, packing=packing,
+                         distinct_evidence=distinct_evidence)
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "MemoryBookAML"
@@ -425,11 +447,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--page-chars", type=int, default=900)
     parser.add_argument("--packing", choices=("native", "complete_turn", "complete_turn_fast"), default="native",
                         help="native recall (default), frozen complete-turn packing, or its opt-in equivalent execution optimization")
+    parser.add_argument("--distinct-evidence", action="store_true",
+                        help="keep the first occurrence of identical text at the same source time")
     args = parser.parse_args(argv)
     try:
         server = make_server(args.db, args.host, args.port, api_key=os.environ.get(args.api_key_env),
                              allow_unauthenticated_smoke=args.allow_unauthenticated_smoke,
-                             budget_chars=args.budget_chars, page_chars=args.page_chars, packing=args.packing)
+                             budget_chars=args.budget_chars, page_chars=args.page_chars, packing=args.packing,
+                             distinct_evidence=args.distinct_evidence)
     except ValueError as exc:
         parser.error(str(exc))
     print(f"AI-Memory-Book AML adapter listening on {args.host}:{server.server_port}", flush=True)

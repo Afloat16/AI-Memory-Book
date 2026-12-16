@@ -182,6 +182,40 @@ class AMLAdapterTests(unittest.TestCase):
             self.assertEqual(packed.search(query(user="unknown")), {"data": []})
             self.assertEqual(fast.search(query(user="unknown")), {"data": []})
 
+    def test_distinct_evidence_fills_slots_without_erasing_history(self):
+        for i in range(5):
+            body = "Violet bicycle at the depot." if i != 1 else "Violet delivery is by rail."
+            self.adapter.add(request(request_id=str(i), session=str(i), content=body))
+        self.adapter.add(request(user="Alice", content="Violet private reference."))
+        for mode in ("native", "complete_turn", "complete_turn_fast"):
+            with self.subTest(mode=mode):
+                adapter = AMLAdapter(self.path, packing=mode, distinct_evidence=True)
+                hits = adapter.search(query(text="violet", top_k=2))["data"]
+                self.assertEqual(len(hits), 2)
+                self.assertTrue(any("bicycle" in hit["content"] for hit in hits))
+                self.assertTrue(any("rail" in hit["content"] for hit in hits))
+                self.assertTrue(all("created_at" not in hit for hit in hits))
+                self.assertEqual(len(adapter.search(query(text="violet", top_k=1))["data"]), 1)
+        self.assertEqual(len(self.adapter.search(query(text="violet"))["data"]), 5)
+
+    def test_batch_timestamps_are_scoped_and_preserve_dated_repeats(self):
+        for i, stamp in enumerate((None, 1000, 2000)):
+            self.adapter.add(request(request_id=str(i), timestamp=stamp))
+        adapter = AMLAdapter(self.path, distinct_evidence=True)
+        statements = []
+        original = adapter._ledger
+
+        def traced():
+            db = original()
+            db.set_trace_callback(statements.append)
+            return db
+
+        with mock.patch.object(adapter, "_ledger", traced):
+            hits = adapter.search(query())["data"]
+        self.assertCountEqual([hit.get("created_at") for hit in hits],
+                              [None, "1970-01-01T00:00:01.000Z", "1970-01-01T00:00:02.000Z"])
+        self.assertEqual(sum("FROM requests" in sql for sql in statements), 1)
+
     def test_unknown_packing_mode_does_not_silently_change_retrieval(self):
         with self.assertRaisesRegex(ValueError, "packing"):
             AMLAdapter(self.path, packing="complete-turn")
