@@ -10,6 +10,11 @@
 
 **[v0.13.0 已正式发布](https://github.com/Afloat16/AI-Memory-Book/releases/tag/v0.13.0)。** 独立审计的长期回放达到 **788 个项目、100,000 页**。七个检查点上，v0.13 均找全 **56/56 个可回答 recall 案例**，v0.12 基线为 **48/56**。目录导航的合并样本 p50 在 14 个已测查询／阶段组中均更低；召回同时存在改善与变慢项。发布版本也已通过其最终源码 CI、原生构建／验证矩阵及真实公开 URL 安装。[结果与边界](docs/current-results.md) · [v0.13 发布证明](benchmarks/reports/v0.13-publication/README.md)
 
+**开发分支新增可选的当前设置检索。** 对同一项目、同一字段只保留较新的声明时，可使用
+`memory-book recall "Which channel does Relay use?" --project operations --current-snapshot --json`。
+它只筛选已召回的证据，保留原文引用，不改写归档。适合英文短声明。写入时间可能晚于事件发生时间，别名和历史问答也可能被过滤。
+[实测与复现](benchmarks/reports/round13-20261216/README.md) · [榜单核查](benchmarks/reports/round13-20261216/STATUS.zh-CN.md)
+
 ## 当前版本一览
 
 | 找回完整证据 | 目录契约检查 | 当前声明诊断 | 独立边界控制 |

@@ -10,6 +10,12 @@ Preserve conversations as project books, task chapters, question sections and or
 
 [简体中文](README.zh-CN.md) · [Results](#evidence-coverage) · [Performance](#performance) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Documentation](#documentation)
 
+**New on the development branch.** For short English settings with a single
+current value, try `memory-book recall "Which channel does Relay use?" --project operations --current-snapshot --json`.
+It filters retrieved excerpts by name and session date and keeps links to the original text.
+Use ordinary recall for history or aliases. Session dates may reflect when the entry
+was written. [Public comparisons and limitations](benchmarks/reports/round13-20261216/README.md)
+
 ## At a glance
 
 | Complete evidence | Directory contracts | Current-declaration diagnosis | Targeted safeguards |
