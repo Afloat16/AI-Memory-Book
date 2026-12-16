@@ -57,3 +57,44 @@ class CurrentEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.index.decision("dispatch", "  ")
         self.assertIn("green", self.index.search("dispatch", "rule")[0])
+
+    def _competing_notes(self):
+        for key, text in [
+            ("first.md", "winter quartz delivery schedule quartz quartz quartz"),
+            ("second.md", "winter quartz delivery schedule: collect at noon"),
+        ]:
+            (self.root / key).write_text(text, encoding="utf8")
+            self.index.sync_note(key)
+        query = "winter quartz delivery schedule"
+        ranked = self.index.search(query, "note", limit=2)[1]
+        self.assertEqual(len(ranked), 2)
+        return query, ranked[0], ranked[1]
+
+    def test_invalidated_top_note_does_not_starve_next_valid_note(self):
+        query, first, second = self._competing_notes()
+        (self.root / first[0]).write_text("A changed unsynced source.", encoding="utf8")
+        self.assertEqual(self.index.search(query, "note")[1], [second])
+        (self.root / second[0]).unlink()
+        self.assertEqual(self.index.search(query, "note"), ("", []))
+
+    def test_invalid_utf8_is_not_evidence(self):
+        query, first, second = self._competing_notes()
+        (self.root / first[0]).write_bytes(b"\xff")
+        self.assertEqual(self.index.search(query, "note")[1], [second])
+
+    def test_symlink_after_sync_is_not_evidence(self):
+        query, first, second = self._competing_notes()
+        original = self.root / first[0]
+        original.unlink()
+        try:
+            original.symlink_to(self.root / second[0])
+        except (OSError, NotImplementedError) as error:
+            self.skipTest(f"symlink unavailable on this host: {error}")
+        self.assertEqual(self.index.search(query, "note")[1], [second])
+
+    def test_healthy_first_page_does_not_overfetch(self):
+        from unittest.mock import patch
+        query, first, _ = self._competing_notes()
+        with patch.object(self.index.book, "recall", wraps=self.index.book.recall) as spy:
+            self.assertEqual(self.index.search(query, "note")[1], [first])
+            self.assertEqual(spy.call_count, 1)
