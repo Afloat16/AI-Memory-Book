@@ -16,6 +16,8 @@ It filters retrieved excerpts by name and session date and keeps links to the or
 Use ordinary recall for history or aliases. Session dates may reflect when the entry
 was written. [Public comparisons and limitations](benchmarks/reports/round13-20261216/README.md)
 
+For explicit, process-local settings, the [preference ledger](docs/preference-ledger.md) supports per-key updates, deletion and an operation log without statement text.
+
 ## At a glance
 
 | Complete evidence | Directory contracts | Current-declaration diagnosis | Targeted safeguards |
