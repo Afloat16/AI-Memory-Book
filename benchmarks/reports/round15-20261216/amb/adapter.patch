@@ -1,0 +1,333 @@
+diff --git a/AI_MEMORY_BOOK.md b/AI_MEMORY_BOOK.md
+index 91672b1ab89eba5dca8935e19c281d86a7220c64..f783542af496147688fb49d1641f909fb6f19ab2 100644
+--- a/AI_MEMORY_BOOK.md
++++ b/AI_MEMORY_BOOK.md
+@@ -387 +387,25 @@ accuracy, Blob upload or live website publication is claimed. Maintainers
+ retain control of the submission's review and publication.
++
++## Optional title disambiguation for local evaluation
++
++`ai-memory-book-sections-headings` is a development candidate with no new
++output file or public ranking. The original batched result remains unchanged.
++The candidate uses the first 4,096 characters of each authorized source.
++For named-source requests it can correct ambiguous acronym and numbered
++edition matches before extracting the original batched excerpts. Introductory
++quotations, short aliases and incidental numbers can still mislead this
++English lexical policy. The exposed corpus informed development.
++
++Use the environment and data setup above with the newer checkout pinned
++below. Use a disposable local store and keep outputs private. No hosted
++inference or judge is needed. Review applicable dataset terms before use.
++
++```bash
++git -C ../ai-memory-book-core fetch --depth=1 origin 23cc46f55faa228ea8d5fca94ec7df01918e599e
++git -C ../ai-memory-book-core checkout --detach FETCH_HEAD
++CC=gcc MEMORY_BOOK_BUILD_NATIVE=1 uv pip install --no-deps -e ../ai-memory-book-core
++export MEMORY_BOOK_TEXT_BACKEND=native
++unset AMB_LEGALBENCH_NAMES
++uv run --no-sync python -m unittest discover -s tests -p 'test_ai_memory_book*.py'
++uv run --no-sync amb run --dataset legalbench-rag --split mini --memory ai-memory-book-sections-headings --name ai-memory-book-sections-headings
++```
+diff --git a/catalog.json b/catalog.json
+index c561955797563dac4e132d92699755196865b87d..dd3faf128bb3faaecd9f83179a58ccbd60e3ff58 100644
+--- a/catalog.json
++++ b/catalog.json
+@@ -837,2 +837,7 @@
+           "kind": "local"
++        },
++        "sections-headings": {
++          "key": "ai-memory-book-sections-headings",
++          "description": "Disambiguate named source headings before batched section retrieval.",
++          "kind": "local"
+         }
+diff --git a/src/memory_bench/memory/__init__.py b/src/memory_bench/memory/__init__.py
+index 08791e345169e9ab4a7b80f0b482c1cb5fdf4b09..f9d6e26f3508e027dfbe6de1e54fc466909fafc1 100644
+--- a/src/memory_bench/memory/__init__.py
++++ b/src/memory_bench/memory/__init__.py
+@@ -7,2 +7,3 @@ from .ai_memory_book_sections_guarded import AIMemoryBookSectionsGuardedProvider
+ from .ai_memory_book_sections_batched import AIMemoryBookSectionsBatchedProvider
++from .ai_memory_book_sections_headings import AIMemoryBookSectionsHeadingsProvider
+ from .ai_memory_book_subject import AIMemoryBookSubjectProvider
+@@ -39,2 +40,3 @@ REGISTRY: dict[str, type[MemoryProvider]] = {
+     "ai-memory-book-sections-batched": AIMemoryBookSectionsBatchedProvider,
++    "ai-memory-book-sections-headings": AIMemoryBookSectionsHeadingsProvider,
+     "ai-memory-book-subject": AIMemoryBookSubjectProvider,
+diff --git a/src/memory_bench/memory/ai_memory_book_sections_headings.py b/src/memory_bench/memory/ai_memory_book_sections_headings.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..4bbffd925e967ce6b1a7e3e1538bb5ddd864009d
+--- /dev/null
++++ b/src/memory_bench/memory/ai_memory_book_sections_headings.py
+@@ -0,0 +1,167 @@
++"""Optional heading disambiguation with AMB's exact batched source windows.
++
++Install as memory_bench.memory.ai_memory_book_sections_headings alongside
++the existing batched provider. Requires memory_book.source_routing. Never
++give document names, file paths or external identifiers to the title index.
++"""
++
++from __future__ import annotations
++
++import json
++import sqlite3
++
++from memory_bench.memory import ai_memory_book_sections_batched as previous
++from memory_bench.memory import ai_memory_book_sections_batched_core as core
++from memory_bench.memory.ai_memory_book import _memory_book_class, _project
++from memory_bench.models import Document
++
++ADAPTER_VERSION = "session-sections-batched-headings-v1"
++_parts = previous._parts
++_route = previous._route
++_index = previous._index
++
++
++def _windows(text, index, question, k, budget, counter):
++    """Compatible original-source audit interface."""
++    return core.windows(text, index, question, k, budget, counter)[0]
++
++
++class AIMemoryBookSectionsHeadingsProvider(
++    previous.AIMemoryBookSectionsBatchedProvider
++):
++    name = "ai-memory-book-sections-headings"
++    variant = "sections-headings"
++    description = "Disambiguate named source headings before batched section retrieval."
++
++    def prepare(self, store_dir, unit_ids=None, reset=True):
++        with self._lock:
++            self._headings = {}
++            super().prepare(store_dir, unit_ids, reset)
++
++    def ingest(self, documents):
++        with self._lock:
++            self._headings.clear()
++            super().ingest(documents)
++
++    def _prefer(self, db, source, scope, row):
++        from memory_book.source_routing import HeadingIndex
++
++        if scope not in self._headings:
++            data = db.execute(
++                "SELECT rowid, heading FROM works WHERE scope=? ORDER BY rowid",
++                (scope,),
++            ).fetchall()
++            rows = tuple(i for i, _ in data)
++            self._headings[scope] = rows, HeadingIndex(text for _, text in data)
++        rows, headings = self._headings[scope]
++        match = headings.prefer(source, rows.index(row))
++        return rows[match.index], {
++            "reason": match.reason,
++            "terms": match.terms,
++            "pairs": match.pairs,
++        }
++
++    def retrieve(self, query, k=10, user_id=None, query_timestamp=None, filters=None):
++        from memory_book.token_budget import TokenCounter
++
++        if type(k) is not int or not 0 <= k <= 50:
++            raise ValueError("k must be between 0 and 50")
++        if user_id is not None and not isinstance(user_id, str):
++            raise ValueError("user_id must be a string or None")
++        budget = self._recall_options(filters)["budget_tokens"]
++        source, question = _parts(query)
++        counter = TokenCounter("cl100k_base")
++        documents, selected = [], []
++        guard_receipt = {
++            "adopted_adaptive": False,
++            "reason": "fallback_no_route",
++            "query_terms": [],
++            "query_numbers": [],
++            "baseline_spans": [],
++            "adaptive_spans": [],
++            "output_changed_from_v2": False,
++            "baseline_query_anchor_count": 0,
++            "omitted_anchor_count": 0,
++            "baseline_anchor_counts_by_kind": {},
++            "omitted_anchor_counts_by_kind": {},
++            "query_anchor_occurrences": [],
++        }
++        raw = {
++            "adapter_version": ADAPTER_VERSION,
++            "selected_source_spans": selected,
++            "passage_query": question,
++            "session": None,
++            "project": None,
++            "guard_policy": core.POLICY,
++            "guard": guard_receipt,
++        }
++        with self._lock:
++            self._require_prepared()
++            with sqlite3.connect(self._directory) as db:
++                scope = _project(user_id)
++                row = _route(db, source, scope) if k and budget else None
++                if row is not None and source != query.strip():
++                    row, raw["heading"] = self._prefer(db, source, scope, row)
++            if row is not None:
++                doc = self._documents[row]
++                if doc.user_id != user_id:
++                    raise RuntimeError("cross-user directory match")
++                project = _project(str(row))
++                session = self._identities[project, doc.id]
++                raw.update(project=project, session=session)
++                if self._last is None or self._last[0] != (project, session):
++                    with _memory_book_class()(self._path) as book:
++                        text = book.get_session(project, session)["messages"][0][
++                            "content"
++                        ]
++                    if text != doc.content:
++                        raise RuntimeError("stored source mismatch")
++                    self._last = ((project, session), text, _index(text, counter))
++                _, text, index = self._last
++                spans, guard_receipt = core.windows(
++                    text, index, question, k, budget, counter
++                )
++                raw["guard"] = guard_receipt
++                if len(spans) > k or any(
++                    type(a) is not int
++                    or type(b) is not int
++                    or not 0 <= a < b <= len(text)
++                    for a, b in spans
++                ):
++                    raise RuntimeError("invalid guarded source spans")
++                ordered = sorted(spans)
++                if any(b > c for (_, b), (c, _) in zip(ordered, ordered[1:])):
++                    raise RuntimeError("overlapping guarded source spans")
++                for a, b in spans:
++                    documents.append(
++                        Document(
++                            id=doc.id,
++                            content=text[a:b],
++                            source_ids=[doc.id],
++                            user_id=user_id,
++                        )
++                    )
++                    selected.append({"document_id": doc.id, "spans": [[a, b]]})
++                if (
++                    counter.count("\n\n".join(doc.content for doc in documents))
++                    > budget
++                ):
++                    raise RuntimeError("guarded source exceeds caller token budget")
++            with (self._path.parent / "ai-memory-book-retrieval.jsonl").open(
++                "a", encoding="utf8"
++            ) as out:
++                out.write(
++                    json.dumps(
++                        {
++                            "query": query,
++                            "user_id": user_id,
++                            "k": k,
++                            "filters": filters,
++                            "documents": [doc.__dict__ for doc in documents],
++                            "provider_raw": raw,
++                        },
++                        ensure_ascii=False,
++                    )
++                    + "\n"
++                )
++            return documents, raw
+diff --git a/tests/test_ai_memory_book_sections_headings.py b/tests/test_ai_memory_book_sections_headings.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f408ddfd4bb62b1392ed1349f2a97ba4fe576b73
+--- /dev/null
++++ b/tests/test_ai_memory_book_sections_headings.py
+@@ -0,0 +1,100 @@
++"""Local contracts using synthetic records and an optional provider install."""
++
++import tempfile
++import unittest
++from importlib.util import find_spec
++from pathlib import Path
++
++from memory_bench.memory import REGISTRY
++from memory_bench.memory.ai_memory_book_sections_headings import (
++    AIMemoryBookSectionsHeadingsProvider,
++)
++from memory_bench.models import Document
++
++HAVE_ROUTING = (
++    find_spec("memory_book") is not None
++    and find_spec("memory_book.source_routing") is not None
++    and find_spec("tiktoken") is not None
++)
++
++
++@unittest.skipUnless(
++    HAVE_ROUTING, "install a current AI-Memory-Book checkout with tokens"
++)
++class ProviderTests(unittest.TestCase):
++    def test_registered(self):
++        self.assertIs(
++            REGISTRY["ai-memory-book-sections-headings"],
++            AIMemoryBookSectionsHeadingsProvider,
++        )
++
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.tmp.cleanup)
++        self.provider = AIMemoryBookSectionsHeadingsProvider()
++        self.provider.prepare(Path(self.tmp.name))
++        self.provider.ingest(
++            [
++                Document(
++                    "m",
++                    "Bridge Review Edition 2 Operations Manual. Page 9. Field office closed.",
++                    user_id="alfa",
++                ),
++                Document(
++                    "n",
++                    "Bridge Review Edition 9 Operations Manual. Field office reopened.",
++                    user_id="alfa",
++                ),
++                Document(
++                    "p",
++                    "Bridge Review Edition 9 Operations Manual. Private note.",
++                    user_id="beta",
++                ),
++            ]
++        )
++
++    def get(self, scope, budget=4096):
++        return self.provider.retrieve(
++            "Bridge Review Edition 9 Operations Manual; field office?",
++            k=5,
++            user_id=scope,
++            filters={"max_tokens": budget},
++        )
++
++    def test_isolation_and_number(self):
++        for person, expected in [
++            ("beta", "p"),
++            ("alfa", "n"),
++            ("nobody", None),
++            ("alfa", "n"),
++        ]:
++            hits, meta = self.get(person)
++            self.assertEqual([x.id for x in hits], [expected] if expected else [])
++            if hits:
++                self.assertEqual(hits[0].user_id, person)
++                self.assertIn("heading", meta)
++
++    def test_reingest_and_reset(self):
++        self.get("alfa")
++        self.assertTrue(self.provider._headings)
++        self.provider.ingest(
++            [Document("q", "Cedar health survey response procedures", user_id="alfa")]
++        )
++        self.assertFalse(self.provider._headings)
++        self.get("alfa")
++        self.provider.prepare(Path(self.tmp.name))
++        self.assertFalse(self.provider._headings)
++        self.assertEqual(self.get("alfa")[0], [])
++
++    def test_zero_budget_and_invalid_filters(self):
++        self.assertEqual(self.get("alfa", 0)[0], [])
++        with self.assertRaises(ValueError):
++            self.provider.retrieve("q", filters={"something_else": 10})
++
++    def test_no_title_no_override(self):
++        _, meta = self.provider.retrieve("Bridge review operations", user_id="alfa")
++        self.assertNotIn("heading", meta)
++
++
++if __name__ == "__main__":
++    unittest.main()
