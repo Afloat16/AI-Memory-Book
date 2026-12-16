@@ -1,0 +1,858 @@
+{
+  "manifest": {
+    "version": "1.1.0",
+    "run_id": "run_55c1f6c8692d",
+    "system": {
+      "name": "ai-memory-book",
+      "adapter": "ai-memory-book",
+      "version": "0.13.0+notes.1"
+    },
+    "benchmark": {
+      "slug": "knowledge-retrieval-v1",
+      "name": "Knowledge Retrieval",
+      "version": "1.0"
+    },
+    "harness": {
+      "version": "0.1.0"
+    },
+    "judge": null,
+    "started_at": "2026-12-16T06:05:58.607678+00:00",
+    "completed_at": "2026-12-16T06:05:58.697005+00:00",
+    "scores": {
+      "verified": {
+        "recall": null,
+        "temporal": null,
+        "reasoning": null,
+        "overall": null
+      },
+      "nuance": {
+        "recall": null,
+        "temporal": null,
+        "reasoning": null,
+        "overall": null
+      }
+    },
+    "summary": {
+      "total_questions": 20,
+      "scored_questions": 20,
+      "pending_questions": 0,
+      "passed": 20,
+      "failed": 0
+    },
+    "efficiency": {
+      "mean_latency_ms": 2.62,
+      "median_latency_ms": 2.45,
+      "p95_latency_ms": 9.44,
+      "mean_recall_tokens": 24.2,
+      "total_recall_tokens": 484,
+      "mean_ingest_tokens": 48.9,
+      "tokens_per_correct_answer": 24.2
+    },
+    "retrieval": {
+      "recall_at_k": 100.0,
+      "partial_recall": 65.0,
+      "mean_word_overlap": 0.0458,
+      "mean_answer_density": 0.55,
+      "mean_compression_ratio": 0.0526,
+      "k": 5,
+      "total_hits": 20,
+      "partial_hits": 13,
+      "total_questions": 20
+    },
+    "faithfulness": {
+      "grounded_pct": 100.0,
+      "abstention_pct": 0.0,
+      "mean_hallucination_risk": 0.0,
+      "grounded_count": 20,
+      "abstained_count": 0
+    },
+    "traces": [
+      {
+        "trace_id": "trace_e60220ca0754",
+        "question_id": "doc_001",
+        "dimension": "document_retrieval",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Project Alpha uses React for the frontend, Express for the backend, and PostgreSQL for the database. The team lead is Sarah Chen. Deployment is on AWS us-east-1."
+          }
+        ],
+        "query": "What database does Project Alpha use?",
+        "raw_recall": "Project Alpha uses React for the frontend, Express for the backend, and PostgreSQL for the database. The team lead is Sarah Chen. Deployment is on AWS us-east-1.",
+        "generated_answer": "",
+        "response": "Project Alpha uses React for the frontend, Express for the backend, and PostgreSQL for the database. The team lead is Sarah Chen. Deployment is on AWS us-east-1.",
+        "expected_answer": "postgresql",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 9.436191000077088,
+        "recall_tokens": 36,
+        "ingest_tokens": 40,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.0476,
+        "answer_density": 1.0,
+        "compression_ratio": 0.0621,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_5ded765a785c",
+        "question_id": "doc_002",
+        "dimension": "document_retrieval",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Meeting notes from March 15: We decided to migrate from MongoDB to PostgreSQL. Timeline is 6 weeks. Budget approved for $45,000. Jake will lead the migration."
+          }
+        ],
+        "query": "Who is leading the database migration?",
+        "raw_recall": "Meeting notes from March 15: We decided to migrate from MongoDB to PostgreSQL. Timeline is 6 weeks. Budget approved for $45,000. Jake will lead the migration.",
+        "generated_answer": "",
+        "response": "Meeting notes from March 15: We decided to migrate from MongoDB to PostgreSQL. Timeline is 6 weeks. Budget approved for $45,000. Jake will lead the migration.",
+        "expected_answer": "jake",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 2.4745599999960177,
+        "recall_tokens": 34,
+        "ingest_tokens": 38,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.0417,
+        "answer_density": 1.0,
+        "compression_ratio": 0.0253,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_7f539b4df7b5",
+        "question_id": "doc_003",
+        "dimension": "document_retrieval",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Customer feedback summary: Users love the dark mode feature. Main complaints are about slow search performance and occasional crashes on mobile. NPS score is 42."
+          }
+        ],
+        "query": "What is the NPS score?",
+        "raw_recall": "Customer feedback summary: Users love the dark mode feature. Main complaints are about slow search performance and occasional crashes on mobile. NPS score is 42.",
+        "generated_answer": "",
+        "response": "Customer feedback summary: Users love the dark mode feature. Main complaints are about slow search performance and occasional crashes on mobile. NPS score is 42.",
+        "expected_answer": "42",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 1.509247000058167,
+        "recall_tokens": 33,
+        "ingest_tokens": 37,
+        "retrieval_hit": true,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.0124,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_3b131a2e393a",
+        "question_id": "doc_004",
+        "dimension": "document_retrieval",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "API documentation: The /users endpoint accepts GET and POST methods. Authentication is via Bearer token. Rate limit is 100 requests per minute. Response format is JSON."
+          }
+        ],
+        "query": "What is the rate limit for the users API?",
+        "raw_recall": "API documentation: The /users endpoint accepts GET and POST methods. Authentication is via Bearer token. Rate limit is 100 requests per minute. Response format is JSON.",
+        "generated_answer": "",
+        "response": "API documentation: The /users endpoint accepts GET and POST methods. Authentication is via Bearer token. Rate limit is 100 requests per minute. Response format is JSON.",
+        "expected_answer": "100",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 1.6733910000539254,
+        "recall_tokens": 34,
+        "ingest_tokens": 38,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.0417,
+        "answer_density": 1.0,
+        "compression_ratio": 0.0179,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_43124ff34480",
+        "question_id": "doc_005",
+        "dimension": "document_retrieval",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Team roster: Alice (frontend, started Jan 2025), Bob (backend, started Mar 2024), Carol (DevOps, started Sep 2024), Dave (ML engineer, started Jun 2025)."
+          }
+        ],
+        "query": "When did Bob start?",
+        "raw_recall": "Team roster: Alice (frontend, started Jan 2025), Bob (backend, started Mar 2024), Carol (DevOps, started Sep 2024), Dave (ML engineer, started Jun 2025).",
+        "generated_answer": "",
+        "response": "Team roster: Alice (frontend, started Jan 2025), Bob (backend, started Mar 2024), Carol (DevOps, started Sep 2024), Dave (ML engineer, started Jun 2025).",
+        "expected_answer": "mar 2024",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 1.3839740000776146,
+        "recall_tokens": 30,
+        "ingest_tokens": 34,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.05,
+        "answer_density": 0.5,
+        "compression_ratio": 0.0523,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_d78404b732f9",
+        "question_id": "sem_001",
+        "dimension": "semantic_search",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Recipe for chocolate cake: 2 cups flour, 1 cup sugar, 3/4 cup cocoa powder, 2 eggs, 1 cup milk, 1/2 cup oil. Bake at 350F for 30 minutes."
+          },
+          {
+            "role": "user",
+            "content": "Recipe for banana bread: 3 ripe bananas, 1/3 cup melted butter, 3/4 cup sugar, 1 egg, 1 teaspoon vanilla, 1 teaspoon baking soda, 1 cup flour. Bake at 350F for 60 minutes."
+          },
+          {
+            "role": "user",
+            "content": "Recipe for pasta carbonara: 1 pound spaghetti, 4 eggs, 1 cup parmesan, 8 oz pancetta, black pepper. Cook pasta, mix eggs and cheese, combine with hot pasta and pancetta."
+          }
+        ],
+        "query": "How long do you bake banana bread?",
+        "raw_recall": "Recipe for banana bread: 3 ripe bananas, 1/3 cup melted butter, 3/4 cup sugar, 1 egg, 1 teaspoon vanilla, 1 teaspoon baking soda, 1 cup flour. Bake at 350F for 60 minutes.",
+        "generated_answer": "",
+        "response": "Recipe for banana bread: 3 ripe bananas, 1/3 cup melted butter, 3/4 cup sugar, 1 egg, 1 teaspoon vanilla, 1 teaspoon baking soda, 1 cup flour. Bake at 350F for 60 minutes.",
+        "expected_answer": "60 minutes",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 3.1565220000402405,
+        "recall_tokens": 42,
+        "ingest_tokens": 130,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.0385,
+        "answer_density": 0.5,
+        "compression_ratio": 0.0585,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_f66c6f3c5e0b",
+        "question_id": "sem_002",
+        "dimension": "semantic_search",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Server config for production: 8 vCPUs, 32GB RAM, 500GB SSD, Ubuntu 22.04, nginx reverse proxy, pm2 process manager."
+          },
+          {
+            "role": "user",
+            "content": "Server config for staging: 4 vCPUs, 16GB RAM, 200GB SSD, Ubuntu 22.04, nginx reverse proxy, pm2 process manager."
+          },
+          {
+            "role": "user",
+            "content": "Server config for development: 2 vCPUs, 8GB RAM, 100GB SSD, Ubuntu 22.04, built-in dev server."
+          }
+        ],
+        "query": "How much RAM does the staging server have?",
+        "raw_recall": "Server config for staging: 4 vCPUs, 16GB RAM, 200GB SSD, Ubuntu 22.04, nginx reverse proxy, pm2 process manager.",
+        "generated_answer": "",
+        "response": "Server config for staging: 4 vCPUs, 16GB RAM, 200GB SSD, Ubuntu 22.04, nginx reverse proxy, pm2 process manager.",
+        "expected_answer": "16gb",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 3.345879999983481,
+        "recall_tokens": 24,
+        "ingest_tokens": 80,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.0556,
+        "answer_density": 1.0,
+        "compression_ratio": 0.0357,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_117db1ada723",
+        "question_id": "sem_003",
+        "dimension": "semantic_search",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Q1 revenue: $2.3M. Q2 revenue: $2.8M. Q3 revenue: $3.1M. Q4 revenue: $3.7M. Total annual revenue: $11.9M."
+          }
+        ],
+        "query": "What was Q3 revenue?",
+        "raw_recall": "Q1 revenue: $2.3M. Q2 revenue: $2.8M. Q3 revenue: $3.1M. Q4 revenue: $3.7M. Total annual revenue: $11.9M.",
+        "generated_answer": "",
+        "response": "Q1 revenue: $2.3M. Q2 revenue: $2.8M. Q3 revenue: $3.1M. Q4 revenue: $3.7M. Total annual revenue: $11.9M.",
+        "expected_answer": "3.1",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 2.00873199992202,
+        "recall_tokens": 21,
+        "ingest_tokens": 25,
+        "retrieval_hit": true,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.0286,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_43f60fdd6691",
+        "question_id": "sem_004",
+        "dimension": "semantic_search",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Python is great for data science and ML. JavaScript dominates web development. Rust excels at systems programming with memory safety. Go is preferred for cloud-native microservices."
+          }
+        ],
+        "query": "Which language is best for systems programming?",
+        "raw_recall": "Python is great for data science and ML. JavaScript dominates web development. Rust excels at systems programming with memory safety. Go is preferred for cloud-native microservices.",
+        "generated_answer": "",
+        "response": "Python is great for data science and ML. JavaScript dominates web development. Rust excels at systems programming with memory safety. Go is preferred for cloud-native microservices.",
+        "expected_answer": "rust",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 1.4013059999342659,
+        "recall_tokens": 34,
+        "ingest_tokens": 38,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.0417,
+        "answer_density": 1.0,
+        "compression_ratio": 0.0221,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_4d1c206b4e83",
+        "question_id": "sem_005",
+        "dimension": "semantic_search",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "The company has offices in San Francisco (HQ, 200 employees), New York (sales, 50 employees), London (EMEA, 30 employees), and Tokyo (APAC, 15 employees)."
+          }
+        ],
+        "query": "How many employees are in the London office?",
+        "raw_recall": "The company has offices in San Francisco (HQ, 200 employees), New York (sales, 50 employees), London (EMEA, 30 employees), and Tokyo (APAC, 15 employees).",
+        "generated_answer": "",
+        "response": "The company has offices in San Francisco (HQ, 200 employees), New York (sales, 50 employees), London (EMEA, 30 employees), and Tokyo (APAC, 15 employees).",
+        "expected_answer": "30",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 1.3884329999882539,
+        "recall_tokens": 32,
+        "ingest_tokens": 36,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.0455,
+        "answer_density": 1.0,
+        "compression_ratio": 0.013,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_80e6e72e2877",
+        "question_id": "upd_001",
+        "dimension": "knowledge_update",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Current tech stack: React 17, Node 14, PostgreSQL 13."
+          },
+          {
+            "role": "user",
+            "content": "Tech stack updated: React 18, Node 20, PostgreSQL 16. Migration completed successfully."
+          }
+        ],
+        "query": "What version of Node are we using?",
+        "raw_recall": "Tech stack updated: React 18, Node 20, PostgreSQL 16. Migration completed successfully.",
+        "generated_answer": "",
+        "response": "Tech stack updated: React 18, Node 20, PostgreSQL 16. Migration completed successfully.",
+        "expected_answer": "20",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 2.778781999950297,
+        "recall_tokens": 16,
+        "ingest_tokens": 36,
+        "retrieval_hit": true,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.023,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_3e99d2e189d7",
+        "question_id": "upd_002",
+        "dimension": "knowledge_update",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "CEO is John Smith. Founded in 2020."
+          },
+          {
+            "role": "user",
+            "content": "Leadership change: Jane Doe has been appointed as the new CEO, replacing John Smith effective immediately."
+          }
+        ],
+        "query": "Who is the current CEO?",
+        "raw_recall": "Leadership change: Jane Doe has been appointed as the new CEO, replacing John Smith effective immediately.",
+        "generated_answer": "",
+        "response": "Leadership change: Jane Doe has been appointed as the new CEO, replacing John Smith effective immediately.",
+        "expected_answer": "jane doe",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 1.773860999946919,
+        "recall_tokens": 21,
+        "ingest_tokens": 38,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.125,
+        "answer_density": 1.0,
+        "compression_ratio": 0.0755,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_c8f3bb86eab6",
+        "question_id": "upd_003",
+        "dimension": "knowledge_update",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Office address: 123 Main Street, Suite 400, San Francisco, CA 94105."
+          },
+          {
+            "role": "user",
+            "content": "We moved offices. New address: 456 Market Street, Floor 12, San Francisco, CA 94107."
+          }
+        ],
+        "query": "What is the current office address?",
+        "raw_recall": "We moved offices. New address: 456 Market Street, Floor 12, San Francisco, CA 94107.",
+        "generated_answer": "",
+        "response": "We moved offices. New address: 456 Market Street, Floor 12, San Francisco, CA 94107.",
+        "expected_answer": "456 market",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 2.107321999915257,
+        "recall_tokens": 18,
+        "ingest_tokens": 41,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.1429,
+        "answer_density": 1.0,
+        "compression_ratio": 0.119,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_59d0b471c7b6",
+        "question_id": "upd_004",
+        "dimension": "knowledge_update",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Pricing: Starter plan is $29/month, Pro plan is $99/month, Enterprise is custom."
+          },
+          {
+            "role": "user",
+            "content": "Pricing update effective today: Starter is now $19/month, Pro is $79/month, Enterprise remains custom."
+          }
+        ],
+        "query": "How much is the Starter plan?",
+        "raw_recall": "Pricing update effective today: Starter is now $19/month, Pro is $79/month, Enterprise remains custom.",
+        "generated_answer": "",
+        "response": "Pricing update effective today: Starter is now $19/month, Pro is $79/month, Enterprise remains custom.",
+        "expected_answer": "19",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 2.6425419999895894,
+        "recall_tokens": 18,
+        "ingest_tokens": 42,
+        "retrieval_hit": true,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.0196,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_0340ef8abf47",
+        "question_id": "upd_005",
+        "dimension": "knowledge_update",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "The project deadline is December 15, 2026."
+          },
+          {
+            "role": "user",
+            "content": "Deadline extended. New deadline is January 31, 2027 due to scope changes."
+          }
+        ],
+        "query": "What is the project deadline?",
+        "raw_recall": "Deadline extended. New deadline is January 31, 2027 due to scope changes.",
+        "generated_answer": "",
+        "response": "Deadline extended. New deadline is January 31, 2027 due to scope changes.",
+        "expected_answer": "january 31",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 2.6264150000088193,
+        "recall_tokens": 16,
+        "ingest_tokens": 33,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.0833,
+        "answer_density": 0.5,
+        "compression_ratio": 0.137,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_338b506c634d",
+        "question_id": "multi_001",
+        "dimension": "multi_page",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Team A works on the payments service. Team lead: Maria. 5 engineers."
+          },
+          {
+            "role": "user",
+            "content": "Team B works on the search service. Team lead: Tom. 3 engineers."
+          },
+          {
+            "role": "user",
+            "content": "Team C works on the auth service. Team lead: Lisa. 4 engineers."
+          }
+        ],
+        "query": "Who leads the search service?",
+        "raw_recall": "Team B works on the search service. Team lead: Tom. 3 engineers.",
+        "generated_answer": "",
+        "response": "Team B works on the search service. Team lead: Tom. 3 engineers.",
+        "expected_answer": "tom",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 2.5565699999106073,
+        "recall_tokens": 16,
+        "ingest_tokens": 60,
+        "retrieval_hit": true,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.0469,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_5d340d78e57d",
+        "question_id": "multi_002",
+        "dimension": "multi_page",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Bug report #1234: Login fails on Safari. Priority: High. Assigned to: Alex."
+          },
+          {
+            "role": "user",
+            "content": "Bug report #1235: Dashboard charts not loading. Priority: Medium. Assigned to: Kim."
+          },
+          {
+            "role": "user",
+            "content": "Bug report #1236: Email notifications delayed. Priority: Low. Assigned to: Sam."
+          }
+        ],
+        "query": "What is bug #1235 about?",
+        "raw_recall": "Bug report #1235: Dashboard charts not loading. Priority: Medium. Assigned to: Kim.",
+        "generated_answer": "",
+        "response": "Bug report #1235: Dashboard charts not loading. Priority: Medium. Assigned to: Kim.",
+        "expected_answer": "dashboard chart",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 2.432549999980438,
+        "recall_tokens": 16,
+        "ingest_tokens": 58,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.0769,
+        "answer_density": 0.5,
+        "compression_ratio": 0.1807,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_d701d738b448",
+        "question_id": "multi_003",
+        "dimension": "multi_page",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "January metrics: 10,000 users, 95% uptime, $50K MRR."
+          },
+          {
+            "role": "user",
+            "content": "February metrics: 12,000 users, 99% uptime, $58K MRR."
+          },
+          {
+            "role": "user",
+            "content": "March metrics: 15,000 users, 99.5% uptime, $67K MRR."
+          }
+        ],
+        "query": "What was the uptime in February?",
+        "raw_recall": "February metrics: 12,000 users, 99% uptime, $58K MRR.",
+        "generated_answer": "",
+        "response": "February metrics: 12,000 users, 99% uptime, $58K MRR.",
+        "expected_answer": "99%",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 2.3810830000456917,
+        "recall_tokens": 10,
+        "ingest_tokens": 44,
+        "retrieval_hit": true,
+        "partial_hit": true,
+        "word_overlap": 0.125,
+        "answer_density": 1.0,
+        "compression_ratio": 0.0566,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_bb400ccbbdf8",
+        "question_id": "multi_004",
+        "dimension": "multi_page",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Vendor A: AWS. Cost: $12K/month. Contract ends Dec 2026."
+          },
+          {
+            "role": "user",
+            "content": "Vendor B: Stripe. Cost: 2.9% + $0.30 per transaction. No contract end date."
+          },
+          {
+            "role": "user",
+            "content": "Vendor C: Datadog. Cost: $3K/month. Contract ends Mar 2027."
+          }
+        ],
+        "query": "How much does Datadog cost per month?",
+        "raw_recall": "Vendor C: Datadog. Cost: $3K/month. Contract ends Mar 2027.",
+        "generated_answer": "",
+        "response": "Vendor C: Datadog. Cost: $3K/month. Contract ends Mar 2027.",
+        "expected_answer": "3k",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 2.640298999949664,
+        "recall_tokens": 12,
+        "ingest_tokens": 53,
+        "retrieval_hit": true,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.0339,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      },
+      {
+        "trace_id": "trace_e433b1026763",
+        "question_id": "multi_005",
+        "dimension": "multi_page",
+        "ingest_history": [
+          {
+            "role": "user",
+            "content": "Interview notes - Candidate A (Sarah): Strong React skills, 5 years experience, asking $150K. Recommendation: Hire."
+          },
+          {
+            "role": "user",
+            "content": "Interview notes - Candidate B (Mike): Good backend skills, 3 years experience, asking $120K. Recommendation: Second interview."
+          },
+          {
+            "role": "user",
+            "content": "Interview notes - Candidate C (Emma): Excellent full-stack, 7 years experience, asking $180K. Recommendation: Strong hire."
+          }
+        ],
+        "query": "What salary is Candidate C asking for?",
+        "raw_recall": "Interview notes - Candidate C (Emma): Excellent full-stack, 7 years experience, asking $180K. Recommendation: Strong hire.",
+        "generated_answer": "",
+        "response": "Interview notes - Candidate C (Emma): Excellent full-stack, 7 years experience, asking $180K. Recommendation: Strong hire.",
+        "expected_answer": "180k",
+        "scored_correct": true,
+        "scoring_method": "exact",
+        "score": 1.0,
+        "max_score": 1.0,
+        "judge_reasoning": null,
+        "status": "scored",
+        "latency_ms": 2.725010999938604,
+        "recall_tokens": 21,
+        "ingest_tokens": 77,
+        "retrieval_hit": true,
+        "partial_hit": false,
+        "word_overlap": 0.0,
+        "answer_density": 0.0,
+        "compression_ratio": 0.0328,
+        "grounded": true,
+        "hallucination_risk": 0.0,
+        "abstained": false
+      }
+    ],
+    "structured_score": {
+      "metric_id": "knowledge-retrieval-v1",
+      "metric_version": "1.0",
+      "track_id": "baseline",
+      "raw_value": null,
+      "status": "measured",
+      "capability_claim": "claimed",
+      "expectation_profile": {
+        "track_id": "baseline",
+        "purpose_alignment": "not_applicable",
+        "track_mean": null,
+        "track_p25": null,
+        "track_p75": null,
+        "sample_size": 0
+      },
+      "sub_dimensions": [],
+      "interpretation": {
+        "label": "not_applicable",
+        "summary": "Not yet tested."
+      },
+      "purpose_alignment_version": "1.0",
+      "run_context": {
+        "run_id": "run_55c1f6c8692d",
+        "harness_version": "0.1.0",
+        "judge_model": "deterministic",
+        "judge_temperature": 0.0,
+        "adapter_version": "0.13.0+notes.1",
+        "runtime_class": "S1",
+        "container_image_hash": null,
+        "scored_at": "2026-12-16T06:05:58.697005+00:00"
+      },
+      "freshness": "current",
+      "confidence_metadata": {
+        "sample_size": 20,
+        "questions_total": 20,
+        "completion_rate": 1.0
+      },
+      "adapter_author": "benchd",
+      "methodology_url": "https://benchd.ai/methodology/metrics/knowledge-retrieval-v1"
+    },
+    "interpretation": {
+      "label": "not_applicable",
+      "summary": "Not yet tested."
+    }
+  },
+  "manifest_hash": "0a92c85f783946b71eefa4a973057ab747f4f546e3e0a37c5f3c28c52e8cf84f",
+  "signature": "aac58d70727ae0c7eba4be4642af2a20bbd2e2e0e7103803d58467c332e335b23c430581c3ee4907a99547fd4f2e943e68cec92cbe4b3d1e203635dc5eb21e0d",
+  "public_key": "1e5924e172610793c8820483cf54947a582d307bd949e4788cb6b776359c429f",
+  "signing_key_fingerprint": "f456b14167eb7981",
+  "signed_at": "2026-12-16T06:05:58.698200+00:00",
+  "signing_mode": "local"
+}
