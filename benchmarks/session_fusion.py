@@ -46,12 +46,28 @@ def rerank(personal, native, *, limit=20):
     return list(dict.fromkeys([key for key in combined if key in allowed] + primary))
 
 
-def retrieve(memory, question, session_ids, *, limit=20):
+def backfill(personal, native, *, limit=20):
+    """Fill only unused slots with distinct native hits, preserving the reranked prefix."""
+    if type(limit) is not int or limit < 0:
+        raise ValueError("limit must be a nonnegative integer")
+    if not limit:
+        return []
+    secondary = {}
+    for key in native:
+        secondary[key] = None
+        if len(secondary) == limit:
+            break
+    ranked = rerank(personal, secondary, limit=limit)
+    return list(dict.fromkeys([*ranked, *secondary]))[:limit]
+
+
+def retrieve(memory, question, session_ids, *, limit=20, fill=False):
     """Rank an existing SessionMemory. External keys are opaque and may repeat."""
     if len(session_ids) != memory.count:
         raise ValueError("Expected one session ID per input session")
     features = memory.features(question)
     primary = memory.rank(features, {"session1": .25, "window1": .35,
                                      "user1": .2, "bm25": .2})
-    return rerank((session_ids[i] for i in primary),
+    ranker = backfill if fill else rerank
+    return ranker((session_ids[i] for i in primary),
                   (session_ids[i] for i in memory.native(question)), limit=limit)
