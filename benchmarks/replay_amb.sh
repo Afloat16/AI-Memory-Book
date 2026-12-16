@@ -72,6 +72,43 @@ if [[ "$track" == precisionmembench || "$track" == all || "$track" == selected ]
   "$py" "$work/transfer/run.py"
   cmp "$report/identity-transfer/results.json" "$work/transfer/results.json"
 fi
+if [[ "$track" == legalbench-rag || "$track" == all || "$track" == selected ]]; then
+  # The upstream Dropbox endpoint can return an HTML page with HTTP 200.
+  # Stage the public export in a private cache. Verify all 718 raw files
+  # and the original AMB document/query digests before enabling that cache.
+  stage="$work/legal-stage"
+  suite="$stage/legalbench_rag"
+  revision=2b9c248bc8179ef0908fd6ba01d50b156facd48b
+  git init -q "$suite"
+  git -C "$suite" fetch --depth=1 https://huggingface.co/datasets/awinml/legalbench-rag "$revision"
+  git -C "$suite" checkout -q --detach "$revision"
+  (
+    cd "$suite"
+    echo 'dd2643b7b77d2999a7abaa1e992a83f88d9a0b7192d33180fe5636e53e77577b  SHA256SUMS' | sha256sum -c -
+    sha256sum --strict --status -c SHA256SUMS
+    touch .complete
+  )
+  AMB_KNOWLEDGE_CACHE="$stage" "$py" -B - "$root/benchmarks" "$report/input-freeze.json" <<'PYTHON'
+import json
+from pathlib import Path
+import sys
+
+sys.path.insert(0, sys.argv[1])
+from audit_amb import FREEZE_SHA, check, digest, input_digest
+from memory_bench.dataset import get_dataset
+
+raw = Path(sys.argv[2]).read_bytes()
+check(digest(raw) == FREEZE_SHA, "input freeze mismatch")
+expected = json.loads(raw)["datasets"]["legalbench-rag"]
+dataset = get_dataset("legalbench-rag")
+for key, load in (("documents", dataset.load_documents), ("queries", dataset.load_queries)):
+    actual = input_digest(load("mini"))
+    check(actual == expected[key + "_sha256"], "LegalBench-RAG " + key)
+    print("Verified LegalBench-RAG", key, actual)
+PYTHON
+  mkdir -p "$AMB_KNOWLEDGE_CACHE"
+  mv -T "$suite" "$AMB_KNOWLEDGE_CACHE/legalbench_rag"
+fi
 if [[ "$track" == legalbench-rag || "$track" == all ]]; then
   run_one legalbench-rag mini ai-memory-book-knowledge ai-memory-book-native
   run_one legalbench-rag mini ai-memory-book-routed ai-memory-book-routed

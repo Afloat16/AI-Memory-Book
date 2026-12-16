@@ -98,10 +98,12 @@ class StemSessionTests(unittest.TestCase):
                 )
 
     def test_cleanup_on_tokenizer_failure(self):
+        # CPython 3.10 reports unsupported SQLite bindings as InterfaceError.
+        binding_errors = (sqlite3.InterfaceError, sqlite3.ProgrammingError)
         with query_stemmer() as normalize:
             with patch(
                 "benchmarks.stem_session_retrieval._tokens",
                 return_value=["cat", object()],
-            ), self.assertRaises(sqlite3.ProgrammingError):
+            ), self.assertRaises(binding_errors):
                 normalize("bad")
             self.assertEqual(normalize("cats cat"), "cats")
