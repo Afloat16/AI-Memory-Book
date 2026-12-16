@@ -87,3 +87,12 @@ Recall@10 values for the public table are **75.67** and **27.03**. The
 passed unmodified on the original checkout and on a local preview with
 one retrieval-only Memory row per split and null QS. This checks table
 compatibility. The benchmark maintainers decide whether to include such rows.
+
+## Submission
+
+[Issue #18](https://github.com/atmbench/atmbench.github.io/issues/18) requests
+only Recall@10 inclusion. The on-site default is QS. The table can be
+sorted by retrieval separately. No answer-quality score was submitted.
+A full local replay from the five verified inputs matched results.json byte
+for byte. Independently joining the 1,044 exported top-ten records by ID
+with the two released splits gave 0.7566657265 and 0.2702707634.
