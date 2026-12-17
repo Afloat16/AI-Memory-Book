@@ -1,0 +1,37 @@
+name: Check the TeamMemBench adapter in a Linux sandbox
+on:
+  push:
+    branches: ['validation/round18-adapters-20261217']
+    paths: ['.github/workflows/round18-team-linux.yml']
+permissions: {}
+jobs:
+  team:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MEMORY_BOOK_BUILD_NATIVE: '1'
+      MEMORY_BOOK_TEXT_BACKEND: native
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - name: Install Linux sandbox tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y bubblewrap ripgrep
+      - name: Install the exact public adapter and provider
+        run: |
+          set -eu
+          git init -q team
+          git -C team fetch -q --depth=1 https://github.com/Afloat16/TeamMemBench.git ed90c337db6509af7213b8dcd462b296e889452b
+          git -C team checkout --detach FETCH_HEAD
+          python -m pip install 'pytest>=8,<10' 'ai-memory-book @ git+https://github.com/Afloat16/AI-Memory-Book.git@09a77dfa1107baf5f90c1cea29a0f60d9308046e'
+          python -c "from memory_book._text_backend import BACKEND_NAME; assert BACKEND_NAME == 'native'"
+      - name: Verify isolation and run the v2 tests
+        run: |
+          set -eu
+          cd team
+          python -m teammembench.v2 sandbox-check
+          python -m pytest -q tests/test_v2_ai_memory_book.py tests/test_v2_contract.py tests/test_v2_facility.py::test_multiprocess_matrix_matches_single_process
+          python -m pytest -q tests/test_v2_*.py
