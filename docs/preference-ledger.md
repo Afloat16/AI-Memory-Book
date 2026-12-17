@@ -44,3 +44,12 @@ language or resolve contradictions.
 - Keep access single-threaded. Events grow with the number of writes.
   Closing is idempotent. No new default retrieval mode, schema migration,
   external services or model dependencies are required.
+
+## Deleting a selected version
+
+When a user selects a search result for deletion, pass its opaque ID to
+`ledger.forget_version(hit["memory_id"], source_type="user_message")` on
+the owning thread after authorizing the request. A superseded, deleted or
+foreign version returns `None` without modifying the log. A live version
+returns a deletion receipt. This scans active keys. Use `forget(name, ...)`
+when the intent is to remove whichever value is current at execution time.

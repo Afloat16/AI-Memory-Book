@@ -56,10 +56,10 @@ class InstallerReleaseTests(unittest.TestCase):
             self.assertEqual(INSTALLER.package_spec(local_wheel, "v0.8.0", False),
                 f"ai-memory-book @ {local_wheel.resolve().as_uri()}")
 
-    def test_release_defaults_match_package_and_wrappers(self):
+    def test_stable_installers_are_pinned_independently_of_development_sources(self):
         self.assertEqual(INSTALLER.DEFAULT_VERSION, "v0.13.0")
-        self.assertIn('version = "0.13.0"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-        self.assertIn('__version__ = "0.13.0"', (ROOT / "src/memory_book/__init__.py").read_text(encoding="utf-8"))
+        self.assertIn('version = "0.14.0.dev1"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        self.assertIn('__version__ = "0.14.0.dev1"', (ROOT / "src/memory_book/__init__.py").read_text(encoding="utf-8"))
         self.assertIn('installer_ref="v0.13.0"', (ROOT / "scripts/install.sh").read_text(encoding="utf-8"))
         powershell = (ROOT / "scripts/install.ps1").read_text(encoding="utf-8")
         self.assertIn("[string]$Version = 'v0.13.0'", powershell)

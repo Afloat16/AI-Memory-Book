@@ -162,6 +162,9 @@ class PreferenceLedger:
         slot = self._slots.get(key)
         if slot is None:
             return None
+        return self._forget_slot(key, slot)
+
+    def _forget_slot(self, key: str, slot: str) -> dict:
         if not self._book.delete_session("preferences", slot):
             raise RuntimeError("preference session disappeared")
         receipt = self._record(
@@ -170,6 +173,22 @@ class PreferenceLedger:
         del self._slots[key]
         del self._sources[slot]
         return receipt
+
+    def forget_version(self, memory_id: str, *, source_type: str) -> dict | None:
+        """Delete a live version only. A stale UI selection cannot erase a replacement.
+
+        IDs remain scoped to this one ledger. Call on the owning thread.
+        This performs a linear lookup over active keys, without a second
+        caller-maintained mapping or a replay of deleted text.
+        """
+        self._open()
+        if source_type != "user_message":
+            raise ValueError("only direct user messages may change preferences")
+        _label(memory_id)
+        for name, slot in self._slots.items():
+            if self._sources[slot]["memory_id"] == memory_id:
+                return self._forget_slot(name, slot)
+        return None
 
     def records(self) -> list[dict]:
         """Inspect all live native statements with source and version metadata."""

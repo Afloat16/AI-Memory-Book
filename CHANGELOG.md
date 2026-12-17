@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0.dev1 — optional search and source selection (unreleased)
+
+- Add whole-message and corpus search, topic recall, explicit source roles and dates, heading disambiguation and ordered note lookup.
+- Protect selected-version deletion from stale references. Default recall and archive schema remain unchanged.
+- Add isolated public development replays and tests. See the [source preview](docs/development-014.md).
+
 ## 0.13.0 — complete evidence across similar project histories
 
 Improve source-qualified multi-source recall and scoped directory work while

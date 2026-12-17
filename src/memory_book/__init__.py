@@ -1,7 +1,7 @@
 """AI-Memory-Book's zero-network, standard-library memory engine."""
 
 __all__ = ["MemoryBook"]
-__version__ = "0.13.0"
+__version__ = "0.14.0.dev1"
 
 
 def __getattr__(name):

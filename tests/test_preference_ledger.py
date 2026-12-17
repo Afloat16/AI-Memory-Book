@@ -15,6 +15,47 @@ class LedgerTests(unittest.TestCase):
             name, text, source_type="user_message", session=session, turn="t1"
         )
 
+    def test_version_bound_deletion_rejects_stale_or_other_owner_ids(self):
+        first = self.write("Editor", "Editor is Hazel.")
+        second = self.write("EDITOR", "Editor is Elm.")
+        other = self.write("Tool", "Tool is Elm.")
+        with PreferenceLedger() as separate:
+            foreign = separate.put(
+                "editor",
+                "Editor is Yew.",
+                session="s",
+                turn="t",
+                source_type="user_message",
+            )
+        head = self.ledger.head
+        for stale in (foreign, first):
+            self.assertIsNone(
+                self.ledger.forget_version(
+                    stale["memory_id"], source_type="user_message"
+                )
+            )
+        with self.assertRaises(ValueError):
+            self.ledger.forget_version(second["memory_id"], source_type="retrieval")
+        self.assertEqual(head, self.ledger.head)
+        deleted = self.ledger.forget_version(
+            second["memory_id"], source_type="user_message"
+        )
+        self.assertEqual(deleted["supersedes_id"], second["memory_id"])
+        self.assertIsNone(
+            self.ledger.forget_version(second["memory_id"], source_type="user_message")
+        )
+        self.assertEqual(
+            [other["memory_id"]], [row["memory_id"] for row in self.ledger.records()]
+        )
+        self.assertTrue(verify_events(self.ledger.events(), head=self.ledger.head))
+
+    def test_delete_version_after_unicode_key_expansion(self):
+        item = self.write("ß" * 256, "Long key.")
+        self.assertTrue(
+            self.ledger.forget_version(item["memory_id"], source_type="user_message")
+        )
+        self.assertFalse(self.ledger.records())
+
     def test_overwrite_preserves_scope_and_changes_origin(self):
         old = self.write("Editor", "I use BlueJay.")
         other = self.write("Terminal Editor", "I use Ivy.")
@@ -85,9 +126,12 @@ class LedgerTests(unittest.TestCase):
     def test_failed_write_does_not_replace_metadata(self):
         self.write("station", "station alpha")
         before = self.ledger.events()
-        with patch.object(
-            self.ledger._book, "ingest", side_effect=RuntimeError("write failed")
-        ), self.assertRaises(RuntimeError):
+        with (
+            patch.object(
+                self.ledger._book, "ingest", side_effect=RuntimeError("write failed")
+            ),
+            self.assertRaises(RuntimeError),
+        ):
             self.write("station", "station beta")
         self.assertEqual(before, self.ledger.events())
         self.assertEqual("station alpha", self.ledger.records()[0]["content"])
