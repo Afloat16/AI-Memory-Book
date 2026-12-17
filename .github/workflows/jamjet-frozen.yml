@@ -1,0 +1,53 @@
+name: Frozen LongMemEval-S answer and official mini judge protocol
+on:
+  push:
+    branches: ['validation/jamjet-once-20261217']
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.actor == 'Afloat16' && github.run_attempt == 1 && github.event.created
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      P: benchmarks/jamjet_20261217
+      MEMORY_BOOK_TEXT_BACKEND: native
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /src/
+            /benchmarks/__init__.py
+            /benchmarks/session_retrieval.py
+            /benchmarks/jamjet_20261217/
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - name: Verify source and prepare all 500 contexts with no key
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = 193d90d0a53c83ebfb3f099bfe5eaec33836e37e
+          python -m pip install setuptools==80.9.0
+          CC=gcc MEMORY_BOOK_BUILD_NATIVE=1 python setup.py build_ext --inplace
+          export PYTHONPATH="$PWD/src:$PWD"
+          python -B "$P/test_jam_context.py"
+          python -B "$P/prepare.py"
+          python -B "$P/test_official_mini.py"
+          python -B "$P/test_transport.py"
+      - name: Generate the frozen set of answers
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -ISB "$P/paid.py" read
+      - name: Freeze answer digest and build official requests offline
+        run: python -B "$P/score.py" prepare
+      - name: Run the official mini judge requests
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -ISB "$P/paid.py" judge
+      - name: Aggregate verdicts with no key
+        run: python -B "$P/score.py" summarize
