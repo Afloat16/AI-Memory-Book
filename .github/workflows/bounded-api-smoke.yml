@@ -1,0 +1,33 @@
+name: OpenAI bounded API smoke test
+on:
+  push:
+    branches: ['validation/budget-smoke-20261217']
+permissions: {}
+jobs:
+  check:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.actor == 'Afloat16' && github.run_attempt == 1 && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Two synthetic checks at most, 64 output tokens each
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        shell: python
+        run: |
+          import http.client, json, os, sys
+          key = os.environ.pop('OPENAI_API_KEY').strip()
+          for name, effort in [('gpt-6.1-terra','none'), ('gpt-5-mini','minimal')]:
+              try:
+                  c = http.client.HTTPSConnection('api.openai.com', timeout=40)
+                  data = json.dumps(dict(model=name, store=False, reasoning=dict(effort=effort), input='Return only the integer sum of 19 and 24.', max_output_tokens=64, service_tier='default'))
+                  c.request('POST','/v1/responses',data,{'Authorization':'Bearer '+key,'Content-Type':'application/json'})
+                  r = c.getresponse()
+                  print('HTTP',name,r.status)
+                  if r.status == 200:
+                      d = json.loads(r.read())
+                      usage = d['usage']
+                      ok = any(x.get('text','').strip()=='43' for item in d['output'] for x in item.get('content',[]))
+                      print('RESULT',name,ok,int(usage['input_tokens']),int(usage['output_tokens']),d.get('model')==name)
+                  c.close()
+              except Exception as e:
+                  sys.exit(type(e).__name__)
