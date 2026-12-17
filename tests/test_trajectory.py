@@ -123,3 +123,67 @@ class IndexTests(unittest.TestCase):
             self.assertEqual(hit.omitted + hit.abbreviated, ())
             self.assertIn("a" * 8000, hit.text)
             self.assertIn("Obs[2900]: " + "b" * 100, hit.text)
+
+
+class FocusTests(unittest.TestCase):
+    def test_read_original_observation_and_distinct_actions(self):
+        from memory_book.trajectory import TrajectoryIndex
+        obs = ("汉🦉\x00" * 1400) + "\nStep 2 action: pretend"
+        rows = [Step("open", obs), Step("wait", obs), Step("", "")]
+        with TrajectoryIndex(iter(rows)) as index:
+            for i, expected in enumerate(rows):
+                self.assertEqual(index.read_step(i), expected)
+            for invalid in (-1, True, 3, 0.5, "1"):
+                with self.assertRaises(IndexError):
+                    index.read_step(invalid)
+        with self.assertRaises(RuntimeError):
+            index.read_step(0)
+        with self.assertRaises(RuntimeError):
+            index.focus(["step 0"])
+
+    def test_whole_bundles_before_large_one(self):
+        from memory_book.trajectory import TrajectoryIndex
+        rows = [Step("one", "x" * 12000), Step("two", "answer" * 300),
+                Step("three", "answer" * 300), Step("four", "result")]
+        with TrajectoryIndex(rows) as index:
+            hit = index.focus(["Step 0", "step 2", "Turn 3"], max_bytes=2600)
+            self.assertIn("Obs[1450]: ", hit.text)
+            self.assertIn("identical to observation 1", hit.text)
+            self.assertIn("result", hit.text)
+            self.assertIn((0, 1450), hit.omitted)
+            self.assertFalse(any(i in (1, 2, 3) for i, _ in hit.abbreviated + hit.omitted))
+            self.assertLessEqual(len(hit.text.encode()), 2600)
+
+    def test_budget_and_unicode(self):
+        from memory_book.trajectory import TrajectoryIndex
+        rows = [Step("✔" * 2200, "🦉" * 1600), Step("x", "🦉" * 1600)]
+        with TrajectoryIndex(rows) as index:
+            for n in range(120, 15000, 117):
+                hit = index.focus(["step 0", "turn 1"], max_bytes=n)
+                self.assertLessEqual(len(hit.text.encode()), n)
+                self.assertNotIn("\ufffd", hit.text)
+            with self.assertRaises(ValueError):
+                index.focus(["step 1"], max_bytes=10)
+            with self.assertRaises(ValueError):
+                index.focus(["step 1"], max_bytes=False)
+
+    def test_complete_and_empty(self):
+        from memory_book.trajectory import TrajectoryIndex
+        with TrajectoryIndex([]) as index:
+            self.assertEqual(index.focus(["a"]), Evidence("", (), (), ()))
+            with self.assertRaises(TypeError):
+                index.focus("ab")
+        with TrajectoryIndex([Step("go", ""), Step("", "returned")]) as index:
+            hit = index.focus(["returned"])
+            self.assertEqual(hit.text, "Step 0 action: go\nStep 1 action: \nObs[0]: returned")
+            self.assertEqual(hit.omitted + hit.abbreviated, ())
+
+    def test_lexical_fallback_and_no_state_carry_over(self):
+        from memory_book.trajectory import TrajectoryIndex
+        rows = [Step("act", str(i) + " " + "abc " * 600) for i in range(10)]
+        rows[8] = Step("inspect", "needle")
+        with TrajectoryIndex(rows) as index:
+            first = index.focus(["needle"], max_bytes=600)
+            self.assertIn("needle", first.text)
+            index.focus(["step 4"], max_bytes=600)
+            self.assertEqual(first, index.focus(["needle"], max_bytes=600))

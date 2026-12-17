@@ -10,6 +10,7 @@ The default recall implementation, schema and storage format are unchanged.
 | --- | --- | --- |
 | Locate complete original messages | [DocumentIndex or search-messages](document-index.md) | Fresh in-memory snapshot per project, potentially large output |
 | Review action and observation history | [trajectory_evidence](trajectory.md) | Per-call snapshot with a UTF-8 byte limit and explicit omissions |
+| Look up a named glossary entry | [named_recall.recall](named-recall.md) | One short user note per session, explicit authorized project |
 | Answer a named lookup in fewer pages | [topic_recall.recall or --focus-topic](topic-recall.md) | Can omit alternative evidence |
 | Keep factual records separate from instructions | [TopicCatalog](topic-catalog.md) | Caller classifies sources and supplies dates |
 | Follow changes in short first-person notes | [OrderedNotes](ordered-notes.md) | Limited English grammar and one authenticated writer |
