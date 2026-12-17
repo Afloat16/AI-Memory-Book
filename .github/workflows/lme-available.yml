@@ -1,0 +1,25 @@
+name: Check the fixed LongMemEval reader and judge availability
+on:
+  push:
+    branches: ['validation/longmemeval-access-20261217']
+permissions: {}
+jobs:
+  metadata:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.actor == 'Afloat16' && github.run_attempt == 1 && github.event.created
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Public model metadata status only
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python3 -ISB - <<'PY'
+          import os, http.client
+          for model in ('gpt-4o-mini-2024-07-18','gpt-6.1-terra'):
+              conn=http.client.HTTPSConnection("api.openai.com",timeout=12)
+              conn.request("GET","/v1/models/"+model,headers={"Authorization":"Bearer "+os.environ["OPENAI_API_KEY"]})
+              status=conn.getresponse().status
+              conn.close()
+              print(model, status)
+              assert status == 200
+          PY
