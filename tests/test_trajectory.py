@@ -68,3 +68,58 @@ class TrajectoryTests(unittest.TestCase):
         self.assertIn("Obs[1450]: ", result.text)
         self.assertIn("rareterm", result.text)
         self.assertIn((0, 2900), result.omitted)
+
+
+class IndexTests(unittest.TestCase):
+    def test_ranges_and_numbers(self):
+        from memory_book.trajectory import _references
+        self.assertEqual(_references("Steps 3–6, 8 and 9. Move to 22.", 50), {3, 4, 5, 6, 8, 9})
+        self.assertEqual(_references("from step 7 through turn 9", 20), {7, 8, 9})
+        self.assertEqual(_references("turn 1-99999999", 15), {1})
+
+    def test_repeated_observation_resolves_original(self):
+        from memory_book.trajectory import TrajectoryIndex
+        obs = "unique " * 90
+        rows = [Step("wait", str(i) * 950) for i in range(30)]
+        rows[15] = Step("open", obs)
+        rows[29] = Step("revert", obs)
+        with TrajectoryIndex(rows) as idx:
+            hit = idx.search(["What happened at step 29?"], max_bytes=2200)
+            self.assertIn(obs, hit.text)
+            self.assertEqual(hit.repeats, ((29, 15),))
+            self.assertIn("[identical to observation 15]", hit.text)
+
+    def test_reuse_and_close(self):
+        from memory_book.trajectory import TrajectoryIndex
+        rows = [Step(str(i) * 500, "") for i in range(30)]
+        with TrajectoryIndex(iter(rows)) as idx:
+            result = idx.search(["Step 8"], max_bytes=1600)
+            self.assertIn("8" * 500, result.text)
+            self.assertIn("7" * 500, idx.search(["Step 7"], max_bytes=1600).text)
+            self.assertEqual(result, idx.search(["Step 8"], max_bytes=1600))
+        idx.close()
+        with self.assertRaises(RuntimeError):
+            idx.search(["Step 8"])
+
+    def test_bounds(self):
+        from memory_book.trajectory import TrajectoryIndex
+        with TrajectoryIndex([Step("测试" * 5000, "★" * 2000)]) as idx:
+            for limit in range(20, 2000, 13):
+                result = idx.search(["测试"], max_bytes=limit)
+                self.assertLessEqual(len(result.text.encode()), limit)
+                self.assertNotIn("\ufffd", result.text)
+            for bad in (0, True, 3, -1):
+                with self.assertRaises(ValueError):
+                    idx.search(["测试"], max_bytes=bad)
+            with self.assertRaises(TypeError):
+                idx.search("query")
+            with self.assertRaises(ValueError):
+                idx.search([""])
+
+    def test_full_text(self):
+        from memory_book.trajectory import TrajectoryIndex
+        with TrajectoryIndex([Step("a" * 8000, "b" * 3000)]) as idx:
+            hit = idx.search(["Step 0"])
+            self.assertEqual(hit.omitted + hit.abbreviated, ())
+            self.assertIn("a" * 8000, hit.text)
+            self.assertIn("Obs[2900]: " + "b" * 100, hit.text)

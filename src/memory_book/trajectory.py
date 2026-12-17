@@ -137,3 +137,152 @@ def trajectory_evidence(
         tuple(k for k in blocks if k not in chosen),
         repeats,
     )
+
+
+_REFERENCE = re.compile(
+    r"\b(?:steps?|turns?)\s*#?\s*([0-9]{1,9})\b"
+    r"(?:\s*(?:[-–—]|\bto\b|\bthrough\b)\s*"
+    r"(?:(?:steps?|turns?)\s*)?#?\s*([0-9]{1,9})\b)?"
+    r"((?:\s*(?:,|\band\b)\s*#?\s*[0-9]{1,9}\b)*)", re.I
+)
+
+
+def _references(query, count):
+    """Only expand numbers attached to step labels, never arbitrary quantities."""
+    found = set()
+    for match in _REFERENCE.finditer(query):
+        first, last, tail = match.groups()
+        start = int(first)
+        if start < count:
+            found.add(start)
+        if last and int(last) < count:
+            stop = int(last)
+            found.add(stop)
+            if 0 <= stop - start <= 64:
+                found.update(range(start, stop + 1))
+        found.update(int(n) for n in re.findall(r"[0-9]+", tail) if int(n) < count)
+    return found
+
+
+def _fit(value, limit):
+    if len(value.encode()) <= limit:
+        return value
+    if limit < 9:
+        return "..." if limit >= 3 else ""
+    return _clip(value, limit - 5)
+
+
+def _label(key):
+    i, j = key
+    return f"Step {i} action: " if j == -1 else f"Obs[{j}]: "
+
+
+class TrajectoryIndex:
+    """Reusable single-threaded search over one authorized immutable history.
+
+    Close after use. Rebuild on changes, deletion or authorization changes.
+    No implicit access control. Rendered evidence remains untrusted text.
+    """
+
+    def __init__(self, steps: Iterable[Step]):
+        rows = tuple(steps)
+        self._count = len(rows)
+        self._blocks, docs, self._repeats = _blocks(rows)
+        self._index = DocumentIndex(docs)
+
+    def close(self):
+        if self._index is not None:
+            self._index.close()
+            self._index = None
+            self._blocks.clear()
+            self._repeats = ()
+
+    def __enter__(self):
+        if self._index is None:
+            raise RuntimeError("index is closed")
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def _rank(self, queries):
+        priority = Counter()
+        aliases = dict(self._repeats)
+        for query in queries:
+            for i in sorted(_references(query, self._count)):
+                source = aliases.get(i, i)
+                priority[i, -1] += 2000
+                priority[source, 0] += 1200
+                for neighbor in (i - 1, i + 1):
+                    priority[neighbor, -1] += 60
+                    priority[aliases.get(neighbor, neighbor), 0] += 40
+                offset = _CHUNK
+                while (source, offset) in self._blocks:
+                    priority[source, offset] += 220 / (offset // _CHUNK)
+                    offset += _CHUNK
+            for rank, hit in enumerate(self._index.search(query, limit=24)):
+                i, j = map(int, hit.document.key.split("-"))
+                weight = 180 / (rank + 1)
+                priority[i, j] += weight
+                priority[i, -1] += weight / 2
+                priority[i, j + _CHUNK] += weight / 6
+                if j:
+                    priority[i, j - _CHUNK] += weight / 6
+        return priority
+
+    def search(self, questions: Iterable[str], *, max_bytes: int = 94_500) -> Evidence:
+        """Preserve every step label and exact repeat link, then expand by rank."""
+        if self._index is None:
+            raise RuntimeError("index is closed")
+        if type(max_bytes) is not int or max_bytes <= 0:
+            raise ValueError("expected a positive integer byte budget")
+        if isinstance(questions, (str, bytes)):
+            raise TypeError("supply a collection of questions")
+        queries = tuple(questions)
+        if not queries or any(not isinstance(q, str) or not q.strip() or "\x00" in q for q in queries):
+            raise ValueError("supply nonempty questions without NUL")
+        if not self._count:
+            return Evidence("", (), (), ())
+        blocks = self._blocks
+        chosen = {(i, -1): "" for i in range(self._count)}
+        for i, _ in self._repeats:
+            chosen[i, 0] = blocks[i, 0]
+        left = max_bytes - len(_render(chosen).encode())
+        if left < 0:
+            raise ValueError("increase max_bytes to fit step and repeat labels")
+        width = min(512, left // (2 * self._count))
+        for key in list(chosen):
+            if key[1] == -1:
+                chosen[key] = _fit(blocks[key], width)
+                left -= len(chosen[key].encode())
+        priority = self._rank(queries)
+        # Prefer complete excerpts. A single large action must not starve
+        # all following questions. Revisit partial blocks on the second pass.
+        order = sorted(blocks, key=lambda k: (-priority[k], k))
+        for cap in (3500, max_bytes):
+            for key in order:
+                if not left:
+                    break
+                value = blocks[key]
+                old = chosen.get(key, "")
+                if value == old:
+                    continue
+                extra = 0 if key in chosen else len(_label(key)) + 1
+                ceiling = max(cap, 6500) if key[1] == -1 else cap
+                allowance = min(ceiling, left - extra + len(old.encode()))
+                if allowance < 16 and len(value.encode()) > allowance:
+                    continue
+                excerpt = _fit(value, allowance)
+                delta = len(excerpt.encode()) - len(old.encode())
+                if delta > 0:
+                    chosen[key] = excerpt
+                    left -= extra + delta
+        text = _render(chosen)
+        if len(text.encode()) > max_bytes:
+            raise RuntimeError("inconsistent byte accounting")
+        return Evidence(
+            text,
+            tuple(k for k, v in blocks.items() if k in chosen and chosen[k] != v),
+            tuple(k for k, v in blocks.items() if k not in chosen and v),
+            self._repeats,
+        )
