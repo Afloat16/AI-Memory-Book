@@ -1,0 +1,33 @@
+name: OpenAI model availability check
+on:
+  push:
+    branches: ['validation/budget-models-20261217']
+permissions: {}
+jobs:
+  check:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.actor == 'Afloat16' && github.run_attempt == 1 && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check official model metadata only
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        shell: python
+        run: |
+          import http.client, json, os, sys
+          key = os.environ.pop('OPENAI_API_KEY', '').strip()
+          if not key:
+              sys.exit("Missing repository secret")
+          for name in ('gpt-6.1-terra', 'gpt-5-mini'):
+              try:
+                  with_connection = http.client.HTTPSConnection('api.openai.com', timeout=15)
+                  with_connection.request('GET', '/v1/models/' + name, headers={'Authorization':'Bearer '+key})
+                  response = with_connection.getresponse()
+                  print('Metadata', name, response.status)
+                  if response.status == 200:
+                      print('ID matches', json.loads(response.read(16384)).get('id') == name)
+                  with_connection.close()
+                  if response.status == 401:
+                      sys.exit("Authentication failed")
+              except Exception as exc:
+                  sys.exit(type(exc).__name__)
