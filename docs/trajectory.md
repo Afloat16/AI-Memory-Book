@@ -50,3 +50,51 @@ by the [evaluation adapter](https://github.com/Afloat16/AI-Memory-Book/tree/2398
 It ignores reference answers. The digest tests reproducibility on CPython
 3.12. SQLite and tokenizer changes may affect ranking. Matching evidence
 alone says nothing about answer quality or official leaderboard placement.
+
+## Reusing an index across questions
+
+For repeated questions over the same history, reuse one in-memory index
+per thread and permission scope. This is a separate opt-in retrieval policy.
+The original trajectory_evidence function retains its replay behavior.
+
+```python
+from memory_book.trajectory import Step, TrajectoryIndex
+
+steps = [Step("open", "draft"), Step("wait", "draft"), Step("save", "v3")]
+with TrajectoryIndex(steps) as index:
+    before = index.search(["What was visible at step 1?"], max_bytes=1024)
+    after = index.search(["Compare steps 0–2"], max_bytes=1024)
+assert before.repeats == ((1, 0),)
+assert not after.abbreviated and not after.omitted
+```
+
+The index reuses lexical search across calls. Each call ranks independently.
+It follows explicit step references back to the original repeated observation,
+expands ranges of up to 65 steps, and considers neighboring excerpts.
+A reference like “step 1 and 3” is ambiguous and may name an unrelated
+quantity. Exact repeat links and action labels must fit. A very small
+budget can leave an action empty, recorded in abbreviated. Inspect the
+original text before relying on an incomplete excerpt. For very long
+histories the retained text and SQLite index increase memory usage.
+Close and rebuild the index when the source or access scope changes.
+
+### Public development check
+
+Use the same pinned file as above and run
+`python benchmarks/trajectory/compare_index.py open_end_qa_set.jsonl`.
+The checker uses no answer keys. Each window contains six questions and
+has a 32,000-byte ceiling. It counts repeated mentions individually and
+checks singular "step N" and "turn N" references only. An observation is
+complete only when every block and any referenced original is available.
+
+| Fully preserved | Single-call policy | Reused index |
+| --- | ---: | ---: |
+| Action only | 2493 / 2502 | 2491 / 2502 |
+| Action and observation | 1788 / 2502 | 2134 / 2502 |
+| Game, both | 557 / 691 | 686 / 691 |
+| Software, both | 152 / 256 | 208 / 256 |
+
+The new policy used 11,491,217 rendered bytes versus 11,036,607 across
+416 windows. Both ranking and allocation changed. The development set
+informed these choices. The metric misses implicit references and measures
+text availability, not QA accuracy or an official rank.
