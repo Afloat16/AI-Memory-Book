@@ -25,7 +25,7 @@ def run(path):
         steps = [Step(str(t["action"] or ""), str(t["observation"] or ""))
                  for t in row["trajectory"]]
         queries = [q["question"] for q in row["qa_pairs"]]
-        for mode in ("reused", "focus"):
+        for mode in ("reused", "focus", "actions"):
             c = totals.setdefault(domain, {}).setdefault(mode, Counter())
             start = time.perf_counter()
             with TrajectoryIndex(steps) as index:
@@ -36,6 +36,8 @@ def run(path):
                 for i in (0, 6):
                     batch = queries[i:i+6]
                     options = {"max_bytes": 32000}
+                    if mode == "actions":
+                        options["complete_actions"] = True
                     result = getattr(index, "search" if mode == "reused" else "focus")(batch, **options)
                     if len(result.text.encode()) > 32000:
                         raise ValueError("budget mismatch")
@@ -46,6 +48,10 @@ def run(path):
                     partial = {n for n, j in missing if j >= 0}
                     c["all_actions"] += sum((n, -1) not in missing for n in range(len(steps)))
                     c["all_steps"] += len(steps)
+                    for n, step in enumerate(steps):
+                        if step.observation:
+                            c["nonempty_observations"] += 1
+                            c["complete_observations"] += n not in partial and repeats.get(n, n) not in partial
                     for q in batch:
                         for number in re.findall(r"\b(?:step|turn)\s+#?(\d+)\b", q, re.I):
                             n = int(number)

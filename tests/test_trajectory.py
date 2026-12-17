@@ -187,3 +187,49 @@ class FocusTests(unittest.TestCase):
             self.assertIn("needle", first.text)
             index.focus(["step 4"], max_bytes=600)
             self.assertEqual(first, index.focus(["needle"], max_bytes=600))
+
+    def test_action_completion_preserves_named_step_and_finishes_short_actions(self):
+        from memory_book.trajectory import TrajectoryIndex
+        rows = [Step("open", "referenced"), Step("long " * 300, "needle " * 900)]
+        rows.extend(Step(str(i) + "笔" * 30, "") for i in range(10))
+        with TrajectoryIndex(rows) as index:
+            queries = ["step 0", "needle"]
+            original = index.focus(queries, max_bytes=1200)
+            packed = index.focus(queries, max_bytes=1200, complete_actions=True)
+            self.assertIn("referenced", packed.text)
+            self.assertLessEqual(len(packed.text.encode()), 1200)
+            self.assertEqual([i for i, j in packed.omitted + packed.abbreviated if j == -1], [1])
+            self.assertIn((2, -1), original.abbreviated)
+            self.assertEqual(original, index.focus(queries, max_bytes=1200))
+            self.assertEqual(index.read_step(1), rows[1])
+
+    def test_action_completion_repeat_links_and_small_budgets(self):
+        from memory_book.trajectory import TrajectoryIndex
+        rows = [Step("🛠" * 100, "重复"), Step("x", "重复"), Step("", "")]
+        with TrajectoryIndex(rows) as index:
+            with self.assertRaises(TypeError):
+                index.focus(["step 1"], complete_actions="false")
+            with self.assertRaises(ValueError):
+                index.focus(["step 1"], max_bytes=1, complete_actions=True)
+            for budget in range(150, 251):
+                result = index.focus(["Step 1"], max_bytes=budget, complete_actions=True)
+                self.assertEqual(result.repeats, ((1, 0),))
+                self.assertIn("重复", result.text)
+                self.assertLessEqual(len(result.text.encode()), budget)
+            self.assertEqual(index.focus(["step 1"]), index.focus(["step 1"], complete_actions=True))
+
+    def test_action_completion_keeps_every_whole_group_and_action(self):
+        from memory_book.trajectory import TrajectoryIndex
+        rows = [Step("run " * (17 * (i + 1)), "echo" + str(i % 4) + "回" * (i % 4 * 800))
+                for i in range(18)]
+        with TrajectoryIndex(rows) as index:
+            for budget in (1500, 3500, 6400, 11500, 16500, 50000):
+                queries = ["step 4 and step 8", "run echo1"]
+                a = index.focus(queries, max_bytes=budget)
+                b = index.focus(queries, max_bytes=budget, complete_actions=True)
+                self.assertEqual(a.repeats, b.repeats)
+                self.assertLessEqual(len(b.text.encode()), budget)
+                before = set(a.abbreviated + a.omitted)
+                after = set(b.abbreviated + b.omitted)
+                self.assertTrue({k for k in after if k[1] == -1} <= before)
+                self.assertTrue({i for i, j in after if j >= 0} <= {i for i, j in before if j >= 0})

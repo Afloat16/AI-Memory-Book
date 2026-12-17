@@ -315,12 +315,19 @@ class TrajectoryIndex:
             offset += _CHUNK
         return Step(self._blocks[number, -1], "".join(parts))
 
-    def focus(self, questions: Iterable[str], *, max_bytes: int = 94_500) -> Evidence:
+    def focus(
+        self, questions: Iterable[str], *, max_bytes: int = 94_500,
+        complete_actions: bool = False,
+    ) -> Evidence:
         """Spend the context on whole named steps first, then ranked excerpts.
 
         Keeps all step numbers and repeat links, but can leave unrelated actions
-        blank. Use search for a broader timeline or read_step for exact recovery.
+        blank. With complete_actions, rebalance partial evidence to finish
+        short actions. This can displace parts of incomplete observations.
+        Use read_step for exact recovery.
         """
+        if not isinstance(complete_actions, bool):
+            raise TypeError("complete_actions must be a boolean")
         queries = self._validate_questions(questions, max_bytes)
         if not self._count:
             return Evidence("", (), (), ())
@@ -376,37 +383,64 @@ class TrajectoryIndex:
                 for key in keys:
                     keep(key)
 
-        # Spread available outline space across actions before backfilling.
-        rest = [(n, -1) for n in range(self._count)
-                if blocks[n, -1] and not chosen[n, -1]]
-        width = min(320, left // (2 * len(rest))) if rest else 0
-        if width:
-            for key in rest:
+        def outline(keys, cap, divisor):
+            nonlocal left
+            width = min(cap, left // (divisor * len(keys))) if keys else 0
+            for key in keys:
                 excerpt = _fit(blocks[key], width)
                 chosen[key] = excerpt
                 left -= len(excerpt.encode())
 
+        def fill(order):
+            nonlocal left
+            for key in order:
+                if not left:
+                    break
+                if cost(key) <= left:
+                    keep(key)
+                    continue
+                overhead = 0 if key in chosen else len(_label(key)) + 1
+                old = len(chosen.get(key, "").encode())
+                if left - overhead >= 16:
+                    excerpt = _fit(blocks[key], left - overhead + old)
+                    used = len(excerpt.encode()) - old
+                    if used > 0:
+                        chosen[key] = excerpt
+                        left -= overhead + used
+
+        rest = [(n, -1) for n in range(self._count)
+                if blocks[n, -1] and not chosen[n, -1]]
+        outline(rest, 320, 2)
         remaining = [k for k, v in blocks.items() if v and chosen.get(k) != v]
         if left and remaining:
             if sum(cost(k) for k in remaining) <= left:
-                for key in remaining:
-                    keep(key)
+                fill(remaining)
             else:
                 priority = self._rank(queries)
                 for i, weight in nearby.items():
                     priority[i, -1] += weight
-                for key in sorted(remaining, key=lambda k: (-priority[k], k)):
-                    if cost(key) <= left:
-                        keep(key)
-                        continue
-                    overhead = 0 if key in chosen else len(_label(key)) + 1
-                    old = len(chosen.get(key, "").encode())
-                    if left - overhead >= 16:
-                        excerpt = _fit(blocks[key], left - overhead + old)
-                        used = len(excerpt.encode()) - old
-                        if used > 0:
-                            chosen[key] = excerpt
-                            left -= overhead + used
-                    if not left:
-                        break
+                order = sorted(remaining, key=lambda k: (-priority[k], k))
+                fill(order)
+                if complete_actions:
+                    # Keep every full action and every complete observation
+                    # group. Reuse the ranking, including for partial groups.
+                    partial = [k for k in rest if chosen[k] != blocks[k]]
+                    if partial:
+                        original = chosen
+                        incomplete = {i for i, keys in grouped.items()
+                                      if any(original.get(k) != blocks[k] for k in keys)}
+                        chosen = {k: v for k, v in original.items()
+                                  if k[1] == -1 or k[0] not in incomplete}
+                        for key in partial:
+                            chosen[key] = ""
+                        left = max_bytes - len(_render(chosen).encode())
+                        outline(partial, 128, 4)
+                        for key in sorted(partial, key=lambda k: (cost(k), k)):
+                            if cost(key) > left:
+                                break
+                            keep(key)
+                        if any(chosen[k] == blocks[k] for k in partial):
+                            fill(order)
+                        else:
+                            chosen = original
         return self._evidence(chosen, max_bytes)

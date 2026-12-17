@@ -139,3 +139,33 @@ appearances, 23,409 actions remained complete under focus versus 25,118
 under search. Both modes recovered all 14,944 original steps exactly using
 read_step outside the prompt. The [per-domain measurements](../benchmarks/trajectory/focus-results.json)
 include single-run timings, which can vary across machines.
+
+### Finish short actions without dropping whole observations
+
+For histories with many long actions, call
+`index.focus(questions, max_bytes=32000, complete_actions=True)`.
+This second pass retains every complete action and every whole observation
+group from ordinary focus. It redistributes space used for incomplete
+groups and shortened actions. It spends up to a quarter of that space
+on short outlines, completes the cheapest actions first and reuses the
+original retrieval order for leftover bytes. If no additional action
+fits, it returns the first allocation. A useful fragment of a long
+observation can disappear. Inspect omissions and retrieve the original
+before relying on a partial excerpt.
+
+The same replay command now measures all three modes. In the
+[expanded replay](../benchmarks/trajectory/action-results.json) each
+history appears in two windows. A repeated observation counts as complete
+only when its original is available in full.
+
+| Method | Complete actions / 29,888 | Complete nonempty observations / 29,550 | Complete named pairs / 2,502 |
+| --- | ---: | ---: | ---: |
+| Search | 25,118 | 15,516 | 2,134 |
+| Focus | 23,409 | 15,764 | 2,400 |
+| Focus with action completion | 27,506 | 15,764 | 2,400 |
+
+An exploratory policy spent the balance on short actions before lexical
+retrieval. It completed 28,410 actions but kept only 15,247 observations.
+We chose the more conservative policy to preserve all already complete
+evidence. These public questions guided selection. Only retrieval coverage
+was tested. No model answers were generated or graded.
