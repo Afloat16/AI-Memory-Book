@@ -73,7 +73,7 @@ to change it. Older saved configurations without the field mean `native`.
 
 This is an **experimental option, not a LongMemEval-V2 measured improvement**.
 The offline tests establish source fidelity and integration behavior only.
-Neither packing mode has a completed official reader/judge run or an accepted
+No packing mode has a completed official reader/judge run or an accepted
 leaderboard result from this work. Freeze and disclose the chosen mode before
 evaluation, and use separate configuration files and output directories for
 comparisons under the same evaluator settings.
@@ -128,7 +128,10 @@ tier and screenshot archives. The adapter does not download models or datasets
 on import. A running OpenAI-compatible Qwen3.5-9B reader endpoint and a valid
 `OPENAI_API_KEY` for the official judge are required for actual scoring. Set
 credentials in the execution environment rather than committing them or
-passing them as command-line arguments.
+passing them as command-line arguments. The shim defaults the reader to
+`READER_API_KEY` so a separate reader host never receives the judge key by
+default. Leave it unset for a local server that accepts an empty credential.
+Keep the judge on its own endpoint and avoid global `OPENAI_BASE_URL` overrides.
 
 Create the retrieval configuration:
 
@@ -180,6 +183,7 @@ for LME_DOMAIN in web enterprise; do
     --output-dir "$AIME_ROOT/runs/ai_memory_book_${LME_DOMAIN}_small" \
     --reader-model Qwen/Qwen3.5-9B \
     --reader-base-url "$READER_BASE_URL" \
+    --reader-api-key-env READER_API_KEY \
     --evaluator-model gpt-5.2 \
     --evaluator-reasoning-effort medium \
     --prompt-build-max-workers 1
@@ -187,8 +191,8 @@ done
 ```
 
 Everything after `--` is parsed by upstream `evaluation.run_eval`. Omit
-`--method`: the shim adds only the `ai_memory_book` registry entry and its memory
-factory, then calls the official runner. It neither edits upstream files nor
+`--method`. The shim registers `ai_memory_book`, isolates the default reader
+credential and calls the official runner. It neither edits upstream files nor
 changes reader prompts, model defaults, scoring, token limits, latency timing,
 or output schemas. The official defaults include reader temperature 0.6,
 top-p 0.95, top-k 20, thinking enabled, 20,000 completion tokens, a 200,000-token
@@ -261,3 +265,104 @@ trajectory parser, and `run_eval` code. In an isolated subprocess it stubs unuse
 baseline imports and captures the final harness call to avoid API/model work.
 This verifies registry inheritance and argument forwarding, **not** a full
 official model run, reader tokenization, judge behavior, or an achieved score.
+
+## Offline checks on the December 18 release snapshot
+
+The opt-in `"packing": "state_trace"` keeps native ranking, page text, and
+source spans. It replaces opaque session headers with the original trajectory
+ID, state index and step. For each state it can show the recorded action once,
+on the first selected page for that state. This action belongs to the state
+in the release. Its position does not imply a recommended next action.
+Actions come from the validated state field in a separate table inside the
+private SQLite snapshot. Text on a web page cannot set this field. If the
+remaining budget cannot hold a complete action it is omitted. If the new
+headers would displace any excerpt, the original context is retained.
+`packing_diagnostics` records the fallback and which states received actions.
+Rebuild snapshots when changing packing. The default remains `native`.
+
+### Public trajectory probe
+
+The [release](https://huggingface.co/datasets/xiaowu0162/longmemeval-v2/tree/f152293e235517d504809563c833d7190b8c713b)
+contains a 1,195,604,539-byte trajectory file. The probe uses all complete Small
+records in its first and last 12,000,000 bytes, four trajectories in total.
+For each state with a recorded action, the probe removes leading UI node IDs,
+finds lines of at least three words absent from the preceding observation,
+and queries the first 24 words of these changes. It skips empty and duplicate
+cues within each domain. It never reads benchmark questions or answers.
+
+With the same 24,000-character cap and limit of 20 pages, both modes returned
+identical ordered page IDs and source spans on every probe.
+
+| Domain | States | Probes | Target state retrieved | Target retrieved and action visible, native | Same test, state_trace |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Web | 10 | 6 | 6 | 4 | 6 |
+| Enterprise | 151 | 56 | 53 | 10 | 53 |
+| Total | 161 | 62 | 59 | 14 | 59 |
+
+Visibility means the exact recorded action string appeared anywhere in the
+context. A repeated action can count even if it appears with another state.
+The cues reuse source language, the sample is small and positional, and the
+three missed states remain missed. These are development probes. They establish
+neither reader accuracy nor a leaderboard result. No reader, judge, screenshots,
+or paid APIs were used. [Aggregate output](longmemeval-v2-pilot.json) includes
+the source digests.
+
+From the project root, fetch only the two bounded byte ranges and manifest
+into a fresh directory.
+
+```bash
+base=https://huggingface.co/datasets/xiaowu0162/longmemeval-v2/resolve/f152293e235517d504809563c833d7190b8c713b
+mkdir -p runs/v2-check/haystacks
+curl -fsSL --range 0-11999999 --max-filesize 12000000 \
+  "$base/trajectories.jsonl" -o runs/v2-check/head.bin
+curl -fsSL --range 1183604539-1195604538 --max-filesize 12000000 \
+  "$base/trajectories.jsonl" -o runs/v2-check/tail.bin
+curl -fsSL "$base/haystacks/lme_v2_small.json" -o runs/v2-check/haystacks/lme_v2_small.json
+python -m benchmarks.longmemeval_v2_pilot runs/v2-check/head.bin \
+  runs/v2-check/tail.bin runs/v2-check/haystacks/lme_v2_small.json
+```
+
+### Full coverage and the published target
+
+The release has 240 Web and 211 Enterprise questions, including 29 query
+images. Across the 451 questions, 128 abstention and 28 gotcha specs use
+the LLM evaluator. Small has one shared ordered set of 100 trajectories per
+domain. Medium has 236 distinct Web orders of 387–500 trajectories and 211
+Enterprise orders of 500. The following checks pin SHA-256 values for the
+questions and manifests and require only the standard library and upstream
+source.
+
+```bash
+curl -fsSL "$base/questions.jsonl" -o runs/v2-check/questions.jsonl
+curl -fsSL "$base/haystacks/lme_v2_medium.json" -o runs/v2-check/haystacks/lme_v2_medium.json
+python -m benchmarks.longmemeval_v2_check --upstream "$LME_ROOT" \
+  --data-root runs/v2-check --tier small --target-gain 2.8231
+python -m benchmarks.longmemeval_v2_check --upstream "$LME_ROOT" \
+  --data-root runs/v2-check --tier medium
+```
+
+The [public feed](https://xiaowu0162.github.io/longmemeval-v2/static/data/leaderboard.json)
+on 2026-12-18 lists three Small submissions, including the organizers' entry,
+and zero Medium submissions. This excludes four references and two baselines.
+The displayed Small leader is AgentRunbook-C v2 Online at +2.8231. Using
+the official `compute_lafs.py` and a **hypothetical single point**, strictly
+beating this gain requires 251 correct answers out of 451 at one second of
+average memory-query latency, 256 at two seconds or 268 at five seconds.
+These are conditional thresholds. No result for this method has been scored.
+
+Before Step 1, run the following from this project's root, on the machine with
+the original data paths and both scored runs.
+
+```bash
+python -m benchmarks.longmemeval_v2_check --upstream "$LME_ROOT" \
+  --data-root "$LME_DATA_ROOT" --tier small \
+  --web "$AIME_ROOT/runs/ai_memory_book_web_small" \
+  --enterprise "$AIME_ROOT/runs/ai_memory_book_enterprise_small"
+```
+
+This additionally checks the trajectory file digest, complete runtime questions
+and resolved image paths, ordered haystacks including per-question logs, and
+matching adapter settings. It calls upstream run validation and computes
+the local single-point gain. This check supplements upstream data validation
+and both official packaging steps. The paired-run path still needs a real
+scored pair to verify end to end.

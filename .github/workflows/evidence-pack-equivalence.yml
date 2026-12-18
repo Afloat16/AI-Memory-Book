@@ -8,7 +8,7 @@ on:
       - 'benchmarks/evidence_pack_equivalence.py'
       - 'benchmarks/public_memory*.py'
       - 'benchmarks/public_memory_protocol*.json'
-      - 'benchmarks/memory_fast_freeze_completion_20261218_round21.json'
+      - 'benchmarks/memory_fast_freeze_completion_20261218_round22.json'
       - 'benchmarks/longmemeval_v2.py'
       - 'tests/test_evidence_pack*.py'
       - 'tests/test_selective_recall.py'
@@ -29,6 +29,17 @@ on:
       - 'docs/named-recall.md'
       - 'tests/test_trajectory.py'
       - 'tests/test_event_ledger.py'
+      - 'tests/test_calendar_evidence.py'
+      - 'docs/dated-evidence.md'
+      - 'benchmarks/thread_context.py'
+      - 'benchmarks/audit_thread_context.py'
+      - 'tests/test_thread_context.py'
+      - 'benchmarks/longmemeval_v2_check.py'
+      - 'benchmarks/longmemeval_v2_pilot.py'
+      - 'docs/longmemeval-v2-pilot.json'
+      - 'benchmarks/session_retrieval.py'
+      - 'tests/test_longmemeval_v2.py'
+      - 'docs/longmemeval-v2.md'
       - 'benchmarks/trajectory/check_windows.py'
       - 'benchmarks/trajectory/compare_index.py'
       - 'docs/trajectory.md'
@@ -60,11 +71,11 @@ jobs:
         shell: bash
         run: |
           mkdir -p .artifacts/equivalence-contracts
-          cp benchmarks/memory_fast_freeze_completion_20261218_round21.json .artifacts/equivalence-contracts/
+          cp benchmarks/memory_fast_freeze_completion_20261218_round22.json .artifacts/equivalence-contracts/
           python - <<'PY' 2>&1 | tee .artifacts/equivalence-contracts/source-check.log
           from pathlib import Path
           from benchmarks.evidence_pack_equivalence import read_freeze
-          freeze = read_freeze(Path("benchmarks/memory_fast_freeze_completion_20261218_round21.json"))
+          freeze = read_freeze(Path("benchmarks/memory_fast_freeze_completion_20261218_round22.json"))
           print({"verified_sources": len(freeze["sources"]), "repeats": freeze["repeats"]})
           PY
           python -m unittest discover -s tests -p 'test_evidence_pack*.py' -v 2>&1 | tee .artifacts/equivalence-contracts/packing-tests.log
@@ -79,6 +90,9 @@ jobs:
           python -m unittest discover -s tests -p 'test_topic_recall.py' -v 2>&1 | tee .artifacts/equivalence-contracts/topic_recall-contracts.log
           python -m unittest discover -s tests -p 'test_trajectory.py' -v 2>&1 | tee .artifacts/equivalence-contracts/trajectory-contracts.log
           python -m unittest discover -s tests -p 'test_event_ledger.py' -v 2>&1 | tee .artifacts/equivalence-contracts/event-ledger-contracts.log
+          python -m unittest discover -s tests -p 'test_calendar_evidence.py' -v 2>&1 | tee .artifacts/equivalence-contracts/test_calendar_evidence-contracts.log
+          python -m unittest discover -s tests -p 'test_thread_context.py' -v 2>&1 | tee .artifacts/equivalence-contracts/test_thread_context-contracts.log
+          python -m unittest discover -s tests -p 'test_longmemeval_v2.py' -v 2>&1 | tee .artifacts/equivalence-contracts/test_longmemeval_v2-contracts.log
           python -m unittest discover -s tests -p 'test_named_recall*.py' -v 2>&1 | tee .artifacts/equivalence-contracts/named-recall-contracts.log
       - name: Preserve contract results
         if: ${{ always() }}
@@ -125,7 +139,7 @@ jobs:
 
           stage = Path(".artifacts/evidence-pack/artifact")
           stage.mkdir(parents=True, exist_ok=False)
-          freeze_path = Path("benchmarks/memory_fast_freeze_completion_20261218_round21.json")
+          freeze_path = Path("benchmarks/memory_fast_freeze_completion_20261218_round22.json")
           shutil.copyfile(freeze_path, stage / freeze_path.name)
           freeze = read_freeze(freeze_path)
           for name, expected in freeze["sources"].items():
@@ -159,7 +173,7 @@ jobs:
           else
             input=.artifacts/evidence-pack/inputs/longmemeval_s_cleaned.json.gz
           fi
-          python -m benchmarks.evidence_pack_equivalence --dataset "$DATASET" --input "$input" --output .artifacts/evidence-pack/comparison --segmentation "$SEGMENTATION" --freeze benchmarks/memory_fast_freeze_completion_20261218_round21.json --repeats 4 --seed 20261209 2>&1 | tee .artifacts/evidence-pack/artifact/comparison.log
+          python -m benchmarks.evidence_pack_equivalence --dataset "$DATASET" --input "$input" --output .artifacts/evidence-pack/comparison --segmentation "$SEGMENTATION" --freeze benchmarks/memory_fast_freeze_completion_20261218_round22.json --repeats 4 --seed 20261209 2>&1 | tee .artifacts/evidence-pack/artifact/comparison.log
 
       - name: Preserve complete or failed evidence using an explicit file allowlist
         if: ${{ always() }}

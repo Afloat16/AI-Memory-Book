@@ -79,12 +79,13 @@ def normalize_params(memory_params: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("segmentation must be adaptive, turn, or session")
     if not isinstance(params["image_policy"], str) or params["image_policy"] not in {"reject", "text_only"}:
         raise ValueError("image_policy must be reject or explicitly text_only")
-    if not isinstance(params["packing"], str) or params["packing"] not in {"native", "complete_turn", "complete_turn_fast"}:
-        raise ValueError("packing must be native, complete_turn, or complete_turn_fast")
+    if not isinstance(params["packing"], str) or params["packing"] not in {"native", "complete_turn", "complete_turn_fast", "state_trace"}:
+        raise ValueError("packing must be native, complete_turn, complete_turn_fast, or state_trace")
     return params
 
 
-def trajectory_sessions(trajectory: dict[str, Any]) -> tuple[str, list[dict], int]:
+def trajectory_sessions(trajectory: dict[str, Any], *,
+                        _traces: list | None = None) -> tuple[str, list[dict], int]:
     """Allowlist the released public states schema and upstream legacy schema.
 
     Only original trajectory fields enter the index. QA answers, evidence labels,
@@ -152,6 +153,8 @@ def trajectory_sessions(trajectory: dict[str, Any]) -> tuple[str, list[dict], in
             step = index
         if step < 0:
             raise ValueError(f"state {index} step must be non-negative")
+        if _traces is not None:
+            _traces.append((f"{identity}/state/{index}", trajectory_id, index, step, action))
         header = f"Trajectory: {trajectory_id}\nState index: {index}\nStep: {step}\nURL: {url}"
         parts = ["Observed page:\n" + text]
         if action is not None:
@@ -178,6 +181,47 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _pack_state_trace(book: MemoryBook, result: dict, budget: int) -> None:
+    """Trade opaque session headers for UI provenance without changing any excerpt.
+
+    The recorded action belongs to this state. Never infer a *next* action,
+    parse an action from untrusted page text, or split an action to make it fit.
+    """
+    info = result["packing"] = {"version": "state-trace-v1", "states": [], "fallback": None}
+    blocks = []
+    first = {}
+    for hit in result["results"]:
+        sessions = {ref["session_id"] for ref in hit["source_refs"]}
+        if len(sessions) != 1:
+            info["fallback"] = "ambiguous-source"
+            return
+        session = sessions.pop()
+        label = f"[{hit['id']}]"
+        if not session.endswith("/overview"):
+            row = book.db.execute(
+                "SELECT trajectory,idx,step,action FROM lme_state_trace WHERE session=?",
+                (session,)).fetchone()
+            if row is None:
+                raise ValueError("Missing state provenance")
+            identity, index, step, action = row
+            label += f" Trajectory: {identity} | State index: {index} | Step: {step}"
+            first.setdefault(session, (len(blocks), action))
+        blocks.append([label, hit["text"]])
+    remaining = budget - sum(len(h) + len(t) + 1 for h, t in blocks) - 2 * max(0, len(blocks) - 1)
+    if remaining < 0:
+        info["fallback"] = "headers-over-budget"
+        return
+    for session, (pos, action) in first.items():
+        extra = "\nRecorded action:\n" + action if action else ""
+        include = bool(extra) and len(extra) <= remaining
+        if include:
+            blocks[pos][0] += extra
+            remaining -= len(extra)
+        info["states"].append({"session_id": session, "page_id": result["results"][pos]["id"],
+                               "action_included": include})
+    result["context"] = "\n\n".join(h + "\n" + t for h, t in blocks)
 
 
 class MemoryBookBackend:
@@ -238,7 +282,8 @@ class MemoryBookBackend:
             self._warned_images = True
 
     def insert(self, trajectory: dict[str, Any]) -> None:
-        trajectory_id, sessions, screenshot_count = trajectory_sessions(trajectory)
+        traces = [] if self.memory_params["packing"] == "state_trace" else None
+        trajectory_id, sessions, screenshot_count = trajectory_sessions(trajectory, _traces=traces)
         with self._lock:
             self._check_open()
             if trajectory_id in self._inserted_ids:
@@ -252,6 +297,13 @@ class MemoryBookBackend:
                 with self._book() as book:
                     for session in sessions:
                         book.ingest(session)
+                    if traces is not None:
+                        with book.db:
+                            book.db.execute("""CREATE TABLE IF NOT EXISTS lme_state_trace (
+                                session TEXT PRIMARY KEY, trajectory TEXT NOT NULL,
+                                idx INTEGER NOT NULL, step INTEGER NOT NULL, action TEXT)""")
+                            book.db.executemany("INSERT INTO lme_state_trace VALUES (?,?,?,?,?)",
+                                                traces)
             except BaseException:
                 # The core commits each source separately. Never serve a
                 # partially indexed trajectory if a later source write fails.
@@ -282,6 +334,8 @@ class MemoryBookBackend:
                     result = recall_complete_turn(book, query, **options)
                 else:
                     result = book.recall(query, **options)
+                    if self.memory_params["packing"] == "state_trace":
+                        _pack_state_trace(book, result, self.memory_params["budget_chars"])
             self._local.metadata = {
                 "adapter": MEMORY_TYPE, "image_policy": self.memory_params["image_policy"],
                 "packing": self.memory_params["packing"],
@@ -333,6 +387,10 @@ class MemoryBookBackend:
                         saved.backup(destination)
                 with self._book() as book:
                     projects = book.projects()
+                    if ids and self.memory_params["packing"] == "state_trace":
+                        count_rows = book.db.execute("SELECT COUNT(*) FROM lme_state_trace").fetchone()[0]
+                        if count_rows != sum(ids.values()) - len(ids):
+                            raise ValueError("Snapshot state count mismatch")
                     if (book.stats()["sessions"] != sum(ids.values())
                             or any(row["id"] != PROJECT for row in projects)):
                         raise ValueError("Snapshot source count or scope mismatch")
@@ -402,7 +460,7 @@ def run_upstream(upstream: Path, memory_params: dict[str, Any], argv: list[str])
             runner.METHODS = set(old_methods) | {MEMORY_TYPE}
             runner.build_memory_config = factory
             sys.argv = [str(root / "evaluation" / "run_eval.py"),
-                        "--method", MEMORY_TYPE, *argv]
+                        "--method", MEMORY_TYPE, "--reader-api-key-env", "READER_API_KEY", *argv]
             args = runner.parse_args()
             output = Path(args.output_dir).expanduser().resolve()
             if output.exists() and (not output.is_dir() or any(output.iterdir())):
