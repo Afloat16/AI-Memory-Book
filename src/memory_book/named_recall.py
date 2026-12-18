@@ -26,13 +26,13 @@ def _words(text: str) -> tuple[str, ...]:
 
 def _close(a: str, b: str) -> bool:
     """One insertion, deletion or adjacent swap. No substitutions or digits."""
-    if min(len(a), len(b)) < 4 or not (a.isalpha() and b.isalpha()):
-        return False
     if len(a) > len(b):
         a, b = b, a
-    if len(b) - len(a) > 1:
+    if len(a) < 4 or len(b) - len(a) > 1 or not (a.isalpha() and b.isalpha()):
         return False
-    i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), len(a))
+    i = 0
+    while i < len(a) and a[i] == b[i]:
+        i += 1
     if len(a) < len(b):
         return a[i:] == b[i + 1:]
     return i + 1 < len(a) and a[i:i + 2] == b[i:i + 2][::-1] and a[i + 2:] == b[i + 2:]
@@ -40,12 +40,28 @@ def _close(a: str, b: str) -> bool:
 
 def _matches(phrase: tuple[str, ...], query: tuple[str, ...]):
     size = len(phrase)
+    if size == 1:
+        key = phrase[0]
+        for i, token in enumerate(query):
+            if token == key:
+                yield i, i + 1, True
+            elif _close(key, token):
+                yield i, i + 1, False
+        return
+    # Reject a second differing word before attempting spelling correction.
+    # Keep the position because repeated words and overlaps matter.
     for i in range(len(query) - size + 1):
-        delta = [(x, y) for x, y in zip(phrase, query[i:i + size]) if x != y]
-        if not delta:
-            yield i, i + size, True
-        elif len(delta) == 1 and _close(*delta[0]):
-            yield i, i + size, False
+        different = None
+        for j, key in enumerate(phrase):
+            if key != query[i + j]:
+                if different is not None:
+                    break
+                different = j
+        else:
+            if different is None:
+                yield i, i + size, True
+            elif _close(phrase[different], query[i + different]):
+                yield i, i + size, False
 
 
 def _aliases(text: str, labels: Sequence[str]):
