@@ -60,3 +60,7 @@ from another evaluator.
 
 An [offline extension](follow/) measured coverage under a higher
 retrieval budget. It left the scored input and scores here unchanged.
+
+A second [source check](compact/PUBLIC.md) found more multi-session
+evidence. The variant missed both predefined targets. It remains an
+experimental selector with no QA result.

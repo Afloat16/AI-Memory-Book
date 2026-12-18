@@ -46,3 +46,4 @@ The following diagnostics used the public data and have no new QA score.
 | [HaluMem](halumem/follow/) | 2,203 → 2,489 of 2,596 with all source sessions | Recency alone reached 2,233 at the same extra budget |
 | [BEAM 100K](beam100k/follow/) | 289 → 291 of 355 with all sources | Same budget, fewer individual sources retained |
 | [BEAM 10M](beam10m/follow/) | 62 → 79 of 175 with all source positions | Larger budget, weaker than a simple control on synthetic data |
+| [BEAM 10M compact](beam10m/compact/PUBLIC.md) | 6 → 13 of 20 multi-session questions with all sources | Different budget, ordering still incomplete |
