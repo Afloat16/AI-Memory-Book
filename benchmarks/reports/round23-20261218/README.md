@@ -45,3 +45,20 @@ With the product root, its src directory and the [adapter's scripts directory](h
 [Board counts](../round22-20261218/boards.md) cover 21 distinct scored backends across six columns. Merge aliases and versions, count each column separately, and exclude blank entries, unrun placeholders and controls. [Screening](screening.md) and the [submission register](submissions.md) distinguish open competitions, shared score tables, adapter requests and development-only resources.
 
 [Landscape intake #546](https://github.com/MrPeppersDev/agent-infrastructure-landscape/issues/546) cites LongMemEval-S and LoCoMo once for the same project. This catalog compares externally reported scores. On the check date, its [two public lists](https://mrpeppersdev.github.io/agent-infrastructure-landscape/analyses/benchmarks#per-benchmark-leaderboards) each displayed eight projects with absolute scores. The highest values were 96.6% and 92.2% respectively. The catalog created [draft PR #547](https://github.com/MrPeppersDev/agent-infrastructure-landscape/pull/547) from this single intake. It awaits curator review.
+
+The [draft replay](landscape.md) uses the catalog's own ranking code. Both proposed values were parsed correctly. Each would appear in second position in this particular draft snapshot. This is a local preview, with no publication or curator confirmation implied.
+
+## Complete-turn regression check
+
+The [six CI artifacts](https://github.com/Afloat16/AI-Memory-Book/actions/runs/50248899928) came from the GitHub pull-request test merge for revision fe403d19. The frozen candidate and reference returned the same payload in **7,458 of 7,458 query and segmentation combinations**. The two datasets contain 2,486 unique source questions in this check. Each question was exercised with three segmentation strategies and four paired timing rounds per strategy. These are regression checks of the existing complete-turn path, separate from the archive QA evaluations above.
+
+| Input and segmentation | Cases | Mean reference ms | Mean candidate ms | Change in mean time |
+| --- | ---: | ---: | ---: | ---: |
+| locomo/adaptive | 1,986 | 11.748 | 11.355 | -3.35% |
+| locomo/session | 1,986 | 31.177 | 29.170 | -6.44% |
+| locomo/turn | 1,986 | 7.331 | 7.249 | -1.13% |
+| longmemeval/adaptive | 500 | 16.089 | 16.003 | -0.53% |
+| longmemeval/session | 500 | 84.338 | 83.426 | -1.08% |
+| longmemeval/turn | 500 | 26.742 | 26.326 | -1.56% |
+
+All measurements used warmed, file-backed connections on CI machines. The 29,832 timed pairs are repeated measurements of the same questions. These differences can reflect timing noise. They do not measure the end-to-end cost of a reader or the accuracy of a new selector. See [aggregate timings](equivalence.json). To verify, download only the six dataset and segmentation ZIPs from this run, keeping the source documents private. Run `python -B equivalence.py /path/to/six-artifacts/*.zip` before the CI retention period ends. The [checker](equivalence.py) validates the source freeze, file hashes, coverage, equality flags and paired times.
