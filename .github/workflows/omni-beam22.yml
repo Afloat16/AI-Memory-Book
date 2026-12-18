@@ -1,0 +1,38 @@
+name: Frozen OmniMemEval BEAM 100K reader and judge
+on:
+  push:
+    branches: ['validation/omni-beam-20261218']
+permissions:
+  contents: read
+jobs:
+  score:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.actor == 'Afloat16' && github.run_attempt == 1 && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - name: Regenerate and verify the exact queue produced by OmniMemEval
+        run: |
+          set -eu
+          python -m pip install setuptools==80.9.0 duckdb==1.4.2
+          CC=gcc MEMORY_BOOK_BUILD_NATIVE=1 python -B setup.py build_ext --inplace
+          LC_ALL=C.UTF-8 PYTHONPATH=.:src MEMORY_BOOK_TEXT_BACKEND=native python -B -m benchmarks.omni_beam.regenerate
+          PYTHONPATH=benchmarks/omni_beam python -B -c 'import paid; print(len(paid.load()[2]))'
+      - name: One reader pass followed by a separate full judging pass
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -ISB benchmarks/omni_beam/paid.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('usage.json') != ''
+        with:
+          name: beam22-receipt
+          path: |
+            results.cms
+            usage.json
+          retention-days: 3
+          if-no-files-found: error
