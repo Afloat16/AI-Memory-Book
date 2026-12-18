@@ -63,7 +63,7 @@ jobs:
         run: |
           set -eu
           git init -q team
-          git -C team fetch -q --depth=1 https://github.com/Afloat16/TeamMemBench.git ed90c337db6509af7213b8dcd462b296e889452b
+          git -C team fetch -q --depth=1 https://github.com/Afloat16/TeamMemBench.git 8d21796520efb4fefdeb7582ab47cf644bfc8921
           git -C team checkout --detach FETCH_HEAD
           python -m pip install 'pytest>=8,<10' 'ai-memory-book @ git+https://github.com/Afloat16/AI-Memory-Book.git@aeb81a1e6021219d57b400f06710dee8f674cbd5'
           python -c "from memory_book._text_backend import BACKEND_NAME; assert BACKEND_NAME == 'native'"
