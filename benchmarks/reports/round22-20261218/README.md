@@ -13,6 +13,7 @@ informed development. External ranking and publication require review.
 | [LoCoMo four categories](locomo/) | 1,399/1,540, 90.84% | Counterparts 90.97% | One pass, different reader |
 | [BEAM 100K](beam100k/) | 75.90 | Maasv 76.38 | Mean nugget score, different reader |
 | [BEAM 10M](beam10m/) | 60.31 | Maasv 65.09 | Mean nugget score, different reader and time segmentation |
+| [HaluMem-Medium](halumem/) | 2,840/3,467, 81.92% | EverOS 88.66% | QA only, different reader |
 | [BEAM 100K source coverage](beam-retrieval/) | 289/355 | Prior 245/355 | All cited turns, excludes 45 unmarked items |
 | [Source coverage](thread/) | 468/470 | Prior 458/470 | History only, no abstentions |
 | [ATM Main Recall@10](atm/) | 83.3917% | RE-call 94.05% | Public set used for tuning, QS unavailable |
