@@ -56,14 +56,14 @@ class InstallerReleaseTests(unittest.TestCase):
             self.assertEqual(INSTALLER.package_spec(local_wheel, "v0.8.0", False),
                 f"ai-memory-book @ {local_wheel.resolve().as_uri()}")
 
-    def test_stable_installers_are_pinned_independently_of_development_sources(self):
-        self.assertEqual(INSTALLER.DEFAULT_VERSION, "v0.13.0")
-        self.assertIn('version = "0.14.0.dev1"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-        self.assertIn('__version__ = "0.14.0.dev1"', (ROOT / "src/memory_book/__init__.py").read_text(encoding="utf-8"))
-        self.assertIn('installer_ref="v0.13.0"', (ROOT / "scripts/install.sh").read_text(encoding="utf-8"))
+    def test_v1_installers_and_package_share_the_stable_release_version(self):
+        self.assertEqual(INSTALLER.DEFAULT_VERSION, "v1.0.0")
+        self.assertIn('version = "1.0.0"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        self.assertIn('__version__ = "1.0.0"', (ROOT / "src/memory_book/__init__.py").read_text(encoding="utf-8"))
+        self.assertIn('installer_ref="v1.0.0"', (ROOT / "scripts/install.sh").read_text(encoding="utf-8"))
         powershell = (ROOT / "scripts/install.ps1").read_text(encoding="utf-8")
-        self.assertIn("[string]$Version = 'v0.13.0'", powershell)
-        self.assertIn("$InstallerRef = 'v0.13.0'", powershell)
+        self.assertIn("[string]$Version = 'v1.0.0'", powershell)
+        self.assertIn("$InstallerRef = 'v1.0.0'", powershell)
 
     def test_native_era_never_uses_an_unverified_archive_route(self):
         for tag in ("v0.8.0", "0.8.0", "v0.8.1", "v1.0.0"):

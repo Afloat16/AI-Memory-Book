@@ -95,6 +95,9 @@ APPROVED_RUNTIME_SHA256 = {
     # Decision and remaining exact-source delivery gates:
     # benchmarks/experiments/v013-source-acceptance.json.
     "0.13.0": "a7492a74a94170b87a2fd54ada421866b9d737f46dce2ff3a3bc21d6debb9da1",
+    # v1.0.0 promotes the reviewed project-memory tools with schema 4 unchanged.
+    # See docs/releases/v1.0.0.md for runtime scope and validation boundaries.
+    "1.0.0": "cd74b6065fbf0a8b52fb0bd1e50b5fa9dc3e52c9a815e66fba9eb560baca7f21",
 }
 # Publication channels are explicit: older prereleases remain prereleases when
 # an interrupted run reconciles them. A new version needs a reviewed entry.
@@ -115,9 +118,10 @@ RELEASE_PRERELEASE = {
     "v0.11.0": False,
     "v0.12.0": False,
     "v0.13.0": False,
+    "v1.0.0": False,
 }
 INSTALLERS = ("install.py", "install.sh", "install.ps1")
-NATIVE_RELEASE_TAGS = {"v0.8.0", "v0.8.1", "v0.9.0", "v0.10.0", "v0.11.0", "v0.12.0", "v0.13.0"}
+NATIVE_RELEASE_TAGS = {"v0.8.0", "v0.8.1", "v0.9.0", "v0.10.0", "v0.11.0", "v0.12.0", "v0.13.0", "v1.0.0"}
 READ_DELAYS = (1, 2, 4)
 
 

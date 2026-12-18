@@ -1,10 +1,12 @@
 # Changelog
 
-## 0.14.0.dev1 — optional search and source selection (unreleased)
+## 1.0.0 — Local project memory with traceable sources
 
-- Add whole-message and corpus search, topic recall, explicit source roles and dates, heading disambiguation and ordered note lookup.
-- Protect selected-version deletion from stale references. Default recall and archive schema remain unchanged.
-- Add isolated public development replays and tests. See the [source preview](docs/development-014.md).
+- Search complete messages, select topics and follow compact references to the original page.
+- Preserve repeated actions and observations in a reversible event ledger.
+- Track dated statements, corrections and shared activities across sessions.
+- Keep schema 4, project bindings and the default recall contract. Optional long-context selectors and evaluation scripts live in the repository.
+- See the [release notes](docs/releases/v1.0.0.md) and [upgrade guide](docs/deployment.md#upgrading).
 
 ## 0.13.0 — complete evidence across similar project histories
 

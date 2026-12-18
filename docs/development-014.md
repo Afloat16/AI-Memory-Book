@@ -1,10 +1,10 @@
-# 0.14.0.dev1 source preview
+# Optional memory tools in v1.0.0
 
-This is a development snapshot. The published installer and release checks
-still target v0.13.0. To try this snapshot in a fresh virtual environment,
-run `python -m pip install .` from the checkout, then
-`python -m memory_book --version`. For an existing archive, back it up first.
-The default recall implementation, schema and storage format are unchanged.
+The [v1.0.0 release](releases/v1.0.0.md) includes the tools from the
+0.14 development series. Follow the [installer guide](deployment.md) or
+run `python -m pip install .` in a fresh environment from a checkout.
+Back up existing archives before upgrading. Default recall and schema 4
+remain unchanged.
 
 | Need | Interface | Main boundary |
 | --- | --- | --- |

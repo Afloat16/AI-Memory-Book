@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$Source,
-    [string]$Version = 'v0.13.0',
+    [string]$Version = 'v1.0.0',
     [string]$Prefix,
     [string]$BinDir,
     [string]$Python,
@@ -9,7 +9,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$InstallerRef = 'v0.13.0'
+$InstallerRef = 'v1.0.0'
 $PythonExecutable = $null
 $PythonPrefixArguments = @()
 
