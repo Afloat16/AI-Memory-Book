@@ -42,6 +42,76 @@ class LongMemEvalV2Tests(unittest.TestCase):
         self.addCleanup(memory.close)
         return memory
 
+    def test_state_trace_keeps_native_pages_and_includes_original_action(self):
+        record = trajectory(text="Orion retry delay\n" + "long content\n" * 900)
+        record["answer"] = "forbidden-reference-only"
+        record["states"][0]["metadata"] = {"action": "forbidden-metadata-only"}
+        native = self.backend(limit=1, budget_chars=2000)
+        traced = self.backend(limit=1, budget_chars=2000, packing="state_trace")
+        outputs, diagnostics = [], []
+        for memory in (native, traced):
+            memory.insert(record)
+            query = "Orion retry delay"
+            context = memory.query(query)
+            outputs.append(context[0]["value"])
+            diagnostics.append(memory.post_query_hook(query=query, query_image=None, memory_context=context))
+        for key in ("source_page_ids", "source_refs"):
+            self.assertEqual(diagnostics[0][key], diagnostics[1][key])
+        self.assertNotIn("click('Save')", outputs[0])
+        self.assertIn("Recorded action:\nclick('Save')", outputs[1])
+        self.assertIn("Trajectory: trajectory-a | State index: 0 | Step: 4", outputs[1])
+        self.assertNotIn("forbidden-", outputs[1])
+        self.assertLessEqual(len(outputs[1]), 2000)
+        with tempfile.TemporaryDirectory() as directory:
+            traced._save_backend(directory)
+            restored = self.backend(limit=1, budget_chars=2000, packing="state_trace")
+            restored._load_backend(directory)
+            self.assertEqual(outputs[1], restored.query(query)[0]["value"])
+
+    def test_state_trace_omits_oversize_action_and_handles_zero_budget(self):
+        record = trajectory(text="Orion retry delay\n" + "page content\n" * 900)
+        record["states"][0]["action"] = "retry" * 1000
+        for budget in (0, 350, 2000):
+            memory = self.backend(limit=1, packing="state_trace", budget_chars=budget)
+            memory.insert(record)
+            text = "".join(item["value"] for item in memory.query("Orion delay"))
+            self.assertNotIn("Recorded action:", text)
+            self.assertLessEqual(len(text), budget)
+
+    def test_state_trace_falls_back_to_native_for_oversized_identity(self):
+        record = trajectory(identity="z" * 500, text="Orion retry delay\n" + "page content\n" * 900)
+        memory = self.backend(limit=1, budget_chars=1000, packing="state_trace")
+        native = self.backend(limit=1, budget_chars=1000)
+        for item in (memory, native):
+            item.insert(record)
+        query = "Orion retry delay"
+        context = memory.query(query)
+        self.assertEqual(context, native.query(query))
+        md = memory.post_query_hook(query=query, query_image=None, memory_context=context)
+        self.assertEqual(md["packing_diagnostics"]["fallback"], "headers-over-budget")
+
+    def test_release_check_rejects_partial_changed_and_reordered_haystacks(self):
+        from benchmarks.longmemeval_v2_check import validate_inputs
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory)
+            inputs = run / "runtime_inputs"
+            inputs.mkdir()
+            stacks = {"a": ["s1", "s2"], "b": ["s2", "s1"]}
+            rows = [{"id": k, "question": f"Query {k}", "image": None} for k in stacks]
+            runtime = [{k: v for k, v in row.items() if k != "image"} for row in rows]
+            (inputs / "memory_config.json").write_text(json.dumps({
+                "memory_type": MEMORY_TYPE, "memory_params": {"packing": "state_trace"}}))
+            for altered in (runtime[:1], runtime[:1] * 2, [runtime[0], dict(runtime[1], question="changed")]):
+                (inputs / "questions.json").write_text(json.dumps(altered))
+                with self.assertRaisesRegex(ValueError, "questions"):
+                    validate_inputs(run, rows, stacks)
+            (inputs / "questions.json").write_text(json.dumps(runtime))
+            (inputs / "haystack.json").write_text(json.dumps(dict(stacks, b=stacks["a"])))
+            with self.assertRaisesRegex(ValueError, "ordered haystack"):
+                validate_inputs(run, rows, stacks)
+            (inputs / "haystack.json").write_text(json.dumps(stacks))
+            self.assertEqual(validate_inputs(run, rows, stacks)["packing"], "state_trace")
+
     def test_same_trajectory_ids_are_isolated_between_haystacks(self):
         left, right = self.backend(), self.backend()
         left.insert(trajectory(text="Orion retry delay is 37 seconds."))
@@ -333,6 +403,8 @@ class LongMemEvalV2Tests(unittest.TestCase):
                 args = captured[0]
                 def value(flag): return args[args.index(flag) + 1]
                 assert value("--model") == "Qwen/Qwen3.5-9B"
+                assert value("--api-key-env") == "READER_API_KEY"
+                assert value("--evaluator-api-key-env") == "OPENAI_API_KEY"
                 assert value("--evaluator-model") == "gpt-5.2"
                 assert value("--memory-context-max-tokens") == "200000"
                 assert value("--reader-max-concurrent-requests") == "16"
