@@ -49,3 +49,11 @@ including counts, label hashes and token sums. This does not reproduce
 model quality. See [pipeline commands](PIPELINE.md) for full preparation
 and replay. For paid regeneration use [model-run instructions](../transport.md)
 with TASK=omni_locomo from the working directory containing wide.
+
+## Further work after the scored run
+
+The [optional supplement](follow/) preserved every previously visible
+citation and raised complete source coverage from 1,438 to 1,470 of
+1,540 questions. It adds up to 5,000 UTF-8 bytes per history. No answers
+or judgments were regenerated for this variant. The result above still
+belongs to the original shared speaker history.

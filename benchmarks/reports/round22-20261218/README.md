@@ -11,6 +11,7 @@ informed development. External ranking and publication require review.
 | [LongMemEval original judge](original/) | 462/500, 92.40% | Chronos 95.60% | New raw count, up from 449/500 |
 | [PersonaMem v2](pm/) | 2,718/5,000, 54.36% | MemOS 40.58% | Local supervised choice model |
 | [LoCoMo four categories](locomo/) | 1,399/1,540, 90.84% | Counterparts 90.97% | One pass, different reader |
+| [BEAM 100K](beam100k/) | 75.90 | Maasv 76.38 | Mean nugget score, different reader |
 | [BEAM 100K source coverage](beam-retrieval/) | 289/355 | Prior 245/355 | All cited turns, excludes 45 unmarked items |
 | [Source coverage](thread/) | 468/470 | Prior 458/470 | History only, no abstentions |
 | [ATM Main Recall@10](atm/) | 83.3917% | RE-call 94.05% | Public set used for tuning, QS unavailable |
@@ -18,7 +19,8 @@ informed development. External ranking and publication require review.
 | [MemSyco](memsyco/) | 7,132/7,132 statements | No score | Memory adapter only |
 
 The two LongMemEval-S answer rows come from **one set of 500 predictions**. The judging
-protocols differ. No item-level or run-level winner selection was used.
+protocols differ. The [error analysis](residual/) checks which source
+turns were present for the 38 errors under the original protocol. No item-level or run-level winner selection was used.
 [LongMemEval V2](https://github.com/Afloat16/AI-Memory-Book/blob/7e89c08a231dc37d677a349f17e89846f1b4d015/docs/longmemeval-v2.md)
 has three scored Small submissions, five operating points, and no Medium
 submissions. The separate references and baselines do not count. Its
