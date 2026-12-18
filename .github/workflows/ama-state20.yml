@@ -1,0 +1,50 @@
+name: Evaluate the complete public interaction split with lossless event indexing
+on:
+  push:
+    branches: ['validation/ama-state20-20261218']
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.actor == 'Afloat16' && github.run_attempt == 1 && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: benchmarks/ama_state20
+      - name: Verify sources and freeze all thirty episodes without credentials
+        run: |
+          set -eu
+          d=benchmarks/ama_state20
+          python -B -m unittest discover -s "$d"
+          curl --fail --retry 3 -o evaluation_metrics.py https://raw.githubusercontent.com/AMA-Bench/AMA-Hub/ddfd319e0be33424288c13806f1eafc63e625b59/utils/evaluation_metrics.py
+          echo '0586637d76b0547f09189078f500b5d0b27ca90ce5b722f4278d8d26f5d783b6  evaluation_metrics.py' | sha256sum -c -
+          python -B "$d/prepare.py"
+          echo 'f91315ed69dea8d884632dee7866a557a88f66bdb1f7bd6eb64b6f7c16fda494  reader.json' | sha256sum -c -
+          echo '74246719f46cb3f385b02594a16a548a8c1bcc71f63ea55218716cc13c1bf4ed  gold.json' | sha256sum -c -
+      - name: Read the histories with a six dollar guard
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -ISB benchmarks/ama_state20/reader.py
+      - name: Seal the private predictions
+        if: always() && hashFiles('results/*.json') != ''
+        run: python -ISB benchmarks/ama_state20/seal.py
+      - name: Use the original AMA-Hub evaluator without credentials
+        run: python -ISB benchmarks/ama_state20/stage.py
+      - name: Judge each answer separately with a three dollar guard
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -ISB benchmarks/ama_state20/judge.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('reader-usage.json') != ''
+        with:
+          name: ama-state-20-result
+          path: |
+            predictions.cms
+            decisions.cms
+            reader-usage.json
+            usage.json
+          retention-days: 3
+          if-no-files-found: error
