@@ -1,0 +1,53 @@
+name: LongMemEval original judge on 500 unchanged OmniMemEval answers
+on:
+  push:
+    branches: ['validation/jam22-20261218']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'Afloat16/AI-Memory-Book' && github.actor == 'Afloat16' && github.run_attempt == 1 && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: benchmarks/jam22
+      - name: Generate a temporary recipient key for private predictions
+        run: |
+          umask 077
+          openssl req -newkey rsa:3072 -x509 -nodes -days 1 -subj '/CN=One-shot LongMemEval judge' -keyout recipient.key -out recipient.crt 2>/dev/null
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jam22-public-recipient
+          path: recipient.crt
+          retention-days: 1
+      - name: Wait up to ten minutes for the digest-pinned encrypted input
+        run: |
+          set -eu
+          umask 077
+          for n in $(seq 1 40); do
+            if git ls-remote --exit-code origin refs/heads/validation/jam22-envelope-20261218 > /dev/null; then
+              git fetch --quiet --depth=1 --no-tags origin refs/heads/validation/jam22-envelope-20261218
+              mkdir input
+              git archive FETCH_HEAD -- 'jam22-*.b64' | tar -x -C input
+              python -ISB benchmarks/jam22/unseal.py
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
+      - name: One adjudication per question with a forty cent ceiling
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -ISB benchmarks/jam22/paid.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('judge-meter.json') != ''
+        with:
+          name: jam22-receipt
+          path: |
+            labels.json
+            judge-meter.json
+          retention-days: 3
+          if-no-files-found: error
