@@ -134,6 +134,38 @@ def _compact(results, blocks, labels, omitted):
     return [results[i] for i in keep], [blocks[i] for i in keep], supporting
 
 
+def _short_blocks(results):
+    """Assign response-local citations after all ranking and selection."""
+    blocks, citations = [], {}
+    offset = 0
+    for index, hit in enumerate(results):
+        number = index + 1
+        # Alphabetic ordinals avoid adding counts to quantitative evidence.
+        label = ""
+        while number:
+            number, digit = divmod(number - 1, 26)
+            label = chr(97 + digit) + label
+        date = hit["source_date"] or "undated"
+        hit["citation"] = label
+        prefix = f"[{label} {date}] "
+        hit["display_text"] = prefix + hit["text"]
+        start = offset + len(prefix)
+        end = start + len(hit["text"])
+        ref = hit["source_refs"][0]
+        citations[label] = {
+            "result_index": index,
+            "id": hit["id"],
+            "project": ref["project"],
+            "session_id": ref["session_id"],
+            "source_date": hit["source_date"],
+            "start": start,
+            "end": end,
+        }
+        offset = end + 2  # The two newlines separating displayed blocks.
+        blocks.append(hit["display_text"])
+    return blocks, citations
+
+
 class TopicCatalog:
     """An in-memory book with per-session source labels, for a single writer.
 
@@ -246,6 +278,7 @@ class TopicCatalog:
         scoped: bool = True,
         current: bool = False,
         compact: bool = False,
+        short_refs: bool = False,
         budget_chars: int = 2400,
         limit: int = 5,
     ) -> dict:
@@ -258,7 +291,14 @@ class TopicCatalog:
         suppress an undated assertion with a matching field and value next
         to each other in a longer dated source. Inspect catalog_exclusions.
         A partial field match or a misleading alias can hide useful evidence.
+
+        With short_refs=True replace the project, page and session header
+        with an alphabetic citation local to this response. Resolve through
+        results[*].citation and source_refs. Never parse untrusted text for
+        provenance. This leaves selection and its original budget unchanged.
         """
+        if type(short_refs) is not bool:
+            raise TypeError("short_refs must be a boolean")
         if type(compact) is not bool:
             raise TypeError("compact must be a boolean")
         if compact:
@@ -326,7 +366,11 @@ class TopicCatalog:
         if compact:
             results, blocks, supporting = _compact(results, blocks, self._labels, omitted)
             used = len("\n\n".join(blocks))
+        if short_refs:
+            blocks, citations = _short_blocks(results)
+            used = len("\n\n".join(blocks))
         return {
+            **({"citations": citations} if short_refs else {}),
             **({"lookup_query": query, "overlap_sources": supporting} if compact else {}),
             "results": results,
             "context": "\n\n".join(blocks),

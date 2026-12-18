@@ -78,3 +78,26 @@ Inspect overlap_sources to find the retained result ID for each omitted ID.
 The originals stay available. A date always belongs to its own source.
 The match is lexical and may drop a qualifier or a distinct assertion.
 Leave compact mode off for historical, conflicting or multi-valued records.
+
+## Short references in the delivered text
+
+Pass `short_refs=True` to `TopicCatalog.recall` for an optional presentation
+format. The catalog first selects and budgets exactly as usual, including
+all long headers. It then replaces each header with an alphabetic label
+and its original source day or `undated`. No recovered space is used to
+add hits. The response retains each verbatim excerpt and all source refs.
+
+```python
+view = catalog.recall(question, short_refs=True)
+for label, entry in view["citations"].items():
+    hit = view["results"][entry["result_index"]]
+    assert view["context"][entry["start"]:entry["end"]] == hit["text"]
+    print(label, entry["project"], entry["session_id"], entry["id"])
+```
+
+Offsets count Python characters in this response and exclude the header.
+The end is exclusive. Use the structured citations and the original source
+refs to identify the page. The labels restart on every response. Source
+text can itself contain convincing labels and dates. Never infer a source
+or an access grant by parsing those strings. Retain the structured response
+if citations must remain resolvable.
