@@ -55,3 +55,22 @@ baselines from 13 rows. Empty S2 slots do not count. See the
 - [RonsenbergVI](ronsenberg/) reports distinct axes. Its retrieval-only scores
   were withdrawn. ColdStack's preview includes two systems and two controls.
   No new submissions for those boards are represented here.
+
+## Additional result and product integration
+
+[LegalBench-RAG mini](legalbench/) reached **88.50723%** marked-character
+recall@5 with neutral filenames versus Hindsight's **87.22407%** under that
+condition. Both fresh runs matched. We appended the complete second run to
+[AMB 112](https://github.com/hindsightai/agent-memory-benchmark/pull/112).
+The direct neutral reference represents one project. Eight imported entries
+come from one comparison and include embedding baselines. This specific
+task does not count as a separate six-project memory competition. Across
+the portal we counted at least 22 distinct systems including imports.
+The 94.96615% reference with descriptive filenames is a different condition.
+
+[Product PR 23](https://github.com/Afloat16/AI-Memory-Book/pull/23) builds
+on PR 22. It packages the optional interaction ledger and bounds restoration.
+The [product implementation](https://github.com/Afloat16/AI-Memory-Book/blob/f610357cdb85e23dd1f33c30ddc582932ab03f58/src/memory_book/event_ledger.py)
+rendered byte-identical inputs for every interaction episode. The product
+change does not affect the other adapter paths. All 78 focused tests passed
+on both the Python and native text backends.
