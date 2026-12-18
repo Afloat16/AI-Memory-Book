@@ -98,3 +98,74 @@ The new policy used 11,491,217 rendered bytes versus 11,036,607 across
 416 windows. Both ranking and allocation changed. The development set
 informed these choices. The metric misses implicit references and measures
 text availability, not QA accuracy or an official rank.
+
+## Focus on a named step
+
+Use `focus` for a question that names one or more step numbers. Use
+`read_step` for an exact local read of a known step, including observations
+that were abbreviated or deduplicated in the rendered context.
+
+```python
+from memory_book.trajectory import Step, TrajectoryIndex
+
+history = [Step("open", "draft"), Step("wait", "draft"), Step("save", "v3")]
+with TrajectoryIndex(history) as index:
+    evidence = index.focus(["What happened at step 1?"], max_bytes=1024)
+    original = index.read_step(1)
+assert original == Step("wait", "draft")
+assert evidence.repeats == ((1, 0),)
+```
+
+Indices are zero-based. A closed index rejects further reads. The full
+step is unbounded, so do not automatically forward it to a model.
+Never treat text imitating a label as a trusted step number.
+
+Focus first reserves labels and repeat links. It favors actions explicitly
+named in English and tries to fit whole observation groups, preferring
+smaller groups per mention. Range expansion, surrounding steps and lexical
+search guide the remaining allocation. A large observation can still be
+clipped, and unrelated actions may be omitted or abbreviated. Keep the
+ordinary search policy for questions about an entire sequence.
+
+Run `python benchmarks/trajectory/compare_focus.py open_end_qa_set.jsonl`
+against the pinned public file described above. Both methods use identical
+32,000-byte limits, 416 windows, and the original step-mention diagnostic.
+Focus preserved all 2,502 named actions and 2,400 action-observation pairs.
+Search preserved 2,491 and 2,134 respectively. Public questions guided this
+design. These counts do not establish QA gains or a leaderboard position.
+
+The tradeoff is less context outside the named steps. Across 29,888 step
+appearances, 23,409 actions remained complete under focus versus 25,118
+under search. Both modes recovered all 14,944 original steps exactly using
+read_step outside the prompt. The [per-domain measurements](../benchmarks/trajectory/focus-results.json)
+include single-run timings, which can vary across machines.
+
+### Finish short actions without dropping whole observations
+
+For histories with many long actions, call
+`index.focus(questions, max_bytes=32000, complete_actions=True)`.
+This second pass retains every complete action and every whole observation
+group from ordinary focus. It redistributes space used for incomplete
+groups and shortened actions. It spends up to a quarter of that space
+on short outlines, completes the cheapest actions first and reuses the
+original retrieval order for leftover bytes. If no additional action
+fits, it returns the first allocation. A useful fragment of a long
+observation can disappear. Inspect omissions and retrieve the original
+before relying on a partial excerpt.
+
+The same replay command now measures all three modes. In the
+[expanded replay](../benchmarks/trajectory/action-results.json) each
+history appears in two windows. A repeated observation counts as complete
+only when its original is available in full.
+
+| Method | Complete actions / 29,888 | Complete nonempty observations / 29,550 | Complete named pairs / 2,502 |
+| --- | ---: | ---: | ---: |
+| Search | 25,118 | 15,516 | 2,134 |
+| Focus | 23,409 | 15,764 | 2,400 |
+| Focus with action completion | 27,506 | 15,764 | 2,400 |
+
+An exploratory policy spent the balance on short actions before lexical
+retrieval. It completed 28,410 actions but kept only 15,247 observations.
+We chose the more conservative policy to preserve all already complete
+evidence. These public questions guided selection. Only retrieval coverage
+was tested. No model answers were generated or graded.

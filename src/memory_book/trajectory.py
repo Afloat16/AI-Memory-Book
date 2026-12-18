@@ -188,6 +188,7 @@ class TrajectoryIndex:
         rows = tuple(steps)
         self._count = len(rows)
         self._blocks, docs, self._repeats = _blocks(rows)
+        self._origins = dict(self._repeats)
         self._index = DocumentIndex(docs)
 
     def close(self):
@@ -195,6 +196,7 @@ class TrajectoryIndex:
             self._index.close()
             self._index = None
             self._blocks.clear()
+            self._origins.clear()
             self._repeats = ()
 
     def __enter__(self):
@@ -207,7 +209,7 @@ class TrajectoryIndex:
 
     def _rank(self, queries):
         priority = Counter()
-        aliases = dict(self._repeats)
+        aliases = self._origins
         for query in queries:
             for i in sorted(_references(query, self._count)):
                 source = aliases.get(i, i)
@@ -232,15 +234,7 @@ class TrajectoryIndex:
 
     def search(self, questions: Iterable[str], *, max_bytes: int = 94_500) -> Evidence:
         """Preserve every step label and exact repeat link, then expand by rank."""
-        if self._index is None:
-            raise RuntimeError("index is closed")
-        if type(max_bytes) is not int or max_bytes <= 0:
-            raise ValueError("expected a positive integer byte budget")
-        if isinstance(questions, (str, bytes)):
-            raise TypeError("supply a collection of questions")
-        queries = tuple(questions)
-        if not queries or any(not isinstance(q, str) or not q.strip() or "\x00" in q for q in queries):
-            raise ValueError("supply nonempty questions without NUL")
+        queries = self._validate_questions(questions, max_bytes)
         if not self._count:
             return Evidence("", (), (), ())
         blocks = self._blocks
@@ -277,6 +271,22 @@ class TrajectoryIndex:
                 if delta > 0:
                     chosen[key] = excerpt
                     left -= extra + delta
+        return self._evidence(chosen, max_bytes)
+
+    def _validate_questions(self, questions, max_bytes):
+        if self._index is None:
+            raise RuntimeError("index is closed")
+        if type(max_bytes) is not int or max_bytes <= 0:
+            raise ValueError("expected a positive integer byte budget")
+        if isinstance(questions, (str, bytes)):
+            raise TypeError("supply a collection of questions")
+        queries = tuple(questions)
+        if not queries or any(not isinstance(q, str) or not q.strip() or "\x00" in q for q in queries):
+            raise ValueError("supply nonempty questions without NUL")
+        return queries
+
+    def _evidence(self, chosen, max_bytes):
+        blocks = self._blocks
         text = _render(chosen)
         if len(text.encode()) > max_bytes:
             raise RuntimeError("inconsistent byte accounting")
@@ -286,3 +296,151 @@ class TrajectoryIndex:
             tuple(k for k, v in blocks.items() if k not in chosen and v),
             self._repeats,
         )
+
+    def read_step(self, number: int) -> Step:
+        """Recover an original step, including the full text of a repeated observation.
+
+        This is an unbounded local read, separate from the prompt budget.
+        Never parse action or observation labels from rendered text to do this.
+        """
+        if self._index is None:
+            raise RuntimeError("index is closed")
+        if type(number) is not int or not 0 <= number < self._count:
+            raise IndexError("step outside history")
+        origin = self._origins.get(number, number)
+        parts = []
+        offset = 0
+        while (origin, offset) in self._blocks:
+            parts.append(self._blocks[origin, offset])
+            offset += _CHUNK
+        return Step(self._blocks[number, -1], "".join(parts))
+
+    def focus(
+        self, questions: Iterable[str], *, max_bytes: int = 94_500,
+        complete_actions: bool = False,
+    ) -> Evidence:
+        """Spend the context on whole named steps first, then ranked excerpts.
+
+        Keeps all step numbers and repeat links, but can leave unrelated actions
+        blank. With complete_actions, rebalance partial evidence to finish
+        short actions. This can displace parts of incomplete observations.
+        Use read_step for exact recovery.
+        """
+        if not isinstance(complete_actions, bool):
+            raise TypeError("complete_actions must be a boolean")
+        queries = self._validate_questions(questions, max_bytes)
+        if not self._count:
+            return Evidence("", (), (), ())
+        blocks = self._blocks
+        aliases = self._origins
+        chosen = {(i, -1): "" for i in range(self._count)}
+        for i in aliases:
+            chosen[i, 0] = blocks[i, 0]
+        left = max_bytes - len(_render(chosen).encode())
+        if left < 0:
+            raise ValueError("increase max_bytes to fit step and repeat labels")
+
+        def cost(key):
+            # The labels contain ASCII only, including the leading newline.
+            label = 0 if key in chosen else len(_label(key)) + 1
+            return label + len(blocks[key].encode()) - len(chosen.get(key, "").encode())
+
+        def keep(key):
+            nonlocal left
+            if not blocks[key]:
+                return
+            size = cost(key)
+            if size <= left:
+                left -= size
+                chosen[key] = blocks[key]
+
+        direct = Counter()
+        nearby = Counter()
+        for query in queries:
+            nearby.update(_references(query, self._count))
+            direct.update(n for n in (int(m.group(1)) for m in _REFERENCE.finditer(query))
+                          if n < self._count)
+        # Explicit endpoints take precedence over inferred ranges. Shorter
+        # equally requested actions win ties instead of using insertion order.
+        for i in sorted(direct, key=lambda n: (-direct[n], cost((n, -1)), n)):
+            keep((i, -1))
+        grouped = {}
+        for key in blocks:
+            i, offset = key
+            if offset >= 0 and blocks[key] and i not in aliases:
+                grouped.setdefault(i, []).append(key)
+        requested = Counter()
+        for i, count in direct.items():
+            requested[aliases.get(i, i)] += count
+        bundles = []
+        for origin, weight in requested.items():
+            keys = grouped.get(origin, ())
+            size = sum(cost(k) for k in keys)
+            bundles.append((size / weight, origin))
+        for _, origin in sorted(bundles):
+            keys = grouped.get(origin, ())
+            if sum(cost(k) for k in keys) <= left:
+                for key in keys:
+                    keep(key)
+
+        def outline(keys, cap, divisor):
+            nonlocal left
+            width = min(cap, left // (divisor * len(keys))) if keys else 0
+            for key in keys:
+                excerpt = _fit(blocks[key], width)
+                chosen[key] = excerpt
+                left -= len(excerpt.encode())
+
+        def fill(order):
+            nonlocal left
+            for key in order:
+                if not left:
+                    break
+                if cost(key) <= left:
+                    keep(key)
+                    continue
+                overhead = 0 if key in chosen else len(_label(key)) + 1
+                old = len(chosen.get(key, "").encode())
+                if left - overhead >= 16:
+                    excerpt = _fit(blocks[key], left - overhead + old)
+                    used = len(excerpt.encode()) - old
+                    if used > 0:
+                        chosen[key] = excerpt
+                        left -= overhead + used
+
+        rest = [(n, -1) for n in range(self._count)
+                if blocks[n, -1] and not chosen[n, -1]]
+        outline(rest, 320, 2)
+        remaining = [k for k, v in blocks.items() if v and chosen.get(k) != v]
+        if left and remaining:
+            if sum(cost(k) for k in remaining) <= left:
+                fill(remaining)
+            else:
+                priority = self._rank(queries)
+                for i, weight in nearby.items():
+                    priority[i, -1] += weight
+                order = sorted(remaining, key=lambda k: (-priority[k], k))
+                fill(order)
+                if complete_actions:
+                    # Keep every full action and every complete observation
+                    # group. Reuse the ranking, including for partial groups.
+                    partial = [k for k in rest if chosen[k] != blocks[k]]
+                    if partial:
+                        original = chosen
+                        incomplete = {i for i, keys in grouped.items()
+                                      if any(original.get(k) != blocks[k] for k in keys)}
+                        chosen = {k: v for k, v in original.items()
+                                  if k[1] == -1 or k[0] not in incomplete}
+                        for key in partial:
+                            chosen[key] = ""
+                        left = max_bytes - len(_render(chosen).encode())
+                        outline(partial, 128, 4)
+                        for key in sorted(partial, key=lambda k: (cost(k), k)):
+                            if cost(key) > left:
+                                break
+                            keep(key)
+                        if any(chosen[k] == blocks[k] for k in partial):
+                            fill(order)
+                        else:
+                            chosen = original
+        return self._evidence(chosen, max_bytes)

@@ -82,6 +82,58 @@ def _exclusions(
     return skipped
 
 
+def _covered_claim(hit: dict, topic: tuple[str, ...], expanded: str) -> bool:
+    """Approximate short assertions by a field word immediately beside the value.
+
+    This is lexical compression, not an entailment check. An omitted field
+    qualifier can matter. Only use this for single-valued subject catalogs.
+    """
+    if not topic or hit["truncated"] or not hit["text"].startswith("USER: "):
+        return False
+    statement = hit["text"][6:].strip()
+    match = re.fullmatch(r"([\w -]+) is (\w+(?: \w+){0,2})\.?", statement)
+    if not match or re.search(
+        r"\b(no|not|never|without|previous|formerly|old|except|instead|may|might|if)\b|n't",
+        statement + " " + expanded, re.I
+    ):
+        return False
+    subject = _tokens(match[1].removeprefix("The "))
+    if subject[:len(topic)] != topic or not _phrase(_tokens(expanded), topic):
+        return False
+    fields = subject[len(topic):]
+    if not 1 <= len(fields) <= 2:
+        return False
+    value = re.escape(match[2])
+    field = re.escape(fields[0]) + "s?"
+    return bool(re.search(
+        rf"(?<![\w.-])(?:{value} {field}|{field} {value})(?![\w-]|\.\w)", expanded, re.I
+    ))
+
+
+def _compact(results, blocks, labels, omitted):
+    """Only remove a statement if its longer source actually fit the budget."""
+    keep = []
+    supporting = {}
+    for i, hit in enumerate(results):
+        role, topic, date = labels[hit["source_refs"][0]["session_id"]]
+        match = next((
+            other["id"] for other in results
+            if date is None and role == "record" and other["source_date"]
+            and not other["truncated"]
+            and other["text"].startswith("USER: ")
+            and "\n" not in other["text"]
+            and len(other["text"]) > len(hit["text"])
+            and labels[other["source_refs"][0]["session_id"]][:2] == (role, topic)
+            and _covered_claim(hit, topic, other["text"][6:])
+        ), None)
+        if match is not None:
+            supporting[hit["id"]] = match
+            omitted[hit["id"]] = "field_value_overlap"
+        else:
+            keep.append(i)
+    return [results[i] for i in keep], [blocks[i] for i in keep], supporting
+
+
 class TopicCatalog:
     """An in-memory book with per-session source labels, for a single writer.
 
@@ -102,6 +154,7 @@ class TopicCatalog:
         project.encode("utf-8")
         self._project = project
         self._book = MemoryBook(":memory:")
+        self._redirects: dict[str, str] = {}
         self._labels: dict[str, tuple[str, tuple[str, ...], str | None]] = {}
 
     @property
@@ -117,8 +170,9 @@ class TopicCatalog:
     def close(self) -> None:
         self._book.close()
         self._labels.clear()
+        self._redirects.clear()
 
-    def ingest(self, payload: dict, *, topic: str = "", role: str = "record") -> dict:
+    def ingest(self, payload: dict, *, topic: str = "", role: str = "record", redirect_to: str = "") -> dict:
         """Index original text. Explicit created_at is the caller's source time."""
         source = normalize_session(payload)
         if source["project"] != self.project:
@@ -130,6 +184,11 @@ class TopicCatalog:
         words = _identifiers(topic) if role == "index" else _tokens(topic)
         if (topic or role == "index") and not words:
             raise ValueError("expected a searchable topic")
+        if not isinstance(redirect_to, str) or (redirect_to and (
+            role != "index" or len(words) != 1 or len(redirect_to) > 500
+            or not re.fullmatch(r"\w+(?: \w+)*", redirect_to) or not _tokens(redirect_to)
+        )):
+            raise ValueError("expected a single index key and a target topic")
         raw = payload.get("created_at")
         # Preserve the day in the source's timezone, before UTC normalization.
         date = (
@@ -139,12 +198,17 @@ class TopicCatalog:
         )
         receipt = self._book.ingest(payload)
         self._labels[source["session_id"]] = (role, words, date)
+        if redirect_to:
+            self._redirects[source["session_id"]] = redirect_to
+        else:
+            self._redirects.pop(source["session_id"], None)
         return receipt
 
     def forget(self, session_id: str) -> bool:
         removed = self._book.delete_session(self.project, session_id)
         if removed:
             self._labels.pop(session_id, None)
+            self._redirects.pop(session_id, None)
         return removed
 
     def source(self, session_id: str) -> dict:
@@ -156,6 +220,8 @@ class TopicCatalog:
             "topic_tokens": list(topic),
             "source_date": date,
         }
+        if session_id in self._redirects:
+            row["catalog"]["redirect_to"] = self._redirects[session_id]
         return row
 
     def records(self) -> list[dict]:
@@ -168,6 +234,9 @@ class TopicCatalog:
                 "topic_tokens": list(topic),
                 "source_date": date,
             }
+            sid = row["session_id"]
+            if sid in self._redirects:
+                row["catalog"]["redirect_to"] = self._redirects[sid]
         return rows
 
     def recall(
@@ -176,6 +245,7 @@ class TopicCatalog:
         *,
         scoped: bool = True,
         current: bool = False,
+        compact: bool = False,
         budget_chars: int = 2400,
         limit: int = 5,
     ) -> dict:
@@ -184,7 +254,34 @@ class TopicCatalog:
         Optional current-snapshot selection runs first and retains its own
         limitations, including use of storage time to resolve declarations.
         Use scoped=False, current=False to inspect the ordinary native pool.
+        compact=True follows an explicit unambiguous index redirect and can
+        suppress an undated assertion with a matching field and value next
+        to each other in a longer dated source. Inspect catalog_exclusions.
+        A partial field match or a misleading alias can hide useful evidence.
         """
+        if type(compact) is not bool:
+            raise TypeError("compact must be a boolean")
+        if compact:
+            if not scoped or not current:
+                raise ValueError("compact lookup requires scoped current recall")
+            # Resolve a single literal key once, from trusted index metadata only.
+            # Missing targets and ambiguity leave the original request intact.
+            keys = set(_identifiers(query))
+            routes = {
+                (words[0], self._redirects.get(sid))
+                for sid, (role, words, _) in self._labels.items()
+                if role == "index" and len(words) == 1 and words[0] in keys
+            }
+            if len(routes) == 1:
+                key, target = routes.pop()
+                words = _tokens(target or "")
+                if target and any(role == "record" and topic == words
+                                  for role, topic, _ in self._labels.values()):
+                    query = re.sub(
+                        r"\w+(?:[./:-]\w+)*",
+                        lambda m: target.replace("_", " ") if m[0].casefold() == key else m[0],
+                        query,
+                    )
         options = {
             "project": self.project,
             "budget_chars": budget_chars,
@@ -226,7 +323,11 @@ class TopicCatalog:
             used += cost
             blocks.append(block)
             results.append({**hit, "display_text": display, "source_date": dates[i]})
+        if compact:
+            results, blocks, supporting = _compact(results, blocks, self._labels, omitted)
+            used = len("\n\n".join(blocks))
         return {
+            **({"lookup_query": query, "overlap_sources": supporting} if compact else {}),
             "results": results,
             "context": "\n\n".join(blocks),
             "context_chars": used,
