@@ -14,8 +14,8 @@ compressed = subprocess.run(['openssl','cms','-decrypt','-binary','-inform','DER
                              '-inkey','recipient.key'],input=cipher,check=True,
                             stdout=subprocess.PIPE).stdout
 with gzip.GzipFile(fileobj=io.BytesIO(compressed)) as f:
-    data = f.read(709648)
-if hashlib.sha256(data).hexdigest() != 'eb1a3036223748d6e5498a18ebebd8a0a2a01fa68bdf92b70322df9532d1d5bb':
+    data = f.read(314180)
+if hashlib.sha256(data).hexdigest() != '60628c399785a14d27f5f15655791503a5dd9ff1b768332c09b6c702d4c1f06e':
     raise ValueError('unexpected payload')
 Path('initial.json').write_bytes(data)
 Path('recipient.key').unlink()
