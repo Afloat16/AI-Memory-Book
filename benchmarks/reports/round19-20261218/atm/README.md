@@ -124,3 +124,48 @@ by Jingbiao Mei et al., *According to Me* (2026), CC BY-NC 4.0.
 [BGE-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5)
 via [Xenova's ONNX conversion](https://huggingface.co/Xenova/bge-small-en-v1.5/tree/ea104dacec62c0de699686887e3f920caeb4f3e3).
 The report contains no raw records, source IDs, answers or model assets.
+
+## Separate offline list-answer probe
+
+A retrieval score does not tell us which of the ten records to include in
+an answer. We tested 20 policies using the unchanged upstream
+list_jaccard_score on **all 151 public ID-list questions**. A simple
+adaptive policy emits one result for a singular request, the highest
+reciprocal-rank-density ten-minute cluster among the first ten for a
+plural request, or ten results for requests with broad scope cues. It uses
+the question, timestamps and rankings only. It uses the same rule on
+both splits. This is an exploratory analysis. We looked at these public
+scores and the distribution of list lengths while developing the rule.
+
+| ID-list subset | Count | First only | Always ten | Adaptive |
+| --- | ---: | ---: | ---: | ---: |
+| Main | 139 | 37.80% | 11.52% | 40.64% |
+| Hard | 12 | 9.99% | 31.26% | 32.29% |
+
+Against returning ten IDs, there were 61 gains, 29 losses and 49 ties on
+Main, and one gain, one loss and ten ties on Hard. The split sizes and
+different list lengths make the Hard result especially uncertain.
+The [full comparison](list_diag.json) is a development artifact. It is
+not a complete QS run, a submission, or a leaderboard score. No raw
+corpus, names, locations, contact details or predictions were uploaded.
+
+To reproduce after the earlier setup, place the five pinned data files in
+a local cache and install the evaluator imports requests and tqdm.
+Run from the project root with the same environment. The ranker uses a
+local model, and the deterministic list metric uses no keys or inference
+service. Keep the intermediate files local.
+
+```sh
+export PYTHONPATH="$PWD/$p:$PYTHONPATH"
+python -B - ../cache <<'PY' > local-input.json
+import json, sys
+from pathlib import Path
+import retrieve19, replay
+data = replay.inputs(Path(sys.argv[1]))
+_, texts = replay.evaluate.materialize(data)
+print(json.dumps([texts, [x["question"] for x in data["main"] + data["hard"]]]))
+PY
+python -B "$p/retrieve19.py" ../bge < local-input.json > local-ranks.json
+python -B "$p/list_probe.py" ../ATM-Bench ../cache local-ranks.json check.json
+cmp check.json "$p/list_diag.json"
+```
