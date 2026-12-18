@@ -34,10 +34,10 @@ the original OmniMemEval versions.
   but lost before their respective lists had been completed.
 - The [last job](https://github.com/Afloat16/AI-Memory-Book/actions/runs/50251841758/job/154988844080)
   used the [single-worker judge](https://github.com/Afloat16/AI-Memory-Book/blob/dae1a186a5cbb55117abca9077cbe79e6d29448d/benchmarks/omni_beam/remaining.py)
-  is configured to process the 71 requests for the 26 incomplete lists. Its input
+  was configured to process the 71 requests for the 26 incomplete lists. Its input
   is bound to the complete set of missing requests, including those
   12 lost judgments. No completed question was regraded and no reader
-  request was sent in this step. Neither the retention criterion nor
+  request was sent in this step. The service returned HTTP 429 throughout this recovery job. It produced no new judgment. Neither the retention criterion nor
   the evaluation depends on the interim scores.
 
 To reconstruct the combined receipt from the two private grading
