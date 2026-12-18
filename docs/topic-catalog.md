@@ -57,3 +57,24 @@ optional `current=True` runs [current-snapshot recall](../src/memory_book/curren
 before selection. It may prefer a later storage time and hide valid history
 or alternatives. Native ranking, budget and snapshot results can depend on
 timestamps. They precede the date-independent catalog filter.
+
+## Following a trusted alias
+
+For a single-valued catalog, a caller can supply an explicit index destination.
+The query must identify one unambiguous key and the target record must exist.
+Lookup follows a single hop. A new ingest without a destination clears the
+previous redirect. Both source() and records() export this metadata.
+
+```python
+catalog.ingest(record, topic="Red Cedar")
+catalog.ingest(pointer, role="index", topic="yard_key", redirect_to="Red Cedar")
+view = catalog.recall("How tall is yard_key?", current=True, compact=True)
+print(view["lookup_query"], view["context"])
+```
+
+Compact mode also hides short undated assertions with a matching field and
+value in a longer, fully visible dated user record under the same topic.
+Inspect overlap_sources to find the retained result ID for each omitted ID.
+The originals stay available. A date always belongs to its own source.
+The match is lexical and may drop a qualifier or a distinct assertion.
+Leave compact mode off for historical, conflicting or multi-valued records.
