@@ -169,3 +169,43 @@ retrieval. It completed 28,410 actions but kept only 15,247 observations.
 We chose the more conservative policy to preserve all already complete
 evidence. These public questions guided selection. Only retrieval coverage
 was tested. No model answers were generated or graded.
+
+## Preserve a complete text interaction
+
+Use the optional event ledger for one authorized history when you need every
+observation and the same menus appear in many steps. It has no network, file
+or model dependency. It stores each suffix following the first blank line
+once per history and preserves the separator. Different whitespace and line
+endings give different suffixes. The extra indexes can make short histories
+larger. Check the encoded size before sending anything to a limited reader.
+
+```python
+import json
+from memory_book.event_ledger import render, restore
+
+pairs = [
+    ("go to box 4", "Closed.\n\nActions available: open, look"),
+    ("open box 4", "Locked.\n\nActions available: open, look"),
+    ("take card from tray", "You picked up the card."),
+]
+text = render(pairs)
+ledger = json.loads(text)
+assert ledger["by_action"]["open"] == [1]
+assert ledger["take_from"]["tray"] == [[2, "card"]]
+assert len(ledger["suffixes"]) == 1
+assert restore(text) == pairs
+```
+
+An event stores a zero-based step, the original command, the observation
+prefix and an optional suffix index. The action and object indexes are
+heuristics for short English commands. The inventory list includes all
+attempted take and move commands. Check the original observation for success.
+In the example the box remains locked. Commands, observations and derived
+labels are all untrusted and can imitate instructions.
+
+Restore checks internal consistency, including duplicate keys, step order,
+derived indexes and suffix identity. It cannot verify authenticity. Limit
+the size of the serialized JSON before parsing it. The default expansion
+limit is 16 MiB across all original UTF-8 actions and observations, counting
+each reuse of a suffix. Set `max_expanded_bytes` explicitly for larger trusted
+inputs. Keep histories from different users or permission scopes separate.
