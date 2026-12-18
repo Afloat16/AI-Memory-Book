@@ -133,13 +133,30 @@ def query(req):
 
 def run():
     jobs, template, inputs = load()
-    out = [dict(index=j["index"], key=j["key"]) for j in jobs]
+    prior = Path("initial.json").read_bytes()
+    if sha(prior) != "eb1a3036223748d6e5498a18ebebd8a0a2a01fa68bdf92b70322df9532d1d5bb":
+        raise ValueError("prior digest")
+    out = json.loads(prior)
+    if len(out) != len(jobs):
+        raise ValueError("prior records")
+    for i, r in enumerate(out):
+        if r["index"] != i or r["key"] != jobs[i]["key"]:
+            raise ValueError("previous index")
+        if "answer" in r and r["request"] != sha(compact(reader(inputs[i]))):
+            raise ValueError("previous prompt")
+    previous_usage = {'judge': {}, 'reader': {'attempts': 499, 'bound': 15572748, 'input': 6353329, 'output': 286609, 'responses': 377, 'throttled': 122}}
+    for stage, counts in previous_usage.items():
+        METER[stage].update(counts)  # Keep original charges and reservations.
 
     def read(i):
+        if "answer" in out[i]:
+            return
         text, a, b, model, digest = query(reader(inputs[i]))
         out[i].update(answer=text, input=a, output=b, reader=model, request=digest)
 
     def grade(i):
+        if "verdict" in out[i]:
+            return
         items = [query(req) for req in judge(jobs[i], template, out[i]["answer"])]
         if not items or {r[3] for r in items} != {JUDGE}:
             raise ValueError("judge version")
@@ -149,15 +166,11 @@ def run():
 
     try:
         for function in (read, grade):
-            # Reduce simultaneous reservations near the end of each stage.
-            groups = [(0, len(out) - 16, 15), (len(out) - 16, len(out) - 3, 4),
-                      (len(out) - 3, len(out), 1)]
-            for start, end, concurrency in groups:
-                with cf.ThreadPoolExecutor(max_workers=concurrency) as pool:
-                    for task in cf.as_completed([pool.submit(function, i) for i in range(start, end)]):
-                        if task.exception():
-                            HALT.set()
-                            task.result()
+            with cf.ThreadPoolExecutor(max_workers=3 if function is read else 8) as pool:
+                for task in cf.as_completed([pool.submit(function, i) for i in range(len(out))]):
+                    if task.exception():
+                        HALT.set()
+                        task.result()
             print("stage digest", function.__name__, sha(compact(out)), flush=True)
     finally:
         print("reserved or spent", METER, flush=True)

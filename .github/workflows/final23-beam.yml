@@ -1,7 +1,7 @@
 name: Final memory evaluation 23 omni_beam
 on:
   push:
-    branches: ['validation/final23-beam-20261218']
+    branches: ['validation/final23-beam-continue-20261218']
 permissions:
   contents: read
 jobs:
@@ -23,7 +23,31 @@ jobs:
           CC=gcc MEMORY_BOOK_BUILD_NATIVE=1 python -B setup.py build_ext --inplace
           PYTHONHASHSEED=0 LC_ALL=C.UTF-8 OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:src MEMORY_BOOK_TEXT_BACKEND=native python -B -m benchmarks.omni_beam.regenerate
           PYTHONPATH=benchmarks/omni_beam python -B -c 'import paid; print(len(paid.load()[2]))'
-      - name: One answer per index then one complete evaluation
+      - name: Generate a temporary public recipient
+        run: |
+          umask 077
+          openssl req -newkey rsa:3072 -x509 -nodes -days 1 -subj '/CN=Single-use checkpoint' -keyout recipient.key -out recipient.crt 2>/dev/null
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: beam-23-recipient
+          path: recipient.crt
+          retention-days: 1
+      - name: Verify the encrypted checkpoint against the pinned digest
+        run: |
+          set -eu
+          umask 077
+          for n in $(seq 1 80); do
+            if git ls-remote --exit-code origin refs/heads/validation/final23-beam-envelope-20261218 >/dev/null; then
+              git fetch --quiet --depth=1 --no-tags origin refs/heads/validation/final23-beam-envelope-20261218
+              mkdir input
+              git archive FETCH_HEAD -- 'beam-23-*.b64' | tar -x -C input
+              python -ISB benchmarks/omni_beam/unseal.py
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
+      - name: Retain the original meter and responses and fill only missing positions
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python -ISB benchmarks/omni_beam/paid.py
