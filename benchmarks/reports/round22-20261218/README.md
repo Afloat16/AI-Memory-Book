@@ -2,7 +2,7 @@
 
 [Product PR](https://github.com/Afloat16/AI-Memory-Book/pull/24) builds
 on #23. It adds complete-turn selection with original source positions,
-a date helper and bounded V2 action traces. The approved public corpus
+a date helper and bounded V2 action traces. The public corpus
 informed development. External ranking and publication require review.
 
 | Evaluation | Candidate | Published reference | Interpretation |
@@ -29,9 +29,20 @@ submissions. The separate references and baselines do not count. Its
 metric combines accuracy and query latency. We ran only a trace pilot
 on four trajectories and validated both tier manifests. No V2 QA run.
 
-See [participation counts](boards.md), [additional checks](screen.md)
+See [submission status](submissions.md), [participation counts](boards.md), [additional checks](screen.md)
 and [previous submissions](../round21-20261218/screen.md).
 This evidence branch retains the earlier reports for cross-round
 reproduction. Use the linked commits for product and pipeline code.
 
 [Counting across dated reports](tally/) uses independent synthetic examples. It has no new benchmark score.
+
+## Checks after scoring
+
+The following diagnostics used the public data and have no new QA score.
+
+| Experiment | Coverage result | Interpretation |
+| --- | --- | --- |
+| [LoCoMo](locomo/follow/) | 1,438 → 1,470 of 1,540 with all sources | At most 5,000 additional bytes |
+| [HaluMem](halumem/follow/) | 2,203 → 2,489 of 2,596 with all source sessions | Recency alone reached 2,233 at the same extra budget |
+| [BEAM 100K](beam100k/follow/) | 289 → 291 of 355 with all sources | Same budget, fewer individual sources retained |
+| [BEAM 10M](beam10m/follow/) | 62 → 79 of 175 with all source positions | Larger budget, weaker than a simple control on synthetic data |

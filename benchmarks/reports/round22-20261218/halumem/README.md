@@ -39,3 +39,7 @@ question answering under OmniMemEval, pending independent review.
   with the standard library. The unmodified upstream grader and metric
   were separately replayed against the private results. The hashes permit
   consistency checks without sharing raw data.
+
+A [larger retrieval budget](follow/) retained additional evidence
+sessions for updates. The follow-up is a source-only diagnostic. Its
+outputs did not enter the 3,467 predictions reported above.

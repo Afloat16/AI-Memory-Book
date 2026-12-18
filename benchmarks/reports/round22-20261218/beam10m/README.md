@@ -57,3 +57,6 @@ a fresh run. To reproduce the scored request settings exactly, replace
 `query(reader(inputs[i], 2600 if i < 20 and i not in (4, 5) else 12288))`.
 The two empty attempts are excluded. Never reuse a private checkpoint
 from another evaluator.
+
+An [offline extension](follow/) measured coverage under a higher
+retrieval budget. It left the scored input and scores here unchanged.

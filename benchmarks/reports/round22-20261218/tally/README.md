@@ -62,3 +62,14 @@ cp activity_tally.py compare.py test_activity_tally.py "$work"
 patch -s -d "$work" -p1 < to_initial.patch
 python -B "$work/compare.py" | cmp initial_results.json -
 ```
+
+## Product follow-up
+
+After inspecting those two failures we added whole-month ranges,
+spelled-out calendar days and independent date checks on repeated
+first-person clauses to [the product](https://github.com/Afloat16/AI-Memory-Book/tree/04b97975eda560815b30c820eb9582337c15be85/src/memory_book).
+Set PYTHONPATH to that version's src directory and run
+`python -B recheck.py` here. Both outputs match all 20 and 12 expected
+pairs respectively. These are now regression cases, including the two
+examples that informed the fixes. Results on new conversations are unknown.
+The earlier frozen implementation and the 10/12 result above remain intact.

@@ -35,3 +35,7 @@ Run `python -B verify.py audit.json` here to recompute the public
 of the ten dimensions. [Pipeline and attribution](PIPELINE.md) covers
 input generation, source checks and replay using the upstream metrics.
 For a new paid run see [transport](../transport.md) with TASK=omni_beam.
+
+A [follow-up development experiment](follow/) increased complete
+coverage slightly but lost individual sources. It did not replace the
+scored paired selector.
