@@ -1,0 +1,28 @@
+# Dated evidence and memory evaluations · December 18, 2026
+
+[Product PR](https://github.com/Afloat16/AI-Memory-Book/pull/24) builds
+on #23. It adds complete-turn selection with original source positions,
+a date helper and bounded V2 action traces. The approved public corpus
+informed development. External ranking and publication require review.
+
+| Evaluation | Candidate | Published reference | Interpretation |
+| --- | ---: | ---: | --- |
+| [OmniMemEval LongMemEval-S](omni/) | 480/500, 96.00% | Maasv 91.20% | Contributor run, different reader and prompt |
+| [LongMemEval original judge](original/) | 462/500, 92.40% | Chronos 95.60% | New raw count, up from 449/500 |
+| [Source coverage](thread/) | 468/470 | Prior 458/470 | History only, no abstentions |
+| [ATM Main Recall@10](atm/) | 83.3917% | RE-call 94.05% | Public set used for tuning, QS unavailable |
+| [ATM Hard Recall@10](atm/) | 80.8311% | duorou-memory 80.76% | Public tuning, 31 questions, small margin |
+| [MemSyco](memsyco/) | 7,132/7,132 statements | No score | Memory adapter only |
+
+The two answer rows come from **one set of 500 predictions**. The judging
+protocols differ. No item-level or run-level winner selection was used.
+[LongMemEval V2](https://github.com/Afloat16/AI-Memory-Book/blob/7e89c08a231dc37d677a349f17e89846f1b4d015/docs/longmemeval-v2.md)
+has three scored Small submissions, five operating points, and no Medium
+submissions. The separate references and baselines do not count. Its
+metric combines accuracy and query latency. We ran only a trace pilot
+on four trajectories and validated both tier manifests. No V2 QA run.
+
+See [participation counts](boards.md), [additional checks](screen.md)
+and [previous submissions](../round21-20261218/screen.md).
+This evidence branch retains the earlier reports for cross-round
+reproduction. Use the linked commits for product and pipeline code.
