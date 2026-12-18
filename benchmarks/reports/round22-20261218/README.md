@@ -12,6 +12,7 @@ informed development. External ranking and publication require review.
 | [PersonaMem v2](pm/) | 2,718/5,000, 54.36% | MemOS 40.58% | Local supervised choice model |
 | [LoCoMo four categories](locomo/) | 1,399/1,540, 90.84% | Counterparts 90.97% | One pass, different reader |
 | [BEAM 100K](beam100k/) | 75.90 | Maasv 76.38 | Mean nugget score, different reader |
+| [BEAM 10M](beam10m/) | 60.31 | Maasv 65.09 | Mean nugget score, different reader and time segmentation |
 | [BEAM 100K source coverage](beam-retrieval/) | 289/355 | Prior 245/355 | All cited turns, excludes 45 unmarked items |
 | [Source coverage](thread/) | 468/470 | Prior 458/470 | History only, no abstentions |
 | [ATM Main Recall@10](atm/) | 83.3917% | RE-call 94.05% | Public set used for tuning, QS unavailable |
@@ -31,3 +32,5 @@ See [participation counts](boards.md), [additional checks](screen.md)
 and [previous submissions](../round21-20261218/screen.md).
 This evidence branch retains the earlier reports for cross-round
 reproduction. Use the linked commits for product and pipeline code.
+
+[Counting across dated reports](tally/) uses independent synthetic examples. It has no new benchmark score.

@@ -1,0 +1,143 @@
+--- a/activity_tally.py
++++ b/activity_tally.py
+@@ -18,11 +18,6 @@
+ _FREQUENCY = re.compile(r"(?:once|twice|(?:[0-9]{1,5}|" + "|".join(_NUMBER) + r") times?)", re.I)
+ _ISO = re.compile(r"(?<![\w-])(?:on )?([0-9]{4}-[0-9]{2}-[0-9]{2})(?![\w-])", re.I)
+ _SENTENCE = re.compile(r"[^.!?\n]+[.!?]?")
+-_QUOTED = re.compile(r'"[^"\n]*"|“[^”\n]*”')
+-_DAY_PART = re.compile(
+-    r"(?:,? +)(?:(?:before|after|around|at) (?:breakfast|lunch|dinner|dawn|dusk|noon|sunset|sunrise)"
+-    r"|(?:in the )?(?:morning|afternoon|evening)|at (?:[01]?\d|2[0-3]):[0-5]\d(?: ?[ap]m)?)$"
+-)
+ _ATTRIBUTED = re.compile(r"""["“”‘`]|^\s*>|(?<!\w)'(?=\w)""", re.M)
+ 
+ 
+@@ -68,11 +63,6 @@
+     correction = text.startswith("correction:")
+     if correction:
+         text = text[len("correction:"):].strip()
+-    # A time of day can qualify a dated occurrence. A denial restricted
+-    # to part of a day cannot establish inactivity for that entire day.
+-    qualified = _DAY_PART.search(text)
+-    if qualified:
+-        text = text[:qualified.start()]
+     when = [(p.start, p.end, p.day) for p in mentions(text, source_day)]
+     for match in _ISO.finditer(text):
+         try:
+@@ -95,16 +85,12 @@
+     if not (pos or neg):
+         return None
+     suffix = text[(pos or neg).end():].strip()
+-    if (event_day is None or (qualified and neg)
+-            or (suffix and (neg or not _FREQUENCY.fullmatch(suffix)))):
+-        return "unresolved", None, None, None
++    if event_day is None or (suffix and (neg or not _FREQUENCY.fullmatch(suffix))):
++        return "unresolved", None, None
+     if event_day > source_day:
+         return None
+     qty = 0 if neg else _quantity(suffix)
+-    if qualified and qty == 0:
+-        return "unresolved", None, None, None
+-    scope = qualified.group().strip(", ") if qualified else None
+-    return ("correction" if correction else "report"), event_day, qty, scope
++    return ("correction" if correction else "report"), event_day, qty
+ 
+ 
+ def tally(history, past, base, *, as_of, since=None):
+@@ -113,7 +99,7 @@
+     Provide one authorized person's dated user/assistant history. Choose
+     matching verb phrases, e.g. past='took the ferry', base='take the ferry'.
+     The date interval [since, as_of] includes both endpoints. Civil dates
+-    follow the source timestamp as written. Questions and quoted sentences
++    follow the source timestamp as written. Questions and quoted messages
+     are skipped. With no supported reports both totals remain unknown.
+     """
+     last = local_day(as_of)
+@@ -135,26 +121,21 @@
+             text = turn["content"]
+             if not isinstance(text, str):
+                 raise TypeError("user content must be text")
+-            # Mask paired quotes before sentence splitting. Unbalanced or
+-            # unsupported quotation forms suppress the entire message.
+-            masked = _QUOTED.sub(lambda m: "■" * len(m.group()), text)
+-            if _ATTRIBUTED.search(masked):
++            if _ATTRIBUTED.search(text):
+                 continue
+-            for match in _SENTENCE.finditer(masked):
+-                if text[match.start():match.end()] != match.group():
+-                    continue
++            for match in _SENTENCE.finditer(text):
+                 original = match.group().strip()
+                 found = _extract(original, source_day, positive, negative)
+                 if found is None:
+                     continue
+-                kind, day, qty, scope = found
++                kind, day, qty = found
+                 start = match.start() + len(match.group()) - len(match.group().lstrip())
+                 offsets = (sid, pos, start, start + len(original))
+                 if day is None:
+                     unresolved = True
+                     citations.append(Citation(*offsets, None, None, kind))
+                 elif first <= day <= last:
+-                    groups[day].append((source_day, kind, qty, offsets, scope))
++                    groups[day].append((source_day, kind, qty, offsets))
+ 
+     days = []
+     amount = 0
+@@ -162,16 +143,13 @@
+     for event_day, records in sorted(groups.items()):
+         # Only a correction from a later source day can supersede an earlier
+         # assertion. Within one day we do not infer chronology from list order.
+-        cutoff = max((d for d, kind, _, _, _ in records if kind == "correction"), default=date.min)
+-        active = {q for d, _, q, _, _ in records if d >= cutoff}
++        cutoff = max((d for d, kind, _, _ in records if kind == "correction"), default=date.min)
++        active = {q for d, _, q, _ in records if d >= cutoff}
+         negative_conflict = 0 in active and len(active) > 1
+         quantities = active - {None}
+-        scopes = {scope for d, _, _, _, scope in records if d >= cutoff}
+-        # Two reports for different parts of one day may overlap. The day
+-        # is still supported, but an occurrence total requires review.
+-        amount_conflict = len(quantities) > 1 or len(scopes) > 1
++        amount_conflict = len(quantities) > 1
+         stamp = event_day.isoformat()
+-        for d, kind, qty, offsets, _ in records:
++        for d, kind, qty, offsets in records:
+             status = ("superseded" if d < cutoff else
+                       "conflict" if negative_conflict or amount_conflict else kind)
+             citations.append(Citation(*offsets, stamp, qty, status))
+@@ -179,7 +157,7 @@
+             unresolved = True
+         elif 0 not in active:
+             days.append(stamp)
+-            if len(quantities) == 1 and not amount_conflict:
++            if len(quantities) == 1:
+                 amount += next(iter(quantities))
+             else:
+                 exact = False
+--- a/test_activity_tally.py
++++ b/test_activity_tally.py
+@@ -93,24 +93,6 @@
+         self.assertEqual((result.day_count, result.occurrences), (1, 2))
+         self.assertEqual(result.confirmed_days, ("2028-02-29",))
+ 
+-    def test_different_times_of_day_do_not_imply_a_total(self):
+-        row = session("2028-03-02", "I walked the dog once today at 09:00.",
+-                      "I walked the dog once today at 13:00.")
+-        result = walk([row])
+-        self.assertEqual((result.day_count, result.occurrences), (1, None))
+-        self.assertTrue(all(c.status == "conflict" for c in result.citations))
+-
+-    def test_scoped_denial_is_not_an_inactive_day(self):
+-        result = walk([session("2028-03-02", "I did not walk the dog yesterday after dusk.")])
+-        self.assertEqual((result.day_count, result.occurrences), (None, None))
+-
+-    def test_quoted_period_does_not_leak_into_count_and_offsets_survive(self):
+-        text = 'Mina said “Fine. I walked the dog once yesterday.”. I walked the dog today!'
+-        result = walk([session("2028-03-02", text)])
+-        self.assertEqual(result.confirmed_days, ("2028-03-02",))
+-        citation, = result.citations
+-        self.assertEqual(text[citation.start:citation.end], "I walked the dog today!")
+-
+     def test_input_errors(self):
+         with self.assertRaises(ValueError):
+             walk([], since="2028-03-03")

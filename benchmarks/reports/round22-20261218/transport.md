@@ -6,7 +6,7 @@ available. The offline checks require no inference or API credentials.
 
 Only for an independent paid run, prepare the private wide directory
 per the linked task pipeline. Set BOOK to the absolute path of the
-corresponding AI-Memory-Book checkout and TASK to omni_locomo or omni_beam.
+corresponding AI-Memory-Book checkout and TASK to omni_locomo, omni_beam or omni_beam10.
 Use a fresh working directory containing wide. Check prices first. The code
 reserves per-call token costs under the rates in the source. Use a restricted
 project key with a separate service-side limit. Never use the original
