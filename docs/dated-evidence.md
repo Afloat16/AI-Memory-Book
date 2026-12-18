@@ -102,3 +102,7 @@ Review the cited spans before relying on the tally. Unsupported verbs,
 conditional constructions, missing sessions and complex time scopes can
 omit or misinterpret events. Both helpers are opt-in and have no network
 or model dependency. All already scored reader inputs remain unchanged.
+
+See [archive retrieval](archive-retrieval.md) for preserving a reply with
+its question, following later corrections, and counting distinct people
+across sessions with explicit speaker and contact IDs.
