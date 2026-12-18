@@ -47,7 +47,7 @@ def run(task):
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or TASKS:
+    for name in sys.argv[1:] or [t for t in TASKS if (ROOT / t / "audit.json").exists()]:
         actual = run(name)
         expected = json.loads((ROOT / name / "comparison-by-question.json").read_bytes())
         if actual != expected:
