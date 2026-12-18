@@ -12,7 +12,7 @@ import threading
 HERE = Path(__file__).resolve().parent
 MODEL = "gpt-6-luna"
 JUDGE = "gpt-4o-mini-2024-07-18"
-CAP = {"reader": 560000, "judge": 140000}  # integer microdollars
+CAP = {"reader": 530000, "judge": 140000}  # integer microdollars
 METER = {stage: collections.Counter() for stage in CAP}
 LOCK = threading.Lock()
 HALT = threading.Event()
@@ -44,9 +44,9 @@ def load():
     return rows, template, inputs
 
 
-def reader(text):
+def reader(text,limit=12288):
     return dict(model=MODEL, store=False, service_tier="default",
-                input=text, reasoning={"effort": "high"}, max_output_tokens=2600)
+                input=text, reasoning={"effort": "high"}, max_output_tokens=limit)
 
 
 def judge(job, template, text):
@@ -68,7 +68,7 @@ def query(req):
     path = "/v1/responses" if reading else "/v1/chat/completions"
     raw = compact(req)
     meter = METER[stage]
-    if len(raw) > (96000 if reading else 52000) or req["model"] not in (MODEL, JUDGE):
+    if len(raw) > (96000 if reading else 104000) or req["model"] not in (MODEL, JUDGE):
         raise ValueError("bad request")
     maximum = req["max_output_tokens" if reading else "max_tokens"]
 
@@ -127,9 +127,26 @@ def query(req):
 
 def run():
     jobs, template, inputs = load()
-    out = [dict(index=j["index"], key=j["key"]) for j in jobs]
+    saved = Path("initial.json")
+    if saved.is_file():
+        if sha(saved.read_bytes()) != "ba413967649c6dfb16f007823d2c5f319a3d718f2eb35ddc24ea9ae3fffc8610":
+            raise ValueError("incorrect initial response digest")
+        out = json.loads(saved.read_bytes())
+        if len(out) != 200 or sum("answer" in r for r in out) != 18:
+            raise ValueError("incomplete initial transport")
+        for i, (r, item) in enumerate(zip(out, jobs, strict=True)):
+            if r["index"] != i or r["key"] != item["key"] or "verdict" in r:
+                raise ValueError("invalid recovery order")
+            if "answer" in r and r["request"] != sha(compact(reader(inputs[i], 2600))):
+                raise ValueError("invalid prior reader request")
+    else:
+        if os.getenv("GITHUB_ACTIONS"):
+            raise ValueError("no recovery file")
+        out = [dict(index=j["index"], key=j["key"]) for j in jobs]
 
     def read(i):
+        if "answer" in out[i]:
+            return
         text, a, b, model, digest = query(reader(inputs[i]))
         out[i].update(answer=text, input=a, output=b, reader=model, request=digest)
 
@@ -143,7 +160,7 @@ def run():
 
     try:
         for function in (read, grade):
-            with cf.ThreadPoolExecutor(max_workers=7) as pool:
+            with cf.ThreadPoolExecutor(max_workers=12) as pool:
                 for task in cf.as_completed([pool.submit(function, i) for i in range(len(out))]):
                     if task.exception():
                         HALT.set()
