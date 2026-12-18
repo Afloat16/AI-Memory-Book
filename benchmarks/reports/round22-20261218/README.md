@@ -10,6 +10,8 @@ informed development. External ranking and publication require review.
 | [OmniMemEval LongMemEval-S](omni/) | 480/500, 96.00% | Maasv 91.20% | Contributor run, different reader and prompt |
 | [LongMemEval original judge](original/) | 462/500, 92.40% | Chronos 95.60% | New raw count, up from 449/500 |
 | [PersonaMem v2](pm/) | 2,718/5,000, 54.36% | MemOS 40.58% | Local supervised choice model |
+| [LoCoMo four categories](locomo/) | 1,399/1,540, 90.84% | Counterparts 90.97% | One pass, different reader |
+| [BEAM 100K source coverage](beam-retrieval/) | 289/355 | Prior 245/355 | All cited turns, excludes 45 unmarked items |
 | [Source coverage](thread/) | 468/470 | Prior 458/470 | History only, no abstentions |
 | [ATM Main Recall@10](atm/) | 83.3917% | RE-call 94.05% | Public set used for tuning, QS unavailable |
 | [ATM Hard Recall@10](atm/) | 80.8311% | duorou-memory 80.76% | Public tuning, 31 questions, small margin |
