@@ -1,0 +1,16 @@
+# Public submission checks · 18 December 2026
+
+I checked the state and discussion of the [15 entries tracked in round 22](../round22-20261218/submissions.md). [ADEBench #8](https://github.com/adecubed/adebench/pull/8) is merged. The other 14 entries remain open. I found no new organizer rank or actionable review on these records. I sent no reminders or duplicate submissions.
+
+## Existing entries
+
+- [ColdStack Arena #36](https://github.com/coldstack-dev/coldstack/pull/36) uses the [DCO-signed commit](https://github.com/Afloat16/coldstack/commit/7a617ee7dfae717e95e8b40e458a11c9976996fb). Its five-file diff matches the [four-column preview](https://github.com/Afloat16/coldstack/tree/2979fa57d4244e16e9971a24d6aa8ba78b549315). **Four columns total** comprise ColdMemory and AI-Memory-Book plus two controls. The host has yet to publish the proposed result.
+- [AMA-Bench verified agent records](https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard/blob/da059ea46daf673df766510c121a075e9e97ba01/data/agent.jsonl) contain 18 verified rows including a long-context control and an embedding baseline, leaving 16 named systems. The maximum unweighted mean over 24 cells is 68.0921% for starhop. AI-Memory-Book has a prior receipt, `20261217_053914`, and no verified row. The [weekly rule](https://huggingface.co/spaces/AMA-bench/AMA-bench-Leaderboard/blob/da059ea46daf673df766510c121a075e9e97ba01/app.py#L1137) permits one submission per user per week.
+- ATM-Bench [Main](https://github.com/ATMbench/atmbench.github.io/blob/33fa6738888ef855ffed97174b730ea6e92b2266/leaderboard.html) and [Hard](https://github.com/ATMbench/atmbench.github.io/blob/33fa6738888ef855ffed97174b730ea6e92b2266/static/js/atm_hard_rows.js) belong to the same [issue #18](https://github.com/ATMbench/atmbench.github.io/issues/18). With numeric recall and type Memory, Main has 16 rows across 11 projects, led by Memexa v2 at 92.32%. Hard has 13 rows across nine projects, led by duorou-memory at 80.76%. Including RAG gives 22 rows across 15 projects on Main, led by RE-call at 94.05%, and 16 across 11 on Hard with the same maximum. These counts merge variants of ScrapMem, Rolling-Memory, Memexa, MediaFind, Graphon, A-Mem, MemPalace, HippoRAG2 and RE-call. The project is absent from both tables. Recall alone does not establish a QA ranking.
+- [Bench'd](https://benchd.ai/leaderboard) has 13 scored rows across 11 projects after excluding LLM Baseline and combining Mem0 and Mem0 OSS. Unscored index entries do not count. [Harness #7](https://github.com/benchdai/harness/pull/7) is still pending.
+
+## Additional screens
+
+- [DolphinBench](https://dolphinbench.ai/leaderboard/results.json) has 13 configurations. Three are built-in controls, and ten represent Mem0, Honcho, Hindsight and Supermemory.
+- [Gde05 agent-memory-bench](https://huggingface.co/spaces/Gde05/agent-memory-bench) advertises six arms, including four controls. Only Recall and MemPalace are identified as products. Reference arms also do not establish distinct entrants.
+- [Lobu](https://github.com/lobu-ai/agent-memory-benchmark) names four adapters. [Kausha3](https://github.com/Kausha3/agent-memory-bench) evaluates strategies. Neither establishes a qualifying public competition with at least six scored projects.
