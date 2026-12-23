@@ -1,6 +1,6 @@
 # ATM-Bench · retrieval with nearby events
 
-Afloat16 · December 23, 2026 · [Submission #18](https://github.com/ATMbench/atmbench.github.io/issues/18) · [Full scores and rank digests](results.json)
+Afloat16 · December 23, 2026 · [Previous submission #18](https://github.com/ATMbench/atmbench.github.io/issues/18) · [Full scores and rank digests](results.json)
 
 **Retrieval only.** Both public splits informed tuning. No answer model
 or judge ran, so answer quality (QS) is unmeasured. The organizer has
@@ -31,7 +31,7 @@ We rebuilt [Round 22](https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c0
 on all 11,034 records using the v1.0.0 codebase, native DocumentIndex and
 quantized BGE on CPU. We saved lexical scores and embeddings between stages.
 The original scorer, raw ranking checksum and per-split rank digests matched
-the historical report exactly. We used these local ranks for two identical
+the historical report exactly. We used these local ranks for repeated, identical
 [replays](../../../round24/atm.py) with the original retrieval evaluator
 and an independent recall check.
 

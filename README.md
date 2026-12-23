@@ -17,7 +17,7 @@
 
 ## Benchmarks
 
-**🧪 Public development data · 2026-12-18** · Public examples informed development. The links below document our runs and submissions. Organizers have yet to confirm rankings.
+**🧪 Public data · 2026-12-23** · The [snapshot and 17 submission records][boards24] show the highest numeric cells for AI-Memory-Book in four OmniMemEval columns — LoCoMo, LongMemEval, BEAM 10M and PersonaMem v2. Models and budgets differ. The new [Round 24][r24] results below are local runs on public development data.
 
 ### 💬 Conversational QA
 
@@ -30,32 +30,33 @@
 | [LoCoMo · four non-adversarial categories][loco] | GPT-6.2 Sol | 1,419 / 1,540 | 92.14% | [Omni #36][omnipr] |
 | [HaluMem-Medium · QA only][halu] | GPT-6.1 Terra | 2,904 / 3,467 | 83.76% | [Omni #36][omnipr] |
 
-**LongMemEval-S** used the same 500 answers for both prompts. The judge accepted 18 more with the OmniMemEval prompt. Each prompt ran once per answer. All four rows used `gpt-4o-mini-2024-07-18` for grading.
+**LongMemEval-S** used the same 500 answers for both prompts. The judge accepted 18 more with the OmniMemEval prompt. Each prompt ran once per answer. All four rows used `gpt-4o-mini-2024-07-18` for grading. [JamJet][jamboard] lists the first run fourth of seven at 89.8% and cites the later tuned 92.40% in a footnote.
 
 ### 🧭 Retrieval, source references and safety checks
 
 | Public evaluation | Metric | Local result | Submission |
 | :--- | :--- | ---: | :--- |
-| [ATM-Bench Main][atm] | Recall@10 · 1,013 queries | **83.39%** | [#18][atmpost] |
-| [ATM-Bench Hard][atm] | Recall@10 · 31 queries | **80.83%** | [#18][atmpost] |
+| [ATM-Bench Main][atm] | Recall@10 · 1,013 queries | **83.74%** | [Previous #18][atmpost] |
+| [ATM-Bench Hard][atm] | Recall@10 · 31 queries | **81.15%** | [Previous #18][atmpost] |
 | [LegalBench-RAG mini][legal] | Marked-character recall@5 · neutral filenames | **88.51%** | [#112][ambpost] |
 | [PrecisionMemBench][precision] | Single-turn checks · session turns | **77/77 · 12/12** | [#22][precisionpost] |
 | [ADEBench][ade] | Quick Core | **51.9/55** | [#9][adepost] |
 | [MemoryStackBench][stack] | Safety checks | **33/33** | [#2][stackpost] |
 
-ATM-Bench covers retrieval only. A single question can noticeably affect the 31-query Hard split.
+Both public ATM-Bench splits informed retrieval tuning. The Hard gain comes from one of 31 questions. QS and official placement are unavailable.
 
 ### 🧩 Long contexts, preferences and agent interactions
 
 | Task | Result | Measure | Status |
 | :--- | ---: | :--- | :--- |
-| [BEAM 10M][ten] | **68.29** | Mean nugget score out of 100 · 200 questions | [📨 Submitted][omnipr] |
-| [PersonaMem v2][pm] | **54.36%** | Supervised classifier · 2,718 / 5,000 | [📨 Submitted][omnipr] |
+| [BEAM 100K][hundred] | **75.90** | Complete run · 400 questions | [Omni #36][omnipr] |
+| [BEAM 10M][ten] | **68.29** | Mean nugget score out of 100 · 200 questions | [Omni #36][omnipr] |
+| [PersonaMem v2][pm] | **83.06%** | Supervised option ranker · 4,153 / 5,000 | [Listed at 54.36%][omnipr] |
 | [AMA-Bench][ama] | **71.36%** | Mean of 24 cells · 2,496 questions | 🧪 Self-evaluated |
 
-We removed 20 overlapping training questions from PersonaMem v2. The AMA-Bench candidate used GPT-6.2 Sol for answers and GPT-5.4 for grading. This version has not been submitted.
+We excluded 20 training rows overlapping PersonaMem v2 benchmark users. The same model scored 81.22% without history. Adding retrieval yielded 92 more correct answers. The AMA-Bench candidate used GPT-6.2 Sol for answers and GPT-5.4 for grading. This version has not been submitted.
 
-[Recompute the totals offline][report] · [Submission records][status] · [OmniMemEval #36][omnipr] · [JamJet #20][jam]
+[Round 24 checks][r24] · [December 18 runs][report] · [Submission status][boards24] · [OmniMemEval #36][omnipr] · [JamJet #20][jam]
 
 ## Quick start
 
@@ -117,15 +118,18 @@ Run `memory-book --db demo.db serve` and open [the local reader](http://127.0.0.
 [Deployment](docs/deployment.md) · [Backups](docs/deployment.md#back-up-and-check-the-archive) · [Architecture](docs/architecture.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 [report]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218
-[status]: https://github.com/Afloat16/AI-Memory-Book/blob/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218/submissions.md
+[boards24]: benchmarks/reports/round24-20261223/boards.md
+[r24]: benchmarks/reports/round24-20261223/README.md
+[hundred]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round22-20261218/beam100k
+[jamboard]: https://jamjet.dev/benchmarks/engram-longmemeval/
 [omni]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round22-20261218/omni
 [original]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round22-20261218/original
-[pm]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round22-20261218/pm
+[pm]: benchmarks/reports/round24-20261223/pm/README.md
 [loco]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218/locomo
 [halu]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218/halumem
 [ten]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218/beam10m
 [ama]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round21-20261218/ama
-[atm]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round22-20261218/atm
+[atm]: benchmarks/reports/round24-20261223/atm/README.md
 [precision]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round20-20261218/precision
 [ade]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round20-20261218/ade
 [stack]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round20-20261218/memorystackbench

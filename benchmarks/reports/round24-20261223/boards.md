@@ -1,6 +1,6 @@
 # Public results and submissions · 23 December 2026
 
-This is a snapshot before the Round 24 submissions. Rows from different readers,
+This is a snapshot before any Round 24 updates. Rows from different readers,
 budgets and grading prompts are not controlled comparisons. A merged adapter
 can exist without any reported number.
 

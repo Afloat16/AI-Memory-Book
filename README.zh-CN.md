@@ -17,7 +17,7 @@
 
 ## 评测结果
 
-**🧪 公开集自测 · 2026-12-18**　开发时使用过公开样本。下表链接指向评测记录和投稿，主办方尚未确认排名。
+**🧪 公开集复核 · 2026-12-23**　[榜单快照与 17 条投稿记录][boards24]显示，项目在 OmniMemEval 的 LoCoMo、LongMemEval、BEAM 10M 和 PersonaMem v2 四列数值最高。各行模型和预算不同。下列[第 24 轮][r24]新结果为本地实测，使用了公开开发数据。
 
 ### 💬 对话问答
 
@@ -30,32 +30,33 @@
 | [LoCoMo · 四个非对抗类别][loco] | GPT-6.2 Sol | 1,419 / 1,540 | 92.14% | [Omni #36][omnipr] |
 | [HaluMem-Medium · 仅问答][halu] | GPT-6.1 Terra | 2,904 / 3,467 | 83.76% | [Omni #36][omnipr] |
 
-**LongMemEval-S** 共用 500 份答案。`gpt-4o-mini-2024-07-18` 按两套提示各评一次，OmniMemEval 提示多判对 18 题。上表四行均使用该评分模型。
+**LongMemEval-S** 共用 500 份答案。`gpt-4o-mini-2024-07-18` 按两套提示各评一次，OmniMemEval 提示多判对 18 题。上表四行均使用该评分模型。 [JamJet][jamboard] 以首轮 89.8% 排第 4/7，调优后的 92.40% 仅列为脚注。
 
 ### 🧭 检索、来源引用与安全检查
 
 | 公开评测 | 指标 | 本地实测 | 投稿 |
 | :--- | :--- | ---: | :--- |
-| [ATM-Bench Main][atm] | Recall@10，1,013 题 | **83.39%** | [#18][atmpost] |
-| [ATM-Bench Hard][atm] | Recall@10，31 题 | **80.83%** | [#18][atmpost] |
+| [ATM-Bench Main][atm] | Recall@10，1,013 题 | **83.74%** | [前版 #18][atmpost] |
+| [ATM-Bench Hard][atm] | Recall@10，31 题 | **81.15%** | [前版 #18][atmpost] |
 | [LegalBench-RAG mini][legal] | 中性文件名，标注字符召回率@5 | **88.51%** | [#112][ambpost] |
 | [PrecisionMemBench][precision] | 单轮检查 · 会话轮次 | **77/77 · 12/12** | [#22][precisionpost] |
 | [ADEBench][ade] | Quick Core | **51.9/55** | [#9][adepost] |
 | [MemoryStackBench][stack] | 安全检查 | **33/33** | [#2][stackpost] |
 
-ATM-Bench 仅评检索。Hard 只有 31 题，单题对结果影响较大。
+ATM-Bench 仅评检索，两组公开题都用于调参。Hard 只有 31 题，本次提升来自 1 题。尚无 QS 分数或正式名次。
 
 ### 🧩 长文本、偏好与交互记忆
 
 | 任务 | 结果 | 统计口径 | 状态 |
 | :--- | ---: | :--- | :--- |
-| [BEAM 10M][ten] | **68.29** | 200 题要点得分均值，满分 100 | [📨 已投稿][omnipr] |
-| [PersonaMem v2][pm] | **54.36%** | 本地分类器答对 2,718 / 5,000 | [📨 已投稿][omnipr] |
+| [BEAM 100K][hundred] | **75.90** | 完整评测，400 题 | [Omni #36][omnipr] |
+| [BEAM 10M][ten] | **68.29** | 200 题要点得分均值，满分 100 | [Omni #36][omnipr] |
+| [PersonaMem v2][pm] | **83.06%** | 监督式选项排序 · 4,153 / 5,000 | [榜上为 54.36%][omnipr] |
 | [AMA-Bench][ama] | **71.36%** | 2,496 题，24 个分组等权平均 | 🧪 新版仅自测 |
 
-PersonaMem v2 训练前移除了 20 道重叠题。AMA-Bench 由 GPT-6.2 Sol 答题、GPT-5.4 评分，此版尚未投稿。
+PersonaMem v2 训练前移除了 20 道与评测用户重叠的题。去掉历史后同一模型仍有 81.22%，使用历史净增 92 题。AMA-Bench 由 GPT-6.2 Sol 答题、GPT-5.4 评分，此版尚未投稿。
 
-[离线复核分数][report] · [投稿记录][status] · [OmniMemEval #36][omnipr] · [JamJet #20][jam]
+[第 24 轮复核][r24] · [12 月 18 日记录][report] · [投稿状态][boards24] · [OmniMemEval #36][omnipr] · [JamJet #20][jam]
 
 ## 快速开始
 
@@ -117,15 +118,18 @@ memory-book --db demo.db recall "current kv_cache block_size" --project inferenc
 [部署](docs/deployment.md) · [备份](docs/deployment.md#back-up-and-check-the-archive) · [架构](docs/architecture.md) · [安全](SECURITY.md) · [参与贡献](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 
 [report]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218
-[status]: https://github.com/Afloat16/AI-Memory-Book/blob/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218/submissions.md
+[boards24]: benchmarks/reports/round24-20261223/boards.md
+[r24]: benchmarks/reports/round24-20261223/README.md
+[hundred]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round22-20261218/beam100k
+[jamboard]: https://jamjet.dev/benchmarks/engram-longmemeval/
 [omni]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round22-20261218/omni
 [original]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round22-20261218/original
-[pm]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round22-20261218/pm
+[pm]: benchmarks/reports/round24-20261223/pm/README.md
 [loco]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218/locomo
 [halu]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218/halumem
 [ten]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218/beam10m
 [ama]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round21-20261218/ama
-[atm]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round22-20261218/atm
+[atm]: benchmarks/reports/round24-20261223/atm/README.md
 [precision]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round20-20261218/precision
 [ade]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round20-20261218/ade
 [stack]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round20-20261218/memorystackbench
