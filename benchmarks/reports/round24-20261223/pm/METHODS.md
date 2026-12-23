@@ -120,3 +120,21 @@ after shuffling. One answer per question goes through upstream
 `pm_responses.process_qa` and `pm_metric.calculate_scores`. Exact option
 matching earns one point. All questions carry equal weight. There is no
 LLM judge and no hosted API usage or token count.
+
+## Post-run control
+
+After saving the official scorer output, we measured dependence on
+history separately. The control receives the same rendered prompts and
+passes an empty history to the fitted reader's feature extractor. The
+[control script](../../../round24/ablation.py) preserves the primary audit
+and uses a fresh temporary directory. To reproduce it from WORK with the
+same environment, model and completed queue, run the following command.
+
+```bash
+python -B -m benchmarks.round24.ablation data model queue ablation.json
+cmp ablation.json "$BOOK/benchmarks/reports/round24-20261223/pm/ablation.json"
+```
+
+The published 83.06% uses only the original history-enabled predictions.
+The separate 81.22% control quantifies the answer model's reliance on
+question and choice text. No control answer can replace a primary answer.

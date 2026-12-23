@@ -100,3 +100,29 @@ class PreferenceSelection(unittest.TestCase):
         withdrawn = evidence.support(["lake"], set(), {"lake": 1})
         self.assertEqual(withdrawn[1], 0)
         self.assertGreater(withdrawn[8], 0)
+
+
+class EpisodeRanking(unittest.TestCase):
+    def test_year_support_and_shortlist_boundary(self):
+        from benchmarks.round24.episodes import EpisodeRanker
+        from datetime import date
+
+        terms = ["sunset"] * 36
+        times = [date(2024, 1, 1).toordinal() * 1440] + [date(2025, 1, 1).toordinal() * 1440] * 35
+        index = EpisodeRanker(terms, times)
+        hits = list(range(36))
+        order = index.rerank("sunset in 2025", hits)
+        self.assertEqual(order[0], 1)
+        self.assertEqual(order[32:], hits[32:])
+        self.assertEqual(sorted(order), hits)
+        with self.assertRaises(ValueError):
+            index.rerank("sunset", [1, 1])
+        with self.assertRaises(ValueError):
+            index.rerank("sunset", [-1])
+
+    def test_missing_timestamps_do_not_form_a_burst(self):
+        from benchmarks.round24.episodes import EpisodeRanker
+
+        index = EpisodeRanker(["rail"] * 12, [0] * 12)
+        self.assertEqual(index.rerank("rail", list(range(12))), list(range(12)))
+        self.assertEqual(index.rerank("train", []), [])
