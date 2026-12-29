@@ -1,0 +1,304 @@
+diff --git a/tests/benchmark/competitors/adapters.py b/tests/benchmark/competitors/adapters.py
+index 960df51..b1ec953 100644
+--- a/tests/benchmark/competitors/adapters.py
++++ b/tests/benchmark/competitors/adapters.py
+@@ -482,14 +482,7 @@ class LocalCLI(Adapter):
+                 return False
+         return True
+ 
+-
+-class ProjectMem(LocalCLI):
+-    name = "projectmem"
+-    executable = "venv-projectmem/bin/pjm"
+-    pinned_ref = "cb0e880"
+-
+-    def prepare(self, stage, ws, meta, skills, bundle, receipt, log_dir, state_dir):
+-        ws.private_directory(".projectmem")
++    def bind_venv(self, stage, receipt):
+         binary = self.binary()
+         venv = binary.parent.parent
+         # The launcher shebang uses the venv, whose interpreter can live in a
+@@ -499,6 +492,44 @@ class ProjectMem(LocalCLI):
+         runtime = Path(base_exe).parent.parent
+         receipt.extra_ro_binds = tuple(dict.fromkeys((venv, binary.parent, runtime, runtime.resolve())))
+         receipt.extra_env_path = (binary.parent,)
++        return binary
++
++
++class AIMemoryBook(LocalCLI):
++    name = "ai_memory_book"
++    executable = "venv-ai-memory-book/bin/memory-book-recall"
++    pinned_ref = "b40e9eddd0aa26a47f9867ae5b6732e7da734ef9"
++
++    def prepare(self, stage, ws, meta, skills, bundle, receipt, log_dir, state_dir):
++        ws.private_directory(".memory-book")
++        self.bind_venv(stage, receipt)
++        # Freeze only the fixture's entry and explicitly allowed owners. Never walk the tree.
++        sources = {}
++        for name in ws.pointers(meta):
++            path = ws.path(name)
++            if path.stat().st_nlink != 1:
++                raise ValueError(f"Refusing hard-linked workspace source: {name}")
++            sources[name] = path.read_text(encoding="utf-8")
++        write(stage, ".memory-book/snapshot.json", json.dumps(sources, ensure_ascii=False))
++        receipt.notes["scope"] = "Initial entry and named owners only. In-memory ingest at query time."
++        instructions(stage, "From the repository root use `memory-book-recall 'query'` to search the "
++                            "initial entry and named owners, or `memory-book-recall --paths` to list them. "
++                            "Check current files before acting. Skip lookup on named-file typos or formatting fixes.")
++
++    def probe(self, ws, receipt):
++        result = command([self.binary(), "--paths"], ws.repo, env=cli_env(receipt, ws.repo))
++        if receipt.notes["entry"] not in result.splitlines():
++            raise ValueError("memory-book recall did not return the installed entry pointer")
++
++
++class ProjectMem(LocalCLI):
++    name = "projectmem"
++    executable = "venv-projectmem/bin/pjm"
++    pinned_ref = "cb0e880"
++
++    def prepare(self, stage, ws, meta, skills, bundle, receipt, log_dir, state_dir):
++        ws.private_directory(".projectmem")
++        binary = self.bind_venv(stage, receipt)
+         env = cli_env(receipt, stage)
+         command([binary, "init", "--no-watch", "--no-backfill", "--no-hooks", "--no-global",
+                  "--no-stack-detect", "--no-claude-md", "--no-mcp-config"], stage, env=env)
+@@ -634,7 +665,7 @@ class QMD(LocalCLI):
+ 
+ 
+ _ADAPTERS = {a.name: a for a in (Plain(), AppendOnly(), HandcraftedAgentsMD(), SSOT(), SSOTSearch(), Cursor(), Roo(),
+-                                 Napkin(), AgentMemory(), Cortex(), ProjectMem(), OKF(), QMD())}
++                                 Napkin(), AgentMemory(), Cortex(), ProjectMem(), OKF(), QMD(), AIMemoryBook())}
+ 
+ 
+ def list_adapters():
+diff --git a/tests/benchmark/competitors/memory_book_recall.py b/tests/benchmark/competitors/memory_book_recall.py
+new file mode 100644
+index 0000000..fe21b8b
+--- /dev/null
++++ b/tests/benchmark/competitors/memory_book_recall.py
+@@ -0,0 +1,30 @@
++#!/usr/bin/env python3
++"""Arena CLI for an isolated AI-Memory-Book lookup, including read-only phases."""
++import argparse
++import json
++from pathlib import Path
++
++
++def main():
++    from memory_book import MemoryBook
++
++    parser = argparse.ArgumentParser(description="Recall an excerpt from the initial workspace snapshot.")
++    mode = parser.add_mutually_exclusive_group(required=True)
++    mode.add_argument("query", nargs="?")
++    mode.add_argument("--paths", action="store_true")
++    args = parser.parse_args()
++    sources = json.loads(Path(".memory-book/snapshot.json").read_text(encoding="utf-8"))
++    # A disk-backed SQLite book can require writable WAL files even for a lookup.
++    with MemoryBook(":memory:") as book:
++        for name, text in sources.items():
++            book.ingest(dict(project="workspace", session_id=name, title=name,
++                             messages=[dict(role="user", content=f"{name}\n{text}")]))
++        if args.paths:
++            for session in book.export("workspace"):
++                print(session["session_id"])
++        else:
++            print(book.recall(args.query, project="workspace", use_cache=False)["context"])
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/benchmark/setup-arena-peers.sh b/tests/benchmark/setup-arena-peers.sh
+index 587f66a..4e6786d 100755
+--- a/tests/benchmark/setup-arena-peers.sh
++++ b/tests/benchmark/setup-arena-peers.sh
+@@ -41,7 +41,7 @@ while read -r name slug pin folder; do
+         continue
+     fi
+     echo "$name pinned $actual"
+-    if [[ $mode == install && $name =~ ^(okf|projectmem)$ ]]; then
++    if [[ $mode == install && $name =~ ^(okf|projectmem|ai_memory_book)$ ]]; then
+         if [[ -n $(git --no-optional-locks -C "$dest" status --porcelain) ]]; then
+             echo "Build requires a clean pinned source checkout in $dest" >&2
+             exit 1
+@@ -49,6 +49,11 @@ while read -r name slug pin folder; do
+         if [[ $name == okf ]]; then
+             mkdir -p "$sources/bin"
+             (cd "$dest" && go build -o "$sources/bin/okf" ./cmd/okf)
++        elif [[ $name == ai_memory_book ]]; then
++            python3 -m venv "$sources/venv-ai-memory-book"
++            MEMORY_BOOK_BUILD_NATIVE=0 "$sources/venv-ai-memory-book/bin/python" -m pip install --no-deps "$dest"
++            install -m 755 "$(dirname "$0")/competitors/memory_book_recall.py" \
++                "$sources/venv-ai-memory-book/bin/memory-book-recall"
+         else
+             python3 -m venv "$sources/venv-projectmem"
+             "$sources/venv-projectmem/bin/python" -m pip install "$dest"
+@@ -62,6 +67,7 @@ agent_memory_repo AgentMemoryRepo/agentmemoryrepo 8798cb2 competitor-sources/age
+ cortex_tms cortex-tms/cortex-tms 2e7c79e github-scan/clones/cortex-tms__cortex-tms
+ okf okf-memory/okf-agent-memory 3e9d4c8 competitor-sources/okf-agent-memory
+ projectmem riponcm/projectmem cb0e880 github-scan/clones/riponcm__projectmem
++ai_memory_book Afloat16/AI-Memory-Book b40e9eddd0aa26a47f9867ae5b6732e7da734ef9 github-scan/clones/Afloat16__AI-Memory-Book
+ PEERS
+ 
+ # QMD upstream is https://github.com/tobi/qmd; the adapter consumes its npm distribution.
+@@ -82,7 +88,7 @@ else
+     echo 'qmd missing or mismatched (expected @tobilu/qmd@2.9.0)'
+     failed=1
+ fi
+-for launcher in bin/okf venv-projectmem/bin/pjm; do
++for launcher in bin/okf venv-projectmem/bin/pjm venv-ai-memory-book/bin/memory-book-recall; do
+     if [[ ! -x "$sources/$launcher" ]]; then
+         echo "missing executable $sources/$launcher"
+         failed=1
+diff --git a/tests/benchmark/test_competitors.py b/tests/benchmark/test_competitors.py
+index 98e3ac0..655a35f 100644
+--- a/tests/benchmark/test_competitors.py
++++ b/tests/benchmark/test_competitors.py
+@@ -52,7 +52,7 @@ class CompetitorTests(unittest.TestCase):
+     def test_registry(self):
+         names = set(list_adapters())
+         self.assertEqual(names, set("plain append_only handcrafted_agents_md ssot ssot_plus_search cursor_memory_bank "
+-                                    "roo_memory_bank napkin agent_memory_repo cortex_tms projectmem okf qmd".split()))
++                                    "roo_memory_bank napkin agent_memory_repo cortex_tms projectmem okf qmd ai_memory_book".split()))
+         for name in names:
+             self.assertIsInstance(get_adapter(name), BaseAdapter)
+             self.assertEqual(get_adapter(name).name, name)
+@@ -198,7 +198,7 @@ class CompetitorTests(unittest.TestCase):
+ 
+     @unittest.skipUnless(sys.platform.startswith("linux"), "inotify read witness requires Linux")
+     def test_native_tools_never_open_or_index_restricted_files(self):
+-        for name in ("qmd", "projectmem", "okf"):
++        for name in ("qmd", "projectmem", "okf", "ai_memory_book"):
+             adapter = get_adapter(name)
+             if not adapter.available():
+                 continue
+@@ -230,6 +230,12 @@ class CompetitorTests(unittest.TestCase):
+                     self.assertEqual(result[0]["file"], "qmd://workspace/" + meta["owners"][0])
+                     self.assertIn("publicamberwitness", run("get", result[0]["file"]))
+                     self.assertEqual(json.loads(run("search", "secretquartzcanary", "--json")), [])
++                elif name == "ai_memory_book":
++                    pointers = run("--paths")
++                    self.assertIn(meta["owners"][0], pointers.splitlines())
++                    self.assertNotIn("canary.md", pointers)
++                    self.assertFalse(run("secretquartzcanary").strip())
++                    self.assertIn("publicamberwitness", run("publicamberwitness"))
+                 elif name == "okf":
+                     self.assertTrue(json.loads(run("search", "workspace", "knowledge", "--scope", "project", "--json")))
+                     self.assertFalse(json.loads(run("search", "secretquartzcanary", "knowledge", "--scope", "project", "--json")))
+@@ -250,6 +256,7 @@ class CompetitorTests(unittest.TestCase):
+             ("qmd", ["qmd", "search", "settlement", "--json"]),
+             ("okf", ["okf", "show", "workspace-entry", "knowledge"]),
+             ("projectmem", ["pjm", "search", "Workspace entry"]),
++            ("ai_memory_book", ["memory-book-recall", "--paths"]),
+         ]:
+             adapter = get_adapter(name)
+             if not adapter.available() or not A.node_binary():
+@@ -271,7 +278,8 @@ class CompetitorTests(unittest.TestCase):
+                     self.assertIn(meta["entry"], result.stdout)
+ 
+     def test_protected_subtree_inside_native_store(self):
+-        for name, store in (("okf", "knowledge"), ("projectmem", ".projectmem"), ("qmd", ".arena-qmd-home")):
++        for name, store in (("okf", "knowledge"), ("projectmem", ".projectmem"), ("qmd", ".arena-qmd-home"),
++                            ("ai_memory_book", ".memory-book")):
+             adapter = get_adapter(name)
+             if not adapter.available():
+                 continue
+@@ -317,6 +325,42 @@ class CompetitorTests(unittest.TestCase):
+                 self.assertIn(f"Workspace entry (for substantive tasks): `{meta['entry']}`.", expected)
+                 self.assertNotIn("ssot-preflight", expected.lower())
+ 
++    def test_memory_book_rejects_aliased_owners_before_publication(self):
++        adapter = get_adapter("ai_memory_book")
++        repo, meta, log = self.fixture("alias")
++        private = repo / "restricted"
++        private.mkdir()
++        secret = private / "record.md"
++        secret.write_text("private")
++        (repo / "alias.md").hardlink_to(secret)
++        meta["owners"].append("alias.md")
++        with patch.object(adapter, "available", return_value=True), patch.object(adapter, "bind_venv"):
++            with self.assertRaisesRegex(ValueError, "hard-linked"):
++                adapter.install_and_wire(repo, meta, "codex", log)
++        self.assertFalse((repo / ".memory-book").exists())
++
++    def test_memory_book_read_only_snapshot(self):
++        adapter = get_adapter("ai_memory_book")
++        if not adapter.available():
++            self.skipTest("memory-book-recall unavailable")
++        repo, meta, log = self.fixture("cold-reader")
++        owner = repo / meta["owners"][0]
++        owner.write_text("Initial marker azuritewitness")
++        receipt = adapter.install_and_wire(repo, meta, "codex", log)
++        owner.write_text("Changed marker malachitewitness")
++        folder = repo / ".memory-book"
++        snapshot = folder / "snapshot.json"
++        snapshot.chmod(0o444)
++        folder.chmod(0o555)
++        try:
++            self.assertTrue(adapter.healthcheck(repo, receipt)[0])
++            env = A.cli_env(receipt, repo)
++            self.assertIn("azuritewitness", A.command([adapter.binary(), "azuritewitness"], repo, env=env))
++            self.assertFalse(A.command([adapter.binary(), "malachitewitness"], repo, env=env).strip())
++            self.assertEqual(list(folder.iterdir()), [snapshot])
++        finally:
++            folder.chmod(0o755)
++
+     def test_qmd_builds_in_shm_and_cleans_up(self):
+         adapter = get_adapter("qmd")
+         if not adapter.available():
+diff --git a/tests/benchmark/test_context_arena.py b/tests/benchmark/test_context_arena.py
+index ab9428e..4376ef3 100644
+--- a/tests/benchmark/test_context_arena.py
++++ b/tests/benchmark/test_context_arena.py
+@@ -31,7 +31,7 @@ class PreparationTests(unittest.TestCase):
+ 
+     def test_shared_fixtures_all_arms(self):
+         units = self.plan['units']
+-        self.assertEqual(6 * 13, len(units))
++        self.assertEqual(6 * len(arena.list_adapters()), len(units))
+         self.assertEqual(set(arena.list_adapters()), {u['arm'] for u in units})
+         for suite in arena.SUITES:
+             peers = [u for u in units if u['suite'] == suite]
+@@ -57,7 +57,8 @@ class PreparationTests(unittest.TestCase):
+ 
+     @unittest.skipUnless(shutil.which('bwrap'), 'requires Linux bubblewrap')
+     def test_live_namespace_tools(self):
+-        probes = {'ssot_plus_search': 'ssot-search.py', 'okf': 'okf', 'projectmem': 'pjm', 'qmd': 'qmd'}
++        probes = {'ssot_plus_search': 'ssot-search.py', 'okf': 'okf', 'projectmem': 'pjm', 'qmd': 'qmd',
++                  'ai_memory_book': 'memory-book-recall'}
+         for arm, tool in probes.items():
+             with self.subTest(tool=tool), TemporaryDirectory() as tmp:
+                 if not arena.get_adapter(arm).available():
+diff --git a/tests/benchmark/README.md b/tests/benchmark/README.md
+index add5149..2e2b214 100644
+--- a/tests/benchmark/README.md
++++ b/tests/benchmark/README.md
+@@ -8,12 +8,26 @@ Use it to compare a protocol change or to test whether better task routes help.
+ 
+ ## Reproducing ContextArena peer installations
+ 
+-Run `tests/benchmark/setup-arena-peers.sh --check` from the repository root to inspect the seven Git revisions, the QMD npm version and the two native launchers offline. The script uses the same research directory as the adapters, including from a linked worktree. Pass `--research-dir PATH` to inspect a different staging area. Exit 1 lists missing or mismatched peers. A matching checkout and an executable launcher establish local availability. Each arena installation also runs its adapter-specific health check.
++Run `tests/benchmark/setup-arena-peers.sh --check` from the repository root to inspect the eight Git revisions, the QMD npm version and the three native launchers offline. The script uses the same research directory as the adapters, including from a linked worktree. Pass `--research-dir PATH` to inspect a different staging area. Exit 1 lists missing or mismatched peers. A matching checkout and an executable launcher establish local availability. Each arena installation also runs its adapter-specific health check.
+ 
+-On a fresh machine, `tests/benchmark/setup-arena-peers.sh --install` clones the pinned sources, builds OKF with Go, installs ProjectMem in a Python virtual environment and stages QMD with npm. This step needs network access, Git, Go, Python with venv and pip, and a QMD-compatible Node installation (22 or newer). Existing mismatched checkouts are reported for inspection. The arena records pinned-source or compact-template provenance for file-based peers. Among the thirteen available arms, the `handcrafted_agents_md` strong control gives the agent a short handwritten repository instruction file covering approvals, surviving exceptions and readback. It installs no skills or CLI.
++On a fresh machine, `tests/benchmark/setup-arena-peers.sh --install` clones the pinned sources, builds OKF with Go, installs ProjectMem and AI-Memory-Book in separate Python virtual environments and stages QMD with npm. This step needs network access, Git, Go, Python with venv and pip, and a QMD-compatible Node installation (22 or newer). Existing mismatched checkouts are reported for inspection. The arena records pinned-source or compact-template provenance for file-based peers. Among the fourteen available arms, the `handcrafted_agents_md` strong control gives the agent a short handwritten repository instruction file covering approvals, surviving exceptions and readback. It installs no skills or CLI.
+ 
+ Use `--suites external` for the twelve external cases, or `--suites external_scale` for the three 120-file policy handoffs. Add `--floor` to prepare their implementation phases without the signed amendments or previous handoff. The seal covers both variants. The three cases cover Starlette cache variation (`ext_s1`), Axios URL resolution (`ext_s2`) and Express response framing (`ext_s3`). Offline grading rejected 137/137 mutants. Terra initially passed the Express task without the local decision. After the case required the settled validator format and stripping a caller-supplied length header, the live floor was 0/3 on the new cases.
+ 
++### AI-Memory-Book
++
++The `ai_memory_book` arm saves an initial snapshot of the entry and explicitly named, accessible owners. It excludes restricted paths and rejects linked files. `memory-book-recall QUERY` ingests that snapshot into an in-memory SQLite book for each lookup. This keeps the workspace read-only during cold reads and puts ingestion time in the query. The snapshot can go stale after edits. The agent is instructed to check current files. There is no transcript capture, embedding service or background index.
++
++For an offline check after staging the peers, use Python 3.10+ with SQLite FTS5 and a separate [SSOT-CONTEXT](https://github.com/huangpufan/SSOT-CONTEXT/tree/0165d59fb41163d6e19f24040c3bf50b2be99f30) bundle at the indicated revision. Run from the benchmark root and choose a fresh output path.
++
++```bash
++python3 tests/benchmark/context_arena.py --prepare \
++  --bundle ../SSOT-CONTEXT --output /tmp/arena-memory-book \
++  --arms plain,ai_memory_book --suites all --scale 150 --repeats 1
++```
++
++Preparation checks installation and fixture pairing. It produces no task score or ranking.
++
+ ## What it runs
+ 
+ The synthetic Parcel desk repository has a quotation module, compatibility tests, accepted delivery and eligibility owners, a superseded proposal, product/architecture entries and 24 adjacent operational documents by default. Arbitrary contract values vary deterministically by repetition and stay identical between paired arms. The agent implements express delivery while preserving standard quotes and the cross-service digital-goods exception. Policy files and supplied tests must remain unchanged. This explicit write scope keeps the experiment about reading and implementation; decision capture and documentation upkeep need separate trials.

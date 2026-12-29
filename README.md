@@ -17,7 +17,9 @@
 
 ## Benchmarks
 
-**🧪 Public data · 2026-12-23** · The [snapshot and 17 submission records][boards24] show the highest numeric cells for AI-Memory-Book in four OmniMemEval columns — LoCoMo, LongMemEval, BEAM 10M and PersonaMem v2. Models and budgets differ. The new [Round 24][r24] results below are local runs on public development data.
+**[2.0 development preview][preview]** · Import related sessions in one transaction with `import --atomic`. Try `recall --fact-recall --project PROJECT` for dated, single-valued notes. The stable installer still selects v1.0.0.
+
+**Public results · 29 December 2026** · The [OmniMemEval contributor table][omni-current] lists AI-Memory-Book highest by numeric value on LongMemEval, BEAM 10M and PersonaMem v2. LoCoMo is second. Models and budgets differ. These are three columns of one table. The [earlier submission log][boards24] and [Round 24][r24] cover the preceding snapshot.
 
 ### 💬 Conversational QA
 
@@ -51,7 +53,7 @@ Both public ATM-Bench splits informed retrieval tuning. The Hard gain comes from
 | :--- | ---: | :--- | :--- |
 | [BEAM 100K][hundred] | **75.90** | Complete run · 400 questions | [Omni #36][omnipr] |
 | [BEAM 10M][ten] | **68.29** | Mean nugget score out of 100 · 200 questions | [Omni #36][omnipr] |
-| [PersonaMem v2][pm] | **83.06%** | Supervised option ranker · 4,153 / 5,000 | [Listed at 54.36%][omnipr] |
+| [PersonaMem v2][pm] | **83.06%** | Supervised option ranker · 4,153 / 5,000 | [Listed · Omni #43][omni43] |
 | [AMA-Bench][ama] | **71.36%** | Mean of 24 cells · 2,496 questions | 🧪 Self-evaluated |
 
 We excluded 20 training rows overlapping PersonaMem v2 benchmark users. The same model scored 81.22% without history. Adding retrieval yielded 92 more correct answers. The AMA-Bench candidate used GPT-6.2 Sol for answers and GPT-5.4 for grading. This version has not been submitted.
@@ -118,6 +120,9 @@ Run `memory-book --db demo.db serve` and open [the local reader](http://127.0.0.
 [Deployment](docs/deployment.md) · [Backups](docs/deployment.md#back-up-and-check-the-archive) · [Architecture](docs/architecture.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 [report]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218
+[preview]: benchmarks/reports/upgrade-quality/README.md
+[omni-current]: https://github.com/MemTensor/OmniMemEval/blob/db952ef80c1550ea30f368e439bcd140a0460a69/docs/user_memory/results.md#result-summary
+[omni43]: https://github.com/MemTensor/OmniMemEval/pull/43
 [boards24]: benchmarks/reports/round24-20261223/boards.md
 [r24]: benchmarks/reports/round24-20261223/README.md
 [hundred]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round22-20261218/beam100k

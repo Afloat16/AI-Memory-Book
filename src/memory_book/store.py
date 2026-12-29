@@ -10,6 +10,7 @@ import sqlite3
 import time
 import unicodedata
 from bisect import bisect_right
+from collections.abc import Iterable
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -62,6 +63,13 @@ EVENT_QUERY = re.compile(
     r"统计.{0,12}(?:会话|事件|次数)|(?:会话|事件).{0,12}(?:数量|个数|总数)", re.IGNORECASE)
 
 
+def _validate_temporal(temporal: str, strategy: str) -> None:
+    if not isinstance(temporal, str) or temporal not in {"auto", "current", "relevance"}:
+        raise ValueError("temporal must be auto, current, or relevance")
+    if temporal == "current" and strategy == "flat":
+        raise ValueError("temporal=current requires the book strategy")
+
+
 def _resolve_temporal_intent(query: str, temporal: str, strategy: str) -> dict:
     """Resolve bounded lexical hints, with an explicit override for callers.
 
@@ -71,10 +79,7 @@ def _resolve_temporal_intent(query: str, temporal: str, strategy: str) -> dict:
     history/comparison/date references retain their conservative precedence.
     Occurrence queries always retain repeated sources, even with an override.
     """
-    if not isinstance(temporal, str) or temporal not in {"auto", "current", "relevance"}:
-        raise ValueError("temporal must be auto, current, or relevance")
-    if temporal == "current" and strategy == "flat":
-        raise ValueError("temporal=current requires the book strategy")
+    _validate_temporal(temporal, strategy)
     current = list(dict.fromkeys(match.group() for match in CURRENT_QUERY.finditer(query)))
     ignored = []
     remaining = query
@@ -517,6 +522,13 @@ _PROSE_BINDING = re.compile(
     r"(?:has|have)\s+been\s+set\s+to\s+|(?:was\s+)?(?:changed|set)\s+to\s+)"
     r"|\s*(?:现在|现已|已经|已)?(?:设置为|设为|改为|调整为|是|为)\s*)"
     r"(?P<value>" + _PROSE_VALUE + r")", re.IGNORECASE)
+# Every prose binding ends in one of these predicate/value pairs. Testing
+# the suffix first avoids trying up to eight subject words at each possible
+# start in narrative pages. Keep the full expression for all actual matches.
+_PROSE_END = re.compile(
+    r"(?:\s(?:is|are)\s+(?:now\s+)?|\sto\s+|[是为]\s*)" + _PROSE_VALUE,
+    re.IGNORECASE)
+
 # Resource limits, not quality thresholds: oversized/ambiguous input keeps the
 # existing candidate path rather than analyzing a chosen prefix as complete.
 _MAX_DECLARATION_FIELDS = 64
@@ -668,9 +680,10 @@ def _source_declaration_query(query: set[str], contents: dict[int, str], complet
         body = contents.get(rid, "")
         if len(body) > _MAX_DECLARATION_CHARS:
             continue
-        names = [binding["name"] for binding in _FIELD_REFERENCE.finditer(body)]
-        names.extend(name for binding in _PROSE_BINDING.finditer(body)
-                     for name, _ in _prose_subjects(binding["subject"]))
+        names = [binding["name"] for binding in _FIELD_REFERENCE.finditer(body)] if "=" in body else []
+        if _PROSE_END.search(body):
+            names.extend(name for binding in _PROSE_BINDING.finditer(body)
+                         for name, _ in _prose_subjects(binding["subject"]))
         for name in names:
             if "的" not in name or name in spellings or name not in query.query:
                 continue
@@ -1045,6 +1058,8 @@ def _declaration_groups(db: sqlite3.Connection | None, pool: list[dict], matched
             if body in seen_bodies:
                 continue
             seen_bodies.add(body)
+        if "=" not in body:
+            continue
         for binding in _FIELD_REFERENCE.finditer(body):
             name = binding["name"]
             aliases = set(query_terms(name))
@@ -1061,6 +1076,8 @@ def _declaration_groups(db: sqlite3.Connection | None, pool: list[dict], matched
     # boundaries and cross-spelling aliases. This is syntax, not truth scoring.
     for body in dict.fromkeys(contents.values()) if ordinary else contents.values():
         if len(body) > _MAX_DECLARATION_CHARS:
+            continue
+        if not _PROSE_END.search(body):
             continue
         for binding in _PROSE_BINDING.finditer(body):
             suffixes = list(_prose_subjects(binding["subject"]))
@@ -1119,8 +1136,8 @@ def _declaration_groups(db: sqlite3.Connection | None, pool: list[dict], matched
 
         local, values = {}, {}
         for line, origin in lines:
-            bindings = list(_FIELD_BINDING.finditer(line))
-            prose_bindings = list(_PROSE_BINDING.finditer(line))
+            bindings = list(_FIELD_BINDING.finditer(line)) if "=" in line else []
+            prose_bindings = list(_PROSE_BINDING.finditer(line)) if _PROSE_END.search(line) else []
             single = (qualifier_contexts is not None and
                       sum(not quoted_at(origin + binding.start())
                           for binding in (*bindings, *prose_bindings)) == 1)
@@ -1447,8 +1464,8 @@ def _prefer_declarations_over_nondecisions(pool: list[dict], groups: dict,
         # guard grants no declaration status or authority to the mention.
         if (_EXPLICIT_REVOCATION.search(body)
                 or _REVOCATION_MENTION.search(body)
-                or _FIELD_BINDING.search(body)
-                or _PROSE_BINDING.search(body)):
+                or ("=" in body and _FIELD_BINDING.search(body))
+                or (_PROSE_END.search(body) and _PROSE_BINDING.search(body))):
             continue
         quoted = _quoted_spans(body)
         keys = set()
@@ -1925,21 +1942,27 @@ class MemoryBook:
     def revision(self) -> int:
         return int(self.db.execute("SELECT value FROM meta WHERE key='revision'").fetchone()[0])
 
-    def _changed(self) -> None:
+    def _changed(self, count: int = 1) -> None:
         # Current writers already update both lexical indexes in their transaction.
         # Mark that work before advancing revision, so the database guard does
         # nothing on the normal path. The lexical guard rejects an already-open
         # older writer: copying its exact tokens into the stem index cannot
         # reproduce identifier aliases. Its caller rolls back the whole write.
         self.db.execute("""INSERT OR REPLACE INTO meta(key,value)
-          SELECT 'stem_revision',CAST(value AS INTEGER)+1 FROM meta WHERE key='revision'""")
+          SELECT 'stem_revision',CAST(value AS INTEGER)+? FROM meta WHERE key='revision'""", (count,))
         self.db.execute("""INSERT OR REPLACE INTO meta(key,value)
-          SELECT 'lexical_revision',CAST(value AS INTEGER)+1 FROM meta WHERE key='revision'""")
-        self.db.execute("UPDATE meta SET value=CAST(value AS INTEGER)+1 WHERE key='revision'")
+          SELECT 'lexical_revision',CAST(value AS INTEGER)+? FROM meta WHERE key='revision'""", (count,))
+        self.db.execute("UPDATE meta SET value=CAST(value AS INTEGER)+? WHERE key='revision'", (count,))
         self.db.execute("DELETE FROM recall_cache")
 
     def _refresh_chapter(self, chapter_id: str, *, reindex_directory: bool = False) -> None:
-        rows = self.db.execute("SELECT sec.summary FROM sections sec JOIN sessions s ON s.id=sec.session_pk WHERE sec.chapter_id=? ORDER BY s.created_at, sec.ordinal LIMIT 8", (chapter_id,)).fetchall()
+        # Walk the chapter's (created_at) index first. SQLite can stop after
+        # the eighth section's timestamp group. Resolve equal dates/ordinals
+        # by the session key, as in the former sections_chapter index scan.
+        rows = self.db.execute("""SELECT sec.summary FROM sessions s
+          CROSS JOIN sections sec ON sec.session_pk=s.id AND sec.chapter_id=s.chapter_id
+          WHERE s.chapter_id=? ORDER BY s.created_at,sec.ordinal,s.id LIMIT 8""",
+          (chapter_id,)).fetchall()
         if not rows:
             self.db.execute("DELETE FROM chapters WHERE id=?", (chapter_id,))
         else:
@@ -1953,62 +1976,146 @@ class MemoryBook:
                     self.db.execute("UPDATE pages_fts SET directory=? WHERE rowid=?", values)
                     self.db.execute("UPDATE pages_stem_fts SET directory=? WHERE rowid=?", values)
 
-    def ingest(self, payload: dict) -> dict:
-        source = normalize_session(payload)
+    def _settings(self) -> dict:
+        return {"segmentation": self.segmentation, "max_page_chars": self.max_page_chars,
+                "min_page_chars": self.min_page_chars, "similarity_threshold": self.similarity_threshold}
+
+    @staticmethod
+    def _record(payload: dict) -> tuple[dict, bool, bool]:
+        return (normalize_session(payload), bool(payload.get("project_name")),
+                bool(payload.get("task_title")))
+
+    def _segment(self, source: dict) -> tuple[list, list]:
         turns = make_turns(source["messages"])
-        sections = segment(turns, self.segmentation, self.max_page_chars, self.min_page_chars, self.similarity_threshold)
+        sections = segment(turns, self.segmentation, self.max_page_chars,
+                           self.min_page_chars, self.similarity_threshold)
+        return turns, sections
+
+    def ingest(self, payload: dict) -> dict:
+        """Insert or replace one session. Fast replays only need a read snapshot."""
+        record = self._record(payload)
+        source, has_project, has_title = record
+        settings = self._settings()
+        project, external = source["project"], source["session_id"]
+        # Keep segmentation outside the writer lock on the single-session path.
+        # A single statement ties omitted names, counts and revision to one
+        # snapshot. Never reuse them for a write: another client may win the race.
+        if not self.db.in_transaction:
+            row = self.db.execute("""SELECT s.content_hash,s.created_at,s.chapter_id,s.turn_count,
+                p.name,c.title,m.value,
+                (SELECT count(*) FROM pages WHERE session_pk=s.id) pages,
+                (SELECT count(*) FROM sections WHERE chapter_id=s.chapter_id AND session_pk=s.id) sections
+              FROM sessions s JOIN projects p ON p.id=s.project_id
+              JOIN chapters c ON c.id=s.chapter_id JOIN meta m ON m.key='revision'
+              WHERE s.id=?""", (_id("ss_", project, external),)).fetchone()
+            if row:
+                resolved = dict(source)
+                if not has_project:
+                    resolved["project_name"] = row["name"]
+                if not has_title:
+                    resolved["task_title"] = row["title"]
+                resolved["created_at"] = source["created_at"] or row["created_at"]
+                digest = hashlib.sha256(_json([resolved, settings, INDEX_VERSION]).encode()).hexdigest()
+                if digest == row["content_hash"]:
+                    return {"project": project, "session_id": external, "chapter_id": row["chapter_id"],
+                            "pages": row["pages"], "sections": row["sections"], "turns": row["turn_count"],
+                            "skipped": True, "revision": int(row["value"])}
+        return self._ingest_records([record], settings, self._segment(source))[0]
+
+    def ingest_many(self, payloads: Iterable[dict]) -> list[dict]:
+        """Apply a finite batch atomically, returning ordered per-record receipts.
+
+        Normalize before locking, including when the iterator reuses a dictionary.
+        Only the final revision is externally visible. For a large feed, pass
+        bounded batches if separate commits are acceptable.
+        """
+        records = [self._record(payload) for payload in payloads]
+        return self._ingest_records(records, self._settings()) if records else []
+
+    def _ingest_records(self, records: list, settings: dict, prepared: tuple | None = None) -> list[dict]:
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            revision = self.revision
+            changed = 0
+            receipts = []
+            dirty: dict[str, bool] = {}
+            for record in records:
+                receipt = self._store_record(record, settings, dirty, prepared)
+                changed += int(not receipt["skipped"])
+                receipt["revision"] = revision + changed
+                receipts.append(receipt)
+            if changed:
+                for chapter_id, renamed in dirty.items():
+                    self._refresh_chapter(chapter_id, reindex_directory=renamed)
+                self._changed(changed)
+            self.db.execute("COMMIT")
+        except BaseException:
+            if self.db.in_transaction:
+                self.db.execute("ROLLBACK")
+            raise
+        return receipts
+
+    def _store_record(self, record: tuple, settings: dict, dirty: dict[str, bool],
+                      prepared: tuple | None) -> dict:
+        source, has_project, has_title = record
         project, external = source["project"], source["session_id"]
         session_pk = _id("ss_", project, external)
         task_key = "task:" + source["task_id"] if source["task_id"] else "session:" + external
         chapter_id = _id("ch_", project, task_key)
         now = _now()
-        self.db.execute("BEGIN IMMEDIATE")
-        try:
-            old = self.db.execute("SELECT * FROM sessions WHERE id=?", (session_pk,)).fetchone()
+        old = self.db.execute("SELECT chapter_id,content_hash,created_at,turn_count FROM sessions WHERE id=?",
+                              (session_pk,)).fetchone()
+        if not has_project:
             old_project = self.db.execute("SELECT name FROM projects WHERE id=?", (project,)).fetchone()
-            old_chapter = self.db.execute("SELECT title FROM chapters WHERE id=?", (chapter_id,)).fetchone()
-            if not payload.get("project_name") and old_project:
+            if old_project:
                 source["project_name"] = old_project["name"]
-            if not payload.get("task_title") and old_chapter:
-                source["task_title"] = old_chapter["title"]
-            source["created_at"] = source["created_at"] or (old["created_at"] if old else now)
-            source_json = _json(source)
-            settings = {"segmentation": self.segmentation, "max_page_chars": self.max_page_chars, "min_page_chars": self.min_page_chars, "similarity_threshold": self.similarity_threshold}
-            content_hash = hashlib.sha256(_json([source, settings, INDEX_VERSION]).encode()).hexdigest()
-            if old and old["content_hash"] == content_hash:
-                counts = self.db.execute("SELECT COUNT(*) FROM pages WHERE session_pk=?", (session_pk,)).fetchone()[0]
-                self.db.execute("COMMIT")
-                return {"project": project, "session_id": external, "chapter_id": chapter_id, "pages": counts, "sections": len(sections), "turns": len(turns), "skipped": True, "revision": self.revision}
-            self.db.execute("INSERT INTO projects VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name, updated_at=excluded.updated_at", (project, source["project_name"], now, now))
-            self.db.execute("INSERT INTO chapters(id,project_id,task_id,title,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,updated_at=excluded.updated_at", (chapter_id, project, task_key, source["task_title"], now))
-            if old:
-                self.db.execute("DELETE FROM sessions WHERE id=?", (session_pk,))
-            created = source["created_at"]
-            self.db.execute("INSERT INTO sessions VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (session_pk, external, project, chapter_id, source["title"], created, now, content_hash, source_json, self.segmentation, len(source["messages"]), len(turns), sum(len(t.content) for t in turns), _json(settings)))
-            for turn in turns:
-                self.db.execute("INSERT INTO turns VALUES(?,?,?,?,?,?)", (_id("t_", session_pk, str(turn.index)), session_pk, turn.index, turn.question, turn.content, _json(turn.message_indices)))
-            page_count = 0
-            indexed_directory = index_text(source["task_title"] + " " + source["title"])
-            for i, section in enumerate(sections):
-                section_id = _id("sec_", session_pk, str(i), section.title)
-                self.db.execute("INSERT INTO sections VALUES(?,?,?,?,?,?)", (section_id, session_pk, chapter_id, section.title, section.summary, i))
-                for j, page in enumerate(section.pages):
-                    page_id = _id("p_", session_pk, str(i), str(j), page.content)
-                    refs = [{**ref, "session_id": external, "project": project, "created_at": created} for ref in page.refs]
-                    cur = self.db.execute("INSERT INTO pages(id,section_id,session_pk,chapter_id,project_id,title,question,content,source_refs,ordinal) VALUES(?,?,?,?,?,?,?,?,?,?)", (page_id, section_id, session_pk, chapter_id, project, page.title, page.question, page.content, _json(refs), j))
-                    indexed = (cur.lastrowid, index_text(page.title), index_text(page.question), index_text(page.content), indexed_directory)
-                    self.db.execute("INSERT INTO pages_fts(rowid,title,question,body,directory) VALUES(?,?,?,?,?)", indexed)
-                    self.db.execute("INSERT INTO pages_stem_fts(rowid,title,question,body,directory) VALUES(?,?,?,?,?)", indexed)
-                    page_count += 1
-            self._refresh_chapter(chapter_id, reindex_directory=bool(old_chapter and old_chapter["title"] != source["task_title"]))
-            if old and old["chapter_id"] != chapter_id:
-                self._refresh_chapter(old["chapter_id"])
-            self._changed()
-            self.db.execute("COMMIT")
-        except BaseException:
-            self.db.execute("ROLLBACK")
-            raise
-        return {"project": project, "session_id": external, "chapter_id": chapter_id, "pages": page_count, "sections": len(sections), "turns": len(turns), "skipped": False, "revision": self.revision}
+        old_chapter = self.db.execute("SELECT title FROM chapters WHERE id=?", (chapter_id,)).fetchone()
+        if not has_title and old_chapter:
+            source["task_title"] = old_chapter["title"]
+        source["created_at"] = source["created_at"] or (old["created_at"] if old else now)
+        content_hash = hashlib.sha256(_json([source, settings, INDEX_VERSION]).encode()).hexdigest()
+        receipt = {"project": project, "session_id": external, "chapter_id": chapter_id}
+        if old and old["content_hash"] == content_hash:
+            counts = self.db.execute("""SELECT
+              (SELECT COUNT(*) FROM pages WHERE session_pk=?),
+              (SELECT COUNT(*) FROM sections WHERE chapter_id=? AND session_pk=?)""",
+              (session_pk, chapter_id, session_pk)).fetchone()
+            return dict(receipt, pages=counts[0], sections=counts[1], turns=old["turn_count"], skipped=True)
+        turns, sections = prepared if prepared is not None else self._segment(source)
+        source_json = _json(source)
+        self.db.execute("INSERT INTO projects VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name, updated_at=excluded.updated_at", (project, source["project_name"], now, now))
+        self.db.execute("INSERT INTO chapters(id,project_id,task_id,title,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,updated_at=excluded.updated_at", (chapter_id, project, task_key, source["task_title"], now))
+        if old:
+            self.db.execute("DELETE FROM sessions WHERE id=?", (session_pk,))
+        created = source["created_at"]
+        self.db.execute("INSERT INTO sessions VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (session_pk, external, project, chapter_id, source["title"], created, now, content_hash, source_json, self.segmentation, len(source["messages"]), len(turns), sum(len(t.content) for t in turns), _json(settings)))
+        for turn in turns:
+            self.db.execute("INSERT INTO turns VALUES(?,?,?,?,?,?)", (_id("t_", session_pk, str(turn.index)), session_pk, turn.index, turn.question, turn.content, _json(turn.message_indices)))
+        page_count = 0
+        indexed_directory = index_text(source["task_title"] + " " + source["title"])
+        for i, section in enumerate(sections):
+            section_id = _id("sec_", session_pk, str(i), section.title)
+            self.db.execute("INSERT INTO sections VALUES(?,?,?,?,?,?)", (section_id, session_pk, chapter_id, section.title, section.summary, i))
+            for j, page in enumerate(section.pages):
+                page_id = _id("p_", session_pk, str(i), str(j), page.content)
+                refs = [{**ref, "session_id": external, "project": project, "created_at": created} for ref in page.refs]
+                cur = self.db.execute("INSERT INTO pages(id,section_id,session_pk,chapter_id,project_id,title,question,content,source_refs,ordinal) VALUES(?,?,?,?,?,?,?,?,?,?)", (page_id, section_id, session_pk, chapter_id, project, page.title, page.question, page.content, _json(refs), j))
+                indexed = (cur.lastrowid, index_text(page.title), index_text(page.question), index_text(page.content), indexed_directory)
+                self.db.execute("INSERT INTO pages_fts(rowid,title,question,body,directory) VALUES(?,?,?,?,?)", indexed)
+                self.db.execute("INSERT INTO pages_stem_fts(rowid,title,question,body,directory) VALUES(?,?,?,?,?)", indexed)
+                page_count += 1
+        renamed = bool(old_chapter and old_chapter["title"] != source["task_title"])
+        dirty[chapter_id] = dirty.get(chapter_id, False) or renamed
+        if old and old["chapter_id"] != chapter_id:
+            # A later row can reuse an emptied chapter. Remove it immediately
+            # so that it cannot supply a stale inherited title to that row.
+            previous = old["chapter_id"]
+            if self.db.execute("SELECT 1 FROM sessions WHERE chapter_id=? LIMIT 1", (previous,)).fetchone():
+                dirty.setdefault(previous, False)
+            else:
+                self.db.execute("DELETE FROM chapters WHERE id=?", (previous,))
+                dirty.pop(previous, None)
+        return dict(receipt, pages=page_count, sections=len(sections), turns=len(turns), skipped=False)
 
     def projects(self) -> list[dict]:
         rows = self.db.execute("""SELECT p.*,
@@ -2255,7 +2362,13 @@ class MemoryBook:
         cursor, never a separate MATCH per row or a project-local BM25 index.
         Large scopes and customized connections retain the original path.
         """
-        statement = "SELECT rid FROM pages WHERE project_id=? LIMIT 257"
+        # Probe for overflow inside SQLite before creating up to 257 Python
+        # rows that a large project would immediately discard. Both passes
+        # share one snapshot and the same covering index and bound parameter.
+        statement = """SELECT rid FROM pages WHERE project_id=?1
+          LIMIT CASE WHEN EXISTS (
+            SELECT 1 FROM pages WHERE project_id=?1 LIMIT 1 OFFSET 256
+          ) THEN 0 ELSE 256 END"""
         if type(project) is not str or not self._can_batch_scoped_query(statement, 1):
             return None
         rows = [row[0] for row in self.db.execute(statement, (project,))]
@@ -2513,7 +2626,7 @@ class MemoryBook:
         """
         started = time.perf_counter_ns()
         query = _string(query, "query", maximum=8000, required=False)
-        temporal_intent = _resolve_temporal_intent(query, temporal, strategy)
+        _validate_temporal(temporal, strategy)
         _integer(budget_chars, "budget_chars", 0, 100_000)
         _integer(limit, "limit", 1, 50)
         from .token_budget import TOKENIZERS, TokenCounter
@@ -2541,28 +2654,44 @@ class MemoryBook:
             if val is not None:
                 _string(val, key)
         semantic_model = self._semantic_encoder() if semantic else None
-        # A read snapshot ties candidates, sources, and the cache revision together.
-        self.db.execute("BEGIN")
-        try:
-            revision = self.revision
+        cache_enabled = use_cache and self.cache_size
+        if semantic_model is not None:
+            from .semantic import FUSION_VERSION, SEMANTIC_VERSION, check_index, fuse_candidates, rank_pages
+        if cache_enabled:
             cache_options = [INDEX_VERSION, RECALL_VERSION, query, project, chapter, session, budget_chars, limit, strategy, coverage, temporal]
             if semantic_model is not None:
-                from .semantic import FUSION_VERSION, SEMANTIC_VERSION, check_index, fuse_candidates, rank_pages
-                check_index(self.db, revision, semantic_model)
                 cache_options.extend(["semantic", SEMANTIC_VERSION, semantic_model.fingerprint, FUSION_VERSION])
             if token_counter is not None:
                 cache_options.extend([budget_tokens, tokenizer, token_counter.version])
             cache_key = hashlib.sha256(_json(cache_options).encode()).hexdigest()
-            cached = self.db.execute("SELECT payload FROM recall_cache WHERE key=? AND revision=?", (cache_key, revision)).fetchone() if use_cache and self.cache_size else None
-            if cached:
-                result = json.loads(cached[0])
-                self.db.execute("COMMIT")
-                result["cache_hit"] = True
-                result["latency_ms"] = (time.perf_counter_ns() - started) / 1e6
-                return result
-            # Cached evidence already contains its complete declaration
-            # assessment. Keep validation above the lookup, but prepare the
-            # lexical/declaration query only when retrieval will run.
+            if semantic_model is None and not self.db.in_transaction:
+                # A single SQLite statement observes both tables at one revision.
+                # Decode a fresh result for each caller. Never retain source data
+                # outside the existing, size-limited archive cache.
+                cached = self.db.execute("""SELECT payload FROM recall_cache
+                  WHERE key=? AND revision=(SELECT value FROM meta WHERE key='revision')""",
+                  (cache_key,)).fetchone()
+                if cached:
+                    result = json.loads(cached[0])
+                    result["cache_hit"] = True
+                    result["latency_ms"] = (time.perf_counter_ns() - started) / 1e6
+                    return result
+        # A read snapshot ties candidates, sources, and the cache revision together.
+        self.db.execute("BEGIN")
+        try:
+            revision = self.revision
+            if semantic_model is not None:
+                check_index(self.db, revision, semantic_model)
+                if cache_enabled:
+                    cached = self.db.execute("SELECT payload FROM recall_cache WHERE key=? AND revision=?",
+                                             (cache_key, revision)).fetchone()
+                    if cached:
+                        result = json.loads(cached[0])
+                        self.db.execute("COMMIT")
+                        result["cache_hit"] = True
+                        result["latency_ms"] = (time.perf_counter_ns() - started) / 1e6
+                        return result
+            temporal_intent = _resolve_temporal_intent(query, temporal, strategy)
             qt = query_terms(query)
             current_query = temporal_intent["resolved"] == "current"
             declaration_tokens = (_declaration_query_terms(query)
@@ -3119,7 +3248,7 @@ class MemoryBook:
             result.update(budget_tokens=budget_tokens, tokenizer=tokenizer,
                           tokenizer_version=token_counter.version,
                           context_tokens=context_tokens)
-        if use_cache and self.cache_size:
+        if cache_enabled:
             # A concurrent ingestion must not be overwritten by an old cache.
             self.db.execute("BEGIN IMMEDIATE")
             try:

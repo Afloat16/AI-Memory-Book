@@ -45,6 +45,9 @@ def parser() -> argparse.ArgumentParser:
         maintenance.add_argument("--timeout", type=float, default=30.0, help="Maximum SQLite processing time in seconds (default: 30)")
     imp = sub.add_parser("import", help="Import canonical JSON or supported client text transcripts")
     imp.add_argument("files", nargs="+")
+    imp.add_argument("--atomic", action="store_true",
+                     help="Commit all validated sessions together or roll them all back. "
+                          "Use bounded files to limit writer lock duration and memory.")
     imp.add_argument("--format", choices=FORMATS, default="auto")
     imp.add_argument("--project")
     imp.add_argument("--task", help="Explicit task id, used to group sessions into one chapter")
@@ -74,6 +77,9 @@ def parser() -> argparse.ArgumentParser:
                              help="Experimental lexical filter for one project's single-valued settings. "
                                   "Prefers newer declarations by session date and requires literal names. "
                                   "May omit aliases and valid history. See --json for exclusions.")
+    recall_mode.add_argument("--fact-recall", action="store_true",
+                             help="Experimental single-value lookup with literal names and dated "
+                                  "updates in one project. May omit aliases and related evidence.")
     recall.add_argument("--no-cache", action="store_true")
     recall.add_argument("--json", action="store_true")
     recall.add_argument("--semantic", action="store_true", help="Opt in to local semantic candidates; requires an explicitly built, current semantic index")
@@ -282,11 +288,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "recall" and args.focus_topic:
             if not args.project or not args.project.strip():
                 raise ValueError("--focus-topic requires --project")
-        if args.command == "recall" and args.current_snapshot:
+        if args.command == "recall" and (args.current_snapshot or args.fact_recall):
+            flag = "--current-snapshot" if args.current_snapshot else "--fact-recall"
             if not args.project or not args.project.strip():
-                raise ValueError("--current-snapshot requires --project")
+                raise ValueError(f"{flag} requires --project")
             if args.semantic or args.budget_tokens is not None or args.temporal == "relevance":
-                raise ValueError("--current-snapshot is incompatible with --semantic, "
+                raise ValueError(f"{flag} is incompatible with --semantic, "
                                  "--budget-tokens and --temporal relevance")
         # Environment/explicit --db wins; a saved shared configuration then wins
         # over the platform default. No current-working-directory dependence.
@@ -425,9 +432,9 @@ def main(argv: list[str] | None = None) -> int:
             elif args.command == "semantic-index":
                 _print(book.build_semantic_index())
             elif args.command == "import":
-                # Each session remains its own transaction. A storage failure can
-                # still leave earlier sessions committed; replay is idempotent.
-                _print([book.ingest(session) for session in sessions])
+                # Preserve per-session commit semantics unless explicitly requested.
+                _print(book.ingest_many(sessions) if args.atomic else
+                       [book.ingest(session) for session in sessions])
             elif args.command == "search-messages":
                 from .document_index import search_messages
                 _print(search_messages(book, args.query, project=args.project, limit=args.limit))
@@ -439,6 +446,9 @@ def main(argv: list[str] | None = None) -> int:
                                tokenizer=args.tokenizer, semantic=args.semantic, temporal=args.temporal)
                 if args.focus_topic:
                     from .topic_recall import recall
+                    result = recall(book, args.query, **options)
+                elif args.fact_recall:
+                    from .fact_recall import recall
                     result = recall(book, args.query, **options)
                 elif args.current_snapshot:
                     from .current_snapshot import recall
