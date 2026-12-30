@@ -1796,7 +1796,9 @@ class MemoryBook:
             self.db.close()
         finally:
             try:
-                self._decoded.clear()
+                decoded = getattr(self, "_decoded", None)
+                if decoded is not None:
+                    decoded.clear()
                 self._directory_tokens.cache_clear()
             finally:
                 self._semantic_model = None
