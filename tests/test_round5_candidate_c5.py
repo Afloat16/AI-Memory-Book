@@ -1,4 +1,5 @@
 """Bounded exact-count reuse: full text, implementation identity and lifecycle."""
+from collections import OrderedDict
 from contextlib import contextmanager
 import importlib.util
 import sys
@@ -96,6 +97,7 @@ class ExactCountMemoWithoutTokensTests(unittest.TestCase):
                 book = MemoryBook.__new__(MemoryBook)
                 book.db = SimpleNamespace(close=lambda: fail("db") if db_error else None)
                 book._directory_tokens = SimpleNamespace(cache_clear=lambda: fail("directory") if directory_error else None)
+                book._decoded = OrderedDict([("retained payload", object())])
                 book._semantic_model = object()
                 memo = book._token_count_memo = budget._ExactTokenMemo()
                 identity = ("cl100k_base", object(), object())
@@ -107,6 +109,7 @@ class ExactCountMemoWithoutTokensTests(unittest.TestCase):
                 else:
                     book.close()
                 self.assertEqual((memo.text_bytes, len(memo.entries), len(memo.identities)), (0, 0, 0))
+                self.assertEqual(len(book._decoded), 0)
                 self.assertIsNone(book._semantic_model)
                 self.assertEqual(book._token_memo_snapshot()["misses"], 1)
 
