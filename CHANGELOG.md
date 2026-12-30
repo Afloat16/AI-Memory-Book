@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0.dev2 — Development preview
+
+- Stream canonical JSONL sessions in committed chunks with ordered receipts. Iterate over an archive with `iter_sessions`.
+- Search user messages for several questions in one project snapshot with `search-messages --also`.
+- Reuse small decoded cache entries after checking persisted payloads and revisions. Return independent nested objects.
+- Extend opt-in fact recall to explicit relocations and full withdrawals of earlier permissions.
+- See [paired runs and tradeoffs](benchmarks/reports/streaming/README.md) and the [published scores](README.md#benchmarks).
+
 ## 2.0.0.dev1 — Development preview
 
 - Import a bounded batch atomically with `MemoryBook.ingest_many` or `import --atomic`. Keep per-session CLI commits by default and skip segmentation on identical replays.

@@ -53,8 +53,17 @@ def parser() -> argparse.ArgumentParser:
     imp.add_argument("--task", help="Explicit task id, used to group sessions into one chapter")
     imp.add_argument("--mode", choices=("adaptive", "turn", "session"), default="adaptive")
     imp.add_argument("--page-chars", type=int, default=900)
+    stream = sub.add_parser("import-jsonl", help="Import canonical sessions in chunks. "
+                            "Earlier chunks stay committed if later input fails.")
+    stream.add_argument("file", help="UTF-8 JSONL file, one canonical session per nonempty line")
+    stream.add_argument("--batch-size", type=int, default=64, help="Maximum sessions per transaction")
+    stream.add_argument("--batch-chars", type=int, default=2_000_000,
+                        help="Commit after this many message characters, finishing the session")
+    stream.add_argument("--mode", choices=("adaptive", "turn", "session"), default="adaptive")
     messages = sub.add_parser("search-messages", help="Search whole user messages in one in-memory project snapshot")
     messages.add_argument("query")
+    messages.add_argument("--also", action="append", help="Additional query sharing the index. "
+                          "Returns one list per query, in input order.")
     messages.add_argument("--project", required=True)
     messages.add_argument("--limit", type=int, default=10)
     recall = sub.add_parser("recall", help="Find evidence directly; no mandatory directory traversal")
@@ -278,10 +287,31 @@ def export_book(book: _memory_book.MemoryBook, project: str, output: str) -> dic
     return {"output": str(dest.resolve()), "project": project, "pages": count}
 
 
+def _jsonl(path):
+    from .importers import MAX_IMPORT_BYTES
+    with Path(path).open("rb") as handle:
+        number = 0
+        while raw := handle.readline(MAX_IMPORT_BYTES + 1):
+            number += 1
+            if len(raw) > MAX_IMPORT_BYTES:
+                raise ValueError(f"line {number} exceeds 64 MiB")
+            if not raw.strip():
+                continue
+            try:
+                yield json.loads(raw.decode("utf-8-sig" if number == 1 else "utf-8"))
+            except (UnicodeError, json.JSONDecodeError) as exc:
+                raise ValueError(f"invalid UTF-8 JSON at line {number}") from exc
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     import sqlite3
     try:
+        if args.command == "import-jsonl":
+            if not 1 <= args.batch_size <= 10000 or not 1 <= args.batch_chars <= 100_000_000:
+                raise ValueError("expected 1..10000 sessions and 1..100000000 characters")
+            if not Path(args.file).is_file():
+                raise ValueError("expected a JSONL file")
         if args.command == "search-messages":
             if not args.project.strip() or args.limit < 0:
                 raise ValueError("search-messages needs a project and a nonnegative limit")
@@ -435,9 +465,17 @@ def main(argv: list[str] | None = None) -> int:
                 # Preserve per-session commit semantics unless explicitly requested.
                 _print(book.ingest_many(sessions) if args.atomic else
                        [book.ingest(session) for session in sessions])
+            elif args.command == "import-jsonl":
+                for receipt in book.ingest_stream(_jsonl(args.file), batch_size=args.batch_size,
+                                                  batch_chars=args.batch_chars):
+                    print(json.dumps(receipt, ensure_ascii=False))
             elif args.command == "search-messages":
-                from .document_index import search_messages
-                _print(search_messages(book, args.query, project=args.project, limit=args.limit))
+                from .document_index import search_messages, search_messages_many
+                if args.also:
+                    _print(search_messages_many(book, [args.query, *args.also],
+                                                project=args.project, limit=args.limit))
+                else:
+                    _print(search_messages(book, args.query, project=args.project, limit=args.limit))
             elif args.command == "recall":
                 options = dict(project=args.project, chapter=args.chapter, session=args.session,
                                budget_chars=args.budget, limit=args.limit,

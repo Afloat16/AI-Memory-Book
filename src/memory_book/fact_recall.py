@@ -35,6 +35,23 @@ _DECLARATION = re.compile(
     rf"(?P<key>{_PHRASE})(?: (?:is (?:now )?|changed to |updated to )|"
     rf" *[=:：] *|(?:改为|更新为|设置为))(?P<value>{_PHRASE}%?)[.。]?"
 )
+# A complete relocation can update a location label. An arbitrary motion
+# ("the crane moved ...") need not supersede an earlier state.
+_MOVE = re.compile(
+    rf"(?P<key>{_PHRASE} (?:address|location|venue|office|site|studio|desk|branch)) "
+    rf"(?:has )?(?:moved|relocated)(?: (?:across|along|down|through) {_PART}(?: {_PART}){{0,3}})?"
+    rf" to (?P<value>{_PHRASE})[.]?"
+)
+# Match the same actor, action and object only. A universal withdrawal
+# can supersede a narrower earlier grant, never the reverse.
+_ACTION = r"(?:accept|receive|deliver|process|sell|support|handle|approve|issue)"
+_GRANT = re.compile(
+    rf"(?P<actor>{_PHRASE}) can (?P<verb>{_ACTION}) (?P<object>{_PHRASE}?)"
+    r"(?: on (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?)?[.]?"
+)
+_WITHDRAWAL = re.compile(
+    rf"(?P<actor>{_PHRASE}) no longer (?P<verb>{_ACTION})(?:s|es) any (?P<object>{_PHRASE})[.]?"
+)
 _UNSAFE = re.compile(
     r"\b(?:if|when|unless|might|could|can|must|should|would|planned|"
     r"perhaps|probably|possibly|maybe|not|never|no|except|without|and|or|but|"
@@ -54,7 +71,11 @@ def _declaration(hit: dict) -> tuple[str, str] | None:
     statement = _assertion(hit)
     if not statement or hit["source_refs"][0]["turn_start"]:
         return None
-    match = _DECLARATION.fullmatch(" ".join(statement.split()))
+    statement = " ".join(statement.split())
+    match = _DECLARATION.fullmatch(statement)
+    if not match and (" moved " in statement or " relocated " in statement):
+        if not re.search(r"\b(?:might|may|possibly|could|unless|if|will|not|never|pending|temporary|temporarily|until|except|only|when|planned)\b", statement, re.I):
+            match = _MOVE.fullmatch(statement)
     if not match or any(_UNSAFE.search(part) or (_MODAL.search(part) and not part.istitle())
                         for part in match.groups()):
         return None
@@ -92,6 +113,35 @@ def _matches(text, patterns):
     return {name for name, pattern in patterns.items() if pattern.search(body)}
 
 
+def _withdrawn_grants(hits, removed, conflicts):
+    grants, withdrawals = defaultdict(list), defaultdict(list)
+    for i, hit in enumerate(hits):
+        text = _assertion(hit)
+        if not text or hit["source_refs"][0]["turn_start"]:
+            continue
+        negative = " no longer " in text
+        if not negative and " can " not in text:
+            continue
+        match = (_WITHDRAWAL if negative else _GRANT).fullmatch(text)
+        if not match or any(_UNSAFE.search(v) or _MODAL.search(v) for v in match.groups()):
+            continue
+        if re.search(r"\b(?:only|when|if|temporarily|until|except|during|on|at|in|for|but|with|under|where)\b",
+                     match["object"], re.I):
+            continue
+        group = withdrawals if negative else grants
+        group[match.groups()].append((datetime.fromisoformat(hit["created_at"]), i))
+    for key in grants:
+        if key not in withdrawals:
+            continue
+        latest = max(date for date, _ in withdrawals[key])
+        tied = {i for date, i in grants[key] if date == latest}
+        if tied:
+            conflicts.append(tied | {i for date, i in withdrawals[key] if date == latest})
+        for date, i in grants[key]:
+            if date < latest:
+                removed[i] = "withdrawn_grant"
+
+
 def _select(hits, query, names, removed):
     """Drop older unambiguous bindings before applying the output budget."""
     declarations = defaultdict(list)
@@ -102,6 +152,8 @@ def _select(hits, query, names, removed):
             declarations[key].append((datetime.fromisoformat(hit["created_at"]), i, value))
 
     bindings, preferred, conflicts = set(), set(), []
+    if any(" no longer " in hit["text"] for hit in hits):
+        _withdrawn_grants(hits, removed, conflicts)
     requested = set(query_terms(query))
     for key, rows in declarations.items():
         latest = max(date for date, _, _ in rows)

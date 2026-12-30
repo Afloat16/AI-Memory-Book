@@ -216,12 +216,36 @@ class DocumentIndex:
 
 def search_messages(book, query: str, *, project: str, limit: int = 10) -> list[dict]:
     """Search only user messages of a single named project. Never infer dates."""
+    return search_messages_many(book, [query], project=project, limit=limit)[0]
+
+
+def search_messages_many(book, queries, *, project: str, limit: int = 10) -> list[list[dict]]:
+    """Use one temporary project index for a finite group of queries.
+
+    Preserve query order, duplicate questions and independent result objects.
+    Discard all private data in the index at the end of this call.
+    """
+    if isinstance(queries, (str, bytes)):
+        raise TypeError("supply a collection of queries")
+    queries = tuple(queries)
+    if type(limit) is not int or limit < 0:
+        raise ValueError("limit must be a nonnegative integer")
+    if any(not isinstance(q, str) or "\x00" in q for q in queries):
+        raise ValueError("queries must be strings without NUL")
     if not isinstance(project, str) or not project.strip():
         raise ValueError("a project is required")
+    if not queries:
+        return []
     addresses = []
 
     def documents():
-        for row in book.export(project=project):
+        from .store import MemoryBook, _ORDINARY_EXPORT
+        # Custom providers may restrict exported rows. Never bypass an
+        # overridden export to access the underlying SQLite archive.
+        provider = (book.iter_sessions if type(book) is MemoryBook
+                    and MemoryBook.export is _ORDINARY_EXPORT
+                    and "export" not in vars(book) else book.export)
+        for row in provider(project=project):
             if row["project"] != project:
                 raise ValueError("inconsistent project in exported data")
             for pos, msg in enumerate(row["messages"]):
@@ -229,7 +253,7 @@ def search_messages(book, query: str, *, project: str, limit: int = 10) -> list[
                     addresses.append((row["session_id"], pos))
                     yield Document(str(len(addresses) - 1), msg["content"])
 
-    with DocumentIndex(documents()) as index:
+    def select(index, query):
         results = []
         for hit in index.search(query, limit=limit):
             session, pos = addresses[int(hit.document.key)]
@@ -244,3 +268,6 @@ def search_messages(book, query: str, *, project: str, limit: int = 10) -> list[
                 }
             )
         return results
+
+    with DocumentIndex(documents()) as index:
+        return [select(index, query) for query in queries]

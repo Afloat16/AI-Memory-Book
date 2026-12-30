@@ -17,9 +17,26 @@
 
 ## Benchmarks
 
-**[2.0 development preview][preview]** · Import related sessions in one transaction with `import --atomic`. Try `recall --fact-recall --project PROJECT` for dated, single-valued notes. The stable installer still selects v1.0.0.
+### Published results · 30 December 2026
 
-**Public results · 29 December 2026** · The [OmniMemEval contributor table][omni-current] lists AI-Memory-Book highest by numeric value on LongMemEval, BEAM 10M and PersonaMem v2. LoCoMo is second. Models and budgets differ. These are three columns of one table. The [earlier submission log][boards24] and [Round 24][r24] cover the preceding snapshot.
+[JamJet][jamboard] ranks AI-Memory-Book **4th of 7** on LongMemEval-S at **89.8% (449/500)**. The organizer recounted verdicts without rerunning the benchmark. Its footnote excludes the later tuned 92.40% from the ranking.
+
+[OmniMemEval][omni-current] publishes all six scores below. We calculated the positions from each column. The three highest scores belong to a single contributor table. Models, budgets and tuning differ between projects.
+
+| Benchmark | Published score | Calculated position |
+| :--- | ---: | ---: |
+| LongMemEval | 96.00% | **1 / 19** |
+| BEAM 10M | 68.29 | **1 / 15** |
+| PersonaMem v2 | 83.06% | **1 / 16** |
+| LoCoMo | 92.14% | 2 / 21 |
+| BEAM 100K | 75.90 | 3 / 18 |
+| HaluMem | 83.76% | 6 / 17 |
+
+The table covers 22 projects. Each numeric project counts once per column. We exclude blanks, duplicate configurations and generic baselines. Position equals one plus the number of higher scores. BEAM reports nugget points out of 100. These runs predate this preview. See the [submission log][boards24] and [Round 24][r24].
+
+### Local development tests and submission details
+
+**[2.0.0.dev2 development preview][preview]** · Stream large logs with `import-jsonl` or share one index across queries with `search-messages --also`. Use `import --atomic` when the entire input must roll back together. Stable installers still select v1.0.0. The tables below describe earlier submissions.
 
 ### 💬 Conversational QA
 
@@ -32,7 +49,7 @@
 | [LoCoMo · four non-adversarial categories][loco] | GPT-6.2 Sol | 1,419 / 1,540 | 92.14% | [Omni #36][omnipr] |
 | [HaluMem-Medium · QA only][halu] | GPT-6.1 Terra | 2,904 / 3,467 | 83.76% | [Omni #36][omnipr] |
 
-**LongMemEval-S** used the same 500 answers for both prompts. The judge accepted 18 more with the OmniMemEval prompt. Each prompt ran once per answer. All four rows used `gpt-4o-mini-2024-07-18` for grading. [JamJet][jamboard] lists the first run fourth of seven at 89.8% and cites the later tuned 92.40% in a footnote.
+**LongMemEval-S** used the same 500 answers for both prompts. The judge accepted 18 more with the OmniMemEval prompt. Each prompt ran once per answer. All four rows used `gpt-4o-mini-2024-07-18` for grading.
 
 ### 🧭 Retrieval, source references and safety checks
 
@@ -120,8 +137,8 @@ Run `memory-book --db demo.db serve` and open [the local reader](http://127.0.0.
 [Deployment](docs/deployment.md) · [Backups](docs/deployment.md#back-up-and-check-the-archive) · [Architecture](docs/architecture.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 [report]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218
-[preview]: benchmarks/reports/upgrade-quality/README.md
-[omni-current]: https://github.com/MemTensor/OmniMemEval/blob/db952ef80c1550ea30f368e439bcd140a0460a69/docs/user_memory/results.md#result-summary
+[preview]: benchmarks/reports/streaming/README.md
+[omni-current]: https://github.com/MemTensor/OmniMemEval/blob/b591065cf6190d63f1a13808dc0a0b942b3cbafc/docs/user_memory/results.md#result-summary
 [omni43]: https://github.com/MemTensor/OmniMemEval/pull/43
 [boards24]: benchmarks/reports/round24-20261223/boards.md
 [r24]: benchmarks/reports/round24-20261223/README.md
