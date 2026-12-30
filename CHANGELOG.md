@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.0.0.dev2 — Development preview
+
+- Stream canonical JSONL sessions in committed chunks with ordered receipts. Iterate over an archive with `iter_sessions`.
+- Search user messages for several questions in one project snapshot with `search-messages --also`.
+- Reuse small decoded cache entries after checking persisted payloads and revisions. Return independent nested objects.
+- Extend opt-in fact recall to explicit relocations and full withdrawals of earlier permissions.
+- See [paired runs and tradeoffs](benchmarks/reports/streaming/README.md) and the [published scores](README.md#benchmarks).
+
+## 2.0.0.dev1 — Development preview
+
+- Import a bounded batch atomically with `MemoryBook.ingest_many` or `import --atomic`. Keep per-session CLI commits by default and skip segmentation on identical replays.
+- Speed up current-state lookup, cache hits and chapter maintenance. Retain schema 4, persistent cache format 26, citation and project boundaries.
+- Reduce temporary indexes for message search and skip redundant trajectory ranking when the complete evidence fits.
+- Try `recall --fact-recall` for single-valued notes with dates. Ordinary recall remains the default.
+- Review the [paired measurements, regressions and compatibility notes](benchmarks/reports/upgrade-quality/README.md). Stable installers continue to select v1.0.0.
+
 ## 1.0.0 — Local project memory with traceable sources
 
 - Search complete messages, select topics and follow compact references to the original page.

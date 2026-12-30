@@ -17,7 +17,26 @@
 
 ## 评测结果
 
-**🧪 公开集复核 · 2026-12-23**　[榜单快照与 17 条投稿记录][boards24]显示，项目在 OmniMemEval 的 LoCoMo、LongMemEval、BEAM 10M 和 PersonaMem v2 四列数值最高。各行模型和预算不同。下列[第 24 轮][r24]新结果为本地实测，使用了公开开发数据。
+### 主办方公开成绩 · 2026-12-30
+
+[JamJet][jamboard] 在 LongMemEval-S 榜单上将 AI-Memory-Book 列为 **第 4 / 7 名**，首轮为 **89.8%（449 / 500）**。主办方复核了判分计数，未独立重跑。后续调优的 92.40% 只在脚注中列出，不参与排名。
+
+[OmniMemEval 汇总表][omni-current] 已收录以下六项成绩。位置由我们按各列数值计算，三列最高均出自同一张表。各项目的模型、预算与调优条件不同。
+
+| 评测 | 收录成绩 | 按公开数值计算的位置 |
+| :--- | ---: | ---: |
+| LongMemEval | 96.00% | **1 / 19** |
+| BEAM 10M | 68.29 | **1 / 15** |
+| PersonaMem v2 | 83.06% | **1 / 16** |
+| LoCoMo | 92.14% | 2 / 21 |
+| BEAM 100K | 75.90 | 3 / 18 |
+| HaluMem | 83.76% | 6 / 17 |
+
+全表共 22 个项目，每列仅计有数值的项目，每个项目计一次，排除未跑分占位、额外配置和通用基线。位置为严格高于本项目的数量加一。BEAM 为百分制要点得分。这些是此前版本的公开成绩。详见[历史投稿记录][boards24]和[第 24 轮报告][r24]。
+
+### 本地开发测试与投稿明细
+
+**[2.0.0.dev2 开发预览][preview]**　用 `import-jsonl` 分批提交长日志，或用 `search-messages --also` 让多个问题共享一次索引。需要整批回滚时使用 `import --atomic`。稳定安装器仍使用 v1.0.0。下方各表记录的是此前投稿时的结果。
 
 ### 💬 对话问答
 
@@ -30,7 +49,7 @@
 | [LoCoMo · 四个非对抗类别][loco] | GPT-6.2 Sol | 1,419 / 1,540 | 92.14% | [Omni #36][omnipr] |
 | [HaluMem-Medium · 仅问答][halu] | GPT-6.1 Terra | 2,904 / 3,467 | 83.76% | [Omni #36][omnipr] |
 
-**LongMemEval-S** 共用 500 份答案。`gpt-4o-mini-2024-07-18` 按两套提示各评一次，OmniMemEval 提示多判对 18 题。上表四行均使用该评分模型。 [JamJet][jamboard] 以首轮 89.8% 排第 4/7，调优后的 92.40% 仅列为脚注。
+**LongMemEval-S** 共用 500 份答案。`gpt-4o-mini-2024-07-18` 按两套提示各评一次，OmniMemEval 提示多判对 18 题。上表四行均使用该评分模型。
 
 ### 🧭 检索、来源引用与安全检查
 
@@ -51,7 +70,7 @@ ATM-Bench 仅评检索，两组公开题都用于调参。Hard 只有 31 题，�
 | :--- | ---: | :--- | :--- |
 | [BEAM 100K][hundred] | **75.90** | 完整评测，400 题 | [Omni #36][omnipr] |
 | [BEAM 10M][ten] | **68.29** | 200 题要点得分均值，满分 100 | [Omni #36][omnipr] |
-| [PersonaMem v2][pm] | **83.06%** | 监督式选项排序 · 4,153 / 5,000 | [榜上为 54.36%][omnipr] |
+| [PersonaMem v2][pm] | **83.06%** | 监督式选项排序 · 4,153 / 5,000 | [已收录 · Omni #43][omni43] |
 | [AMA-Bench][ama] | **71.36%** | 2,496 题，24 个分组等权平均 | 🧪 新版仅自测 |
 
 PersonaMem v2 训练前移除了 20 道与评测用户重叠的题。去掉历史后同一模型仍有 81.22%，使用历史净增 92 题。AMA-Bench 由 GPT-6.2 Sol 答题、GPT-5.4 评分，此版尚未投稿。
@@ -118,6 +137,9 @@ memory-book --db demo.db recall "current kv_cache block_size" --project inferenc
 [部署](docs/deployment.md) · [备份](docs/deployment.md#back-up-and-check-the-archive) · [架构](docs/architecture.md) · [安全](SECURITY.md) · [参与贡献](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 
 [report]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round23-20261218
+[preview]: benchmarks/reports/streaming/README.md
+[omni-current]: https://github.com/MemTensor/OmniMemEval/blob/b591065cf6190d63f1a13808dc0a0b942b3cbafc/docs/user_memory/results.md#result-summary
+[omni43]: https://github.com/MemTensor/OmniMemEval/pull/43
 [boards24]: benchmarks/reports/round24-20261223/boards.md
 [r24]: benchmarks/reports/round24-20261223/README.md
 [hundred]: https://github.com/Afloat16/AI-Memory-Book/tree/bcc7abd1c00575b1d4f8ea30bbb0e825dad35c10/benchmarks/reports/round22-20261218/beam100k

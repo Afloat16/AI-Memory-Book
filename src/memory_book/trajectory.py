@@ -41,7 +41,8 @@ def _clip(text, limit):
 
 
 def _blocks(steps):
-    blocks, seen, docs, repeats = {}, {}, [], []
+    # Insertion order is the chronological tie breaker for both rankers.
+    blocks, seen, repeats = {}, {}, []
     for i, step in enumerate(steps):
         if not isinstance(step, Step):
             raise TypeError("expected Step instances")
@@ -56,12 +57,20 @@ def _blocks(steps):
         blocks[i, -1] = action
         for j in range(0, max(1, len(obs)), _CHUNK):
             blocks[i, j] = obs[j:j + _CHUNK]
-            # Overlap only for retrieval. Display non-overlapping excerpts.
-            text = (action if j == 0 else action[:120]) + "\n" + obs[max(0, j-100):j+_CHUNK]
-            text = text.replace("\x00", " ")
-            if text.strip():
-                docs.append(Document(f"{i}-{j}", text))
-    return blocks, docs, tuple(repeats)
+    return blocks, tuple(repeats)
+
+
+def _documents(blocks):
+    for (i, j), chunk in blocks.items():
+        if j == -1:
+            continue
+        # Overlap only for retrieval. Display non-overlapping excerpts.
+        action = blocks[i, -1]
+        prefix = action if not j else action[:120]
+        overlap = blocks[i, j - _CHUNK][-100:] if j else ""
+        text = (prefix + "\n" + overlap + chunk).replace("\x00", " ")
+        if text.strip():
+            yield Document(f"{i}-{j}", text)
 
 
 def _priorities(index, questions, blocks):
@@ -83,14 +92,32 @@ def _priorities(index, questions, blocks):
     return priorities
 
 
-def _render(chosen):
+def _render(chosen, *, chronological=False):
     lines = []
-    for (i, j), text in sorted(chosen.items()):
+    items = chosen.items() if chronological else sorted(chosen.items())
+    for (i, j), text in items:
         if j == -1:
             lines.append(f"Step {i} action: {text}")
         elif text:
             lines.append(f"Obs[{j}]: {text}")
     return "\n".join(lines)
+
+
+def _all_expandable(blocks, left):
+    # A sufficient bound independent of the order. Reserve the full block
+    # even if some of it was already charged against the initial outline.
+    left -= 120
+    for text in blocks.values():
+        if type(text) is not str or len(text) > min(6500, left - 18):
+            return False
+        try:
+            size = len(text.encode())
+        except UnicodeEncodeError:
+            return False
+        left -= size + 18
+        if size > 6500 or left < 0:
+            return False
+    return True
 
 
 def trajectory_evidence(
@@ -111,7 +138,7 @@ def trajectory_evidence(
     rows = tuple(steps)
     if not rows:
         return Evidence("", (), (), ())
-    blocks, docs, repeats = _blocks(rows)
+    blocks, repeats = _blocks(rows)
     width = max(16, min(450, (max_bytes * 31000 // 94500) // len(rows)))
     chosen = {(i, j): _clip(text, width if j == -1 else width // 2)
               for (i, j), text in blocks.items() if j <= 0}
@@ -119,7 +146,11 @@ def trajectory_evidence(
     # the actual rendered size as well, including multi-digit offsets.
     left = max_bytes - sum(len(t.encode()) + 18 for t in chosen.values())
     if left >= 120:
-        with DocumentIndex(docs) as index:
+        if _all_expandable(blocks, left):
+            text = _render(blocks, chronological=True)
+            if len(text.encode()) <= max_bytes:
+                return Evidence(text, (), (), repeats)
+        with DocumentIndex(_documents(blocks)) as index:
             priority = _priorities(index, queries, blocks)
         for key in sorted(blocks, key=lambda k: -priority[k]):
             if left < 120:
@@ -187,15 +218,37 @@ class TrajectoryIndex:
     def __init__(self, steps: Iterable[Step]):
         rows = tuple(steps)
         self._count = len(rows)
-        self._blocks, docs, self._repeats = _blocks(rows)
+        self._blocks, self._repeats = _blocks(rows)
         self._origins = dict(self._repeats)
-        self._index = DocumentIndex(docs)
+        self._outline = {k: "" for k in self._blocks if k[1] == -1}
+        for i in self._origins:
+            self._outline[i, 0] = self._blocks[i, 0]
+        self._outline_bytes = len(_render(self._outline).encode())
+        # No rendered text or queries are cached. Count only the additional
+        # bytes beyond the mandatory action labels and repeat links.
+        self._full_bytes = self._outline_bytes
+        for key, text in self._blocks.items():
+            if type(text) is not str:
+                self._full_bytes = None
+                break
+            if text and not self._outline.get(key):
+                if key[1] != -1:
+                    self._full_bytes += len(_label(key)) + 1
+                try:
+                    self._full_bytes += len(text.encode())
+                except UnicodeEncodeError:
+                    # Keep read_step available even for unencodable sources.
+                    # Preserve errors at the original point of use.
+                    self._full_bytes = None
+                    break
+        self._index = DocumentIndex(_documents(self._blocks))
 
     def close(self):
         if self._index is not None:
             self._index.close()
             self._index = None
             self._blocks.clear()
+            self._outline.clear()
             self._origins.clear()
             self._repeats = ()
 
@@ -238,21 +291,21 @@ class TrajectoryIndex:
         if not self._count:
             return Evidence("", (), (), ())
         blocks = self._blocks
-        chosen = {(i, -1): "" for i in range(self._count)}
-        for i, _ in self._repeats:
-            chosen[i, 0] = blocks[i, 0]
-        left = max_bytes - len(_render(chosen).encode())
+        if self._full_bytes is not None and max_bytes >= self._full_bytes:
+            return self._evidence(blocks, max_bytes)
+        chosen = self._outline.copy()
+        left = max_bytes - self._outline_bytes
         if left < 0:
             raise ValueError("increase max_bytes to fit step and repeat labels")
         width = min(512, left // (2 * self._count))
-        for key in list(chosen):
+        for key in self._outline:
             if key[1] == -1:
                 chosen[key] = _fit(blocks[key], width)
                 left -= len(chosen[key].encode())
         priority = self._rank(queries)
         # Prefer complete excerpts. A single large action must not starve
         # all following questions. Revisit partial blocks on the second pass.
-        order = sorted(blocks, key=lambda k: (-priority[k], k))
+        order = sorted(blocks, key=lambda k: priority.get(k, 0), reverse=True)
         for cap in (3500, max_bytes):
             for key in order:
                 if not left:
@@ -261,6 +314,8 @@ class TrajectoryIndex:
                 old = chosen.get(key, "")
                 if value == old:
                     continue
+                if left < 10 and key not in chosen and self._full_bytes is not None:
+                    continue  # At least a newline, "Obs[0]: " and one byte.
                 extra = 0 if key in chosen else len(_label(key)) + 1
                 ceiling = max(cap, 6500) if key[1] == -1 else cap
                 allowance = min(ceiling, left - extra + len(old.encode()))
@@ -287,15 +342,20 @@ class TrajectoryIndex:
 
     def _evidence(self, chosen, max_bytes):
         blocks = self._blocks
-        text = _render(chosen)
+        text = _render(chosen, chronological=chosen is blocks)
         if len(text.encode()) > max_bytes:
             raise RuntimeError("inconsistent byte accounting")
-        return Evidence(
-            text,
-            tuple(k for k, v in blocks.items() if k in chosen and chosen[k] != v),
-            tuple(k for k, v in blocks.items() if k not in chosen and v),
-            self._repeats,
-        )
+        if chosen is blocks:
+            return Evidence(text, (), (), self._repeats)
+        abbreviated, omitted = [], []
+        for key, value in blocks.items():
+            part = chosen.get(key)
+            if part is None:
+                if value:
+                    omitted.append(key)
+            elif part != value:
+                abbreviated.append(key)
+        return Evidence(text, tuple(abbreviated), tuple(omitted), self._repeats)
 
     def read_step(self, number: int) -> Step:
         """Recover an original step, including the full text of a repeated observation.
@@ -332,11 +392,11 @@ class TrajectoryIndex:
         if not self._count:
             return Evidence("", (), (), ())
         blocks = self._blocks
+        if self._full_bytes is not None and max_bytes >= self._full_bytes:
+            return self._evidence(blocks, max_bytes)
         aliases = self._origins
-        chosen = {(i, -1): "" for i in range(self._count)}
-        for i in aliases:
-            chosen[i, 0] = blocks[i, 0]
-        left = max_bytes - len(_render(chosen).encode())
+        chosen = self._outline.copy()
+        left = max_bytes - self._outline_bytes
         if left < 0:
             raise ValueError("increase max_bytes to fit step and repeat labels")
 
@@ -364,22 +424,20 @@ class TrajectoryIndex:
         # equally requested actions win ties instead of using insertion order.
         for i in sorted(direct, key=lambda n: (-direct[n], cost((n, -1)), n)):
             keep((i, -1))
-        grouped = {}
-        for key in blocks:
-            i, offset = key
-            if offset >= 0 and blocks[key] and i not in aliases:
-                grouped.setdefault(i, []).append(key)
         requested = Counter()
         for i, count in direct.items():
             requested[aliases.get(i, i)] += count
         bundles = []
         for origin, weight in requested.items():
-            keys = grouped.get(origin, ())
+            keys = []
+            offset = 0
+            while blocks.get((origin, offset)):
+                keys.append((origin, offset))
+                offset += _CHUNK
             size = sum(cost(k) for k in keys)
-            bundles.append((size / weight, origin))
-        for _, origin in sorted(bundles):
-            keys = grouped.get(origin, ())
-            if sum(cost(k) for k in keys) <= left:
+            bundles.append((size / weight, origin, size, keys))
+        for _, _, size, keys in sorted(bundles):
+            if size <= left:
                 for key in keys:
                     keep(key)
 
@@ -396,6 +454,8 @@ class TrajectoryIndex:
             for key in order:
                 if not left:
                     break
+                if left < 10 and key not in chosen and self._full_bytes is not None:
+                    continue
                 if cost(key) <= left:
                     keep(key)
                     continue
@@ -413,34 +473,34 @@ class TrajectoryIndex:
         outline(rest, 320, 2)
         remaining = [k for k, v in blocks.items() if v and chosen.get(k) != v]
         if left and remaining:
-            if sum(cost(k) for k in remaining) <= left:
+            if self._full_bytes is None and sum(cost(k) for k in remaining) <= left:
                 fill(remaining)
-            else:
-                priority = self._rank(queries)
-                for i, weight in nearby.items():
-                    priority[i, -1] += weight
-                order = sorted(remaining, key=lambda k: (-priority[k], k))
-                fill(order)
-                if complete_actions:
-                    # Keep every full action and every complete observation
-                    # group. Reuse the ranking, including for partial groups.
-                    partial = [k for k in rest if chosen[k] != blocks[k]]
-                    if partial:
-                        original = chosen
-                        incomplete = {i for i, keys in grouped.items()
-                                      if any(original.get(k) != blocks[k] for k in keys)}
-                        chosen = {k: v for k, v in original.items()
-                                  if k[1] == -1 or k[0] not in incomplete}
-                        for key in partial:
-                            chosen[key] = ""
-                        left = max_bytes - len(_render(chosen).encode())
-                        outline(partial, 128, 4)
-                        for key in sorted(partial, key=lambda k: (cost(k), k)):
-                            if cost(key) > left:
-                                break
-                            keep(key)
-                        if any(chosen[k] == blocks[k] for k in partial):
-                            fill(order)
-                        else:
-                            chosen = original
+                return self._evidence(chosen, max_bytes)
+            priority = self._rank(queries)
+            for i, weight in nearby.items():
+                priority[i, -1] += weight
+            order = sorted(remaining, key=lambda k: priority.get(k, 0), reverse=True)
+            fill(order)
+            if complete_actions:
+                # Keep every full action and every complete observation
+                # group. Reuse the ranking, including for partial groups.
+                partial = [k for k in rest if chosen[k] != blocks[k]]
+                if partial:
+                    original = chosen
+                    incomplete = {k[0] for k in remaining
+                                  if k[1] >= 0 and original.get(k) != blocks[k]}
+                    chosen = {k: v for k, v in original.items()
+                              if k[1] == -1 or k[0] not in incomplete}
+                    for key in partial:
+                        chosen[key] = ""
+                    left = max_bytes - len(_render(chosen).encode())
+                    outline(partial, 128, 4)
+                    for key in sorted(partial, key=lambda k: (cost(k), k)):
+                        if cost(key) > left:
+                            break
+                        keep(key)
+                    if any(chosen[k] == blocks[k] for k in partial):
+                        fill(order)
+                    else:
+                        chosen = original
         return self._evidence(chosen, max_bytes)

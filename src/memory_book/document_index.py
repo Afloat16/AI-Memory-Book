@@ -12,6 +12,7 @@ import sqlite3
 from dataclasses import dataclass
 from datetime import date
 from itertools import islice
+from operator import itemgetter
 
 from .text import index_text, query_terms, terms
 
@@ -83,17 +84,32 @@ class DocumentIndex:
         self._db = sqlite3.connect(":memory:")
         self._documents = []
         self._words = []
-        self._known = set()
+        # Keep one copy of each coverage token per snapshot. A process-wide
+        # intern table could outlive this authorization scope.
+        self._known = {}
         self._closed = False
         try:
             self._db.execute("PRAGMA temp_store=MEMORY")
+            # BM25 needs positions and column sizes, but only rowid and rank
+            # are read from FTS. Both indexes can omit the stored bodies.
             self._db.execute(
-                "CREATE VIRTUAL TABLE literal USING fts5(body, tokenize='unicode61')"
+                "CREATE VIRTUAL TABLE literal USING fts5(body, content='', tokenize='unicode61')"
             )
             self._db.execute(
-                "CREATE VIRTUAL TABLE stem USING fts5(body, tokenize='porter unicode61')"
+                "CREATE VIRTUAL TABLE stem USING fts5(body, content='', tokenize='porter unicode61')"
             )
             keys = set()
+            canonical = self._known.setdefault
+            pending = []
+            pending_chars = 0
+
+            def flush():
+                for table in ("literal", "stem"):
+                    self._db.executemany(
+                        f"INSERT INTO {table}(rowid,body) VALUES (?,?)", pending
+                    )
+                pending.clear()
+
             with self._db:
                 for n, doc in enumerate(documents):
                     if not isinstance(doc, Document):
@@ -121,14 +137,17 @@ class DocumentIndex:
                         raise TypeError("use datetime.date for the record date")
                     keys.add(doc.key)
                     self._documents.append(doc)
-                    words = frozenset(terms(doc.text, query=True))
-                    self._words.append(words)
-                    self._known.update(words)
+                    words = terms(doc.text, query=True)
+                    # setdefault(w, w) returns the first copy encountered.
+                    self._words.append(dict.fromkeys(map(canonical, words, words)).keys())
                     body = index_text(doc.text)
-                    for table in ("literal", "stem"):
-                        self._db.execute(
-                            f"INSERT INTO {table}(rowid,body) VALUES (?,?)", (n, body)
-                        )
+                    pending.append((n, body))
+                    pending_chars += len(body)
+                    if len(pending) >= 64 or pending_chars >= 65536:
+                        flush()
+                        pending_chars = 0
+                if pending:
+                    flush()
                 for table in ("literal", "stem"):
                     self._db.execute(
                         f"INSERT INTO {table}({table}) VALUES ('optimize')"
@@ -176,7 +195,7 @@ class DocumentIndex:
         tokens = query_terms(query)
         if not tokens or not limit or not self._documents:
             return []
-        known = self._known.intersection(tokens)
+        known = {word for word in tokens if word in self._known}
         names = {word.casefold() for word in _PROPER.findall(query)}
         year, month = _calendar(query)
         ranked = []
@@ -188,18 +207,45 @@ class DocumentIndex:
             named = len(matched & names) / (len(names) or 1)
             bonus = _bonus(doc.recorded_on, year, month)
             score = 10 / (10 + pos) + 0.85 * coverage + 0.5 * named + bonus
-            ranked.append(DocumentHit(doc, score, pos + 1, coverage, named, bonus))
-        return sorted(ranked, key=lambda hit: -hit.score)[:limit]
+            ranked.append((doc, score, pos + 1, coverage, named, bonus))
+        # Preserve lexical ties via stable sort. Materialize immutable hits
+        # only for the requested prefix, often 10 out of 200 candidates.
+        ranked.sort(key=itemgetter(1), reverse=True)
+        return [DocumentHit(*row) for row in ranked[:limit]]
 
 
 def search_messages(book, query: str, *, project: str, limit: int = 10) -> list[dict]:
     """Search only user messages of a single named project. Never infer dates."""
+    return search_messages_many(book, [query], project=project, limit=limit)[0]
+
+
+def search_messages_many(book, queries, *, project: str, limit: int = 10) -> list[list[dict]]:
+    """Use one temporary project index for a finite group of queries.
+
+    Preserve query order, duplicate questions and independent result objects.
+    Discard all private data in the index at the end of this call.
+    """
+    if isinstance(queries, (str, bytes)):
+        raise TypeError("supply a collection of queries")
+    queries = tuple(queries)
+    if type(limit) is not int or limit < 0:
+        raise ValueError("limit must be a nonnegative integer")
+    if any(not isinstance(q, str) or "\x00" in q for q in queries):
+        raise ValueError("queries must be strings without NUL")
     if not isinstance(project, str) or not project.strip():
         raise ValueError("a project is required")
+    if not queries:
+        return []
     addresses = []
 
     def documents():
-        for row in book.export(project=project):
+        from .store import MemoryBook, _ORDINARY_EXPORT
+        # Custom providers may restrict exported rows. Never bypass an
+        # overridden export to access the underlying SQLite archive.
+        provider = (book.iter_sessions if type(book) is MemoryBook
+                    and MemoryBook.export is _ORDINARY_EXPORT
+                    and "export" not in vars(book) else book.export)
+        for row in provider(project=project):
             if row["project"] != project:
                 raise ValueError("inconsistent project in exported data")
             for pos, msg in enumerate(row["messages"]):
@@ -207,7 +253,7 @@ def search_messages(book, query: str, *, project: str, limit: int = 10) -> list[
                     addresses.append((row["session_id"], pos))
                     yield Document(str(len(addresses) - 1), msg["content"])
 
-    with DocumentIndex(documents()) as index:
+    def select(index, query):
         results = []
         for hit in index.search(query, limit=limit):
             session, pos = addresses[int(hit.document.key)]
@@ -222,3 +268,6 @@ def search_messages(book, query: str, *, project: str, limit: int = 10) -> list[
                 }
             )
         return results
+
+    with DocumentIndex(documents()) as index:
+        return [select(index, query) for query in queries]

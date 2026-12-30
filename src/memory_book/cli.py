@@ -45,13 +45,25 @@ def parser() -> argparse.ArgumentParser:
         maintenance.add_argument("--timeout", type=float, default=30.0, help="Maximum SQLite processing time in seconds (default: 30)")
     imp = sub.add_parser("import", help="Import canonical JSON or supported client text transcripts")
     imp.add_argument("files", nargs="+")
+    imp.add_argument("--atomic", action="store_true",
+                     help="Commit all validated sessions together or roll them all back. "
+                          "Use bounded files to limit writer lock duration and memory.")
     imp.add_argument("--format", choices=FORMATS, default="auto")
     imp.add_argument("--project")
     imp.add_argument("--task", help="Explicit task id, used to group sessions into one chapter")
     imp.add_argument("--mode", choices=("adaptive", "turn", "session"), default="adaptive")
     imp.add_argument("--page-chars", type=int, default=900)
+    stream = sub.add_parser("import-jsonl", help="Import canonical sessions in chunks. "
+                            "Earlier chunks stay committed if later input fails.")
+    stream.add_argument("file", help="UTF-8 JSONL file, one canonical session per nonempty line")
+    stream.add_argument("--batch-size", type=int, default=64, help="Maximum sessions per transaction")
+    stream.add_argument("--batch-chars", type=int, default=2_000_000,
+                        help="Commit after this many message characters, finishing the session")
+    stream.add_argument("--mode", choices=("adaptive", "turn", "session"), default="adaptive")
     messages = sub.add_parser("search-messages", help="Search whole user messages in one in-memory project snapshot")
     messages.add_argument("query")
+    messages.add_argument("--also", action="append", help="Additional query sharing the index. "
+                          "Returns one list per query, in input order.")
     messages.add_argument("--project", required=True)
     messages.add_argument("--limit", type=int, default=10)
     recall = sub.add_parser("recall", help="Find evidence directly; no mandatory directory traversal")
@@ -74,6 +86,9 @@ def parser() -> argparse.ArgumentParser:
                              help="Experimental lexical filter for one project's single-valued settings. "
                                   "Prefers newer declarations by session date and requires literal names. "
                                   "May omit aliases and valid history. See --json for exclusions.")
+    recall_mode.add_argument("--fact-recall", action="store_true",
+                             help="Experimental single-value lookup with literal names and dated "
+                                  "updates in one project. May omit aliases and related evidence.")
     recall.add_argument("--no-cache", action="store_true")
     recall.add_argument("--json", action="store_true")
     recall.add_argument("--semantic", action="store_true", help="Opt in to local semantic candidates; requires an explicitly built, current semantic index")
@@ -272,21 +287,43 @@ def export_book(book: _memory_book.MemoryBook, project: str, output: str) -> dic
     return {"output": str(dest.resolve()), "project": project, "pages": count}
 
 
+def _jsonl(path):
+    from .importers import MAX_IMPORT_BYTES
+    with Path(path).open("rb") as handle:
+        number = 0
+        while raw := handle.readline(MAX_IMPORT_BYTES + 1):
+            number += 1
+            if len(raw) > MAX_IMPORT_BYTES:
+                raise ValueError(f"line {number} exceeds 64 MiB")
+            if not raw.strip():
+                continue
+            try:
+                yield json.loads(raw.decode("utf-8-sig" if number == 1 else "utf-8"))
+            except (UnicodeError, json.JSONDecodeError) as exc:
+                raise ValueError(f"invalid UTF-8 JSON at line {number}") from exc
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     import sqlite3
     try:
+        if args.command == "import-jsonl":
+            if not 1 <= args.batch_size <= 10000 or not 1 <= args.batch_chars <= 100_000_000:
+                raise ValueError("expected 1..10000 sessions and 1..100000000 characters")
+            if not Path(args.file).is_file():
+                raise ValueError("expected a JSONL file")
         if args.command == "search-messages":
             if not args.project.strip() or args.limit < 0:
                 raise ValueError("search-messages needs a project and a nonnegative limit")
         if args.command == "recall" and args.focus_topic:
             if not args.project or not args.project.strip():
                 raise ValueError("--focus-topic requires --project")
-        if args.command == "recall" and args.current_snapshot:
+        if args.command == "recall" and (args.current_snapshot or args.fact_recall):
+            flag = "--current-snapshot" if args.current_snapshot else "--fact-recall"
             if not args.project or not args.project.strip():
-                raise ValueError("--current-snapshot requires --project")
+                raise ValueError(f"{flag} requires --project")
             if args.semantic or args.budget_tokens is not None or args.temporal == "relevance":
-                raise ValueError("--current-snapshot is incompatible with --semantic, "
+                raise ValueError(f"{flag} is incompatible with --semantic, "
                                  "--budget-tokens and --temporal relevance")
         # Environment/explicit --db wins; a saved shared configuration then wins
         # over the platform default. No current-working-directory dependence.
@@ -425,12 +462,20 @@ def main(argv: list[str] | None = None) -> int:
             elif args.command == "semantic-index":
                 _print(book.build_semantic_index())
             elif args.command == "import":
-                # Each session remains its own transaction. A storage failure can
-                # still leave earlier sessions committed; replay is idempotent.
-                _print([book.ingest(session) for session in sessions])
+                # Preserve per-session commit semantics unless explicitly requested.
+                _print(book.ingest_many(sessions) if args.atomic else
+                       [book.ingest(session) for session in sessions])
+            elif args.command == "import-jsonl":
+                for receipt in book.ingest_stream(_jsonl(args.file), batch_size=args.batch_size,
+                                                  batch_chars=args.batch_chars):
+                    print(json.dumps(receipt, ensure_ascii=False))
             elif args.command == "search-messages":
-                from .document_index import search_messages
-                _print(search_messages(book, args.query, project=args.project, limit=args.limit))
+                from .document_index import search_messages, search_messages_many
+                if args.also:
+                    _print(search_messages_many(book, [args.query, *args.also],
+                                                project=args.project, limit=args.limit))
+                else:
+                    _print(search_messages(book, args.query, project=args.project, limit=args.limit))
             elif args.command == "recall":
                 options = dict(project=args.project, chapter=args.chapter, session=args.session,
                                budget_chars=args.budget, limit=args.limit,
@@ -439,6 +484,9 @@ def main(argv: list[str] | None = None) -> int:
                                tokenizer=args.tokenizer, semantic=args.semantic, temporal=args.temporal)
                 if args.focus_topic:
                     from .topic_recall import recall
+                    result = recall(book, args.query, **options)
+                elif args.fact_recall:
+                    from .fact_recall import recall
                     result = recall(book, args.query, **options)
                 elif args.current_snapshot:
                     from .current_snapshot import recall
